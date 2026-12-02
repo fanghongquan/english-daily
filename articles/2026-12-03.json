@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-03",
+  "level": "CET-4",
+  "title": "Sixty Thousand Courses, One Laptop: The Quiet Rise of Online Learning",
+  "title_zh": "六万门课程，一台笔记本电脑：在线学习的悄然兴起",
+  "intro_zh": "本文约 536 词，适合 CET-4 阅读训练。文章从一门免费公开课的意外成功讲起，介绍在线学习在中国和偏远地区的实际作用、成年人如何利用它，也坦率地谈到完成率低、容易分心等现实问题，并给出哪些设计真正有效的答案。全文含 6 个四级核心词汇（已用音标与释义标注），句子难度中等，建议先通读再做题。",
+  "paragraphs": [
+    {
+      "en": "In the autumn of 2011, a Stanford professor put his artificial intelligence course online for free. He expected a few thousand students. Instead, 160,000 people from 190 countries signed up, and 23,000 of them finished the whole thing. No one had planned a revolution that morning, but universities around the world began to pay attention.",
+      "zh": "2011 年秋天，斯坦福大学的一位教授把自己的人工智能课程免费放到了网上。他本以为会有几千名学生。结果，来自 190 个国家的 16 万人报了名，其中 2.3 万人完整地学完了课程。那天早上没有人计划要发动一场革命，但全世界的大学开始注意到这件事。"
+    },
+    {
+      "en": "China moved quickly. By 2023, the country's main MOOC platforms offered more than 60,000 courses, and the number of people who had <span class=\"kw\" data-ipa=\"ɪnˈroʊl\" data-def=\"报名；注册（课程、学校等）\">enrolled</span> in at least one of them passed 400 million. A student in a small county town can now sit in on a lecture given by a professor in Beijing — the same slides, the same homework, the same exam. Most of these courses cost nothing to try, which is a quiet kind of fairness.",
+      "zh": "中国的反应很快。到 2023 年，国内主要慕课平台提供的课程已超过六万门，至少<span class=\"kw\" data-ipa=\"ɪnˈroʊl\" data-def=\"报名；注册（课程、学校等）\">报名</span>过其中一门课程的人数超过了 4 亿。如今，一个小县城里的学生也能听北京教授讲的课——同样的幻灯片、同样的作业、同样的考试。这些课程大多免费即可试学，这是一种安静的公平。"
+    },
+    {
+      "en": "That matters most where good teachers are few. A high school in a <span class=\"kw\" data-ipa=\"ˈrʊrəl\" data-def=\"农村的；乡村的\">rural</span> part of Yunnan once went a whole term without a physics teacher. With a projector and one laptop, the class joined a live online lesson three times a week. Test scores rose, and so did something less measurable: the students began to believe that physics was something they could do. The teacher was still far away, but no longer out of reach.",
+      "zh": "在好老师稀缺的地方，这件事尤为重要。云南<span class=\"kw\" data-ipa=\"ˈrʊrəl\" data-def=\"农村的；乡村的\">乡村</span>地区的一所高中，曾经整整一个学期没有物理老师。借助一台投影仪和一台笔记本电脑，这个班每周三次接入在线直播课。考试成绩提高了，还有一些不易衡量的东西也提高了：学生们开始相信，物理是自己也能学好的东西。老师依旧在远方，但已不再遥不可及。"
+    },
+    {
+      "en": "Adults use it differently. A nurse who wants to move into management, a driver learning to read a balance sheet, a mother who studies between nine and eleven at night — for all of them the real gift is that online courses are <span class=\"kw\" data-ipa=\"ˈfleksəbl\" data-def=\"灵活的；可变通的\">flexible</span>. A lecture can be paused, rewound and watched twice. Nobody has to choose between a shift and a class.",
+      "zh": "成年人的用法不同。一位想转做管理的护士、一位正在学着看资产负债表的司机、一位晚上九点到十一点学习的母亲——对他们所有人来说，在线课程真正的礼物是<span class=\"kw\" data-ipa=\"ˈfleksəbl\" data-def=\"灵活的；可变通的\">灵活</span>。一节课可以暂停、可以倒回、可以看两遍。没有人必须在上班和上课之间二选一。"
+    },
+    {
+      "en": "Then comes the uncomfortable number. Free courses often lose most of their students: completion rates below 15 percent are common, and some studies put them closer to five. Signing up takes ten seconds; finishing takes sixty hours. A young man I know signed up for four courses in one week and finished none. The gap between those two facts is where most of the disappointment lives.",
+      "zh": "接下来是一个令人不太舒服的数字。免费课程往往会流失大部分学生：完成率低于 15% 很常见，有些研究给出的数字更接近 5%。报名只需十秒，学完却要六十个小时。我认识的一个年轻人一周之内报了四门课，一门都没学完。失望大多就生长在这两个事实之间的落差里。"
+    },
+    {
+      "en": "Part of the reason is simple. At home the phone buzzes, the doorbell rings, a roommate starts a video; small things <span class=\"kw\" data-ipa=\"dɪˈstrækt\" data-def=\"使分心；转移（注意力）\">distract</span> you every few minutes. Online study has no fixed hour and no one waiting at the other end, so it is easily interrupted, easily abandoned. And a screen, however clear, is a poor place to <span class=\"kw\" data-ipa=\"ˌɪntərˈækt\" data-def=\"互动；相互作用\">interact</span> — asking a question in a real room still feels easier than typing it into a chat box that may never answer.",
+      "zh": "部分原因很简单。在家里，手机在响、门铃在响、室友开始外放视频，每隔几分钟就有小事让你<span class=\"kw\" data-ipa=\"dɪˈstrækt\" data-def=\"使分心；转移（注意力）\">分心</span>。在线学习没有固定的时间，也没有人在另一端等着你，所以它很容易被打断，也很容易被放弃。而一块屏幕无论多清晰，都不是<span class=\"kw\" data-ipa=\"ˌɪntərˈækt\" data-def=\"互动；相互作用\">互动</span>的好地方——在真实的教室里提问，仍然比把问题打进一个可能永远不回应的对话框里要容易。"
+    },
+    {
+      "en": "The courses that work tend to be built, not merely filmed. Videos of eight to twelve minutes. A deadline every Sunday. A discussion group of five people who notice when you disappear. And a <span class=\"kw\" data-ipa=\"sərˈtɪfɪkət\" data-def=\"证书；证明\">certificate</span> that an employer will actually look at. Several universities report that small changes — a weekly quiz, a reminder email — can lift completion rates by a third. Structure, in other words, matters more than the camera.",
+      "zh": "真正有效的课程往往是设计出来的，而不只是拍出来的。八到十二分钟的视频；每周日的一个截止时间；一个五人讨论小组，你消失时有人会注意到；以及一张雇主真正会看的<span class=\"kw\" data-ipa=\"sərˈtɪfɪkət\" data-def=\"证书；证明\">证书</span>。若干大学报告说，一些小小的改动——每周一次小测、一封提醒邮件——就能把完成率提高三分之一。换句话说，结构比摄像机更重要。"
+    },
+    {
+      "en": "Online learning has not replaced the classroom, and it probably never will. What it has done is move the question. It used to be: where do you live, and which school is near you? Now, for millions of people, it is: how do you study, and who will keep you going? The second question is harder, and also more honest.",
+      "zh": "在线学习并没有取代课堂，大概也永远不会。它真正做到的，是把问题挪了个位置。过去的问题是：你住在哪里，附近有哪所学校？如今对数百万人来说，问题变成了：你怎样学习，谁会让你坚持下去？第二个问题更难，也更诚实。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the passage mainly about?",
+      "options": [
+        "The history of Stanford University's computer science department.",
+        "How online learning has changed who can study, and what makes it actually work.",
+        "Why free online courses are especially popular among teenagers.",
+        "Why traditional classrooms will disappear within a few years."
+      ],
+      "answer": 1,
+      "explain": "主旨题。全文先讲在线课程的兴起与普及，再讲它帮到的人群（乡村学生、成年人），接着分析完成率低的原因，最后指出真正有效的课程靠的是结构。B 概括最全面；A 只是开头的一个例子，C 文中未提及青少年为主，D 与末段“并没有取代课堂”相反。"
+    },
+    {
+      "q": "What happened in the example of the school in Yunnan?",
+      "options": [
+        "The school hired a new physics teacher from Beijing.",
+        "The class joined live online lessons and their test scores improved.",
+        "The physics class was cancelled for a whole term.",
+        "Parents taught the students physics at home."
+      ],
+      "answer": 1,
+      "explain": "细节题。第三段明确说这个班用投影仪和一台笔记本每周三次接入在线直播课，考试成绩提高了，学生们也开始相信自己能学好物理。A、D 文中没有；C 混淆了“一学期没有物理老师”这一背景，而非解决办法。"
+    },
+    {
+      "q": "What can be inferred about free online courses from the passage?",
+      "options": [
+        "Most people who sign up do not manage to finish them.",
+        "They are too expensive for ordinary families.",
+        "Employers never accept any certificate from them.",
+        "They are always more effective than classroom lessons."
+      ],
+      "answer": 0,
+      "explain": "推断题。第五段指出免费课程完成率常低于 15%，有的研究甚至接近 5%，并说“报名十秒、学完六十小时”，可见多数报名者并未完成，故选 A。B 与“多数课程免费试学”矛盾；C 与第七段“雇主真正会看的证书”矛盾；D 过于绝对，文中强调课堂并未被取代。"
+    },
+    {
+      "q": "The word 'lift' in paragraph 7 is closest in meaning to ____.",
+      "options": [
+        "raise",
+        "carry",
+        "remove",
+        "copy"
+      ],
+      "answer": 0,
+      "explain": "词义题。原句说每周一次小测、一封提醒邮件这类小改动能把完成率提高三分之一，lift 在此意为“提高、提升”，与 raise 最接近。carry 指“搬运”，remove 指“移除”，copy 指“复制”，均不符合语境。"
+    }
+  ]
+}
