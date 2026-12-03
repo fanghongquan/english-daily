@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-04",
+  "level": "CET-4",
+  "title": "From Pump to Plug: The Everyday Rise of Electric Cars",
+  "title_zh": "从油枪到插头：电动汽车的日常崛起",
+  "intro_zh": "本文约529词，围绕电动汽车如何改变城市日常、成本、充电与环保展开，适合CET-4阅读练习。",
+  "paragraphs": [
+    {
+      "en": "On a quiet street in Shanghai, a bus glides past without the usual roar. A small electric car follows, almost silent. Ten years ago, such scenes were rare. Today, electric cars are part of city life. In 2023, over 14 million were sold worldwide, and China accounted for more than half. Charging points now appear on street corners. The electric car era is no longer a prediction; it is a daily fact.",
+      "zh": "在上海一条安静的街道上，一辆公交车滑行而过，没有往常的轰鸣。一辆小型电动汽车跟在后面，几乎悄无声息。十年前，这样的场景还很罕见。如今，电动汽车已成为城市生活的一部分。2023年，全球销量超过1400万辆，中国占了一半以上。街角如今也出现了充电点。电动汽车时代不再是一种预测，而是日常事实。"
+    },
+    {
+      "en": "For many families, the first question is money. An electric car often costs more to buy, but it is cheaper to run. Home charging can cost about one yuan per kilowatt-hour, while petrol costs several times more for the same distance. Electric motors also need less maintenance: no oil changes and fewer moving parts. Over five years, these savings can make an electric car surprisingly <span class=\"kw\" data-ipa=\"/əˈfɔːrdəbl/\" data-def=\"负担得起的\">affordable</span>.",
+      "zh": "对许多家庭来说，第一个问题就是钱。电动汽车购买时往往更贵，但使用起来更便宜。在家充电每千瓦时大约只需一元，而同样距离的汽油费用要高出好几倍。电动机需要的维护也更少：不用换机油，活动部件更少。五年下来，这些节省能让一辆电动汽车出乎意料地负担得起。"
+    },
+    {
+      "en": "The heart of the car is the <span class=\"kw\" data-ipa=\"/ˈbætəri/\" data-def=\"电池\">battery</span>. Early models could travel only about 100 kilometers on one charge. Today, many family cars reach 400 to 500 kilometers, enough for a week of city driving. Battery prices have fallen sharply, too. A pack that once cost a fortune now costs a small part of the car's price. Better batteries mean less worry and more everyday use.",
+      "zh": "汽车的核心是电池。早期车型充一次电只能行驶约100公里。如今，许多家用车能跑400到500公里，足够一周的城市驾驶。电池价格也大幅下降。过去贵得离谱的电池组，现在只占车价的一小部分。更好的电池意味着更少的担忧和更多的日常使用。"
+    },
+    {
+      "en": "<span class=\"kw\" data-ipa=\"/ˈtʃɑːrdʒɪŋ/\" data-def=\"充电\">Charging</span> is becoming easier. In many Chinese cities, a charging point can be found in nearly every new parking lot, shopping mall, and highway service area. Fast chargers can add 200 kilometers in about 30 minutes — just enough time for a coffee. Some mobile apps now help drivers find a free plug. This <span class=\"kw\" data-ipa=\"/ˈɪnfrəstrʌktʃər/\" data-def=\"基础设施\">infrastructure</span> is not perfect, but it is growing fast.",
+      "zh": "充电正变得更容易。在中国许多城市，几乎每个新停车场、购物中心和高速服务区都能找到充电桩。快速充电桩可在约30分钟内增加200公里续航——刚好够喝一杯咖啡。一些手机应用现在能帮驾驶者找到空闲充电桩。这一基础设施并不完美，但发展迅速。"
+    },
+    {
+      "en": "Electric cars are often praised for having no tailpipe <span class=\"kw\" data-ipa=\"/ɪˈmɪʃən/\" data-def=\"排放\">emission</span>. That is true, but the full story includes the power grid. If the electricity comes from coal, the environmental gain is smaller. In places with wind, solar, and hydropower, the benefit is much clearer. As the grid gets cleaner, every electric car on the road becomes greener over time. This is a quiet advantage that grows year by year.",
+      "zh": "电动汽车常因没有尾气排放而受到称赞。这是事实，但完整的故事还包括电网。如果电力来自煤炭，环境收益就较小。在风能、太阳能和水电丰富的地区，好处要明显得多。随着电网变得更清洁，路上的每一辆电动汽车都会随时间变得更环保。这是一种逐年增长的安静优势。"
+    },
+    {
+      "en": "Drivers also notice how an electric car feels. It starts smoothly, with instant power, and the cabin stays quiet in traffic. Many owners say they no longer miss the noise of an engine. Inside, conversation is easy even at highway speeds. Yet silence has a risk: pedestrians may not hear a car coming. New rules now require electric cars to make a soft sound at low speeds.",
+      "zh": "驾驶者也会注意到电动汽车的驾驶感受。它起步平顺，动力即时，车厢在车流中保持安静。许多车主说，他们不再怀念发动机的噪音。在车内，即使高速行驶，交谈也很轻松。然而安静也有风险：行人可能听不到汽车驶来。新规现在要求电动汽车在低速时发出柔和的声音。"
+    },
+    {
+      "en": "Of course, problems remain. In cold winters, <span class=\"kw\" data-ipa=\"/reɪndʒ/\" data-def=\"续航里程\">range</span> can drop by 20 to 30 percent. Fast chargers are sometimes busy during holidays. Old batteries must be recycled carefully, and recycling is still a young industry. Engineers are working on better heat management, more charging parks, and plants that recover lithium and other metals. The goal is to make electric driving normal, not special.",
+      "zh": "当然，问题仍然存在。寒冬里，续航里程可能下降20%到30%。节假日快速充电桩有时会很忙。旧电池必须仔细回收，而回收仍是一个年轻的行业。工程师们正在改进热管理、增加充电园区，并建设能回收锂和其他金属的工厂。目标是让电动驾驶变得平常，而不是特殊。"
+    },
+    {
+      "en": "The electric car era is not only about machines. It is about quieter streets, cleaner air, and a new relationship between people and energy. No one claims the change is perfect or finished. But when a family plugs in their car at night and wakes to a full battery, the future feels less like a slogan and more like an ordinary morning. The change is already here, one quiet street at a time.",
+      "zh": "电动汽车时代不只是关于机器。它关乎更安静的街道、更清洁的空气，以及人与能源之间新的关系。没有人说这一变化完美或已经完成。但当一家人夜里给车插上电，醒来看到满电的电池时，未来就不像口号，而更像一个平常的早晨。变化已经到来，一条安静的街道接一条安静的街道。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the main idea of the passage?",
+      "options": [
+        "Electric cars are too expensive for most families.",
+        "Electric cars are becoming a normal part of daily life.",
+        "Electric cars will soon replace all public transport.",
+        "Electric cars are mainly a solution to city noise."
+      ],
+      "answer": 1,
+      "explain": "文章从销量、使用成本、充电设施、环保和驾驶体验等方面说明电动汽车正融入日常生活，并非强调其昂贵或取代公共交通。"
+    },
+    {
+      "q": "According to the passage, why can electric cars be cheaper to run?",
+      "options": [
+        "They need no maintenance at all.",
+        "Electricity costs less than petrol for the same distance.",
+        "They are always sold at a lower price.",
+        "They can be charged for free in every city."
+      ],
+      "answer": 1,
+      "explain": "第二段指出在家充电每千瓦时约一元，而同样距离的汽油费用高出数倍；维护少并不等于完全不需要维护。"
+    },
+    {
+      "q": "What can be inferred about the environmental benefit of electric cars?",
+      "options": [
+        "It is the same everywhere.",
+        "It depends partly on how electricity is produced.",
+        "It disappears in cold winters.",
+        "It is limited to wind and solar areas."
+      ],
+      "answer": 1,
+      "explain": "第五段说明如果电力来自煤炭，环境收益较小；电网越清洁，电动汽车越环保，因此收益与发电方式有关。"
+    },
+    {
+      "q": "The word 'range' in paragraph 7 is closest in meaning to ____.",
+      "options": [
+        "price",
+        "distance a car can travel",
+        "speed of charging",
+        "size of the battery"
+      ],
+      "answer": 1,
+      "explain": "第七段说冬天range下降20%到30%，这里指电动汽车的续航里程，即汽车能行驶的距离。"
+    }
+  ]
+}
