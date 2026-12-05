@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-05",
+  "level": "CET-4",
+  "title": "The Disc Under the Sofa: How Robots Quietly Moved In",
+  "title_zh": "沙发底下的那个圆盘：机器人是怎样悄悄住进我们家的",
+  "intro_zh": "本文约 525 词，共 8 段，围绕“机器人走进日常生活”这一主题，从扫地机器人、厨房机器、校园配送小车到日本养老院护理机器人，说明机器人如何以“一次只做一件小事”的方式进入普通家庭，并讨论随之而来的隐私与能力局限问题。全文含 6 个 CET-4 核心词汇（sensor、adjust、perform、companion、assist、reliable），句子难度中等，配有 4 道阅读理解题。",
+  "paragraphs": [
+    {
+      "en": "Ten years ago, a robot in the home usually meant a plastic dog that barked at the doorbell. Today it is far more likely to be a flat disc, no taller than a coffee cup, sliding quietly under the sofa at two in the afternoon while everyone is out at work or school. Nobody held a press conference for this change. Robots simply stopped being science fiction and started being furniture.",
+      "zh": "十年前，家里的“机器人”通常指的是那只听到门铃就汪汪叫的塑料狗。而如今，它更可能是一个扁平的圆盘，高不过一只咖啡杯，在下午两点全家外出上班上学时悄悄滑进沙发底下。这场变化没有人为它开过新闻发布会。机器人只是悄悄地不再是科幻，而开始变成家具。"
+    },
+    {
+      "en": "The technology behind it is less mysterious than it looks. A laser <span class=\"kw\" data-ipa=\"/ˈsɛnsər/\" data-def=\"传感器\">sensor</span> on top spins a hundred times a second and measures how long light takes to bounce back from a wall, a chair leg, or a bag left on the floor. From those numbers the machine draws a map of the flat, remembers where the table stands, and can <span class=\"kw\" data-ipa=\"/əˈdʒʌst/\" data-def=\"调整；调节\">adjust</span> its path when a chair is moved. A mid-range model now costs about 1,200 yuan, less than many people spend on a phone.",
+      "zh": "它背后的技术并没有看上去那么神秘。顶部的一枚激光传感器每秒旋转一百次，测量光从墙面、椅腿或地板上那个包反弹回来需要多长时间。根据这些数字，机器会画出这套房子的地图，记住桌子在哪里，并在椅子被挪动时调整自己的路线。一台中端机型现在售价约1200元，比很多人买一部手机花的钱还少。"
+    },
+    {
+      "en": "Kitchens have changed too. A cooking machine can stir a pot for forty minutes without burning the sauce, and noodle shops in several Chinese cities use robots that <span class=\"kw\" data-ipa=\"/pərˈfɔːrm/\" data-def=\"执行；完成（动作、任务）\">perform</span> the same motion, pull, drop, lift, three hundred times an hour. These machines are not clever. They are simply patient, and patience is exactly what a hot, noisy kitchen takes away from a human cook.",
+      "zh": "厨房也变了。一台炒菜机可以连续四十分钟翻炒而不糊锅；在中国好几个城市的面馆里，机器人以同样的动作——拉、落、提——每小时重复三百次。这些机器并不聪明，它们只是有耐心，而耐心恰恰是一间又热又吵的厨房从人类厨师身上夺走的东西。"
+    },
+    {
+      "en": "On many university campuses, small six-wheeled boxes now carry lunch from the gate to the dormitory. A student taps an order on a phone; fifteen minutes later the box arrives, sends a short message, and opens its lid. In light rain, when few students feel like walking across campus, the little vehicles are at their busiest.",
+      "zh": "在许多大学校园里，小小的六轮盒子如今把午饭从校门口送到宿舍楼下。学生在手机上点一下订单；十五分钟后盒子到了，发来一条短信，然后打开盖子。下小雨的时候，很少有学生愿意穿过整个校园，这些小车子也就最忙。"
+    },
+    {
+      "en": "In Japan, where the population is ageing fastest, robots have moved into care homes. Some look like small soft seals and sit on the bed for company. Others help nurses lift a patient from a chair to a bed, work that hurts a human back. A <span class=\"kw\" data-ipa=\"/kəmˈpænjən/\" data-def=\"同伴；陪伴者\">companion</span> machine can also remind an elderly man to take his pills at eight and call his daughter if he does not answer. The country expects to be short of roughly 300,000 care workers by 2025, so these helpers <span class=\"kw\" data-ipa=\"/əˈsɪst/\" data-def=\"协助；帮助\">assist</span> rather than replace.",
+      "zh": "在日本这个人口老龄化最快的国家，机器人已经走进了养老院。有的看起来像一只柔软的小海豹，放在床上陪伴老人；有的帮护士把病人从椅子上抬到床上——这是很伤腰的活。一台陪伴型机器还能提醒一位老人八点吃药，如果他不回应，就给他的女儿打电话。预计到2025年，日本将缺少大约30万名护理人员，所以这些帮手是在协助，而不是取代。"
+    },
+    {
+      "en": "Three things made this possible at almost the same moment. Cameras and sensors became cheap, batteries became small, and software learned to cope with messy rooms full of socks, cables and sudden guests. The same parts that once made factory arms safe now make a home robot affordable.",
+      "zh": "有三件事几乎同时让这一切成为可能。摄像头和传感器变便宜了，电池变小了，软件也学会了应付满地袜子、电线和突然出现的客人的凌乱房间。当年让工厂机械臂变得安全的那些零件，如今让家用机器人变得买得起。"
+    },
+    {
+      "en": "Not everyone is comfortable with the change. A vacuum with a camera sees the inside of your flat, and a delivery box on wheels shares the pavement with children and bicycles. And every machine <span class=\"kw\" data-ipa=\"/rɪˈlaɪəbl/\" data-def=\"可靠的；可信赖的\">reliable</span> enough to be trusted in a home still does only one narrow job well. A robot that cooks will not clean, and a robot that cleans cannot carry your shopping upstairs.",
+      "zh": "并不是所有人都对这一变化感到舒服。一台带摄像头的扫地机会看到你家里的一切；一个在路上跑的送货盒子要和小孩、自行车共用一条人行道。而且，每一台可靠到能让人放心放在家里的机器，仍然只把一件很窄的事情做好。会做饭的机器人不会打扫，会打扫的机器人没法把你的采购提上楼。"
+    },
+    {
+      "en": "That may be the real story of robots in daily life. They did not arrive as servants who do everything. They arrived one small task at a time, so quietly that one evening you notice the floor is clean, the dishes are washed, and you never heard a sound.",
+      "zh": "这或许才是机器人在日常生活中的真实故事。它们并不是以“什么都做的仆人”的身份到来的。它们一次只做一件小事，安静到你会在某个晚上忽然发现地板干净了、碗也洗好了，而你一声都没听见。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the main idea of the passage?",
+      "options": [
+        "Robots are mainly used to replace human workers in factories.",
+        "Robots have entered ordinary homes and daily routines one small task at a time.",
+        "Home robots are still far too expensive for most Chinese families.",
+        "Robots will soon be able to do all of the housework for us."
+      ],
+      "answer": 1,
+      "explain": "主旨题。文章从扫地机器人写到炒菜机、校园配送车和日本养老院护理机器人，末段总结“它们一次只做一件小事”，说明机器人正以渐进、安静的方式进入日常生活，故选B。A只对应第六段提到的工厂机械臂零件；C与第二段“约1200元，比手机还便宜”矛盾；D与第七段“每台机器只把一件很窄的事做好”矛盾。"
+    },
+    {
+      "q": "According to paragraph 2, how does the vacuum build a map of the flat?",
+      "options": [
+        "It follows coloured lines that the owner draws on the floor.",
+        "It measures how long light takes to come back from surfaces in the room.",
+        "It asks the owner to upload a floor plan before the first cleaning.",
+        "It uses a camera to recognise the voice of its owner."
+      ],
+      "answer": 1,
+      "explain": "细节题。第二段明确指出：顶部的激光传感器每秒旋转一百次，测量光从墙面、椅腿或地上的包反弹回来所需的时间，再“根据这些数字画出地图”，故选B。A、C、D在原文中均无依据。"
+    },
+    {
+      "q": "What can be inferred about care robots in Japan from paragraph 5?",
+      "options": [
+        "They will completely take the place of nurses within a few years.",
+        "They are mainly used to cook meals for elderly people in care homes.",
+        "They are needed partly because the country will lack enough care workers.",
+        "They are so expensive that almost no care home can buy one."
+      ],
+      "answer": 2,
+      "explain": "推理题。第五段先说护理机器人陪伴老人、协助护士抬病人，再给出“到2025年日本将缺约30万护理人员”，并说这些机器“是在协助而不是取代”，由此可推出其需求部分源于护理人力短缺，故选C。A与“assist rather than replace”相反；B与文中所述功能不符；D在文中没有任何价格信息支持。"
+    },
+    {
+      "q": "In paragraph 1, the word 'furniture' is used mainly to suggest that robots have become ______.",
+      "options": [
+        "large and heavy objects that are hard to move",
+        "things that a family buys only once in a lifetime",
+        "an ordinary, almost unnoticed part of the home",
+        "a kind of decoration placed in the living room"
+      ],
+      "answer": 2,
+      "explain": "词义/推断题。第一段说机器人“不再是科幻，而开始变成家具”，重点在于它们像家具一样普通、自然、不引人注意地留在家里，与末段“安静到你一声都没听见”相呼应，故选C。A、B、D都只是对furniture字面或常识的曲解，脱离了上下文。"
+    }
+  ]
+}
