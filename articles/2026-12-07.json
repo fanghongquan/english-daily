@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-07",
+  "level": "CET-4",
+  "title": "Soft Chocolate, Sticky Burrs: Three Small Noticings That Changed Daily Life",
+  "title_zh": "融化的巧克力、粘人的小刺球：三个小小发现如何改变了日常生活",
+  "intro_zh": "本文约 542 词，含 6 个 CET-4 核心词（observe、patent、curious、eventually、failure、patience），句子难度中等，读后理解度约 85%-90%。文章用三个真实发明故事说明：改变世界的发明往往不是灵光一闪，而是细心观察与反复试错的结果。",
+  "paragraphs": [
+    {
+      "en": "Most people imagine that great inventions begin with a single bright flash. History tells a quieter story. Again and again, the people who changed our daily lives were simply good at noticing small, ordinary things that everyone else walked past. Three workshop stories show how that habit works.",
+      "zh": "大多数人以为伟大的发明始于一道灵光。历史讲述的却是一个更安静的故事。一次又一次，那些改变了我们日常生活的人，不过是善于留意别人都径直走开的小事、寻常事。三个作坊里的故事说明了这种习惯是如何起作用的。"
+    },
+    {
+      "en": "In 1945, Percy Spencer, an American engineer, was standing beside a radar machine when he felt something warm in his pocket. The chocolate bar he had brought for lunch had turned soft. Most of us would have eaten it and gone back to work. Spencer <span class=\"kw\" data-ipa=\"/əbˈzɜːrv/\" data-def=\"观察；注意到\">observed</span> instead. He pointed the machine at popcorn; the kernels jumped and popped. Then a colleague's egg exploded in his face. The strange cooking power was real, and Spencer wanted to know why.",
+      "zh": "1945 年，美国工程师珀西·斯宾塞站在一台雷达设备旁，忽然觉得口袋里有点热。他带来当午餐的巧克力条已经变软了。大多数人大概会把它吃掉，然后回去继续干活。斯宾塞却选择了观察。他把机器对准爆米花，玉米粒跳起来、爆开了。接着一位同事的鸡蛋在他面前炸开了。这种奇怪的加热能力是真的，斯宾塞想知道原因。"
+    },
+    {
+      "en": "His company filed a <span class=\"kw\" data-ipa=\"/ˈpætnt/\" data-def=\"专利\">patent</span> that same year. The first microwave ovens went on sale in 1947, but they stood as tall as a fridge, weighed about 340 kilos and cost as much as a family car. Engineers spent thirty years making them smaller and cheaper. Today more than nine out of ten American kitchens have one, and most owners never think about the warm pocket that started it all.",
+      "zh": "他的公司同年申请了专利。第一批微波炉于 1947 年上市，但它们有冰箱那么高，重约 340 公斤，价格相当于一辆家用轿车。工程师们花了三十年时间把它们做得更小、更便宜。如今，超过十分之九的美国家庭厨房里都有一台，而大多数使用者从不会想到那个引发了一切的发热口袋。"
+    },
+    {
+      "en": "Six years earlier, a Swiss engineer named George de Mestral had taken his dog for a walk in the hills. When they came home, both his coat and the dog's fur were covered with burrs. He was <span class=\"kw\" data-ipa=\"/ˈkjʊriəs/\" data-def=\"好奇的\">curious</span> rather than annoyed, so he put one under a microscope. What he saw were hundreds of tiny hooks, each one holding tightly to a loop of fur or wool.",
+      "zh": "再往前六年，一位名叫乔治·德梅斯特拉尔的瑞士工程师带着狗去山里散步。回到家时，他的外套和狗的毛上都沾满了小刺球。他感到的是好奇而不是恼火，于是把一个小刺球放到显微镜下。他看到的是成百上千个微小的钩子，每个钩子都牢牢扣住毛或羊毛的小环。"
+    },
+    {
+      "en": "Copying nature took him far longer than he expected. For almost eight years he tried cotton, then silk, then nylon, until he <span class=\"kw\" data-ipa=\"/ɪˈventʃuəli/\" data-def=\"最终；终于\">eventually</span> found a material that could keep the hooks sharp. Friends laughed at his useless cloth. In the end a patent was granted in 1955, and the fabric went on sale as Velcro, a name built from the French words velvet and crochet. Astronauts carried it into space, and shoes, bags and blood-pressure bands still hold on with it today.",
+      "zh": "模仿大自然花的时间远比他预想的长。在将近八年里，他试过棉、试过丝、试过尼龙，最终才找到一种能让钩子保持锐利的材料。朋友们嘲笑他那块没用的布。1955 年，专利终于获批，这种布料以“维克罗”（Velcro）之名上市，这个名字由法语的“天鹅绒”和“钩针编织”两个词拼成。宇航员把它带上了太空，而今天鞋子、背包和血压计绑带依然靠它来粘合。"
+    },
+    {
+      "en": "The Wright brothers ran a bicycle shop in Ohio. They had no university degree and no government money. What they did have was a notebook and a homemade wind tunnel. Before going to Kitty Hawk, they tested more than two hundred wing shapes and recorded every number, because a good guess was worth nothing to them unless it was measured. Their first powered flight, on 17 December 1903, lasted twelve seconds and covered thirty-six metres — less than the wingspan of a modern airliner.",
+      "zh": "莱特兄弟在俄亥俄州经营一家自行车店。他们没有大学文凭，也没有政府的钱。他们真正拥有的是一个笔记本和一个自制的风洞。去基蒂霍克试飞之前，他们测试了两百多种机翼形状，并记录下每一个数字，因为在测量之前，再好的猜想对他们也毫无价值。1903 年 12 月 17 日，他们的第一次动力飞行持续了十二秒，飞了三十六米——还不如现代客机的翼展长。"
+    },
+    {
+      "en": "What joins these three stories is not genius but <span class=\"kw\" data-ipa=\"/ˈfeɪljər/\" data-def=\"失败\">failure</span>. De Mestral's first fabrics fell apart; the brothers' early gliders wobbled and dropped; Spencer's first oven was far too big for a kitchen. Each of them treated the broken model as an answer rather than an insult. Their real skill was <span class=\"kw\" data-ipa=\"/ˈpeɪʃns/\" data-def=\"耐心\">patience</span> — the willingness to try the same idea fifty times and change only one small thing each round.",
+      "zh": "把这三个故事串起来的不是天才，而是失败。德梅斯特拉尔最早的布料一扯就散；兄弟俩早期的滑翔机摇摇晃晃往下掉；斯宾塞的第一台炉子大得根本进不了厨房。他们每个人都把坏掉的模型当作一个答案，而不是一次羞辱。他们真正的本领是耐心——愿意把同一个想法试上五十遍，而每一轮只改动一个小地方。"
+    },
+    {
+      "en": "You do not need a laboratory to join them. A phone that takes photos, a notebook beside your bed, and one honest question — why does this work, and where else could it work? — is enough to begin. The world is still full of soft chocolate bars. Someone simply has to notice.",
+      "zh": "要加入他们的行列，你不需要一间实验室。一部能拍照的手机、一个放在床边的笔记本，再加上一个诚实的问题——这为什么行得通？它还能用在别处吗？——就足够开始了。这个世界依然到处都是“变软的巧克力条”，只差有人去注意到它。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the main point of the passage?",
+      "options": [
+        "Great inventions usually come from university laboratories and government money.",
+        "Inventors change daily life mainly by noticing small things and testing them patiently.",
+        "Most inventions happen by accident and cannot be explained by their makers.",
+        "Only people with degrees in science can become successful inventors."
+      ],
+      "answer": 1,
+      "explain": "主旨题。第一段点题：改变日常生活的人不过是善于留意别人忽略的小事；第七段进一步总结，共同点是失败与耐心。A、D 与莱特兄弟的例子矛盾，C 与斯宾塞“想弄清原因”的表述矛盾。"
+    },
+    {
+      "q": "What did Percy Spencer do after he felt the warm chocolate bar in his pocket?",
+      "options": [
+        "He ate it quickly and went back to his work.",
+        "He tested the machine on popcorn and on an egg.",
+        "He sold the radar machine to a nearby restaurant.",
+        "He wrote a letter of complaint to his company."
+      ],
+      "answer": 1,
+      "explain": "细节题。第二段明确写道他把机器对准爆米花，玉米粒爆开，随后同事的鸡蛋炸开，说明他没有像常人那样吃掉了事，而是做了实验。A 正是他“没有”做的事。"
+    },
+    {
+      "q": "What can be inferred about the first microwave ovens from paragraph 3?",
+      "options": [
+        "They were cheap enough for almost every family.",
+        "They were small enough to stand on a kitchen table.",
+        "They were too large and too expensive for ordinary homes at first.",
+        "They were never sold to the public because of safety concerns."
+      ],
+      "answer": 2,
+      "explain": "推断题。第三段说第一批微波炉“有冰箱那么高、重约 340 公斤、价格相当于一辆家用轿车”，可推知当时普通家庭难以使用；文中还说工程师花了三十年才把它们做小做便宜，也印证了这一点。"
+    },
+    {
+      "q": "The word \"insult\" in paragraph 7 is closest in meaning to ______.",
+      "options": [
+        "a rude remark made in public",
+        "a painful sign that you have done something wrong",
+        "a sudden change of plan",
+        "an unexpected piece of good luck"
+      ],
+      "answer": 1,
+      "explain": "词义题。第七段说他们把坏掉的模型当作“一个答案”而不是“一次 insult”，与 failure 形成对照，指让人难堪、证明自己失败的东西，故 B 最贴切；A 只停留在字面“无礼的话”，与语境不合。"
+    }
+  ]
+}
