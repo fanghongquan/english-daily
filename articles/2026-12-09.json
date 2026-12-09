@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-09",
+  "level": "CET-4",
+  "title": "The Question That Won't Let Go: How Curious Scientists Work",
+  "title_zh": "那个甩不掉的问题：好奇心驱动的科学家如何工作",
+  "intro_zh": "本文约 525 词，围绕'好奇心驱动的科学家'展开：从荷兰布商列文虎克磨镜片看水滴，到壁虎脚上的百万根细毛，再到坦桑尼亚少年姆潘巴与青霉素，说明好奇心往往先于答案。含 6 个四级核心词，句子难度中等。",
+  "paragraphs": [
+    {
+      "en": "Antonie van Leeuwenhoek sold cloth for a living. In the 1670s, in a small Dutch town, he made lenses because he wanted a better way to judge the quality of thread. One day he pointed one of them at a drop of pond water. Under it swam living creatures so small that no one on earth had ever known they were there. He had no training in science, and nobody had asked him to look.",
+      "zh": "安东尼·范·列文虎克以卖布料为生。17 世纪 70 年代，在荷兰的一座小镇上，他磨制透镜，只是因为他想找一个更好的办法判断线纱的质量。有一天，他把其中一片透镜对准了一滴池水。水滴下面游动着一些极小的生物，小到世上从来没有人知道它们的存在。他没有受过任何科学训练，也没有人要求他去观察。"
+    },
+    {
+      "en": "Scientists often describe <span class=\"kw\" data-ipa=\"ˌkjʊriˈɑːsəti\" data-def=\"好奇心\">curiosity</span> not as a special gift but as a question that will not leave you alone. It usually starts small: a strange number in the data, a result that appears twice when it should appear once, a plant that grows the wrong way. The trick is to <span class=\"kw\" data-ipa=\"əbˈzɜːrv\" data-def=\"观察；注意到\">observe</span> carefully before explaining. Many exciting ideas die in the first minute because someone is too quick to say, 'That is just a mistake.'",
+      "zh": "科学家常常把好奇心说成不是一种特殊天赋，而是一个甩不掉的问题。它通常从小处开始：数据里一个奇怪的数字，本该出现一次却出现了两次的结果，一棵长歪了的植物。诀窍在于先仔细地观察，再作解释。很多激动人心的想法在第一分钟就死了，因为有人太快地说：'那不过是个错误。'"
+    },
+    {
+      "en": "In 2000, the biologist Kellar Autumn wanted to know how a gecko can run up a glass wall. With his students he built a tiny machine to measure the pull of a single hair on a gecko's toe. The <span class=\"kw\" data-ipa=\"ˈevɪdəns\" data-def=\"证据\">evidence</span> surprised everyone: each hair held only a very small force, but a gecko has about a million of them on each toe, and the total was enough to carry many times its own weight. The force came not from glue but from weak attractions between molecules. Gecko tape and climbing robots followed.",
+      "zh": "2000 年，生物学家凯勒·奥顿想知道壁虎为什么能沿着玻璃墙向上跑。他和学生造了一台很小的仪器，测量壁虎脚趾上单根细毛的拉力。证据让所有人吃惊：每根细毛只能承受极小的力，但壁虎每个脚趾上约有上百万根这样的毛，合起来就足以承受它自身体重的好多倍。这种力不是来自胶水，而是来自分子之间微弱的吸引力。壁虎胶带和爬壁机器人随之问世。"
+    },
+    {
+      "en": "Curiosity does not need a big laboratory. In 1963 a Tanzanian schoolboy named Erasto Mpemba noticed that a hot mixture of milk and sugar froze faster than a cold one. His teacher laughed at the question, and his classmates repeated the joke for years. He kept testing. In 1969 he and a physicist <span class=\"kw\" data-ipa=\"ˈpʌblɪʃt\" data-def=\"发表（论文）\">published</span> a short paper on what is now called the Mpemba effect, and physicists are still arguing about it today.",
+      "zh": "好奇心并不需要一个大实验室。1963 年，一个名叫埃拉斯托·姆潘巴的坦桑尼亚男学生注意到，热的牛奶加糖混合物比冷的结冰更快。他的老师嘲笑这个问题，同学们把这个笑话重复了好多年。他继续做实验。1969 年，他和一位物理学家共同发表了一篇短文，讨论如今被称为'姆潘巴效应'的现象，而物理学家至今仍在争论这个问题。"
+    },
+    {
+      "en": "Real research, however, is mostly slow. Between the first question and the final answer lie months of failed trials, messy notebooks and careful checking. <span class=\"kw\" data-ipa=\"ˈpeɪʃns\" data-def=\"耐心\">Patience</span> matters more than cleverness. A scientist must also live with <span class=\"kw\" data-ipa=\"daʊt\" data-def=\"怀疑；疑问\">doubt</span>: the result may be wrong, the machine may be broken, and the beautiful idea may be nothing at all.",
+      "zh": "然而，真正的科研大多是缓慢的。在最初的问题与最终的答案之间，躺着数月失败的试验、凌乱的笔记本和一遍又一遍的核对。耐心比聪明更重要。科学家还必须与怀疑共处：结果可能是错的，仪器可能是坏的，那个漂亮的想法也许什么都不是。"
+    },
+    {
+      "en": "Funding agencies often ask what a project will be good for. History gives an awkward answer: nobody knows. Alexander Fleming noticed in 1928 that mould had killed the bacteria in a dirty dish; penicillin became a medicine only in the 1940s. Bacteria from hot springs later supplied the enzyme that made it possible to copy DNA quickly, which changed medicine, farming and police work.",
+      "zh": "科研资助机构常常会问：这个项目有什么用？历史给出的答案令人尴尬：没人知道。亚历山大·弗莱明在 1928 年注意到，一只脏培养皿里的霉菌杀死了细菌；而青霉素要到 20 世纪 40 年代才成为一种药物。后来，温泉里的细菌提供了那种让快速复制 DNA 成为可能的酶，从而改变了医学、农业和刑侦工作。"
+    },
+    {
+      "en": "Can ordinary people borrow this habit? Probably. Keep a small notebook and write down what does not fit. Ask 'why' twice, then test once. Share the odd result with someone who will disagree with you. None of this requires expensive equipment, only the willingness to be interested for longer than other people.",
+      "zh": "普通人能借用这种习惯吗？大概可以。随身带一个小本子，记下那些不对劲的地方。问两次'为什么'，然后做一次验证。把那个古怪的结果讲给一个会反驳你的人听。这些都不需要昂贵的设备，只需要比别人愿意多关注一会儿。"
+    },
+    {
+      "en": "Leeuwenhoek never went to a university, and Mpemba was laughed at by his teacher. What they shared was a refusal to let a small question go. Answers are useful, but every answer begins with somebody who was willing to be bothered by something tiny.",
+      "zh": "列文虎克从未上过大学，姆潘巴则被老师嘲笑。他们的共同点，是不肯放过一个小问题。答案是有用的，但每一个答案都始于某个人愿意被一件微小的事情一直打扰下去。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What is the passage mainly about?",
+      "options": [
+        "Why modern laboratories are expensive to run.",
+        "How curiosity-driven scientists follow small questions to real discoveries.",
+        "How to win money for scientific research.",
+        "The history of microscopes and climbing robots."
+      ],
+      "answer": 1,
+      "explain": "全文以列文虎克、奥顿、姆潘巴、弗莱明为例，说明好奇心驱动的科学家如何从一个小问题出发获得发现，故选 B。A、C 只是零星提及，D 过于狭窄。"
+    },
+    {
+      "q": "What did Kellar Autumn's experiment show about gecko toes?",
+      "options": [
+        "Each single hair can hold a very large force by itself.",
+        "The sticking power comes from a natural kind of glue.",
+        "A million tiny hairs together produce enough force to carry many times the gecko's weight.",
+        "Geckos can climb only on glass walls."
+      ],
+      "answer": 2,
+      "explain": "细节题。第三段明确说每根毛的力很小，但每趾约百万根，合力可承受体重数倍，故选 C。原文说力来自分子间微弱吸引而非胶水，A、B 错误；D 无依据。"
+    },
+    {
+      "q": "What can be inferred from the example of penicillin?",
+      "options": [
+        "Dirty laboratories are necessary for good science.",
+        "The practical value of a discovery is often impossible to predict in advance.",
+        "Fleming set out to invent a medicine in 1928.",
+        "Funding agencies usually support useless projects."
+      ],
+      "answer": 1,
+      "explain": "推断题。第六段说资助方常问项目有什么用，而历史给出的答案令人尴尬：没人知道；青霉素 1928 年被偶然注意到，20 世纪 40 年代才成为药物，说明应用价值难以预先判断，故选 B。"
+    },
+    {
+      "q": "The word 'awkward' in Paragraph 6 is closest in meaning to ______.",
+      "options": [
+        "embarrassing or hard to accept",
+        "clear and simple",
+        "exciting and hopeful",
+        "completely wrong"
+      ],
+      "answer": 0,
+      "explain": "词义题。此处指历史对'这个项目有什么用'这一提问给出让人尴尬、不好回答的答案，故 awkward 意为'令人尴尬的、难以应对的'，选 A。"
+    }
+  ]
+}
