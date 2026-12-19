@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · More Than a Ride: How Public Transit Pays Off for Everyone</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-28", "level": "CET-4", "title": "More Than a Ride: How Public Transit Pays Off for Everyone", "title_zh": "不仅仅是出行：公共交通如何让每个人受益", "intro_zh": "本文约 1004 词，重点词 6 个，难度中等，适合 CET-4 阅读练习。", "paragraphs": [{"en": "Every morning, millions of people squeeze into buses, subways, and trains to get to work or school. While many complain about crowded seats, few notice how much these systems quietly do for our cities. Public transportation is not just a way to move people—it is a powerful tool that shapes our economy, environment, and daily lives. In fact, urban planners often call it the backbone of a modern city. From reducing traffic jams to cleaning the air, transit provides benefits that are easy to overlook but impossible to ignore. This article will highlight some of the most important ways that public transit makes our lives better, every single day.", "zh": "每天早晨，数以百万计的人挤进公共汽车、地铁和火车去上班或上学。尽管很多人抱怨座位拥挤，但很少有人注意到这些系统为我们的城市默默做了多少贡献。公共交通不仅仅是一种运送人的方式——它还是塑造经济、环境和日常生活的强大工具。事实上，城市规划者常称之为现代城市的支柱。从减少交通堵塞到净化空气，公交带来的好处容易忽视，但绝不容忽略。本文将重点介绍公共交通让我们每天生活更美好的几个重要方面。"}, {"en": "First, public transit attacks the problem of traffic \u003cspan class=\"kw\" data-ipa=\"kənˈdʒes.tʃən\" data-def=\"拥堵\"\u003econgestion\u003c/span\u003e. A single standard bus can carry as many passengers as 30 to 40 private cars, while taking up roughly the same road space as two cars. When more people choose transit, fewer vehicles jam the streets, so buses and cars alike move faster. For example, New York City's subway system saves commuters about 20 hours of travel time per person each year. Similarly, London's congestion pricing policy—which charges drivers for entering the city center—has shortened average bus ride times by 25 percent. Reducing congestion also cuts fuel waste and lowers stress for everyone, making streets safer and more pleasant for pedestrians.", "zh": "首先，公共交通攻克了交通拥堵问题。一辆标准公交车可搭载的乘客数量相当于30到40辆私家车，而占用的道路空间仅约为两辆汽车。当更多人选择公共交通时，街上的车辆就会减少，公交车和汽车都能跑得更快。例如，纽约市的地铁系统每年为每位通勤者节省约20小时的出行时间。同样，伦敦的拥堵收费政策——对进入市中心的司机收费——使公交车平均行程时间缩短了25%。减少拥堵还降低了燃料浪费，减轻了每个人的压力，让街道对行人来说更安全、更舒适。"}, {"en": "Second, transit delivers major environmental benefits. Buses and trains produce far fewer \u003cspan class=\"kw\" data-ipa=\"ɪˈmɪʃ.ənz\" data-def=\"排放物\"\u003eemissions\u003c/span\u003e per passenger than cars. A study from the American Public Transportation Association found that a person who switches from driving to a bus can cut their carbon footprint by up to 30 percent. When a bus runs with only half its seats filled, it is still more fuel-efficient per person than a typical car. Cities with strong transit networks also enjoy cleaner air, which means fewer cases of asthma and other lung problems. In fact, researchers in Shanghai calculated that increasing bus ridership by 8 percent could reduce fine particle pollution by nearly 11 percent. In this way, the simple act of taking the bus helps protect the planet and our health.", "zh": "其次，公共交通带来显著的环境效益。公交车和火车的人均排放远低于汽车。美国公共交通协会的一项研究发现，从开车改为乘坐公交车的人，其碳足迹最多可减少30%。即使公交车只有一半上座率，其人均燃油效率仍高于典型轿车。拥有强大公共交通网络的城市空气质量更好，这意味着哮喘和其他肺部疾病病例更少。事实上，上海研究者计算，公交车乘坐率提高8%，可使细颗粒物污染降低近11%。这样，乘坐公交车的简单行为有助于保护地球和我们的健康。"}, {"en": "Third, public transit is a good deal for people's wallets and for the local economy. Owning a car means paying for gas, insurance, parking, and repairs—costs that can easily exceed $9,000 a year in American cities. A transit pass, by contrast, often costs less than $1,200 per year. On a bigger scale, every $1 invested in public transit generates roughly $4 in economic returns, according to industry analysis. Transit projects create jobs, raise nearby property values, and attract businesses that rely on workers arriving stress-free. For example, the opening of a new light rail line in Portland, Oregon, led to more than $1 billion in new development within walking distance of stations. Thus, \u003cspan class=\"kw\" data-ipa=\"əˈfɔːr.də.bəl\" data-def=\"负担得起的\"\u003eaffordable\u003c/span\u003e fares benefit both individuals and communities.", "zh": "第三，公共交通对人们的钱包和当地经济都很有好处。拥有汽车意味着支付油费、保险、停车费和维修费——在美国城市，这些费用每年很容易超过9000美元。相比之下，一张公交年票通常花费不到1200美元。从更大范围看，根据行业分析，每向公共交通投入1美元，大约能产生4美元的经济回报。交通项目创造就业岗位，提高周边房产价值，并吸引依赖员工轻松通勤的企业。例如，俄勒冈州波特兰市开通一条新的轻轨线路后，车站步行距离内出现了超过10亿美元的新开发项目。因此，实惠的票价既惠及个人，也惠及社区。"}, {"en": "Fourth, taking transit can actually make you healthier. Most transit trips begin or end with a short walk to a stop, adding 15 to 30 minutes of physical activity each day. That extra movement helps control weight and reduces the risk of heart disease. A Japanese study of over 5,000 adults found that people who used public transportation were about 25 percent less likely to have high blood pressure than car \u003cspan class=\"kw\" data-ipa=\"kəˈmjuː.tərz\" data-def=\"通勤者\"\u003ecommuters\u003c/span\u003e. Fewer vehicles on the road also mean lower air pollution, which lowers the risk of stroke and respiratory illness. Additionally, walking to and from transit stops builds healthy habits without requiring a gym membership or a strict workout schedule. So the ride itself is a free sneaky workout.", "zh": "第四，乘坐公共交通实际上能让你更健康。大多数公交行程都始于或止于一小段步行，每天额外增加15到30分钟的身体活动。这些额外的运动有助于控制体重，降低心脏病风险。日本一项针对5000多名成年人的研究发现，使用公共交通的人患高血压的可能性比开车通勤者低约25%。路上车辆减少还意味着空气污染降低，从而降低中风和呼吸系统疾病的风险。此外，步行往返公交站能培养健康习惯，无需办健身房会员或严格锻炼计划。所以，乘车本身是一次免费且“偷偷进行”的锻炼。"}, {"en": "Fifth, public transit is essential for \u003cspan class=\"kw\" data-ipa=\"ˈek.wɪ.ti\" data-def=\"公平\"\u003eequity\u003c/span\u003e. Not every person can drive—young people, seniors, people with disabilities, or those who cannot afford a car depend on buses and trains. Reliable transit connects low-income neighborhoods to jobs, schools, hospitals, and grocery stores. In many cities, opposition to car-centered planning has led to better bus routes in under-served areas. For instance, in Houston, Texas, a bus network redesign improved access to jobs for 40,000 more residents without increasing the budget. Similarly, when a new subway line opens in a poor district, residents often gain access to dozens of new job opportunities within a short ride. Thus, transit helps level the playing field for everyone.", "zh": "第五，公共交通对于公平至关重要。并非每个人都能开车——年轻人、老年人、残障人士以及无力买车的人都依赖公交车和火车。可靠的公共交通将低收入社区与就业、学校、医院和杂货店连接起来。在许多城市，对以汽车为中心的规划的反击促使公交线路更好地覆盖服务不足的地区。例如，在得克萨斯州休斯敦，一次公交网络重新设计在不增加预算的情况下，让另外4万名居民更容易获得就业机会。同样，当一条新的地铁线路在贫困地区开通时，居民通常能在短途车程内获得数十个新的就业机会。因此，公共交通有助于为每个人营造公平的竞争环境。"}, {"en": "Beyond these practical benefits, transit can strengthen social bonds. Commuters riding the same train often see familiar faces and may strike up conversations. Bus stops become small public squares where neighbors greet each other. Studies suggest that people who use public transit are more likely to trust others and feel connected to their community. Unlike the isolation of a private car, the shared space of a bus or subway encourages a sense of belonging. In many cities, transit corridors have become hubs for street markets, cafes, and community events. This social glue may be one of the least visible but most valuable aspects of public transportation, turning strangers into neighbors and helping to build safer, friendlier communities.", "zh": "除了这些实际的好处，公共交通还能加强社会联系。乘坐同一列火车的通勤者经常看到熟悉的面孔，并可能开始交谈。公交车站成为邻里互相打招呼的小型公共广场。研究表明，使用公共交通的人更有可能信任他人并感受到与社区的联系。与私家车的封闭隔离不同，公交车或地铁的共享空间能增强归属感。在许多城市，公交走廊已成为街市、咖啡馆和社区活动的中心。这种社会黏合剂可能是公共交通中最不可见却最有价值的方面之一，它让陌生人变成邻居，并帮助建立更安全、更友好的社区。"}, {"en": "Finally, technology is making public transit even more attractive. Many cities now use smart cards and mobile apps that give real-time arrival information, so waiting is less painful. Electric buses and trains are replacing diesel fleets, further reducing noise and air pollution. Some cities are even testing autonomous shuttles that can serve low-density areas more cheaply. Upgrading transit \u003cspan class=\"kw\" data-ipa=\"ˈɪn.frəˌstrʌk.tʃər\" data-def=\"基础设施\"\u003einfrastructure\u003c/span\u003e, such as better stations and dedicated bus lanes, speeds up service and makes riding feel safe and comfortable. For example, Shenzhen's all-electric bus fleet—the largest in the world—helps cut city carbon emissions by 1.2 million tons each year. With these improvements, public transit will remain a smart choice for future generations.", "zh": "最后，技术正在使公共交通更具吸引力。许多城市现在使用智能卡和移动应用程序提供实时到站信息，使等待不再那么痛苦。电动公交车和火车正在取代柴油车队，进一步减少噪音和空气污染。一些城市甚至正在试验自动驾驶班车，以更低的成本服务低密度地区。升级交通基础设施，如改善车站和专用公交车道，可加快服务速度，让乘坐更安全舒适。例如，深圳的全电动公交车队——世界最大——每年帮助城市减少120万吨碳排放。随着这些改进，公共交通将继续成为子孙后代的明智选择。"}, {"en": "In conclusion, public transportation is a hidden superhighway that carries far more than passengers—it carries value. From easing traffic and cleaning the air to saving money and bringing people together, its benefits touch every corner of urban life. To fully enjoy these rewards, cities should invest in reliable, convenient, and user-friendly transit systems. That means not only building new lines and buying clean buses, but also making routes frequent, stops safe, and information clear. As so many commuters already know, sometimes the best way to move forward is to ride together.", "zh": "总之，公共交通是一条隐形的高速公路，它承载的远不止乘客——它承载着价值。从缓解交通、净化空气，到省钱和凝聚人心，它的好处触及城市生活的每个角落。为了充分享受这些回报，城市应投资于可靠、便捷、人性化的交通系统。这意味着不仅要建设新线路、购买清洁公交车，还要让班次更密、站点更安全、信息更清晰。正如许多通勤者所知，有时前进的最好方式就是一起乘坐。"}], "questions": [{"q": "What is the main idea of the article?", "options": ["Public transportation is only useful in large cities.", "Public transportation brings a wide range of benefits beyond just moving people.", "Public transportation is too expensive for most cities to build.", "Public transportation creates more problems than it solves."], "answer": 1, "explain": "文章从多个方面阐述了公共交通的好处，包括减少拥堵、环保、经济、健康、公平和社会联系等，强调其价值远超简单的出行工具。因此选 B。"}, {"q": "According to the article, how can taking public transit improve a person's health?", "options": ["It guarantees that people will live longer.", "It encourages walking and reduces air pollution.", "It offers free gym memberships to riders.", "It completely prevents all diseases."], "answer": 1, "explain": "第五段指出，乘坐公共交通的人通常每天步行15-30分钟，且路上汽车减少使空气污染降低，从而有益健康。选项 B 正确。"}, {"q": "The example of Shenzhen's all-electric bus fleet is used to show that ______.", "options": ["technology can make public transit cleaner and more efficient", "electric buses are slower than diesel buses", "diesel buses are better for the environment", "Shenzhen relies on private cars for transportation"], "answer": 0, "explain": "第八段提到深圳的电动公交车队是“世界最大”，并帮助减少大量碳排放，说明技术使公共交通更环保、更高效。故选 A。"}, {"q": "The word 'equity' in paragraph 6 is closest in meaning to ______.", "options": ["fairness", "money", "speed", "length"], "answer": 0, "explain": "第六段讨论公共交通让无法开车的人也能获得就业、教育等机会，所以'equity'在这里的意思是'公平'，与 fairness 同义。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

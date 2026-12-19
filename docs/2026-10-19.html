@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Table 47, One Bowl of Soup: How Robots Quietly Moved In</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-19", "level": "CET-4", "title": "Table 47, One Bowl of Soup: How Robots Quietly Moved In", "title_zh": "47号桌与一碗汤：机器人如何悄悄搬进了我们的生活", "intro_zh": "本文约 519 词，共 9 段，含 6 个 CET-4 核心词（operate / capable / burden / routine / adjust / adopt），句子难度中等，读后应能理解 85%-90%。", "paragraphs": [{"en": "At a busy noodle shop in Hangzhou, a small machine the size of a suitcase glides between tables, stops beside number 47 and lifts its lid. A waiter takes out two bowls of hot soup. The robot has made this trip more than 300 times today without once bumping a customer. Ten years ago such a scene belonged to science fiction; today it barely makes anyone look up.", "zh": "在杭州一家热闹的面馆里，一台行李箱大小的小机器在餐桌间滑行，停在47号桌旁，打开盖子。服务员从中取出两碗热汤。这台机器人今天已经跑了300多趟，一次也没有撞到顾客。十年前，这样的场景还只属于科幻小说；如今它几乎没人会多看一眼。"}, {"en": "Delivery robots are spreading fast because the numbers work. A model used by many restaurants can carry 30 kilograms and run for 12 hours on a single charge. It costs about 30,000 yuan — roughly what a waiter earns in half a year — and it never asks for a break, a uniform or a pay rise. Managers say it moves smoothly even when the floor is crowded.", "zh": "送餐机器人迅速普及，是因为账算得过来。许多餐馆使用的一款机型能承载30公斤，充一次电能连续工作12小时。它售价约3万元——大致相当于一名服务员半年的收入——而且它从不要求休息、制服或加薪。店长们说，即使地面很拥挤，它也能平稳移动。"}, {"en": "The home is the quietest front of this change. Robot vacuum cleaners, which were expensive toys a decade ago, are now bought by millions of ordinary families. One online seller reported that sales rose by 40 percent last year, while the average price fell below 1,500 yuan. Owners say the real gain is not a cleaner floor but the twenty minutes they get back each evening.", "zh": "家庭是这场变化中最安静的一块阵地。扫地机器人十年前还是昂贵的“玩具”，如今已被数百万普通家庭购买。一家网络卖家称，去年销量增长了40%，而平均价格降到了1500元以下。用户说，真正的收获不是更干净的地板，而是每晚多回来的那二十分钟。"}, {"en": "Care is another area where these machines are proving \u003cspan class=\"kw\" data-ipa=\"/ˈkeɪpəbl/\" data-def=\"有能力的，能胜任的\"\u003ecapable\u003c/span\u003e. In some nursing homes, a robot with a screen and a soft voice reminds residents to take their medicine, plays old songs and connects them to family members far away. It cannot replace a nurse, but it can share part of the daily \u003cspan class=\"kw\" data-ipa=\"/ˈbɜːrdn/\" data-def=\"负担，重担\"\u003eburden\u003c/span\u003e, freeing staff for the work that needs human hands and human judgment.", "zh": "照护是这些机器展现本领的另一个领域。在一些养老院，一台带屏幕、声音柔和的机器人会提醒老人按时吃药、播放老歌，还能帮他们与远方的家人联系。它无法取代护士，但能分担一部分日常负担，把护理人员解放出来，去做那些需要人的双手和人的判断的工作。"}, {"en": "Behind the scenes, robots have been working for years. In warehouses, low, flat machines carry shelves to workers instead of making workers walk to shelves, cutting the distance walked in a shift from 15 kilometres to three. On farms, small machines pick strawberries and spray crops on hills too steep for tractors.", "zh": "在看不见的地方，机器人已经工作多年。在仓库里，低矮扁平的机器把货架运到工人面前，而不是让工人走到货架前，把一个班次内步行的距离从15公里缩短到3公里。在农场，小型机器在拖拉机开不上去的陡坡上采摘草莓、喷洒农药。"}, {"en": "Yet the picture is not perfect. Robots still struggle with stairs, soft objects and anything unexpected — a child's toy on the floor, a spilled drink, a door left half open. Engineers call this the 'last metre' problem: the final, messy step is often the hardest to solve.", "zh": "但情况并不完美。机器人在楼梯、柔软物体以及任何突发状况面前仍然吃力——地上的儿童玩具、洒出的饮料、只开了一半的门。工程师把这称为“最后一米”难题：最后的、最杂乱的那一步往往最难解决。"}, {"en": "The effect on jobs is more \u003cspan class=\"kw\" data-ipa=\"/ruːˈtiːn/\" data-def=\"常规的，平常的\"\u003eroutine\u003c/span\u003e than dramatic. Few factories announce that a machine has taken a post; instead, the same worker now watches screens and \u003cspan class=\"kw\" data-ipa=\"/əˈdʒʌsts/\" data-def=\"调整，调节\"\u003eadjusts\u003c/span\u003e settings. New roles appear too — someone must clean sensors, update software and teach new staff how to \u003cspan class=\"kw\" data-ipa=\"/ˈɑːpəreɪt/\" data-def=\"操作，运行\"\u003eoperate\u003c/span\u003e the equipment. The skill that matters is shifting from lifting to problem-solving.", "zh": "对就业的影响更多是悄然的，而非戏剧性的。很少有工厂会宣布某台机器取代了某个岗位；更常见的是，同一个工人如今看着屏幕、调整参数。新岗位也会出现——总得有人清洁传感器、更新软件、教新员工如何操作设备。重要的技能正在从“搬运”转向“解决问题”。"}, {"en": "Rules are catching up. Some cities now require delivery robots to carry a licence plate, keep to a marked route and give way to people at all times. Engineers are also asked to design machines that stop and ask for help rather than guess when they are unsure.", "zh": "规则正在跟上。一些城市现在要求送餐机器人挂牌、按指定路线行驶，并且任何时候都要礼让行人。工程师也被要求：当机器不确定时，应当停下来求助，而不是去猜。"}, {"en": "So the robot revolution, if that is the right word, arrives not with a bang but with a bowl of soup at table 47. We should \u003cspan class=\"kw\" data-ipa=\"/əˈdɑːpt/\" data-def=\"采纳，采用\"\u003eadopt\u003c/span\u003e these helpers where they clearly save time and reduce risk, and keep asking who benefits, who pays, and what we want our streets, kitchens and care homes to feel like.", "zh": "所以这场“机器人革命”——如果这个词合适的话——并不是一声巨响，而是47号桌上的一碗汤。在它们确实能节省时间、降低风险的地方，我们应当接纳这些帮手；同时也要持续追问：谁受益、谁埋单，以及我们希望自己的街道、厨房和养老院是什么样子。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why noodle shops in Hangzhou prefer robot waiters to human ones.", "How robots have quietly entered everyday life, and what they bring with them.", "The technical reasons why robots still fail at simple household tasks.", "The history of robot research in factories over the past ten years."], "answer": 1, "explain": "全文从面馆送餐、家庭扫地、养老院照护、仓库农场，到局限、就业与规则，讲的是机器人如何悄然进入日常生活及其利与思，故选1。选项0、3只是局部细节，选项2只对应倒数第三段。"}, {"q": "According to the passage, what do owners of robot vacuum cleaners value most?", "options": ["The machines clean floors far better than people do.", "The machines are cheaper than hiring a cleaning helper.", "They get about twenty minutes of free time back each evening.", "They no longer need to buy any cleaning products."], "answer": 2, "explain": "第三段明确说：用户认为真正的收获不是更干净的地板，而是每晚多回来的二十分钟，故选2。其余选项文中未提及或与原文相反。"}, {"q": "What can be inferred about jobs from the seventh paragraph?", "options": ["Most factory workers lose their jobs to machines without any warning.", "Workers' skills are shifting from physical labour toward monitoring and problem-solving.", "Factories no longer need to train newly hired staff.", "Robots have created far more jobs than they have removed."], "answer": 1, "explain": "该段指出岗位变化多是“悄然”的：同一名工人改为看屏幕、调参数，重要技能从搬运转向解决问题，故可推断1正确。文中并未说大量工人突然失业、不再培训或创造岗位远多于消失岗位。"}, {"q": "The word \"routine\" in the seventh paragraph is closest in meaning to ______.", "options": ["surprising", "ordinary", "dangerous", "temporary"], "answer": 1, "explain": "more routine than dramatic 意为“平淡常见，而非戏剧化”，与 ordinary（平常的）最接近，故选1；surprising 与 dramatic 同向，dangerous、temporary 与该句语境无关。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

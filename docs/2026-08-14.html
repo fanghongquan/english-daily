@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Invention of Cinema: From Shadows to Spotlight</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-14", "level": "CET-4", "title": "The Invention of Cinema: From Shadows to Spotlight", "title_zh": "电影的诞生：从光影到聚光灯", "intro_zh": "本文约1102词，难度适中。文章按时间顺序讲述了电影从早期光学玩具到数字时代的演变历程，涉及重要人物和发明，帮助读者理解电影史的关键节点。", "paragraphs": [{"en": "Think of your favorite movie. The magic of moving pictures seems so natural today, but have you ever wondered how cinema was born? Long before streaming services and digital screens, the idea of capturing motion was a dream shared by many inventors and dreamers. In the early 1800s, scientists found that the human eye briefly retains an image after it disappears. This phenomenon, called \u003cspan class=\"kw\" data-ipa=\"/pərˈsɪstəns/\" data-def=\"持续性；视觉暂留\"\u003epersistence\u003c/span\u003e of vision, made moving images possible. Simple toys like the zoetrope and the thaumatrope were created to demonstrate this principle. When you spin these devices, the still drawings appear to move smoothly. This playful trick creates a convincing \u003cspan class=\"kw\" data-ipa=\"/ɪˈluːʒn/\" data-def=\"错觉，幻觉\"\u003eillusion\u003c/span\u003e of motion. Although primitive, these objects were the true ancestors of the silver screen.", "zh": "想想你最喜欢的电影。如今，移动影像的魔力似乎很自然，但你是否想过电影是如何诞生的？在流媒体服务和数字屏幕出现之前，捕捉运动的想法是许多发明家和梦想家共同追逐的梦想。19世纪初，科学家发现人眼可以在图像消失后短暂保留该图像。这一现象被称为视觉暂留，它使得移动影像成为可能。像幻盘和走马盘这样的简单玩具被创造出来演示这一原理。当你旋转这些装置时，静止的图画看起来会平滑移动。这种有趣的把戏创造了一种令人信服的运动错觉。虽然简陋，这些物件是真正的银幕祖先。"}, {"en": "Photography was the next crucial step. In 1878, photographer Eadweard Muybridge conducted a famous experiment to answer a question: does a galloping horse ever have all four feet off the ground? He arranged twelve cameras along a race track, each connected to a tripwire. When the horse ran past, each camera snapped a photo in quick succession. The resulting \u003cspan class=\"kw\" data-ipa=\"/ˈsiːkwəns/\" data-def=\"顺序；连续\"\u003esequence\u003c/span\u003e of images proved that yes, the horse lifts all feet at once. Moreover, when played back in order, the pictures seemed to show continuous motion. This discovery encouraged other inventors to pursue moving images. Later, French scientist Étienne-Jules Marey invented a camera gun that could take twelve frames per second, though it was heavy and difficult to use. These early experiments slowly turned the dream of cinema into a scientific reality.", "zh": "摄影术是下一个关键步骤。1878年，摄影师埃德沃德·迈布里奇进行了一项著名实验，回答一个问题：疾驰的马是否曾四脚同时离地？他在赛马道上布置了十二台相机，每台连接一根绊线。当马跑过时，每台相机快速连续拍下一张照片。由此得到的一组连续图像证明，是的，马确实会四蹄同时腾空。而且，当按顺序回放时，这些照片似乎显示了连续运动。这一发现鼓励了其他发明家研究移动影像。后来，法国科学家艾蒂安-朱尔·马雷发明了一种“摄影枪”，每秒能拍12帧，虽然笨重且难用。这些早期实验慢慢将电影之梦变成了科学现实。"}, {"en": "American inventor Thomas Edison entered the scene in the late 1880s. Working with his assistant William Dickson, Edison designed a machine called the Kinetoscope, which was essentially a peephole viewer. A loop of film moved past a light source, allowing one person at a time to watch a short, silent movie. Edison famously said the device would help bring entertainment and education to the public. He received a \u003cspan class=\"kw\" data-ipa=\"/ˈpætnt/\" data-def=\"专利；专利权\"\u003epatent\u003c/span\u003e for his design in 1891. However, Edison's Kinetoscope had a major limitation: only one viewer could watch at a time. It was not a true cinema experience, but it proved that moving pictures could be shown and enjoyed. This invention created a financial boom and inspired many competitors to develop their own projectors.", "zh": "美国发明家托马斯·爱迪生在19世纪80年代后期登场。与助手威廉·迪克森合作，爱迪生设计了一台名为“活动电影视镜”的机器，本质上是一个窥视孔观看器。一盘胶片通过光源移动，让一个人一次观看一部短小的默片。爱迪生曾著名地说，该设备将帮助向公众提供娱乐和教育。他在1891年获得了他的设计专利。然而，爱迪生的活动电影视镜有一个重大局限：一次只能有一个观看者。这还不是真正的影院体验，但它证明了运动影像可以被展示和欣赏。这一发明带来了商业繁荣，并激励许多竞争者开发自己的放映机。"}, {"en": "The real breakthrough came on December 28, 1895, in Paris. The Lumière brothers, Auguste and Louis, held the first public screening of their new invention, the Cinématographe, which combined a camera, printer, and projector in one machine. Unlike Edison's peephole, the Lumière device allowed the \u003cspan class=\"kw\" data-ipa=\"/prəˈdʒekʃn/\" data-def=\"投射；放映\"\u003eprojection\u003c/span\u003e of images onto a large screen for an audience. Their first films were simple scenes of everyday life, such as a train arriving at the station. According to popular legend, the audience was so shocked by the image of the approaching train that they screamed and jumped out of their seats. Though the story may be exaggerated, it highlights the power of this new visual experience. The Lumière brothers did not simply invent a machine; they invented cinema as a shared, public event.", "zh": "真正的突破发生在1895年12月28日的巴黎。卢米埃尔兄弟，奥古斯特和路易，举行了他们新发明“电影放映机”的首场公开放映，该机器集相机、冲印和放映于一体。与爱迪生的窥视孔不同，卢米埃尔的装置能够将影像投射到大屏幕上供观众观看。他们的第一批电影是简单的日常生活场景，例如火车进站。据广为流传的传说，当观众看到火车驶近的画面时，非常震惊，尖叫着从座位上跳起来。虽然这个故事可能被夸大了，但它突显了这种新视觉体验的力量。卢米埃尔兄弟并不只是发明了一台机器；他们发明了电影作为一种共享的公共活动。"}, {"en": "With public exhibitions spreading quickly, some inventors started to explore the artistic side of cinema. Georges Méliès, a French magician, saw the Lumière show and was immediately fascinated. He began making films that told fantastic stories, using clever tricks like stop-motion and special effects. His most famous work, \u0026lt;em\u0026gt;A Trip to the Moon\u0026lt;/em\u0026gt; (1902), featured a spaceship crashing into the moon's eye. This 14-minute film was extremely popular and showed that cinema could be much more than a documentary record of real life. Méliès used painted sets, imaginative costumes, and modern special effects to create a dreamlike world. His use of tricks was truly \u003cspan class=\"kw\" data-ipa=\"/ˌrevəˈluːʃəneri/\" data-def=\"革命性的；突破性的\"\u003erevolutionary\u003c/span\u003e for its time. His work proved that film could be a powerful tool for human imagination, not just for capturing reality. Many film historians call him the first artist of the cinema.", "zh": "随着公开展映迅速传播，一些发明家开始探索电影的艺术性。乔治·梅里爱是一位法国魔术师，他看到卢米埃尔的放映后立刻被吸引。他开始制作讲述奇幻故事的影片，利用停机再拍和特效等巧妙技巧。他最著名的作品《月球旅行记》（1902年）描绘了一艘宇宙飞船撞上月亮的眼睛。这部14分钟的影片极受欢迎，表明电影可以远不止对真实生活的纪实记录。梅里爱使用布景、富有想象力的服装和现代特效创造了一个梦幻世界。他对技巧的运用在当时是真正的革命性的。他的作品证明电影可以成为人类想象力的强大工具，而不只是捕捉现实。许多电影史家称他为电影的第一位艺术家。"}, {"en": "In the early years, films were often short scenes or simple comedies. But a director named D.W. Griffith changed the way stories were told on screen. His 1915 film \u0026lt;em\u0026gt;The Birth of a Nation\u0026lt;/em\u0026gt; introduced many new techniques, such as close-ups, cross-cutting, and fade-outs. These methods, now basic to filmmaking, allowed directors to control the viewer's emotions and build suspense. Griffith's film was technically impressive, but it also showed a deeply racist story, which is widely condemned today. Nevertheless, his innovations had a lasting impact on cinema. Other filmmakers, especially in Europe, began to experiment with expressive lighting and camera movement. By the 1920s, cinema had become a serious art form, attracting audiences all over the world.", "zh": "在早期，电影往往是简短的场景或简单的喜剧。但是一位名叫D.W.格里菲斯的导演改变了银幕上讲故事的方式。他在1915年的影片《一个国家的诞生》中引入了许多新技术，如特写镜头、交叉剪辑和淡入淡出。这些方法如今是电影制作的基础，它们使导演能够控制观众的情绪并营造紧张感。格里菲斯的影片在技术上令人印象深刻，但它也讲述了一个带有严重种族歧视的故事，如今受到广泛谴责。然而，他的创新对电影产生了持久影响。其他电影人，尤其是在欧洲，开始尝试富有表现力的布光和摄影机运动。到20世纪20年代，电影已经成为一种严肃的艺术形式，吸引了世界各地的观众。"}, {"en": "When cinema was born, it was completely silent. Film-makers added music and sound effects, but the images told the story. The arrival of sound in 1927 changed everything. \u0026lt;em\u0026gt;The Jazz Singer\u0026lt;/em\u0026gt;, the first feature-length film with synchronized dialogue, was a huge success. Talkies, as they were called, became the new standard. Then came color. While hand-tinted films existed earlier, the first full-color feature film was made in 1935. \u0026lt;em\u0026gt;Gone with the Wind\u0026lt;/em\u0026gt; (1939) showed the world the beauty of color photography. Sound and color turned cinema from a visual curiosity into an exciting and realistic spectacle. Audiences flocked to theaters, and the film industry grew rapidly. Hollywood became the movie capital of the world. For several decades, big studios dominated production and distribution.", "zh": "当电影诞生时，它完全是无声的。电影制作者添加音乐和音效，但图像讲述故事。1927年声音的出现改变了一切。《爵士歌王》是第一部带同步对白的长片，取得了巨大成功。有声电影（被称为“talkie”）成为新标准。然后彩色出现了。虽然早期有手绘染色的影片，但第一部全彩色故事片于1935年制作完成。《乱世佳人》（1939年）向世界展示了彩色摄影之美。声音和色彩把电影从一种视觉新奇品转变为一个激动人心且逼真的奇观。观众涌向影院，电影业迅速增长。好莱坞成为世界电影之都。几十年来，大制片厂主导着制作和发行。"}, {"en": "By the late 20th century, computers began to revolutionize filmmaking. Digital cameras replaced film reels, and visual effects (VFX) made it possible to create scenes that were impossible to shoot in real life. For example, the movie \u0026lt;em\u0026gt;Avatar\u0026lt;/em\u0026gt; (2009) used advanced 3D and computer-generated imagery (CGI) to build an entire alien world. Now, with streaming platforms like Netflix, people can watch movies at home, but the experience of a dark theater with a giant screen remains special. Digital technology has also made filmmaking cheaper and more accessible. Young filmmakers can use smartphones to produce short films and share them online. The future of cinema is bright, with virtual reality and artificial intelligence opening new possibilities. Yet, the basic idea remains the same: telling stories with moving images.", "zh": "到20世纪末，计算机开始彻底改变电影制作。数字摄影机取代了胶片盘，视觉特效（VFX）使得拍摄现实世界中不可能的场景成为可能。例如，2009年上映的《阿凡达》使用先进的3D和计算机生成图像（CGI）构建了一个完整的外星世界。如今，随着Netflix等流媒体平台的出现，人们可以在家看电影，但黑暗影院和巨幕的体验依然特别。数字技术也使电影制作更便宜、更大众化。年轻电影人可以只用智能手机制作短片并上传到网络。电影的未来是光明的，虚拟现实和人工智能正在开辟新的可能性。然而，最基本的思想仍然不变：用移动影像讲述故事。"}, {"en": "The story of cinema is a story of human creativity and curiosity. From simple optical toys to dazzling digital spectacles, this journey of innovation has changed how we experience the world. Movies can make us laugh, cry, think, and escape. They connect people across different cultures and languages. Now, when you watch a film, remember the pioneers who dreamed of capturing motion and made that dream a reality. Cinema is not just an industry; it is a shared imagination, born from a flickering light in a dark room.", "zh": "电影的故事是人类的创造力和好奇心的故事。从简单的光学玩具到耀眼的数字奇观，这段创新之旅改变了我们体验世界的方式。电影能让我们欢笑、哭泣、思考和逃避。它们跨越不同文化和语言将人们联结在一起。现在，当你看一部电影时，请记住那些梦想捕捉运动并使之成真的先驱们。电影不仅仅是一个产业；它是在黑暗房间里闪烁的光影中诞生的共同想象。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Thomas Edison was the most important inventor in early cinema.", "Cinema developed through the combined efforts of many inventors and artists.", "The Lumière brothers were the first to show a film to the public.", "Digital technology has made filmmaking more accessible than ever before."], "answer": 1, "explain": "本文按时间顺序介绍了电影从早期光学玩具到数字时代的发展历程，涉及爱迪生、卢米埃尔兄弟、梅里爱、格里菲斯等人，强调这是众多发明家和艺术家共同努力的结果，因此选B。"}, {"q": "What did Eadweard Muybridge's experiment in 1878 prove?", "options": ["A horse always has at least one foot on the ground.", "A galloping horse can have all four feet off the ground at the same time.", "It is impossible to photograph a running horse clearly.", "Cameras must be connected with tripwires to work."], "answer": 1, "explain": "文中明确提到，迈布里奇用十二台相机连拍证明马会四蹄同时腾空，因此B正确。"}, {"q": "Why was the Lumière brothers' invention more important than Edison's Kinetoscope?", "options": ["It could record sound.", "It allowed a large audience to watch a film simultaneously.", "It was much cheaper to produce.", "It was more portable and easier to carry."], "answer": 1, "explain": "第四段指出，卢米埃尔的装置能将影像投到大屏幕上供观众观看，而爱迪生的视镜只能一人观看，因此B正确。"}, {"q": "In paragraph 5, the word 'revolutionary' is closest in meaning to ______.", "options": ["traditional and old-fashioned", "completely new and highly influential", "complicated and difficult to understand", "unrealistic and imaginary"], "answer": 1, "explain": "revolutionary意为“革命性的”，即全新的、影响深远的，因此B最接近。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · More Than Company: The Tangible Benefits of Friendship</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-28", "level": "CET-4", "title": "More Than Company: The Tangible Benefits of Friendship", "title_zh": "不仅仅是陪伴：友谊的有形益处", "intro_zh": "本文约718词，探讨友谊对健康、心理和职业的深远影响，引用哈佛研究等数据，提供具体建议。", "paragraphs": [{"en": "Friends are often seen as a source of joy and \u003cspan class=\"kw\" data-ipa=\"/kəmˈpænjənʃɪp/\" data-def=\"陪伴\"\u003ecompanionship\u003c/span\u003e, but their impact goes far beyond casual get-togethers. A landmark study from Harvard University, which tracked 268 men for over 70 years, found that the quality of relationships—especially friendships—was a stronger predictor of happiness and physical health than cholesterol levels or income. This finding challenges the common belief that success and wealth determine a fulfilling life. Instead, it is the deep, \u003cspan class=\"kw\" data-ipa=\"/mjuːˈtʃuəl/\" data-def=\"相互的\"\u003emutual\u003c/span\u003e connections we nurture that truly matter. In a world obsessed with material achievements, we often overlook this simple truth. Friendship is not a luxury; it is a necessity for human flourishing.", "zh": "朋友常被视为快乐和陪伴的来源，但他们的影响远不止于随意的聚会。哈佛大学一项里程碑式的研究跟踪了268名男性长达70多年，发现关系的质量——尤其是友谊——预测幸福感和身体健康的能力比胆固醇水平或收入更强。这一发现挑战了普遍认为成功和财富决定充实生活的观念。相反，我们所培育的深厚、相互的联系才是真正重要的。在一个痴迷于物质成就的世界里，我们常常忽视这一简单真理。友谊不是奢侈品，而是人类繁荣的必需品。"}, {"en": "Psychologists have long documented that strong friendships act as a buffer against stress and \u003cspan class=\"kw\" data-ipa=\"/dɪˈpreʃən/\" data-def=\"抑郁\"\u003edepression\u003c/span\u003e. When we share our troubles with a trusted friend, the brain releases oxytocin, a hormone that promotes bonding and reduces anxiety. A 2016 study published in the Journal of Social and Clinical Psychology found that people with at least three close friends were 50% less likely to report symptoms of moderate to severe depression. This \u003cspan class=\"kw\" data-ipa=\"/prəˈtekʃən/\" data-def=\"保护; 防护\"\u003eprotection\u003c/span\u003e works both ways: by listening to a friend's problems, we also strengthen our own emotional resilience. In essence, friendship provides a safe space to vent and heal, preventing emotional burdens from becoming overwhelming.", "zh": "心理学家早已证明，坚固的友谊能缓冲压力和抑郁。当我们向信任的朋友倾诉烦恼时，大脑会释放催产素，这是一种促进亲密感和减少焦虑的激素。2016年发表在《社会与临床心理学杂志》上的一项研究发现，拥有至少三个密友的人出现中度至重度抑郁症状的可能性降低50%。这种保护是双向的：通过倾听朋友的问题，我们也增强了自己的情绪韧性。本质上，友谊提供了一个安全的发泄和治愈空间，防止情绪负担变得不堪重负。"}, {"en": "The physical health benefits of friendship are equally striking. A meta-analysis of 148 studies, published in PLoS Medicine, revealed that individuals with robust social networks had a 50% higher likelihood of survival over a given period compared to those with weak ties. This effect rivals quitting smoking. Friendship helps lower blood pressure, reduce inflammation, and even \u003cspan class=\"kw\" data-ipa=\"/ɪˈmjuːnaɪt/\" data-def=\"免疫力\"\u003eimmunity\u003c/span\u003e is boosted. For example, researchers at Carnegie Mellon University exposed participants to cold viruses and found that those who had diverse friendships were less likely to catch a cold. The reason? Regular social interaction encourages healthier behaviors and reduces the \u003cspan class=\"kw\" data-ipa=\"/ˈkɔːrtɪzɑːl/\" data-def=\"皮质醇：压力激素\"\u003ecortisol\u003c/span\u003e level, a stress hormone that weakens the immune system. Having a friend to laugh with literally makes you healthier.", "zh": "友谊对身体健康的好处同样惊人。一项发表在《公共科学图书馆·医学》上的148项研究荟萃分析显示，拥有强大社交网络的人在一定时期内存活的可能性比社交联系薄弱的人高50%。这一效果堪比戒烟。友谊有助于降低血压、减少炎症，甚至增强免疫力。例如，卡内基梅隆大学的研究人员让参与者接触感冒病毒，发现拥有多样化友谊的人更不容易感冒。原因何在？定期的社交互动鼓励更健康的行为，并降低皮质醇水平，这是一种会削弱免疫系统的压力激素。有一个可以一起大笑的朋友确实能让你更健康。"}, {"en": "Beyond personal well-being, friendships also contribute to professional success. Networking is often seen as a transactional tool, but genuine friendships at work foster collaboration, creativity, and job satisfaction. A study by Gallup revealed that employees who have a best friend at work are seven times more likely to be engaged in their jobs. This \u003cspan class=\"kw\" data-ipa=\"/ɪnˈɡeɪdʒmənt/\" data-def=\"投入; 参与\"\u003eengagement\u003c/span\u003e translates into higher productivity and lower turnover. Moreover, friends offer honest feedback and emotional support during career transitions, helping us navigate challenges. The \u003cspan class=\"kw\" data-ipa=\"/ˈmɛntər/\" data-def=\"导师\"\u003ementor\u003c/span\u003e role that friends often play is invaluable; they encourage us to take risks and pursue our passions, knowing we have a safety net.", "zh": "除了个人幸福，友谊也有助于职业成功。人脉常被视为一种交易工具，但工作中的真诚友谊能促进协作、创造力和工作满意度。盖洛普的一项研究显示，在公司里有一个好友的员工，其工作投入度是其他人的七倍。这种投入会转化为更高的效率和更低的离职率。此外，在职业转型期间，朋友会提供诚实的反馈和情感支持，帮助我们应对挑战。朋友常常扮演的导师角色是无价的；他们鼓励我们承担风险并追求激情，因为我们知道有一个安全网。"}, {"en": "In the digital age, maintaining friendships requires conscious effort. Despite having hundreds of online friends, many people feel \u003cspan class=\"kw\" data-ipa=\"/ˈloʊnlinəs/\" data-def=\"孤独\"\u003eloneliness\u003c/span\u003e because superficial interactions lack depth. To cultivate meaningful bonds, we need to invest time and \u003cspan class=\"kw\" data-ipa=\"/ˈvʌlnərəbəl/\" data-def=\"脆弱的; 易受伤害的\"\u003evulnerability\u003c/span\u003e. Research shows that sharing personal stories and showing genuine interest in others strengthens social ties. Simple habits like scheduling regular calls, remembering important dates, and offering help without expecting returns can deepen friendships. It is also crucial to forgive minor conflicts—perfection is not required in real relationships. Quality, not quantity, is the key to reaping the benefits of friendship.", "zh": "在数字时代，维持友谊需要有意识的努力。尽管有数百名网友，许多人仍感到孤独，因为肤浅的互动缺乏深度。要培养有意义的纽带，我们需要投入时间和脆弱性。研究表明，分享个人故事并对他人的真实兴趣能加强社会联系。简单的习惯如定期通话、记住重要日期、不图回报地提供帮助，都能加深友谊。同样重要的是原谅小冲突——真实的关系不需要完美。质量而非数量，是收获友谊益处的关键。"}, {"en": "Furthermore, friendships evolve over time, and accepting this change is part of growth. As we move through different life stages—college, career, marriage, parenthood—our social circles may shrink or shift. While some friendships fade, others become stronger through shared experiences. The key is to \u003cspan class=\"kw\" data-ipa=\"/priˈzɜːrv/\" data-def=\"保持; 保存\"\u003epreserve\u003c/span\u003e the core ones by making an effort to stay connected, even across distances. Technology can be a tool, not a substitute; video calls and messages can bridge gaps, but they should be complemented by occasional in-person meetings. Ultimately, the effort is worthwhile because a life rich in \u003cspan class=\"kw\" data-ipa=\"/əˈfɛkʃən/\" data-def=\"感情; 喜爱\"\u003eaffection\u003c/span\u003e is a life well-lived.", "zh": "此外，友谊会随着时间演变，接受这种变化是成长的一部分。当我们经历不同的人生阶段——大学、职场、婚姻、为人父母——社交圈可能会缩小或变化。虽然有些友谊会褪色，但另一些会因共同经历而变得更加牢固。关键是要努力维持核心友谊，即使身处异地也要保持联系。技术可以成为工具，但不能替代；视频通话和信息可以弥合距离，但应辅以偶尔的面对面相聚。最终，这些努力是值得的，因为充满情谊的生活才是充实的生活。"}, {"en": "In conclusion, friendship is a multifaceted treasure that enriches our emotional, physical, and professional lives. It is not merely a social nicety but a biological and psychological necessity. The Harvard study and countless others confirm that the depth of our relationships determines the quality of our lives. So, call that old friend, join a club, or simply reach out to a colleague. Investing in friendship is investing in your future happiness. Remember, as the saying goes, 'A friend in need is a friend indeed.' But research shows that a friend in \u003cspan class=\"kw\" data-ipa=\"/ˈproʊsperəti/\" data-def=\"繁荣; 成功\"\u003eprosperity\u003c/span\u003e also contributes to a longer, healthier, and more meaningful life.", "zh": "总之，友谊是一种多面的财富，丰富着我们的情感、身体和职业生活。它不仅仅是一种社交礼节，更是一种生物和心理上的必需品。哈佛研究和无数其他研究证实，我们关系的深度决定了生活的质量。所以，给老友打个电话，加入一个俱乐部，或者简单地联系一位同事。投资友谊就是投资你未来的幸福。记住，俗话说：‘患难见真情。’但研究表明，顺境中的朋友同样有助于更长寿、更健康、更有意义的生活。"}], "questions": [{"q": "What is the main finding of the Harvard study mentioned in the first paragraph?", "options": ["Wealth is the strongest predictor of happiness.", "Friendship quality predicts happiness and health better than income.", "Cholesterol levels are more important than relationships.", "Only long-term friendships matter."], "answer": 1, "explain": "第一段明确提到哈佛研究发现关系质量（尤其是友谊）比胆固醇水平或收入更能预测幸福和健康。选项B正确。选项A和C与原文相反，选项D无依据。"}, {"q": "According to the third paragraph, how does friendship affect physical health?", "options": ["It has no effect on immune system.", "It raises cortisol levels.", "It lowers the risk of catching a cold.", "It increases blood pressure."], "answer": 2, "explain": "第三段提到卡内基梅隆大学的研究发现拥有多样化友谊的人更不容易感冒，说明友谊降低感冒风险。选项C正确。选项A、B、D与原文相反：友谊增强免疫力、降低皮质醇、降低血压。"}, {"q": "What does the word 'vulnerability' in paragraph 5 most likely mean?", "options": ["Weakness", "Openness to emotional risk", "Aggressiveness", "Independence"], "answer": 1, "explain": "第五段提到培养有意义的关系需要时间和vulnerability，并举例分享个人故事、表现真诚兴趣，因此vulnerability指在情感上愿意暴露脆弱、承担风险，即‘情感上的开放’，选项B最接近。"}, {"q": "What can be inferred from the passage about maintaining friendships?", "options": ["Online friends are as important as offline ones.", "It is better to have many superficial friends.", "Quality and effort matter more than quantity.", "Friendships should remain unchanged over time."], "answer": 2, "explain": "文章第五、六段强调质量而非数量，需要投入时间、脆弱性，以及接受变化但努力保持核心友谊。选项C符合。选项A未提及，选项B与‘质量而非数量’矛盾，选项D与‘友谊会演变’矛盾。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

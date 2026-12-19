@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Two Thousand Years of Earth and Brick: How the Great Wall Was Built</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-04", "level": "CET-4", "title": "Two Thousand Years of Earth and Brick: How the Great Wall Was Built", "title_zh": "两千年的土与砖：长城是如何建成的", "intro_zh": "本文约 557 词，按时间顺序讲述长城从战国土墙到明代砖石城墙的两千多年建造史，含 6 个 CET-4 核心词，句子难度适中，适合四级阅读训练。", "paragraphs": [{"en": "Ask people to name the longest \u003cspan class=\"kw\" data-ipa=\"ˈstrʌktʃər\" data-def=\"结构；建筑物\"\u003estructure\u003c/span\u003e ever built, and most will answer at once: the Great Wall of China. Its sections and branches stretch more than 21,000 kilometres. Yet no one, not even an emperor, ever saw the whole wall at once. It was raised piece by piece over roughly two thousand years, by many rulers, for many different reasons.", "zh": "如果请人们说出人类建过的最长建筑，多数人会脱口而出：中国长城。它的各段墙体与支线绵延两万多公里。然而，从来没有一个人——哪怕是皇帝——在同一时刻看到过整条长城。它是两千多年间由许多统治者、出于种种不同原因，一段一段垒起来的。"}, {"en": "The story began long before China was a single country. From about the seventh century BC, small kingdoms in the north piled up banks of earth to slow down horsemen from the grasslands. These early walls were low, cheap and local. They were also separate: one farmer's field might lie between two walls that belonged to two enemies.", "zh": "这个故事早在中国成为一个统一国家之前就开始了。大约从公元前七世纪起，北方的小国便堆起一道道土墙，用来减缓草原骑兵的冲击。这些早期的墙又低、又省钱，也只护一方。它们彼此孤立：一个农夫的田地，可能正好夹在属于两个敌对国家的两道墙之间。"}, {"en": "In 221 BC, Qin Shi Huang defeated the last of his rivals and became the first emperor of a united China. He ordered his generals to link the strongest northern walls into one long line. Hundreds of thousands of workers — soldiers, farmers and prisoners — were marched north with picks and baskets. They had no cement; they pressed earth between wooden frames until it dried as hard as stone. The \u003cspan class=\"kw\" data-ipa=\"ˈleɪbər\" data-def=\"劳动（尤指体力劳动）\"\u003elabor\u003c/span\u003e was brutal, and many never came home. The Qin wall stretched about 5,000 kilometres.", "zh": "公元前 221 年，秦始皇击败了最后一个对手，成为统一中国的第一位皇帝。他命将领们把北方最坚固的城墙连接成一条长线。数十万劳工——士兵、农民和囚犯——带着镐和筐被派往北方。他们没有水泥，只能把泥土层层压在木框之间，直到干得像石头一样硬。这种劳动极其残酷，许多人再也没能回家。秦长城延伸约五千公里。"}, {"en": "Later \u003cspan class=\"kw\" data-ipa=\"ˈdaɪnəsti\" data-def=\"朝代；王朝\"\u003edynasties\u003c/span\u003e repeated the idea. From 206 BC, the Han pushed walls far west into the Gobi Desert and added watchtowers every few kilometres. Guards on those towers sent smoke signals by day and fire by night. A warning could travel hundreds of kilometres in a few hours, so the wall worked less as a fence than as an early warning network.", "zh": "后来的各个朝代重复了这一做法。从公元前 206 年起，汉朝把城墙向西一直修进戈壁沙漠，并每隔几公里增设一座烽火台。台上的守兵白天放烟、夜里点火。一条警报几个小时就能传出数百公里，因此这道墙与其说是栅栏，不如说是一套早期预警网络。"}, {"en": "Then the work largely stopped. For several centuries, Chinese rulers looked west along the trade routes and trusted treaties more than bricks. Long stretches of the old walls crumbled back into the soil, and farmers took the stones for their houses and the earth for their fields.", "zh": "此后大规模修建基本停了下来。有好几个世纪，中国的统治者把目光投向西方的商路，更相信条约而不是砖石。旧墙的大段墙体崩塌，重新回到泥土里，农夫们取走石块盖房，挖走泥土种地。"}, {"en": "Everything changed under the Ming, who ruled from 1368 to 1644. Facing horsemen who threatened to \u003cspan class=\"kw\" data-ipa=\"ɪnˈveɪd\" data-def=\"入侵；侵略\"\u003einvade\u003c/span\u003e from the north, Ming emperors ordered the largest rebuilding in history. This time the walls were faced with brick and cut stone, held together with a mortar of sticky rice soup and lime, a mixture so strong that parts of it still hold today. The result is the wall most visitors photograph: about 8,850 kilometres of solid wall.", "zh": "到了明朝（1368—1644 年统治中国），一切都变了。面对威胁要从北方入侵的骑兵，明朝皇帝下令进行历史上规模最大的重建。这一次，城墙外面砌上砖和凿好的石头，用糯米汤加石灰调成的灰浆黏合——这种混合物极其坚固，有些地方至今仍然牢固。游客们拍照留念的那道长城，就是这约 8850 公里的实心城墙。"}, {"en": "Building it was a nightmare of logistics. Bricks were fired in kilns within a few kilometres of each section, because \u003cspan class=\"kw\" data-ipa=\"ˈtrænspɔːrt\" data-def=\"运输；运送\"\u003etransport\u003c/span\u003e was the hardest job of all. On flat ground, workers used carts, donkeys and wheelbarrows. On steep ridges, ropes, baskets and human backs did the work. Work stopped in the freezing winter and started again in spring.", "zh": "修建它的后勤工作堪称噩梦。砖都在离每段城墙只有几公里的窑里烧制，因为运输是最艰巨的活儿。在平地上，工人们用推车、驴子和独轮车；在陡峭的山脊上，绳子、筐子和人的背脊承担了全部工作。工程在严寒的冬天停工，到春天再重新开始。"}, {"en": "Did the wall really \u003cspan class=\"kw\" data-ipa=\"dɪˈfend\" data-def=\"保卫；防御\"\u003edefend\u003c/span\u003e China? Partly. It slowed small raiding parties, gave advance warning, and let the government control trade at the gates. But no wall can stop an enemy who is determined to find a way through, around or over it. The Mongols rode past the wall in the thirteenth century, and the Manchus crossed it in 1644.", "zh": "长城真的保卫了中国吗？部分是。它拖慢了小股劫掠队伍，提供了预警，还让政府在关口控制贸易。但再高的墙也挡不住一个决心找路穿过去、绕过去或翻过去的敌人。十三世纪，蒙古人从墙外绕过；1644 年，满人越墙而入。"}, {"en": "So the Great Wall is not one wall but many, and not a single victory but a long argument between people and landscape. In 1987 UNESCO listed it as a World Heritage Site. Millions of people visit it every year. What they see is not only stone; it is the record of generations of workers whose names were never written down.", "zh": "所以，长城不是一道墙，而是许多道墙；不是一场胜利，而是人与大地之间漫长的角力。1987 年，联合国教科文组织将它列入世界遗产名录。每年有数百万人前来参观。他们看到的不仅是石头，更是一代代工人留下的记录——而他们的名字从未被记下。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["The Great Wall was designed and finished by one emperor in a single lifetime.", "The Great Wall is a single wall that has never been repaired.", "The Great Wall was built and rebuilt by many rulers over about two thousand years.", "The Great Wall was built mainly for tourists to visit."], "answer": 2, "explain": "文章按时间顺序讲了战国土墙、秦朝连接、汉朝西延、明代砖石重建，反复强调它是两千多年间多个朝代多次修建的结果，故选 C。A 与第一段「piece by piece over roughly two thousand years」矛盾；B 与文中反复重建不符；D 因果颠倒，旅游是今天的结果而非建造目的。"}, {"q": "How did soldiers on Han watchtowers send warnings?", "options": ["By riding horses from tower to tower.", "By using smoke in the daytime and fire at night.", "By playing drums made of animal skin.", "By writing letters to the capital."], "answer": 1, "explain": "第四段明确说 guards sent smoke signals by day and fire by night，即白天放烟、夜里点火，把警报一站站传下去，故选 B。其余选项文中均未提及。"}, {"q": "The word 'crumbled' in Paragraph 5 is closest in meaning to ______.", "options": ["broke into small pieces", "became taller and stronger", "were painted bright colours", "were moved to the south"], "answer": 0, "explain": "第五段说旧墙长期无人修缮，还被人取石取土，说明墙体崩塌碎裂、重归泥土，故 crumbled 意为「碎裂、崩塌」，选 A。"}, {"q": "What can be inferred about the Great Wall as a defence?", "options": ["It made any attack on China completely impossible.", "It was useful mainly for warning and controlling movement rather than as a solid barrier.", "It was never crossed by any enemy.", "It was built only to protect trade caravans."], "answer": 1, "explain": "第八段指出它减缓小股劫掠、提供预警、控制关口贸易，但决心进攻的敌人可以绕过或翻过（蒙古人、满人即是例证），可见其价值重在预警与控制通行，而非绝对屏障，故选 B。A、C 与文意相反，D 过于绝对。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

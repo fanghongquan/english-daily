@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Why Eating the Rainbow Matters: The Science Behind Colorful Plates</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-08", "level": "CET-4", "title": "Why Eating the Rainbow Matters: The Science Behind Colorful Plates", "title_zh": "为什么吃“彩虹”很重要：彩色餐盘背后的科学", "intro_zh": "本文约570词，介绍通过不同颜色食物获取多种营养素的小常识，包括红色、橙色/黄色、绿色、蓝紫色食物的具体益处，以及如何搭配出均衡餐盘。", "paragraphs": [{"en": "Have you ever heard an expert say ‘Eat the rainbow’? This phrase refers to the practice of filling your plate with fruits and vegetables of different colors. Beyond making meals look beautiful, this simple \u003cspan class=\"kw\" data-ipa=\"ˈstrætədʒi\" data-def=\"策略\"\u003estrategy\u003c/span\u003e ensures you get a wide range of \u003cspan class=\"kw\" data-ipa=\"ˈnʌtriənts\" data-def=\"营养素\"\u003enutrients\u003c/span\u003e your body needs. Each color group offers unique vitamins, minerals, and plant compounds that work together to protect your health. Let's explore what each color brings to your plate.", "zh": "你是否听过专家说“吃彩虹”？这个短语指的是让你的餐盘装满不同颜色的水果和蔬菜。除了让饭菜看起来漂亮，这个简单的策略能确保你获得身体所需的各种营养素。每种颜色组都提供独特的维生素、矿物质和植物化合物，它们协同作用保护你的健康。让我们探索每种颜色给你的餐盘带来什么。"}, {"en": "Red foods, such as tomatoes, watermelon, and red bell peppers, are rich in lycopene. Lycopene is a powerful antioxidant that helps protect cells from damage. Studies show that a diet high in lycopene may lower the risk of heart disease and some cancers. For example, cooked tomatoes actually have more \u003cspan class=\"kw\" data-ipa=\"əˌvɛləbl\" data-def=\"可获得的\"\u003eavailable\u003c/span\u003e lycopene than raw ones, so don't hesitate to enjoy tomato sauce. Another red champion is beetroot, which contains nitrates that may help lower blood pressure and improve \u003cspan class=\"kw\" data-ipa=\"ˈkɑrdioʊˌvæskjələr\" data-def=\"心血管的\"\u003ecardiovascular\u003c/span\u003e function.", "zh": "红色食物，如西红柿、西瓜和红甜椒，富含番茄红素。番茄红素是一种强大的抗氧化剂，有助于保护细胞免受损伤。研究表明，高番茄红素的饮食可能降低心脏病和某些癌症的风险。例如，煮熟的西红柿实际上比生西红柿含有更多可利用的番茄红素，所以放心享用番茄酱吧。另一种红色冠军是甜菜根，它含有硝酸盐，可能有助于降低血压并改善心血管功能。"}, {"en": "Orange and yellow foods get their color from carotenoids, especially beta-carotene, which the body converts into vitamin A. This vitamin is essential for good vision, a strong immune system, and healthy skin. Carrots, sweet potatoes, and pumpkins are excellent sources. A medium carrot provides more than 200% of the daily recommended intake of vitamin A. Additionally, oranges and lemons are packed with vitamin C, a \u003cspan class=\"kw\" data-ipa=\"ˈwɔtərˈsɑljubəl\" data-def=\"水溶性的\"\u003ewater-soluble\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"ˈvɪtəmin\" data-def=\"维生素\"\u003evitamin\u003c/span\u003e that supports immune function and helps the body absorb iron from plant foods.", "zh": "橙色和黄色食物从类胡萝卜素中获得颜色，尤其是β-胡萝卜素，人体将其转化为维生素A。这种维生素对良好视力、强健免疫系统和健康皮肤至关重要。胡萝卜、红薯和南瓜是极好的来源。一个中等大小的胡萝卜提供超过每日推荐摄入量200%的维生素A。此外，橙子和柠檬富含维生素C，这是一种水溶性维生素，支持免疫功能并帮助身体从植物性食物中吸收铁。"}, {"en": "Green vegetables like spinach, kale, and broccoli are nutritional powerhouses. They are rich in vitamin K, which is important for bone health and blood clotting. They also provide folate, a B vitamin that helps cells grow and function. Dark leafy greens are loaded with lutein, an antioxidant that protects eye health. For instance, one cup of cooked spinach supplies over 1000% of the daily value for vitamin K. Green foods also contain \u003cspan class=\"kw\" data-ipa=\"ˈfaɪbər\" data-def=\"纤维\"\u003efiber\u003c/span\u003e, which aids \u003cspan class=\"kw\" data-ipa=\"daɪˈdʒɛstʃən\" data-def=\"消化\"\u003edigestion\u003c/span\u003e and helps you feel full longer, making them great for weight management.", "zh": "绿色蔬菜如菠菜、羽衣甘蓝和西兰花是营养宝库。它们富含维生素K，对骨骼健康和血液凝固很重要。它们还提供叶酸，一种帮助细胞生长和功能的B族维生素。深色绿叶蔬菜富含叶黄素，一种保护眼睛健康的抗氧化剂。例如，一杯煮熟的菠菜提供超过每日所需维生素K的1000%。绿色食物还含有纤维，有助于消化并让你更长时间感到饱腹，使它们成为体重管理的绝佳选择。"}, {"en": "Blue and purple foods owe their deep color to anthocyanins, a type of flavonoid with strong antioxidant effects. Blueberries, blackberries, eggplants, and purple cabbage are all excellent choices. Anthocyanins have been linked to improved brain function, reduced inflammation, and a lower risk of heart disease. Some research even suggests that eating blueberries regularly may slow age-related memory decline. Purple vegetables like red cabbage also provide vitamin C and fiber. A 2019 study found that people who ate a \u003cspan class=\"kw\" data-ipa=\"ˈvaɪəriəti\" data-def=\"多样性\"\u003evariety\u003c/span\u003e of colorful fruits and vegetables had significantly lower \u003cspan class=\"kw\" data-ipa=\"ˈɪnfləˈmeɪʃən\" data-def=\"炎症\"\u003einflammation\u003c/span\u003e markers.", "zh": "蓝色和紫色食物的深色归功于花青素，一种具有强抗氧化作用的类黄酮。蓝莓、黑莓、茄子和紫甘蓝都是极好的选择。花青素与改善大脑功能、减少炎症和降低心脏病风险有关。一些研究甚至表明，定期吃蓝莓可能减缓与年龄相关的记忆力下降。紫色蔬菜如紫甘蓝也提供维生素C和纤维。2019年的一项研究发现，吃多种彩色水果和蔬菜的人炎症标志物显著降低。"}, {"en": "Aiming for a rainbow plate doesn't mean you need to eat every color every day. A simple \u003cspan class=\"kw\" data-ipa=\"ˈæprəʊtʃ\" data-def=\"方法\"\u003eapproach\u003c/span\u003e is to include at least three different colors at each meal. For example, a breakfast could be oatmeal (white/brown) with blueberries (blue) and sliced banana (yellow). A lunch salad might combine spinach (green), cherry tomatoes (red), and shredded carrots (orange). Don't forget white and brown foods like onions, garlic, mushrooms, and whole grains — they also offer \u003cspan class=\"kw\" data-ipa=\"ˈbɛnɪfɪt\" data-def=\"益处\"\u003ebenefit\u003c/span\u003es such as allicin from garlic, which boosts immunity.", "zh": "追求彩虹餐盘并不意味着每天都要吃到每种颜色。一个简单的方法是每餐至少包含三种不同的颜色。例如，早餐可以是燕麦片（白色/棕色）配蓝莓（蓝色）和香蕉片（黄色）。午餐沙拉可以混合菠菜（绿色）、樱桃番茄（红色）和胡萝卜丝（橙色）。别忘了白色和棕色食物，如洋葱、大蒜、蘑菇和全谷物——它们也提供益处，比如大蒜中的大蒜素能增强免疫力。"}, {"en": "In conclusion, eating a variety of colorful foods is one of the simplest and most effective ways to support your overall health. Each color provides a unique set of protective \u003cspan class=\"kw\" data-ipa=\"ˈkɑmpaʊndz\" data-def=\"化合物\"\u003ecompounds\u003c/span\u003e that work together to reduce disease risk. Next time you prepare a meal, challenge yourself to add at least one more color. Your body will thank you. Remember, the key is \u003cspan class=\"kw\" data-ipa=\"ˈvɛraɪəti\" data-def=\"多样化\"\u003evariety\u003c/span\u003e and balance — no single food can provide everything you need, but a colorful plate comes close.", "zh": "总之，吃各种色彩丰富的食物是支持整体健康最简单有效的方法之一。每种颜色提供一组独特的保护性化合物，它们协同作用降低疾病风险。下次你准备饭菜时，挑战自己至少多加一种颜色。你的身体会感谢你。记住，关键是多样化和平衡——没有一种食物能提供你所需的一切，但一个色彩缤纷的餐盘可以接近这个目标。"}], "questions": [{"q": "What does the phrase 'Eat the rainbow' encourage people to do?", "options": ["Eat only colorful processed foods.", "Consume a variety of fruits and vegetables of different colors.", "Avoid white and brown foods.", "Eat only one color group per meal."], "answer": 1, "explain": "文章第一段明确提到“Eat the rainbow”指的是用不同颜色的水果和蔬菜填满餐盘，以获取多种营养素。选项B正确。选项A错误，作者强调天然食物。选项C错误，文章第六段指出白色和棕色食物也有益处。选项D错误，文章鼓励每餐包含多种颜色。"}, {"q": "Which of the following foods is mentioned as a good source of lycopene?", "options": ["Spinach", "Blueberries", "Tomatoes", "Sweet potatoes"], "answer": 2, "explain": "文章第二段指出西红柿、西瓜和红甜椒富含番茄红素。选项C西红柿正确。菠菜（A）是绿色蔬菜，富含维生素K；蓝莓（B）富含花青素；红薯（D）富含β-胡萝卜素。"}, {"q": "What can be inferred about vitamin A from the passage?", "options": ["It can be directly obtained only from orange foods.", "The body can produce it from beta-carotene.", "It is not important for vision.", "It is found mainly in green vegetables."], "answer": 1, "explain": "文章第三段指出β-胡萝卜素（存在于橙色和黄色食物中）在人体内转化为维生素A。因此选项B正确。选项A错误，维生素A也可以从其他食物间接获得；选项C错误，维生素A对视力至关重要；选项D错误，绿色蔬菜主要提供维生素K和叶酸。"}, {"q": "What is the author's main purpose in writing this passage?", "options": ["To compare different colors of vegetables.", "To provide scientific evidence for the benefits of colorful foods.", "To criticize people who don't eat enough vegetables.", "To promote a new diet plan based on single food groups."], "answer": 1, "explain": "文章从科学角度解释了不同颜色食物所含的营养素及其健康益处，如番茄红素、β-胡萝卜素、花青素等，并引用研究数据支持。主旨是提供科学依据鼓励色彩丰富的饮食。选项B正确。选项A只是手段，不是主要目的；选项C没有批评语气；选项D与文章鼓励多样化的观点相反。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

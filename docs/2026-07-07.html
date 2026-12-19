@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Trash to Treasure: How Smart Recycling Works in Our Daily Lives</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -248,9 +250,16 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-07-07", "level": "CET-4", "title": "From Trash to Treasure: How Smart Recycling Works in Our Daily Lives", "title_zh": "从垃圾到宝藏：智能回收如何融入日常生活", "intro_zh": "本文约582词，介绍垃圾分类与回收的实用知识，包括分类方法、回收流程、个人行动及智能技术，强调每个人都能为环保贡献力量。", "paragraphs": [{"en": "Every day, we throw away things like plastic bottles, food leftovers, and old newspapers. Have you ever wondered where they go? Most end up in landfills or are burned, but a large part can be \u003cspan class=\"kw\" data-ipa=\"/rɪˈsaɪkəld/\" data-def=\"回收利用的\"\u003erecycled\u003c/span\u003e and turned into new products. Recycling is not just a good habit; it is a powerful way to protect our planet. By sorting our trash at home, we give materials a second life and reduce the need for new raw materials. This simple action can make a huge \u003cspan class=\"kw\" data-ipa=\"/ˈdɪfərəns/\" data-def=\"差别，影响\"\u003edifference\u003c/span\u003e when millions of people join in.", "zh": "每天，我们都会扔掉塑料瓶、剩饭和旧报纸。你有没有想过它们去了哪里？大部分最终被填埋或焚烧，但很大一部分可以被回收利用并制成新产品。回收不仅是一种好习惯，更是保护地球的有力方式。通过在家里对垃圾进行分类，我们赋予材料第二次生命，并减少对新原材料的需求。当数百万人参与进来时，这一简单行动就能产生巨大影响。"}, {"en": "To recycle effectively, we must first understand the basic categories. The most common types are paper, plastic, glass, and metal. Each type requires a different \u0026lt;span\u0026gt;process\u0026lt;/span\u0026gt; to be turned into something new. For example, paper is broken down into fibers and then made into new paper products. Plastics are melted and reformed into new items like bottles or bags. Glass can be melted and reshaped endlessly without losing quality. Knowing these categories helps us sort our waste correctly, which is the first step to successful recycling.", "zh": "要有效回收，我们必须先了解基本分类。最常见的类型有纸类、塑料、玻璃和金属。每种类型需要不同的处理过程才能变成新东西。例如，纸被分解成纤维，然后制成新的纸制品。塑料被熔化并重新塑造成瓶或袋等新物品。玻璃可以无限次熔化重塑而不损失质量。了解这些分类有助于我们正确分拣垃圾，这是成功回收的第一步。"}, {"en": "However, not everything can be recycled. Some items, like greasy pizza boxes or broken ceramics, are considered \u003cspan class=\"kw\" data-ipa=\"/kənˈtæmɪneɪtɪd/\" data-def=\"污染的\"\u003econtaminated\u003c/span\u003e and can ruin a whole batch of recyclables. That is why it is important to clean containers before tossing them into the recycling bin. Another common mistake is putting items in the wrong bin. For instance, plastic bags often get tangled in recycling machines, causing \u003cspan class=\"kw\" data-ipa=\"/ˈtrʌbəl/\" data-def=\"麻烦，问题\"\u003etrouble\u003c/span\u003e. So always check local guidelines: many places now accept plastic bags separately at collection points.", "zh": "然而，并非所有东西都能回收。像油腻的披萨盒或破损陶瓷等物品被认为受到污染，可能毁掉整批可回收物。这就是为什么在将容器扔进回收箱之前要清洁它们。另一个常见错误是将物品放错垃圾桶。例如，塑料袋常常缠绕在回收机器上，造成麻烦。因此，务必查看当地指南：许多地方现在在收集点单独接收塑料袋。"}, {"en": "Recycling also has surprising benefits beyond waste reduction. For example, making aluminum cans from recycled material saves 95% of the energy needed to produce new cans from raw ore. Similarly, recycling one ton of paper saves about 17 trees and 7,000 gallons of water. These numbers show how our small efforts can \u003cspan class=\"kw\" data-ipa=\"/kənˈtrɪbjuːt/\" data-def=\"贡献\"\u003econtribute\u003c/span\u003e to big environmental savings. Moreover, recycling creates jobs: the recycling industry \u003cspan class=\"kw\" data-ipa=\"/ɪmˈplɔɪz/\" data-def=\"雇用\"\u003eemploys\u003c/span\u003e millions of people worldwide, from collectors to sorters to engineers.", "zh": "回收在减少废物之外还有令人惊讶的好处。例如，用回收材料制造铝罐比从矿石生产新罐节省95%的能源。同样，回收一吨纸大约节省17棵树和7000加仑水。这些数字表明我们的小小努力如何能为巨大的环境节约做出贡献。此外，回收创造就业：回收行业雇用了全球数百万人，从收集员到分拣员再到工程师。"}, {"en": "In recent years, technology has made recycling smarter. Some cities use \u003cspan class=\"kw\" data-ipa=\"/ˈsɛnsərz/\" data-def=\"传感器\"\u003esensors\u003c/span\u003e in bins to monitor how full they are, so trucks collect waste only when needed. Others have introduced smart bins that \u003cspan class=\"kw\" data-ipa=\"/rɪˈkwaɪərz/\" data-def=\"需要\"\u003erequire\u003c/span\u003e a card to open, offering rewards for correct sorting. These \u003cspan class=\"kw\" data-ipa=\"/ɪnˈvɛnʃənz/\" data-def=\"发明\"\u003einventions\u003c/span\u003e make recycling easier and more efficient. In the future, we may see robots sort waste automatically, further improving the process.", "zh": "近年来，技术使回收更智能。一些城市使用垃圾桶内的传感器来监测其满溢程度，这样卡车只在需要时收集废物。其他城市引入了需要卡才能打开的智能垃圾桶，对正确分类给予奖励。这些发明使回收更容易、更高效。未来，我们可能会看到机器人自动分拣垃圾，进一步改进流程。"}, {"en": "As individuals, we can do more than just sort trash. We can also reduce waste by choosing products with less packaging, reusing items like glass jars, and repairing broken things instead of throwing them away. These actions are part of the \"3R\" principle: Reduce, Reuse, and Recycle. When we practice all three, we \u003cspan class=\"kw\" data-ipa=\"/ˈmɪnɪmaɪz/\" data-def=\"最小化\"\u003eminimize\u003c/span\u003e our environmental footprint. Remember, every piece of waste we \u003cspan class=\"kw\" data-ipa=\"/əˈvaɪd/\" data-def=\"避免\"\u003eavoid\u003c/span\u003e is a victory for the planet.", "zh": "作为个人，我们能做的不仅仅是分类垃圾。我们还可以通过选择包装较少的产品、重复使用玻璃罐等物品、修理损坏的东西而不是扔掉它们来减少废物。这些行动是“3R”原则的一部分：减量、复用和回收。当我们实践所有三个原则时，我们将环境足迹最小化。记住，我们避免的每一件垃圾都是地球的胜利。"}, {"en": "Schools and communities also play a key role. Many schools now have recycling programs that \u003cspan class=\"kw\" data-ipa=\"/ɪnˈkʌrɪdʒ/\" data-def=\"鼓励\"\u003eencourage\u003c/span\u003e students to bring recyclables from home. Some organize competitions to see which class can collect the most cans. Community centers often hold workshops to teach people how to recycle correctly. These efforts build a culture of \u003cspan class=\"kw\" data-ipa=\"/ˌsʌstəˈneɪbəlti/\" data-def=\"可持续性\"\u003esustainability\u003c/span\u003e that lasts for generations.", "zh": "学校和社区也发挥关键作用。许多学校现在有回收项目，鼓励学生从家里带来可回收物。一些学校组织比赛，看哪个班级能收集最多的罐子。社区中心常举办工作坊，教人们如何正确回收。这些努力建立了可持续性的文化，世代相传。"}, {"en": "In conclusion, recycling is a simple yet powerful tool for a cleaner world. It starts with each of us sorting our trash correctly and making mindful choices. With the help of technology and community action, we can turn our waste into a valuable \u003cspan class=\"kw\" data-ipa=\"/rɪˈsɔrs/\" data-def=\"资源\"\u003eresource\u003c/span\u003e. So next time you \u003cspan class=\"kw\" data-ipa=\"/ˈhɛzɪteɪt/\" data-def=\"犹豫\"\u003ehesitate\u003c/span\u003e before throwing something away, remember: one person's trash is another's treasure.", "zh": "总之，回收是打造更清洁世界的一种简单而有力的工具。它始于我们每个人正确分类垃圾并做出明智的选择。在技术和社区行动的帮助下，我们可以将废物转化为宝贵的资源。所以下次你在扔掉东西前犹豫时，记住：一个人的垃圾是另一个人的宝藏。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Recycling is too complicated for ordinary people.", "Recycling can save energy and create jobs, but it requires correct sorting and individual effort.", "Technology has completely solved the waste problem.", "Only large communities can make a difference in recycling."], "answer": 1, "explain": "主旨题。文章从垃圾分类方法、好处、技术应用到个人行动，全面说明回收需要正确分类和个人努力，并能节能和创造就业。选项B概括了核心内容。A、C、D均与文章信息不符。"}, {"q": "According to the passage, why should we clean containers before recycling?", "options": ["To make them look better.", "To avoid contaminating other recyclables.", "To reduce the weight of the waste.", "To help the recycling machines work faster."], "answer": 1, "explain": "细节题。第三段提到脏的容器会污染整批可回收物，因此清洗是为了避免污染。选项B正确。"}, {"q": "The word 'contributed' in paragraph 4 is closest in meaning to ______.", "options": ["donated", "led", "added", "caused"], "answer": 2, "explain": "词义推断题。'contribute'在文中指小努力对环保有贡献，即“增加、贡献”。选项C'added'最接近。A'捐赠'、B'领导'、D'导致'均不准确。"}, {"q": "What can be inferred from the passage about the future of recycling?", "options": ["It will become more automated and efficient.", "People will stop sorting waste themselves.", "Only smart bins will be used.", "The cost of recycling will increase."], "answer": 0, "explain": "推断题。第五段提到未来可能由机器人自动分拣，技术使回收更高效，因此可推断回收将更自动化、高效。选项A正确。B、C、D无法从文中推断。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-07-07", "level": "CET-4", "title": "From Trash to Treasure: How Smart Recycling Works in Our Daily Lives", "title_zh": "从垃圾到宝藏：智能回收如何融入日常生活", "intro_zh": "本文约580词，介绍垃圾分类与回收的实用知识，包括分类方法、回收流程、个人行动及智能技术，强调每个人都能为环保贡献力量。", "paragraphs": [{"en": "Every day, we throw away things like plastic bottles, food leftovers, and old newspapers. Have you ever wondered where they go? Most end up in landfills or are burned, but a large part can be \u003cspan class=\"kw\" data-ipa=\"/rɪˈsaɪkəld/\" data-def=\"回收利用的\"\u003erecycled\u003c/span\u003e and turned into new products. Recycling is not just a good habit; it is a powerful way to protect our planet. By sorting our trash at home, we give materials a second life and reduce the need for new raw materials. This simple action can make a huge \u003cspan class=\"kw\" data-ipa=\"/ˈdɪfərəns/\" data-def=\"差别，影响\"\u003edifference\u003c/span\u003e when millions of people join in.", "zh": "每天，我们都会扔掉塑料瓶、剩饭和旧报纸。你有没有想过它们去了哪里？大部分最终被填埋或焚烧，但很大一部分可以被回收利用并制成新产品。回收不仅是一种好习惯，更是保护地球的有力方式。通过在家里对垃圾进行分类，我们赋予材料第二次生命，并减少对新原材料的需求。当数百万人参与进来时，这一简单行动就能产生巨大影响。"}, {"en": "To recycle effectively, we must first understand the basic categories. The most common types are paper, plastic, glass, and metal. Each type requires a different \u003cspan class=\"kw\" data-ipa=\"/prəˈses/\" data-span=\"过程\"\u003eprocess\u003c/span\u003e to be turned into something new. For example, paper is broken down into fibers and then made into new paper products. Plastics are melted and reformed into new items like bottles or bags. Glass can be melted and reshaped endlessly without losing quality. Knowing these categories helps us sort our waste correctly, which is the first step to successful recycling.", "zh": "要有效回收，我们必须先了解基本分类。最常见的类型有纸类、塑料、玻璃和金属。每种类型需要不同的处理过程才能变成新东西。例如，纸被分解成纤维，然后制成新的纸制品。塑料被熔化并重新塑造成瓶或袋等新物品。玻璃可以无限次熔化重塑而不损失质量。了解这些分类有助于我们正确分拣垃圾，这是成功回收的第一步。"}, {"en": "However, not everything can be recycled. Some items, like greasy pizza boxes or broken ceramics, are considered \u003cspan class=\"kw\" data-ipa=\"/kənˈtæmɪneɪtɪd/\" data-def=\"污染的\"\u003econtaminated\u003c/span\u003e and can ruin a whole batch of recyclables. That is why it is important to clean containers before tossing them into the recycling bin. Another common mistake is putting items in the wrong bin. For instance, plastic bags often get tangled in recycling machines, causing \u003cspan class=\"kw\" data-ipa=\"/ˈtrʌbəl/\" data-def=\"麻烦，问题\"\u003etrouble\u003c/span\u003e. So always check local guidelines: many places now accept plastic bags separately at collection points.", "zh": "然而，并非所有东西都能回收。像油腻的披萨盒或破损陶瓷等物品被认为受到污染，可能毁掉整批可回收物。这就是为什么在将容器扔进回收箱之前要清洁它们。另一个常见错误是将物品放错垃圾桶。例如，塑料袋常常缠绕在回收机器上，造成麻烦。因此，务必查看当地指南：许多地方现在在收集点单独接收塑料袋。"}, {"en": "Recycling also has surprising benefits beyond waste reduction. For example, making aluminum cans from recycled material saves 95% of the energy needed to produce new cans from raw ore. Similarly, recycling one ton of paper saves about 17 trees and 7,000 gallons of water. These numbers show how our small efforts can \u003cspan class=\"kw\" data-ipa=\"/kənˈtrɪbjuːt/\" data-def=\"贡献\"\u003econtribute\u003c/span\u003e to big environmental savings. Moreover, recycling creates jobs: the recycling industry \u003cspan class=\"kw\" data-ipa=\"/ɪmˈplɔɪz/\" data-def=\"雇用\"\u003eemploys\u003c/span\u003e millions of people worldwide, from collectors to sorters to engineers.", "zh": "回收在减少废物之外还有令人惊讶的好处。例如，用回收材料制造铝罐比从矿石生产新罐节省95%的能源。同样，回收一吨纸大约节省17棵树和7000加仑水。这些数字表明我们的小小努力如何能为巨大的环境节约做出贡献。此外，回收创造就业：回收行业雇用了全球数百万人，从收集员到分拣员再到工程师。"}, {"en": "In recent years, technology has made recycling smarter. Some cities use \u003cspan class=\"kw\" data-ipa=\"/ˈsɛnsərz/\" data-def=\"传感器\"\u003esensors\u003c/span\u003e in bins to monitor how full they are, so trucks collect waste only when needed. Others have introduced smart bins that \u003cspan class=\"kw\" data-ipa=\"/rɪˈkwaɪərz/\" data-def=\"需要\"\u003erequire\u003c/span\u003e a card to open, offering rewards for correct sorting. These \u003cspan class=\"kw\" data-ipa=\"/ɪnˈvɛnʃənz/\" data-def=\"发明\"\u003einventions\u003c/span\u003e make recycling easier and more efficient. In the future, we may see robots sort waste automatically, further improving the process.", "zh": "近年来，技术使回收更智能。一些城市使用垃圾桶内的传感器来监测其满溢程度，这样卡车只在需要时收集废物。其他城市引入了需要卡才能打开的智能垃圾桶，对正确分类给予奖励。这些发明使回收更容易、更高效。未来，我们可能会看到机器人自动分拣垃圾，进一步改进流程。"}, {"en": "As individuals, we can do more than just sort trash. We can also reduce waste by choosing products with less packaging, reusing items like glass jars, and repairing broken things instead of throwing them away. These actions are part of the \"3R\" principle: Reduce, Reuse, and Recycle. When we practice all three, we \u003cspan class=\"kw\" data-ipa=\"/ˈmɪnɪmaɪz/\" data-def=\"最小化\"\u003eminimize\u003c/span\u003e our environmental footprint. Remember, every piece of waste we \u003cspan class=\"kw\" data-ipa=\"/əˈvaɪd/\" data-def=\"避免\"\u003eavoid\u003c/span\u003e is a victory for the planet.", "zh": "作为个人，我们能做的不仅仅是分类垃圾。我们还可以通过选择包装较少的产品、重复使用玻璃罐等物品、修理损坏的东西而不是扔掉它们来减少废物。这些行动是“3R”原则的一部分：减量、复用和回收。当我们实践所有三个原则时，我们将环境足迹最小化。记住，我们避免的每一件垃圾都是地球的胜利。"}, {"en": "Schools and communities also play a key role. Many schools now have recycling programs that \u003cspan class=\"kw\" data-ipa=\"/ɪnˈkʌrɪdʒ/\" data-def=\"鼓励\"\u003eencourage\u003c/span\u003e students to bring recyclables from home. Some organize competitions to see which class can collect the most cans. Community centers often hold workshops to teach people how to recycle correctly. These efforts build a culture of \u003cspan class=\"kw\" data-ipa=\"/ˌsʌstəˈneɪbəlti/\" data-def=\"可持续性\"\u003esustainability\u003c/span\u003e that lasts for generations.", "zh": "学校和社区也发挥关键作用。许多学校现在有回收项目，鼓励学生从家里带来可回收物。一些学校组织比赛，看哪个班级能收集最多的罐子。社区中心常举办工作坊，教人们如何正确回收。这些努力建立了可持续性的文化，世代相传。"}, {"en": "In conclusion, recycling is a simple yet powerful tool for a cleaner world. It starts with each of us sorting our trash correctly and making mindful choices. With the help of technology and community action, we can turn our waste into a valuable \u003cspan class=\"kw\" data-ipa=\"/rɪˈsɔrs/\" data-def=\"资源\"\u003eresource\u003c/span\u003e. So next time you \u003cspan class=\"kw\" data-ipa=\"/ˈhɛzɪteɪt/\" data-def=\"犹豫\"\u003ehesitate\u003c/span\u003e before throwing something away, remember: one person's trash is another's treasure.", "zh": "总之，回收是打造更清洁世界的一种简单而有力的工具。它始于我们每个人正确分类垃圾并做出明智的选择。在技术和社区行动的帮助下，我们可以将废物转化为宝贵的资源。所以下次你在扔掉东西前犹豫时，记住：一个人的垃圾是另一个人的宝藏。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Recycling is too complicated for ordinary people.", "Recycling can save energy and create jobs, but it requires correct sorting and individual effort.", "Technology has completely solved the waste problem.", "Only large communities can make a difference in recycling."], "answer": 1, "explain": "主旨题。文章从垃圾分类方法、好处、技术应用到个人行动，全面说明回收需要正确分类和个人努力，并能节能和创造就业。选项B概括了核心内容。A、C、D均与文章信息不符。"}, {"q": "According to the passage, why should we clean containers before recycling?", "options": ["To make them look better.", "To avoid contaminating other recyclables.", "To reduce the weight of the waste.", "To help the recycling machines work faster."], "answer": 1, "explain": "细节题。第三段提到脏的容器会污染整批可回收物，因此清洗是为了避免污染。选项B正确。"}, {"q": "The word 'contributed' in paragraph 4 is closest in meaning to ______.", "options": ["donated", "led", "added", "caused"], "answer": 2, "explain": "词义推断题。'contribute'在文中指小努力对环保有贡献，即“增加、贡献”。选项C'added'最接近。A'捐赠'、B'领导'、D'导致'均不准确。"}, {"q": "What can be inferred from the passage about the future of recycling?", "options": ["It will become more automated and efficient.", "People will stop sorting waste themselves.", "Only smart bins will be used.", "The cost of recycling will increase."], "answer": 0, "explain": "推断题。第五段提到未来可能由机器人自动分拣，技术使回收更高效，因此可推断回收将更自动化、高效。选项A正确。B、C、D无法从文中推断。"}]};
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

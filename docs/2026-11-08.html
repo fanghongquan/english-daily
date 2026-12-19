@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Chip of Paint at 28,000 km/h: The Slow Traffic Jam Above Earth</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-08", "level": "CET-4", "title": "A Chip of Paint at 28,000 km/h: The Slow Traffic Jam Above Earth", "title_zh": "时速28000公里的一粒油漆：地球上空缓慢拥堵的交通", "intro_zh": "本文约527词，围绕太空垃圾问题展开：先讲碎片数量与高速撞击的危险，再以2009年卫星相撞为例说明连锁风险，最后介绍追踪预警、清运技术与法律规则，难度适中，适合CET-4阅读训练。", "paragraphs": [{"en": "On a clear night the sky above us looks peaceful and empty. In fact, about 1,000 kilometres up, a slow traffic jam is growing. Since 1957, when the first satellite went up, humans have left thousands of objects in \u003cspan class=\"kw\" data-ipa=\"/ˈɔːrbɪt/\" data-def=\"轨道\"\u003eorbit\u003c/span\u003e: dead satellites, rocket bodies and pieces of broken metal. Today more than 36,000 of them are large enough to be followed from the ground. None of this rubbish is visible to the eye, yet radar follows every large piece.", "zh": "晴朗的夜里，我们头顶的天空看起来安静而空旷。事实上，在大约1000公里的高处，一场缓慢的“交通拥堵”正在加剧。自1957年第一颗卫星升空以来，人类已在轨道上留下成千上万个物体：报废卫星、火箭箭体和破碎的金属块。如今其中超过3.6万个大到可以从地面被跟踪。这些垃圾肉眼看不见，但雷达会跟踪每一个大块头。"}, {"en": "Why should we care? Speed. In low orbit a \u003cspan class=\"kw\" data-ipa=\"/ˈsætəlaɪt/\" data-def=\"卫星\"\u003esatellite\u003c/span\u003e travels at about 28,000 km/h, roughly ten times faster than a bullet. At that speed even a small screw can do serious damage. In 2016 a chip of paint struck a window of the International Space Station and left a small pit. Nobody was hurt, but engineers noticed. Far higher up, junk can stay for thousands of years, because there is almost no air to slow it down.", "zh": "我们为什么要在意？因为速度。在低轨道上，一颗卫星的飞行速度约为每小时28000公里，大约是子弹的十倍。在这样的速度下，哪怕一颗小螺丝也能造成严重破坏。2016年，一小片油漆击中国际空间站的一扇舷窗，留下一个小坑。没有人受伤，但工程师们注意到了。而在更高处，垃圾能停留数千年，因为那里几乎没有空气让它减速。"}, {"en": "Bigger accidents have already happened. In 2009 a dead Russian satellite and a working American one crashed into each other 800 kilometres above Siberia. The \u003cspan class=\"kw\" data-ipa=\"/kəˈlɪʒən/\" data-def=\"碰撞\"\u003ecollision\u003c/span\u003e produced more than 2,000 trackable pieces of junk, plus thousands of fragments too small to see. One such crash can make the problem far worse in a single second. Each of those pieces now circles Earth, and each one can hit something else.", "zh": "更大的事故已经发生过。2009年，一颗报废的俄罗斯卫星与一颗仍在工作的美国卫星在西伯利亚上空800公里处相撞。这次碰撞产生了2000多块可被跟踪的碎片，外加数千块小到看不见的碎屑。这样一次相撞，能在一秒钟内让问题严重得多。这些碎片如今都在绕地球飞行，而每一块都可能再撞上别的东西。"}, {"en": "Scientists worry about a chain reaction. If \u003cspan class=\"kw\" data-ipa=\"/dəˈbriː/\" data-def=\"碎片；残骸\"\u003edebris\u003c/span\u003e keeps spreading, some orbits may become too dangerous to use, and the number of crashes could grow on its own. That matters on the ground too. Weather forecasts, GPS directions and international phone calls all depend on the machines up there. One lost weather satellite can make every forecast a little less accurate.", "zh": "科学家担心出现连锁反应。如果碎片不断扩散，有些轨道可能变得危险到无法使用，撞车次数还可能自行增长。这对地面生活同样重要。天气预报、GPS导航和国际电话都依赖天上的那些机器。少一颗气象卫星，每一份预报都可能略微失准。"}, {"en": "The good news is that the world is waking up. Radar stations on the ground now \u003cspan class=\"kw\" data-ipa=\"/træk/\" data-def=\"追踪；跟踪\"\u003etrack\u003c/span\u003e large pieces and warn operators days in advance. If a piece seems likely to \u003cspan class=\"kw\" data-ipa=\"/ˈθretn/\" data-def=\"威胁\"\u003ethreaten\u003c/span\u003e a working satellite, the satellite can fire its engine gently and step aside, like a car changing lanes. Such small moves cost almost no fuel.", "zh": "好消息是，世界正在清醒过来。地面雷达站如今能追踪大块碎片，并提前数天向运营方发出警告。如果某块碎片可能要威胁到一颗工作中的卫星，这颗卫星可以轻轻点火，让到一边，就像汽车变道一样。这样的小动作几乎不费燃料。"}, {"en": "Cleaning up is harder than avoiding. A European mission called ClearSpace-1 is building a robot with four arms. Its plan is to catch a piece of old rocket, hold it tightly and pull it down into the air, where it will burn up safely. Japan, meanwhile, has tested a long tether that slowly drags junk out of busy routes. Nothing is thrown away in space; it simply stays.", "zh": "清理比躲避更难。一项名为ClearSpace-1的欧洲任务正在研制一台有四条手臂的机器人。它的计划是抓住一块旧火箭残骸，牢牢抱住它，把它拖入大气层，让它在那里安全烧毁。与此同时，日本测试了一条长系绳，可以慢慢把垃圾拖出繁忙航线。在太空里，没有什么东西是被扔掉的，它只是留在那里。"}, {"en": "Rules matter as much as technology. Several space agencies now ask companies to remove a satellite within 25 years of finishing its job, and some designers build a small extra engine just for that final drop. France has even passed a law that fines operators who leave their rubbish behind. In time, tidying up may simply become part of the price of going to space.", "zh": "规则和技术同样重要。多家航天机构现在要求公司在卫星完成任务后25年内将其移除，一些设计者还专门为最后这次“下坠”加装一台小发动机。法国甚至通过法律，对留下垃圾的运营方处以罚款。假以时日，收拾干净也许就会成为进入太空的成本之一。"}, {"en": "Ordinary people can help too, by supporting budgets for space safety and by remembering that orbit is a shared place, like a road or a river. The sky is large, but it is not endless. It took us sixty years to fill it. With care and clever engineering, we can keep the road open for the next century.", "zh": "普通人也能出力：支持太空安全方面的预算，并记住轨道是一个共享的地方，就像一条路或一条河。天空很大，但并非没有边界。我们用了六十年把它填满。只要用心加上巧妙的工程，我们就能让这条“路”在下一个世纪依然畅通。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why the International Space Station needs new windows.", "The growing problem of space junk and the efforts to deal with it.", "How satellites help weather forecasts and phone calls.", "The story of the first satellite launched in 1957."], "answer": 1, "explain": "主旨题。全文先讲太空碎片数量多、速度快、危害大，再讲2009年相撞、连锁反应，然后介绍雷达追踪、清运机器人与法律规则，故B正确。A、C只是文中细节，D只在第一段被提及一句。"}, {"q": "According to the passage, what happened in 2009?", "options": ["A robot with four arms caught an old rocket.", "A chip of paint damaged a window of the space station.", "Two satellites crashed and created thousands of pieces.", "France passed a law about space rubbish."], "answer": 2, "explain": "细节题。第三段明确写到2009年一颗报废的俄罗斯卫星与一颗美国卫星在西伯利亚上空相撞，产生2000多块可跟踪碎片及大量细小碎屑，故选C。A是ClearSpace-1的计划，B发生在2016年，D在第七段且未标年份。"}, {"q": "Why does the author mention 'like a car changing lanes'?", "options": ["To show that a satellite can move aside to avoid a crash.", "To suggest that space traffic should be controlled by police.", "To explain why satellites need more fuel than cars.", "To compare the speed of satellites with that of cars."], "answer": 0, "explain": "推断题。该比喻出现在第五段，前文说卫星可以轻轻点火、让到一边来避开可能撞上的碎片，作者用“汽车变道”让读者更容易理解这种小幅度机动，故选A。其余选项都偏离了比喻要说明的重点。"}, {"q": "In the fifth paragraph, the word 'track' most probably means ______.", "options": ["follow the movement of", "build a new path for", "repair in a short time", "record in a song"], "answer": 0, "explain": "词义题。第五段说地面雷达站能 track 大块碎片，并提前数天向运营方预警，可见其意思是“追踪、跟踪其运动”，故选A。B、C、D都是该词其他义项或无关解释，与上下文不符。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

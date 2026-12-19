@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Playlist Before the Exam: How Music Changes Mood and Body</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-14", "level": "CET-4", "title": "The Playlist Before the Exam: How Music Changes Mood and Body", "title_zh": "考试前的那份歌单：音乐如何改变情绪与身体", "intro_zh": "本文约 513 词，共 9 个自然段。文章从考场外听歌的真实场景切入，介绍音乐影响情绪的大脑与身体机制（多巴胺、速度、节奏），并给出听歌调节心情与辅助学习的具体做法，难度适合 CET-4 阅读练习。", "paragraphs": [{"en": "At 4:50 on a Tuesday afternoon, Lin Yue sits in a corridor outside her exam room, presses her headphones on, and closes her eyes. For three minutes she listens to the same piano piece she has played before every important test. Her breathing slows. Her hands stop shaking. She is not superstitious; she is using a tool that scientists have studied for decades.", "zh": "周二下午 4 点 50 分，林悦坐在考场外的走廊里，把耳机扣上，闭上眼睛。三分钟里，她听的是同一首钢琴曲——每逢重要考试前她都会听它。她的呼吸慢了下来，手也不抖了。她并不迷信；她使用的是一件科学家研究了几十年的工具。"}, {"en": "Music reaches the brain faster than almost any other input. Sound travels through the ear, and within a fraction of a second the emotional centres of the brain begin to respond. Unlike a lecture or a warning, music does not need to be understood to work. It slips under language and changes how the body feels: heart rate, breathing, even the skin's ability to conduct electricity.", "zh": "音乐几乎是抵达大脑最快的输入之一。声音穿过耳朵，不到一秒，大脑的情感中枢就开始作出反应。与讲座或警告不同，音乐不需要被听懂就能起作用。它绕过语言，改变身体的感受：心率、呼吸，甚至皮肤导电的能力。"}, {"en": "One much-cited study from McGill University showed that when people listened to music they loved, their brains \u003cspan class=\"kw\" data-ipa=\"rɪˈliːs\" data-def=\"释放；发行\"\u003ereleased\u003c/span\u003e dopamine — the same chemical linked to food and friendship. In one experiment, levels rose by up to nine per cent, comparable to the rise after eating a favourite meal. Volunteers' hands also became warmer and their hearts beat slightly faster, physical signs of pleasure. Music, in other words, is not just decoration; it is a chemical event.", "zh": "加拿大麦吉尔大学一项被广泛引用的研究显示，当人们听自己喜爱的音乐时，大脑会释放多巴胺——一种与食物和友谊有关的化学物质。在一项实验中，多巴胺水平上升了多达 9%，与吃到最喜欢的一餐后的升幅相当。志愿者的手也变暖了，心跳略微加快，这些都是愉悦的生理信号。换句话说，音乐不只是装饰，它是一次化学事件。"}, {"en": "\u003cspan class=\"kw\" data-ipa=\"ˈtempoʊ\" data-def=\"节奏；(音乐的)速度\"\u003eTempo\u003c/span\u003e matters. In general, music slower than about 60 beats a minute tends to calm listeners, while faster tracks raise energy and, in some studies, the pace of breathing. Many hospitals now play slow instrumental music in waiting rooms for exactly this reason: it lowers \u003cspan class=\"kw\" data-ipa=\"æŋˈzaɪəti\" data-def=\"焦虑；担心\"\u003eanxiety\u003c/span\u003e without drugs. Dentists report the same effect.", "zh": "速度很重要。一般来说，每分钟慢于约 60 拍的音乐倾向于让听众平静，而更快的曲目会提升精力，在某些研究中还会加快呼吸节奏。如今许多医院在候诊室播放缓慢的器乐，正是出于这个原因：不用药物就能降低焦虑。牙医也报告了同样的效果。"}, {"en": "\u003cspan class=\"kw\" data-ipa=\"ˈrɪðəm\" data-def=\"节奏；韵律\"\u003eRhythm\u003c/span\u003e works on the body as well as the mind. Researchers who studied runners found that people naturally sync their steps to the beat, and that a well-matched tempo can make the same distance feel easier. The same principle explains why a drum circle or a choir can leave a room of strangers feeling connected after twenty minutes.", "zh": "节奏不仅作用于大脑，也作用于身体。研究跑步者的学者发现，人们会自然而然地把步伐与节拍同步，而一段匹配良好的速度能让同样的距离感觉更轻松。同样的原理可以解释，为什么一场鼓圈或一次合唱能在二十分钟后让一屋子陌生人感到彼此相连。"}, {"en": "There is, however, a catch. The music that soothes you may not soothe your neighbour. \u003cspan class=\"kw\" data-ipa=\"fəˈmɪljər\" data-def=\"熟悉的；常见的\"\u003eFamiliar\u003c/span\u003e songs work best, because the brain can \u003cspan class=\"kw\" data-ipa=\"prɪˈdɪkt\" data-def=\"预测；预言\"\u003epredict\u003c/span\u003e what comes next and relaxes into the pattern. Unfamiliar tracks keep the mind alert, which is useful for study but not for calming down.", "zh": "不过这里有个陷阱。让你放松的音乐未必能让你的邻居放松。熟悉的歌曲效果最好，因为大脑能预测接下来的走向，从而放松地进入那个模式。不熟悉的曲目会让头脑保持警觉——这对学习有用，但对平静下来没用。"}, {"en": "Researchers also suggest a trick called matching. If you are angry or sad, jumping straight to a cheerful song can feel false, like being told to smile. Instead, start with music that matches your mood, then slowly move to something brighter. Sad music, they add, is not automatically harmful; many listeners use it to release feelings they could not otherwise name.", "zh": "研究者还提出一个叫“匹配”的小技巧。如果你愤怒或悲伤，直接跳到一首欢快的歌会显得虚假，就像有人叫你笑一笑。不如先从与你心情相符的音乐开始，再慢慢过渡到明亮一些的曲子。他们补充说，悲伤的音乐并不一定有害；许多听众用它来释放那些他们原本说不清的情绪。"}, {"en": "For students, the practical advice is simple. When reading, choose instrumental music or songs in a language you do not speak, since lyrics compete with words on the page. Pick two or three pieces and play them repeatedly; the sameness becomes a signal that it is time to work.", "zh": "对学生来说，实用的建议很简单。阅读时，选择器乐或你听不懂的语言的歌曲，因为歌词会与纸面上的文字相互干扰。挑两三首反复播放；这种重复本身会变成一个信号——该工作了。"}, {"en": "None of this replaces real help when sadness lasts for weeks. But for ordinary bad days — a low grade, a difficult phone call — a well-chosen playlist is cheap, portable and immediate. Lin Yue takes off her headphones, breathes out, and walks in.", "zh": "当悲伤持续数周时，这一切都不能替代真正的帮助。但对于平常的糟糕日子——一次低分、一个难打的电话——一份挑选得当的歌单便宜、便携、立竿见影。林悦摘下耳机，呼出一口气，走了进去。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why hospitals are replacing drugs with music.", "How music changes the way we feel and how we can use it.", "How musicians decide the tempo of their songs.", "Why students should stop listening to songs while reading."], "answer": 1, "explain": "主旨题。全文围绕音乐如何影响情绪与身体（大脑反应、多巴胺、速度、节奏、熟悉度）展开，并给出实用建议，B 概括最全面。A 只是文中一个例子；C、D 均为局部细节。"}, {"q": "According to the McGill study, what happened when people listened to music they loved?", "options": ["Their heart rate dropped sharply.", "Their brains released dopamine, a chemical linked to pleasure.", "They forgot their anxiety completely.", "Their skin became cooler than before."], "answer": 1, "explain": "细节题。第三段明确指出，听喜爱的音乐时大脑释放多巴胺，水平上升可达 9%，且手变暖、心跳略快。A、D 与原文相反；C 文中未提及“完全忘记焦虑”。"}, {"q": "What does the author suggest about sad music?", "options": ["It should be avoided whenever one feels low.", "It can help listeners give shape to feelings they cannot name.", "It always makes people feel worse than before.", "It works better than cheerful songs for everyone."], "answer": 1, "explain": "推断/细节题。第七段说悲伤音乐并非一定有害，许多听众用它来释放那些原本说不清的情绪，B 与之相符。A、C 过于绝对；D 文中并未说对所有人都更有效。"}, {"q": "The word 'catch' in paragraph 6 most probably means ____.", "options": ["a hidden disadvantage", "a short piece of music", "a quick answer", "a loud sound"], "answer": 0, "explain": "词义题。第六段先说“不过这里有个 catch”，接着讲让你放松的音乐未必适合别人，可见此处指一个不易察觉的问题或不利之处，故选 A。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

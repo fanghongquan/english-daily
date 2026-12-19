@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""Failure-safe reader for the private adaptive reading profile."""
+"""Failure-safe reader for the adaptive reading profile.
 
+迁移后档案存 WorkBuddy 云数据库 learning_profile 表。本机 Python 脚本无法直接
+访问云数据库，由 automation 的 agent 用 MCP 工具把档案导出到 state/profile.json，
+本模块读这个本地快照；读取失败一律回退默认平衡档案，不影响每日生成。
+"""
 import json
 import os
 import sys
-import urllib.request
-from urllib.parse import urlparse
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+PROFILE_SNAPSHOT = ROOT / "state" / "profile.json"
 
 
 def default_profile():
@@ -33,7 +40,7 @@ def _integer(value, low, high):
 def _validated_profile(data):
     if not isinstance(data, dict):
         raise ValueError("profile response must be an object")
-    profile = data.get("profile")
+    profile = data.get("profile", data)   # 兼容 {"profile":{...}} 与裸对象
     if not isinstance(profile, dict):
         raise ValueError("profile must be an object")
     ability = profile.get("ability_score")
@@ -52,7 +59,6 @@ def _validated_profile(data):
         "ability_score": float(ability),
         "observation_count": _integer(
             profile.get("observation_count"), 0, 100000),
-        # 正文长度固定 500-580，由生成端强制；档案不再携带 target_words。
         "target_new_words": _integer(
             profile.get("target_new_words"), 5, 8),
         "sentence_level": _integer(profile.get("sentence_level"), 1, 5),
@@ -65,40 +71,21 @@ def _validated_profile(data):
     return result
 
 
-def fetch_profile(url, token):
+def fetch_profile(path=None):
     """Return a validated profile, or a fresh balanced default on any error."""
     fallback = default_profile()
-    if (not isinstance(url, str)
-            or urlparse(url).scheme != "https"
-            or not isinstance(token, str)
-            or len(token) < 32):
-        return fallback
+    p = Path(path) if path else PROFILE_SNAPSHOT
     try:
-        body = json.dumps(
-            {"op": "profile_get"}, separators=(",", ":")).encode()
-        request = urllib.request.Request(
-            url,
-            data=body,
-            headers={
-                "Content-Type": "application/json",
-                "x-profile-token": token,
-            },
-            method="POST",
-        )
-        with urllib.request.urlopen(request, timeout=10) as response:
-            data = json.loads(response.read().decode())
+        data = json.loads(p.read_text(encoding="utf-8"))
         return _validated_profile(data)
     except Exception as error:
         print(
-            "⚠️ 学习档案读取失败（%s），使用默认平衡档案"
-            % type(error).__name__,
+            "⚠️ 学习档案读取失败（%s），使用默认平衡档案" % type(error).__name__,
             file=sys.stderr,
         )
         return fallback
 
 
 def load_profile_from_env():
-    return fetch_profile(
-        os.environ.get("PROFILE_API_URL", ""),
-        os.environ.get("PROFILE_READ_TOKEN", ""),
-    )
+    """兼容旧调用名；环境变量 PROFILE_SNAPSHOT 可覆盖快照路径。"""
+    return fetch_profile(os.environ.get("PROFILE_SNAPSHOT"))

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Beyond the Podium: The Untold Stories of Athletes&#x27; Perseverance</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-20", "level": "CET-4", "title": "Beyond the Podium: The Untold Stories of Athletes' Perseverance", "title_zh": "领奖台背后：运动员坚持的未述故事", "intro_zh": "本文约645词，通过具体运动员事例和数据，揭示运动员在辉煌背后所经历的艰辛、伤病与心理挑战，强调坚持与毅力的真正含义。", "paragraphs": [{"en": "When we watch the Olympic Games, we often see athletes standing on the \u003cspan class=\"kw\" data-ipa=\"ˈpoʊdiəm\" data-def=\"领奖台\"\u003epodium\u003c/span\u003e, smiling with gold medals. However, the journey to that moment is filled with countless unseen struggles. Behind every champion lies a story of \u003cspan class=\"kw\" data-ipa=\"ˌpɜːrsəˈvɪrəns\" data-def=\"坚持不懈\"\u003eperseverance\u003c/span\u003e, sacrifice, and resilience. This article explores the untold stories of athletes who have overcome tremendous obstacles to achieve greatness.", "zh": "当我们观看奥运会时，常常看到运动员站在领奖台上，戴着金牌微笑。然而，通往那一刻的道路充满了无数看不见的挣扎。在每个冠军的背后，都有一个关于坚持、牺牲和韧性的故事。本文探讨那些克服巨大障碍取得伟大成就的运动员的未述故事。"}, {"en": "Take the example of Japanese swimmer Daiya Seto. He is a world champion in the 400-meter individual medley, but his path to success was not smooth. In 2014, Seto suffered a serious \u003cspan class=\"kw\" data-ipa=\"ˈɪndʒəri\" data-def=\"受伤\"\u003einjury\u003c/span\u003e to his shoulder that required surgery. Doctors told him he might never swim at the same level again. Instead of giving up, Seto \u003cspan class=\"kw\" data-ipa=\"ˈkɑːmɪtɪd\" data-def=\"投入；承诺\"\u003ecommitted\u003c/span\u003e to a grueling rehabilitation program. He spent hours every day doing physical therapy and gradually returned to training. His \u003cspan class=\"kw\" data-ipa=\"dɪˈtɜːrmɪneɪʃən\" data-def=\"决心；坚定\"\u003edetermination\u003c/span\u003e paid off: he went on to win multiple world titles and an Olympic bronze.", "zh": "以日本游泳选手濑户大也为例。他是400米个人混合泳的世界冠军，但通往成功的道路并不平坦。2014年，濑户的肩膀严重受伤，需要手术。医生告诉他，他可能再也无法达到以前的水平。濑户没有放弃，而是投入了艰苦的康复计划。他每天花数小时进行物理治疗，逐渐恢复训练。他的决心得到了回报：他后来赢得了多个世界冠军和一枚奥运铜牌。"}, {"en": "Another inspiring story is that of Kenyan long-distance runner Eliud Kipchoge. He is the first person to run a marathon in under two hours, an achievement once thought impossible. But Kipchoge's journey is marked by \u003cspan class=\"kw\" data-ipa=\"ˈsteɪbɪləti\" data-def=\"稳定；稳定性\"\u003estability\u003c/span\u003e and consistent effort. He trains at high altitude in Kenya, waking up at 5 a.m. every day. His training \u003cspan class=\"kw\" data-ipa=\"ˈruːtiːn\" data-def=\"常规；例行公事\"\u003eroutine\u003c/span\u003e includes long runs, strength exercises, and careful diet management. Kipchoge once said, 'No human is limited.' His success is not just about talent but about the \u003cspan class=\"kw\" data-ipa=\"ˈmɪnət\" data-def=\"微小的；仔细的\"\u003eminute\u003c/span\u003e attention to detail in his preparation.", "zh": "另一个鼓舞人心的故事是肯尼亚长跑选手埃利乌德·基普乔格。他是第一个在两小时内完成马拉松的人，这一成就曾被认为不可能。但基普乔格的旅程以稳定和持续的努力为标志。他在肯尼亚高海拔地区训练，每天凌晨5点起床。他的训练常规包括长跑、力量练习和仔细的饮食管理。基普乔格曾说：‘人无极限。’他的成功不仅关乎天赋，还关乎准备中对微小细节的关注。"}, {"en": "Injuries are not the only \u003cspan class=\"kw\" data-ipa=\"ˈbærɪər\" data-def=\"障碍；屏障\"\u003ebarrier\u003c/span\u003e athletes face. Many also struggle with financial difficulties. For example, American figure skater Mirai Nagasu came from a family with limited resources. Her parents worked multiple jobs to pay for her training and \u003cspan class=\"kw\" data-ipa=\"ˌiːkwɪpˈmeɪnt\" data-def=\"设备；装备\"\u003eequipment\u003c/span\u003e. Nagasu often skated on used skates and wore hand-me-down costumes. Despite these challenges, she persisted and eventually became an Olympic medalist. Her story shows that \u003cspan class=\"kw\" data-ipa=\"ˈpæʃən\" data-def=\"热情；激情\"\u003epassion\u003c/span\u003e and hard work can overcome financial odds.", "zh": "伤病并不是运动员面临的唯一障碍。许多人还面临经济困难。例如，美国花样滑冰选手长洲未来来自资源有限的家庭。她的父母打多份工来支付她的训练和设备费用。长洲经常穿着二手冰鞋和旧衣服比赛。尽管面临这些挑战，她坚持不懈，最终成为了奥运奖牌得主。她的故事表明，热情和努力可以克服经济困难。"}, {"en": "Mental strength is equally important. Chinese diver Shi Tingmao, a double Olympic gold medalist, once admitted to experiencing severe anxiety before competitions. She would wake up in the middle of the night worrying about her dives. To cope, she practiced \u003cspan class=\"kw\" data-ipa=\"ˈmaɪndfəlnəs\" data-def=\"正念；专注\"\u003emindfulness\u003c/span\u003e and visualization techniques. She would imagine every movement perfectly, from the takeoff to the entry into the water. This mental \u003cspan class=\"kw\" data-ipa=\"prɪˈpeəreɪʃən\" data-def=\"准备\"\u003epreparation\u003c/span\u003e helped her stay calm and focused. Her \u0026lt;span\u0026gt;accountable\u0026lt;/span\u0026gt; attitude towards her own mental health is a lesson for all.", "zh": "心理力量同样重要。中国跳水选手施廷懋，一位双料奥运金牌得主，曾经承认在比赛前经历严重的焦虑。她会半夜醒来担心自己的跳水动作。为了应对，她练习正念和可视化技巧。她会想象每一个动作完美无缺，从起跳到入水。这种心理准备帮助她保持冷静和专注。她对自身心理健康负责的态度是所有人的一课。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"səpɔːrt\" data-def=\"支持\"\u003esupport\u003c/span\u003e system around athletes also plays a crucial role. Coaches, families, and teammates provide encouragement during tough times. For instance, the Chinese women's volleyball team, under coach Lang Ping, built a culture of mutual trust and hard work. Each player knew that her \u003cspan class=\"kw\" data-ipa=\"kənˈtrɪbjuːʃən\" data-def=\"贡献\"\u003econtribution\u003c/span\u003e was vital to the team's success. This collective \u003cspan class=\"kw\" data-ipa=\"spɪrɪt\" data-def=\"精神；灵魂\"\u003espirit\u003c/span\u003e helped them win the 2016 Olympic gold after years of rebuilding.", "zh": "运动员周围的支持系统也起着关键作用。教练、家人和队友在困难时期提供鼓励。例如，中国女排在主教练郎平的带领下，建立了互相信任和努力工作的文化。每个队员都知道自己的贡献对团队的成功至关重要。这种集体精神帮助她们在多年重建后赢得了2016年奥运金牌。"}, {"en": "Technological advancements have also changed how athletes train and recover. Wearable devices now monitor heart rate, sleep patterns, and muscle activity, allowing for \u003cspan class=\"kw\" data-ipa=\"ˈpɜːrsənəlaɪzd\" data-def=\"个性化的\"\u003epersonalized\u003c/span\u003e training plans. For example, British cyclist Chris Boardman used data analysis to optimize his riding position and improve his performance. This \u003cspan class=\"kw\" data-ipa=\"ɪnˈteɡreɪʃən\" data-def=\"整合；一体化\"\u003eintegration\u003c/span\u003e of technology and sports science has become a new tool for athletes to push their limits.", "zh": "技术进步也改变了运动员训练和恢复的方式。可穿戴设备现在可以监测心率、睡眠模式和肌肉活动，从而制定个性化的训练计划。例如，英国自行车手克里斯·博德曼使用数据分析优化骑行姿势，提高表现。这种技术与运动科学的整合已经成为运动员突破极限的新工具。"}, {"en": "In conclusion, the stories of athletes like Seto, Kipchoge, Nagasu, Shi, and the Chinese women's volleyball team remind us that success is rarely a straight line. It is full of setbacks, injuries, and \u003cspan class=\"kw\" data-ipa=\"dɪˈsaɪʒənz\" data-def=\"决定\"\u003edecisions\u003c/span\u003e that test one's will. The true meaning of perseverance is not just about winning, but about the courage to continue when everything seems against you. As we cheer for athletes on the podium, let us also remember the \u003cspan class=\"kw\" data-ipa=\"ˈsækrɪfaɪs\" data-def=\"牺牲\"\u003esacrifice\u003c/span\u003e and hard work that brought them there.", "zh": "总之，濑户、基普乔格、长洲、施廷懋和中国女排等运动员的故事提醒我们，成功很少是一条直线。它充满了挫折、伤病和考验意志的决定。坚持的真正意义不仅仅在于获胜，而在于当一切似乎都与自己作对时仍有勇气继续。当我们为领奖台上的运动员欢呼时，也让我们记住把他们带到那里的牺牲和努力。"}, {"en": "Next time you watch a sports event, take a moment to appreciate the \u003cspan class=\"kw\" data-ipa=\"ˈdʒɜːrni\" data-def=\"旅程\"\u003ejourney\u003c/span\u003e behind the performance. Every athlete has a unique story of struggle and \u003cspan class=\"kw\" data-ipa=\"trɪˈʌmf\" data-def=\"胜利；成功\"\u003etriumph\u003c/span\u003e. Their \u003cspan class=\"kw\" data-ipa=\"ɪˈɡzɑːmpəl\" data-def=\"榜样；例子\"\u003eexample\u003c/span\u003e teaches us that with enough determination, we can overcome our own barriers, whether in sports or in life.", "zh": "下次你观看体育赛事时，花一点时间欣赏表演背后的旅程。每个运动员都有一个独特的奋斗与胜利的故事。他们的榜样告诉我们，只要有足够的决心，我们就能克服自己的障碍，无论是在体育中还是在生活中。"}], "questions": [{"q": "What is the main idea of this passage?", "options": ["Athletes always win gold medals easily.", "Perseverance and hard work are key to athletes' success.", "Technology has replaced traditional training.", "Financial support is the most important factor for athletes."], "answer": 1, "explain": "主旨题。文章通过多个运动员的例子，强调坚持、努力和克服困难的重要性，故选B。A过于绝对，C与文章不符（技术只是辅助），D文章未强调经济支持最重要。"}, {"q": "According to the passage, what challenge did Daiya Seto face?", "options": ["He lacked financial support.", "He suffered a serious shoulder injury.", "He had no coach.", "He lost all his competitions."], "answer": 1, "explain": "细节题。第二段提到Seto在2014年肩膀严重受伤需要手术，故选B。A是Nagasu的挑战，C和D未提及。"}, {"q": "What does the word 'perseverance' most likely mean in paragraph 1?", "options": ["Giving up easily", "Continuing despite difficulties", "Winning quickly", "Training alone"], "answer": 1, "explain": "词义题。根据上下文，perseverance指面对困难不放弃，继续努力，故选B。A是反义，C和D不准确。"}, {"q": "What can be inferred about the Chinese women's volleyball team from paragraph 6?", "options": ["They won gold because of individual talent.", "They relied solely on technology.", "Team spirit and mutual trust contributed to their success.", "They had no difficulties."], "answer": 2, "explain": "推断题。第六段指出团队建立了互相信任和努力工作的文化，集体精神帮助她们夺冠，故选C。A与‘mutual trust’矛盾，B未提及技术依赖，D与‘rebuilding’不符。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

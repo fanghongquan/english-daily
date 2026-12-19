@@ -6,40 +6,54 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FrontendAuthContractTest(unittest.TestCase):
-    def test_template_signs_protected_requests_and_clears_rejected_key(self):
-        template = (ROOT / "template.html").read_text(encoding="utf-8")
-        for marker in (
-            "APP_ACCESS_KEY",
-            "crypto.subtle.importKey",
-            "crypto.subtle.digest",
-            "HMAC",
-            "X-App-Timestamp",
-            "X-App-Nonce",
-            "X-App-Signature",
-            "protectedFetch",
-        ):
-            self.assertIn(marker, template)
-        self.assertIn("localStorage.removeItem('APP_ACCESS_KEY')", template)
-        self.assertIn("protectedFetch({op:'maimemo',text})", template)
-        # 已移除朗读：不再有 TTS 请求，云函数只用于墨墨与反馈
-        self.assertNotIn("protectedFetch({text,voice})", template)
+    """前端用 WorkBuddy 账号登录 + 云数据库，不再有访问码/HMAC。"""
 
-    def test_automatic_feedback_sync_does_not_prompt_for_access_key(self):
+    def test_template_uses_workbuddy_login_and_cloud_database(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
         for marker in (
-            "function storedAccessKey",
-            "async function syncLearningFeedback(interactive=false)",
-            "if(!interactive&&!storedAccessKey())",
-            "protectedFetch(payload,{allowPrompt:interactive})",
+            'id="login-btn"',
+            "使用 WorkBuddy 登录",
+            "signInWithOAuth",
+            "provider:'workbuddy'",
+            "handleWorkBuddyCallback",
+            "cloud.auth.getSession",
+            "WorkBuddyCloud.createWorkBuddyCloud",
+            "endpoint: CLOUD_CONFIG.endpoint",
+            "oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl",
+            "publishableKey: CLOUD_CONFIG.publishableKey",
+            "cloud.database.from('feedback_events').upsert",
+            "cloud.database.from('maimemo_queue').upsert",
         ):
             self.assertIn(marker, template)
 
-    def test_saving_access_key_retries_pending_feedback(self):
+    def test_callback_runs_before_route_guard_and_clears_only_oauth_params(self):
+        template = (ROOT / "template.html").read_text(encoding="utf-8")
+        self.assertIn("async function restoreAuth()", template)
+        self.assertIn("for(const k of ['code','state','provider']) url.searchParams.delete(k)", template)
+        self.assertIn("history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`)", template)
+        self.assertIn("location.assign(data.url)", template)
+        self.assertIn("redirectTo:back.toString()", template)
+        # 保留 sharecode：回调参数回跳时不能丢当前 query
+        self.assertIn("for(const k of ['code','state','provider']) back.searchParams.delete(k)", template)
+        # OAuth 跳转前处理回调：restoreAuth 调用在 script 末尾
+        self.assertGreater(template.index("restoreAuth();"), template.index("async function restoreAuth()"))
+
+    def test_no_legacy_access_key_or_hmac(self):
+        template = (ROOT / "template.html").read_text(encoding="utf-8")
+        for marker in (
+            "APP_ACCESS_KEY", "crypto.subtle.importKey", "X-App-Signature",
+            "protectedFetch", "accessKey()", "__API_ENDPOINT__",
+        ):
+            self.assertNotIn(marker, template)
+
+    def test_offline_feedback_sync_waits_for_login(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
         handler = template[
-            template.index("document.getElementById('access-key').onclick"):
-            template.index("function toggleMore")]
-        self.assertIn("scheduleLearningFeedbackSync()", handler)
+            template.index("async function syncLearningFeedback"):
+            template.index("let feedbackSyncTimer")]
+        self.assertIn("if(!session){", handler)
+        self.assertIn("登录 WorkBuddy 后自动同步", handler)
+        self.assertIn("feedbackSyncPromise=drainLearningFeedback()", handler)
 
 
 if __name__ == "__main__":

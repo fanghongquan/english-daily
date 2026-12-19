@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Step Into Another World: How Virtual Reality Goes Beyond Entertainment</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-03", "level": "CET-4", "title": "Step Into Another World: How Virtual Reality Goes Beyond Entertainment", "title_zh": "踏入另一个世界：虚拟现实如何超越娱乐", "intro_zh": "本文约840词，包含6个重点词汇。文章围绕虚拟现实技术在教育、职业培训、医疗康复、文化体验和人际理解等领域的实际应用展开，内容贴近生活，难度适中，适合CET-4学习者阅读。", "paragraphs": [{"en": "Have you ever dreamed of walking on the moon or swimming with dolphins without leaving your living room? Virtual reality (VR), a computer technology that creates a lifelike three-dimensional world, turns such dreams into possible experiences. Using a headset and motion sensors, users can look around and interact with a digital environment as if it were real. For many years, VR was mainly used for gaming. Today, however, its range is much wider. From pilot training programs to virtual tours of famous museums, VR is becoming a valuable tool in our daily lives. This \u003cspan class=\"kw\" data-ipa=\"ɪˈmɜːrsɪv\" data-def=\"沉浸式的\"\u003eimmersive\u003c/span\u003e medium is opening doors that once seemed locked.", "zh": "你曾经梦想过不用离开客厅就能在月球上行走或与海豚一起游泳吗？虚拟现实（VR），一种创造逼真三维世界的计算机技术，正将这样的梦想变成可能的体验。使用头戴式显示器和运动传感器，用户可以环顾四周并与虚拟环境互动，就像在真实世界中一样。多年来，VR主要用于游戏。但如今，它的应用范围广泛得多。从飞行员培训项目到著名博物馆的虚拟游览，VR正成为我们日常生活中的宝贵工具。这种沉浸式的媒介正打开一扇扇曾经看似紧锁的大门。"}, {"en": "In education, VR breathes life into subjects that students often find dry. Instead of merely reading about volcanoes, children can \u003cspan class=\"kw\" data-ipa=\"ˈsɪmjuleɪt\" data-def=\"模拟\"\u003esimulate\u003c/span\u003e a volcanic eruption in a science lesson. A 2020 study from Stanford University found that middle school students who learned with VR scored 30 percent higher on memory tests than those who used traditional materials. At Georgia Tech, engineering students build bridges in a virtual laboratory and test them under different weather conditions. They change the design and instantly see how the bridge holds up. This direct experience with cause and effect makes abstract ideas concrete and learning far more engaging.", "zh": "在教育领域，VR让那些学生常觉得枯燥的科目焕发生机。学生不再仅仅阅读火山的描述，而是可以在科学课上模拟火山喷发。斯坦福大学2020年的一项研究发现，用VR学习的中学生在记忆测试中比使用传统材料的学生得分高30%。在佐治亚理工学院，工程专业的学生在虚拟实验室中建造桥梁，并在不同的天气条件下进行测试。他们改变设计，立刻就能看到桥梁的承受情况。这种对因果关系的直接体验让抽象的概念变得具体，也让学习更加引人入胜。"}, {"en": "Beyond schools, VR is transforming workplace training. In high-risk jobs, machines and procedures can be practiced safely before stepping into the real world. For instance, firefighter trainees wear VR headsets to enter a burning building without breathing a puff of smoke. They must decide where to spray water and how to rescue trapped people. Companies like Walmart have also used VR to prepare employees for stressful events, such as the Black Friday rush. Employee response time was cut by nearly half after a short VR rehearsal. Likewise, surgeons rehearse delicate operations on virtual patients. This kind of practice saves money, reduces accidents, and gives workers confidence.", "zh": "除了学校，VR正在改变职场培训。在高风险工作中，人员和设备操作可以在进入现实世界之前安全地进行练习。例如，消防实习生戴上VR头显，在不吸入一口烟雾的情况下进入燃烧的建筑物。他们必须决定在哪里喷水以及如何营救被困人员。像沃尔玛这样的公司也用VR让员工为“黑色星期五”抢购等压力事件做准备。经过短暂的VR预演，员工的反应时间几乎缩短了一半。同样，外科医生可以在虚拟病人身上练习精细手术。这种练习节省开支、减少事故，并增强员工信心。"}, {"en": "In medicine, VR has moved from novelty to a genuine healing tool. For patients recovering from a stroke, repeating arm movements can be boring and painful. VR turns these exercises into games, where patients control a virtual bird flying through waterfalls. A hospital in Los Angeles reported that stroke survivors who used VR \u003cspan class=\"kw\" data-ipa=\"ˈθerəpi\" data-def=\"治疗\"\u003etherapy\u003c/span\u003e showed 40 percent better hand movement after eight weeks. VR also helps calm patients during painful wound dressing. By taking their minds to a relaxing beach, doctors reduce pain without extra drugs. This new form of therapy is especially helpful for children and older adults because it feels more like play than treatment.", "zh": "在医学中，VR已经从新鲜事物转变为真正的治疗工具。对于中风康复中的患者来说，重复的手臂运动可能枯燥而痛苦。VR将这些练习变成游戏，患者控制一只虚拟小鸟飞过瀑布。洛杉矶一家医院报告称，使用VR疗法的中风幸存者在八周后手部活动能力改善了40%。VR还有助于在疼痛的伤口包扎过程中安抚患者。通过将他们的注意力引向一片宁静的海滩，医生可以在不增加药物的情况下减轻疼痛。这种新形式的疗法对儿童和老年人尤其有帮助，因为它更像玩耍而不是治疗。"}, {"en": "VR also breaks down geographical and physical barriers. People who cannot travel far due to age, illness, or budget can visit distant wonders. The British Museum, for example, offers a free VR tour that lets users walk among Egyptian mummies. In China, the Palace Museum has created an online virtual experience where scrolls and statues can be observed closely. Even real travel agencies now use VR to give customers a preview of hotels and cruises, which helps them make better choices. By making famous destinations more \u003cspan class=\"kw\" data-ipa=\"əkˈsesəbl\" data-def=\"可获得的\"\u003eaccessible\u003c/span\u003e, VR inspires curiosity and cultural appreciation. It can even revive memories for elderly people, who may experience familiar hometown scenes decades after leaving them.", "zh": "VR还打破了地理和身体上的障碍。那些因年龄、疾病或预算而无法远行的人，可以参观遥远的奇观。例如，大英博物馆提供免费的VR导览，让用户能够在埃及木乃伊之间行走。在中国，故宫博物院创建了一个在线虚拟体验，可以近距离观察卷轴和雕像。甚至实体旅行社现在也使用VR让顾客预览酒店和邮轮，帮助他们做出更明智的选择。通过让著名景点更容易到达，VR激发人们的好奇心和文化欣赏。它甚至还能唤起老年人的记忆，让他们在离开家乡几十年后重新体验熟悉的地方。"}, {"en": "Less obvious but equally powerful is VR's ability to promote understanding between people. Through a technique called perspective-taking, users can step into the shoes of another person. For instance, an award-winning project called 'Be Another Lab' uses VR to let a man experience life as a woman, and a healthy person as someone in a wheelchair. Such experiments increase \u003cspan class=\"kw\" data-ipa=\"ˈempəθi\" data-def=\"同理心\"\u003eempathy\u003c/span\u003e and reduce prejudice. In classrooms, students may spend ten minutes as a poor old person facing daily discrimination. Researchers find that after a short VR session, donations to social causes increase and negative attitudes soften. This ability to feel others' situations could make us kinder, more patient citizens.", "zh": "不太明显但同样强大的是VR促进人与人之间理解的能力。通过一种称为“视角转换”的技术，用户能够设身处地。例如，一个名为“Be Another Lab”的获奖项目利用VR让一名男性体验女性的生活，让健全人体验坐轮椅的人的生活。这样的实验能增进同理心并减少偏见。在课堂上，学生可能花十分钟扮演一位每天面对歧视的贫困老人。研究人员发现，经过短暂的VR会话，人们对社会事业的捐款增加，负面态度有所缓和。这种感受他人处境的能力，能让我们成为更友善、更有耐心的公民。"}, {"en": "Despite its promise, VR still has obstacles to overcome. The most obvious is cost—a high-quality headset and computer can cost several thousand dollars. In addition, some individuals feel sick or dizzy after wearing heavy headsets, which doctors call 'simulator sickness'. For these reasons, many organizations remain \u003cspan class=\"kw\" data-ipa=\"rɪˈlʌktənt\" data-def=\"不情愿的\"\u003ereluctant\u003c/span\u003e to invest heavily in the technology. There are also social worries. If people spend too much time in exciting virtual worlds, real-life conversation and outdoor activities may suffer. However, engineers are designing lighter headsets and sharper displays. As prices continue to drop, these barriers will likely weaken, and VR could become a standard part of education and healthcare.", "zh": "尽管前景广阔，VR仍有许多障碍需要克服。最明显的是成本——高质量的头显和电脑可能花费数千美元。此外，有些人在佩戴沉重的头显后会感到恶心或头晕，医生称之为“模拟器眩晕症”。出于这些原因，许多组织仍然不愿意在这项技术上大量投资。还有社会担忧。如果人们在刺激的虚拟世界中花费太多时间，现实生活中的交流和户外活动可能会减少。然而，工程师正在设计更轻的头显和更清晰的显示器。随着价格持续下降，这些障碍可能会减弱，VR可能成为教育和医疗的标准组成部分。"}, {"en": "In less than a decade, virtual reality has grown from a futuristic fantasy to a practical everyday tool. It helps children learn faster, workers train safer, patients recover more comfortably, and citizens understand one another better. Of course, no headset can replace the warmth of a handshake or the beauty of a sunset. But VR offers a valuable extra layer of experience, especially when physical presence is impossible. The keys are to use it wisely and to keep human needs at the center. When we do that, putting on the headset becomes a step into a richer, more connected world.", "zh": "在不到十年的时间里，虚拟现实已经从未来的幻想成长为实用的日常工具。它帮助孩子学得更快，工人训练得更安全，病人恢复得更舒适，公民更好地相互理解。当然，没有任何头显能够取代握手的温暖或日落的美丽。但VR提供了一种宝贵的额外体验，尤其是在无法亲临现场的时候。关键在于明智地使用它，并始终把人类的需求放在核心位置。当我们这样做了，戴上头显就成为迈向一个更丰富、更互联世界的一步。"}], "questions": [{"q": "What is the main idea of the article?", "options": ["Virtual reality is mainly used for entertainment and video games.", "Virtual reality is now applied to many aspects of daily life beyond games.", "Virtual reality technology is still too expensive for most people.", "Virtual reality will replace traditional teaching methods completely."], "answer": 1, "explain": "文章围绕VR不再只是游戏技术，而是广泛应用于教育、医疗、职业培训、文化体验等多方面，因此B正确。A片面，C只是文中提到的挑战之一，D过于绝对。"}, {"q": "According to the passage, how does VR help surgeons improve their skills?", "options": ["They can practice complex operations on virtual patients.", "They can watch videos of real operations online.", "They can use VR to operate on real patients safely.", "They can charge patients less for VR-based surgery."], "answer": 0, "explain": "第三段提到外科医生可以在虚拟病人身上排练精细手术，因此A正确。B未提及；C错误，因为不是对真实患者操作；D未提费用。"}, {"q": "What can we infer from the last paragraph?", "options": ["VR should completely replace direct human experience.", "VR should be used wisely with human needs as the priority.", "VR is not helpful for interpersonal communication.", "VR will sooner or later disappear from education."], "answer": 1, "explain": "末段强调VR不能替代真实体验，关键在于明智使用并把人类需求放在中心，因此推断B正确。A与作者观点相反；C与末段“相互理解更好”不符；D无支持。"}, {"q": "What does the word reluctant in Paragraph 7 most probably mean?", "options": ["eager and willing", "unwilling and hesitant", "skilled and confident", "surprised and confused"], "answer": 1, "explain": "reluctant 意为“不情愿的”，对应选项B unwilling and hesitant。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Other End of the Leash: What a Pet Gives Back on an Ordinary Day</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-01", "level": "CET-4", "title": "The Other End of the Leash: What a Pet Gives Back on an Ordinary Day", "title_zh": "牵引绳的另一端：一只宠物在平常日子里回赠了什么", "intro_zh": "本文约552词，围绕“养宠物给人的陪伴”展开，从日常场景、身体反应、孤独感调查、生活节奏、倾诉对象、老人与儿童等角度说明宠物带来的实际陪伴价值，也如实谈到其中的花费与责任。全文含6个CET-4核心词，句子难度中等，理解目标约85%-90%。", "paragraphs": [{"en": "At 6:40 on a Tuesday evening, the key turns in the lock and something small moves behind the door. Before the coat is off, a dog is already there, tail going, nose checking the shopping bag for anything edible. Nothing important has happened all day. And yet the flat, which was quiet and cool for ten hours, is suddenly a room where somebody lives.", "zh": "周二傍晚6点40分，钥匙在锁孔里一转，门后就有个小东西动了起来。外套还没脱下，狗已经守在那儿了：尾巴摇着，鼻子在购物袋里翻找能吃的东西。这一整天并没发生什么大事。可这间安静了十个小时、凉飕飕的公寓，忽然变成了一个有人住着的地方。"}, {"en": "This scene repeats in millions of homes. Industry reports suggest that more than one hundred million dogs and cats now live in Chinese cities, and the figure keeps climbing. The reasons are ordinary: smaller flats, more one-person households, grandparents whose children have moved away, young workers who arrive in a new city knowing nobody on their street. When people explain why they keep an animal, the word they use most is \u003cspan class=\"kw\" data-ipa=\"kəmˈpænjənʃɪp\" data-def=\"陪伴；伴侣关系\"\u003ecompanionship\u003c/span\u003e.", "zh": "这一幕在千百万个家庭里重复上演。行业报告显示，如今中国城市里生活的猫狗已超过一亿只，而且这个数字还在上升。原因都很平常：房子更小了，独居的人更多了，老人的子女搬走了，年轻人在陌生城市落脚、连同一栋楼的人都不认识。当人们解释自己为什么养一只动物时，最常用的词就是“陪伴”。"}, {"en": "What is the animal actually doing? Part of the answer is chemical. Gentle touch and steady eye contact between a person and a pet can raise oxytocin, a hormone connected with trust, and lower cortisol, a marker of stress. In several small experiments, ten minutes of stroking a dog produced a measurable drop in heart rate and blood pressure. The body calms down before the mind has decided to.", "zh": "这只动物究竟起了什么作用？部分答案在化学层面。人与宠物之间轻柔的抚摸和稳定的目光接触，能提高与信任有关的激素催产素，并降低压力指标皮质醇。在几项小规模实验中，抚摸狗十分钟，就能让心率和血压出现可测量的下降。身体往往在头脑做出判断之前就先放松了。"}, {"en": "The effect on loneliness is harder to measure, but the pattern is consistent. In a 2023 survey of two thousand adults, pet owners were far less likely to describe themselves as \u003cspan class=\"kw\" data-ipa=\"ˈaɪsəleɪtɪd\" data-def=\"孤独的；与外界隔绝的\"\u003eisolated\u003c/span\u003e. A pet does not replace friends, and it should not be sold as a cure for anything. It simply makes an empty room less empty, and that small change can make it easier to open the door and go out.", "zh": "对孤独感的影响更难测量，但规律是一致的。在2023年一项针对两千名成年人的调查中，养宠物的人把自己描述为孤独的比例要低得多。宠物不能取代朋友，也不该被当成包治百病的良药。它只是让一间空房间不那么空，而这一点小小的变化，就能让人更容易开门走出去。"}, {"en": "Companionship also arrives as a \u003cspan class=\"kw\" data-ipa=\"ruːˈtiːn\" data-def=\"常规；固定的日常安排\"\u003eroutine\u003c/span\u003e. A dog cannot be ignored at seven in the morning, rain or not. Studies of walking habits suggest that dog owners spend far more minutes on their feet each week than people without dogs, in some studies more than an hour more. The \u003cspan class=\"kw\" data-ipa=\"ˈbenɪfɪt\" data-def=\"益处；好处\"\u003ebenefit\u003c/span\u003e is not the exercise alone but the structure: two fixed points in the day that will not move, whatever the mood.", "zh": "陪伴还会以一种日常安排的形式到来。早上七点，不管下不下雨，狗都是不能不理的。对走路习惯的研究显示，养狗的人每周站立行走的时间远远多于不养狗的人，有些研究中多出一个小时以上。好处不只在运动本身，还在于结构：一天当中有两个固定的时间点，无论心情如何都不会挪动。"}, {"en": "Then there is the talking. Most owners chat to their animals, describe their day, complain about a colleague. A pet listens without correcting, and that turns out to matter more than it sounds. In some primary schools, children who feel \u003cspan class=\"kw\" data-ipa=\"ˈæŋkʃəs\" data-def=\"焦虑的；担心的\"\u003eanxious\u003c/span\u003e about reading aloud are given a dog as an audience. The dog never laughs at a wrong word, so the child reads the sentence again.", "zh": "还有说话这件事。多数主人都会跟自己的动物聊天，讲讲今天过得怎样，抱怨一下某个同事。宠物听着，从不纠正你，而这一点的重要性超过它听上去的样子。在一些小学里，害怕朗读的孩子会被安排一只狗当听众。狗从不会因为读错一个词就笑，于是孩子把那个句子又读了一遍。"}, {"en": "Older people often gain the most. Care homes that arrange regular dog visits report longer conversations and better appetites afterwards. A cat on a lap gives a ninety-year-old something to look after, and being needed is a very different feeling from being taken care of.", "zh": "老年人往往受益最多。定期安排狗来探访的养老院反映，探访之后老人聊天更久、胃口也更好。一只趴在腿上的猫，让九十岁的老人有了要照顾的对象；而被需要与被照顾，是两种完全不同的感觉。"}, {"en": "None of this is free. A pet costs money, food and injections and a veterinary bill that can arrive without warning, and it costs \u003cspan class=\"kw\" data-ipa=\"rɪˌspɑːnsəˈbɪləti\" data-def=\"责任；职责\"\u003eresponsibility\u003c/span\u003e: holidays rearranged, furniture chewed, a promise of perhaps fourteen years. Anyone who wants only the warm part should borrow a friend's dog for an afternoon instead.", "zh": "这一切并不是免费的。养宠物要花钱——食物、疫苗，还有一张可能毫无预兆就出现的兽医账单；也要付出责任：假期要重新安排，家具可能被啃坏，还有一个也许长达十四年的承诺。只想要温暖那一部分的人，不如先借朋友的狗玩一个下午。"}, {"en": "Still, the arithmetic usually works out. For a few hundred yuan a month, a household gains a listener, a reason to get up, and someone who is genuinely pleased to see it come home. That is a rare thing to find at any price.", "zh": "不过，这笔账通常还是划算的。每个月几百块钱，一个家庭就换来一个倾听者、一个起床的理由，还有一个真心为它回家而高兴的家人。这样的东西，无论什么价钱都不容易找到。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How to choose a suitable pet for a small city flat.", "The practical and emotional value that pets bring to daily life.", "Why veterinary costs have risen sharply in Chinese cities.", "How primary schools use dogs to teach children to read."], "answer": 1, "explain": "主旨题。全文从回家场景、身体反应、孤独感调查、日常作息、倾诉、老人儿童等角度说明宠物在生活和情感上给人的陪伴与价值，并如实谈到花费与责任，故选B。A项“如何挑选宠物”、C项“兽医费用上涨”、D项“学校用狗教阅读”都只是文中提到的一个细节，不能概括全文。"}, {"q": "What did the 2023 survey of two thousand adults find?", "options": ["Pet owners were much less likely to describe themselves as isolated.", "Pet owners spent more money on food than other people.", "Pet owners slept longer than people without pets.", "Pet owners were more likely to move to a new city."], "answer": 0, "explain": "细节题。第四段明确写到，在2023年针对两千名成年人的调查中，养宠物的人把自己描述为孤独的比例要低得多，故选A。B、C、D三项在文中均未出现，属于无中生有。"}, {"q": "What can be inferred about the writer's attitude toward keeping pets?", "options": ["Everyone should keep at least one pet at home.", "Pets are mainly useful for children and old people.", "Keeping a pet is worthwhile but requires real commitment.", "Pets are too expensive for most ordinary families."], "answer": 2, "explain": "推断题。作者一方面用研究说明陪伴、规律作息、倾诉等好处，另一方面在第八段强调养宠物要花钱、要付出责任，甚至劝只想享受温暖的人先借朋友的狗，最后又说这笔账通常划算，可见作者认为养宠物值得但需要真正的承诺，故选C。A项过于绝对，B项缩小了范围，D项与作者最后的态度相反。"}, {"q": "The word 'isolated' in paragraph 4 is closest in meaning to ____.", "options": ["busy with work", "lonely and cut off from others", "curious about everything", "confident about the future"], "answer": 1, "explain": "词义题。第四段讨论孤独感，说养宠物的人较少把自己描述为 isolated，因此该词意为“孤独的、与外界隔绝的”，与 B 项一致。A、C、D 分别表示“忙碌”“好奇”“自信”，都与上下文讨论的孤独感无关。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

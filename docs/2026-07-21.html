@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Driven by Wonder: The Curious Minds That Unlock Nature&#x27;s Secrets</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-21", "level": "CET-4", "title": "Driven by Wonder: The Curious Minds That Unlock Nature's Secrets", "title_zh": "好奇驱动：解锁自然之谜的科学家们", "intro_zh": "本文约 619 词，讲述好奇心如何引导科学家做出重大发现，涉及细菌学、天体物理学和动物行为学等领域的真实故事。适合 CET-4 水平阅读。", "paragraphs": [{"en": "What makes a scientist? Is it a high IQ, years of training, or access to fancy equipment? While these help, the most \u003cspan class=\"kw\" data-ipa=\"ˈkʌriəs\" data-def=\"好奇的\"\u003ecurious\u003c/span\u003e scientists often share a different quality: an insatiable wonder about the world. History shows that many groundbreaking discoveries began not with a grand plan, but with a simple question — a 'why' or a 'what if' that refused to go away.", "zh": "是什么造就了科学家？是高智商、多年的训练，还是昂贵的设备？尽管这些都有帮助，但最具好奇心的科学家往往拥有另一种品质：对世界永不知足的好奇。历史表明，许多突破性发现并非始于宏伟计划，而是源于一个简单的问题——一个挥之不去的‘为什么’或‘如果……会怎样’。"}, {"en": "Consider the story of Barry Marshall, an Australian doctor in the 1980s. At that time, the medical community firmly believed that stomach ulcers were caused by stress and spicy food. But Marshall was \u003cspan class=\"kw\" data-ipa=\"ˈpəːzəld\" data-def=\"困惑的\"\u003epuzzled\u003c/span\u003e by patients whose ulcers persisted despite a bland diet. He noticed a \u003cspan class=\"kw\" data-ipa=\"ˈkɜːrv\" data-def=\"弯曲；曲线\"\u003ecurve\u003c/span\u003e-shaped bacterium in ulcer samples and wondered: could a germ actually cause ulcers? His idea was laughed at. To prove his point, he famously drank a flask of bacteria-laden liquid. He soon developed gastritis, and then \u003cspan class=\"kw\" data-ipa=\"ˈsuːkəsfəli\" data-def=\"成功地\"\u003esuccessfully\u003c/span\u003e cured himself with antibiotics. His curiosity overturned decades of medical dogma, earning him a Nobel Prize.", "zh": "想想澳大利亚医生巴里·马歇尔的故事。20世纪80年代，医学界坚信胃溃疡是由压力和辛辣食物引起的。但马歇尔对某些患者即使吃清淡饮食后溃疡仍不消退感到困惑。他在溃疡样本中注意到一种弯曲的细菌，并好奇：细菌真的能引起溃疡吗？他的想法遭到嘲笑。为了证明自己，他喝下了一瓶充满细菌的液体。他很快患上了胃炎，随后用抗生素成功治愈了自己。他的好奇心推翻了数十年的医学教条，并赢得了诺贝尔奖。"}, {"en": "Similarly, the story of the cosmic microwave background radiation (CMB) began with \u003cspan class=\"kw\" data-ipa=\"ˈpɜːsɪstəns\" data-def=\"坚持\"\u003epersistence\u003c/span\u003e born from curiosity. In 1964, two radio astronomers, Arno Penzias and Robert Wilson, were testing a sensitive horn antenna. They kept picking up a faint, annoying hiss no matter where they pointed their antenna. They even cleaned out pigeon droppings thinking that was the \u003cspan class=\"kw\" data-ipa=\"ˈsɔːrs\" data-def=\"来源\"\u003esource\u003c/span\u003e of the noise. It wasn't until a curious physicist explained that the hiss was the 'afterglow' of the Big Bang that they realized they had stumbled upon one of the greatest discoveries in cosmology. Their willingness to \u003cspan class=\"kw\" data-ipa=\"ɪnˈvestɪɡeɪt\" data-def=\"调查\"\u003einvestigate\u003c/span\u003e an annoyance changed our understanding of the universe.", "zh": "同样，宇宙微波背景辐射的故事始于好奇心催生的坚持。1964年，两位射电天文学家阿诺·彭齐亚斯和罗伯特·威尔逊正在测试一个灵敏的喇叭形天线。无论天线指向何处，他们总是收到一种微弱的、恼人的嘶嘶声。他们甚至清除了鸽子粪便，以为那是噪音的来源。直到一位好奇的物理学家解释说，这嘶嘶声是宇宙大爆炸的‘余辉’，他们才意识到自己偶然发现了宇宙学中最伟大的发现之一。他们愿意调查一个烦恼，改变了我们对宇宙的理解。"}, {"en": "Curiosity also drives scientists who study animal behavior. Jane Goodall, for instance, went to Gombe, Tanzania, with no formal scientific training but a burning desire to understand chimpanzees. She observed them for hours, day after day. Her \u003cspan class=\"kw\" data-ipa=\"peɪʃəns\" data-def=\"耐心\"\u003epatience\u003c/span\u003e paid off when she saw a chimpanzee strip leaves from a twig and use it to fish termites from a mound — a tool! At the time, tool use was considered a uniquely human trait. Goodall's \u003cspan class=\"kw\" data-ipa=\"dɪˈzɜːrv\" data-def=\"值得\"\u003edeserve\u003c/span\u003ed fame came from her willingness to simply watch and ask: 'What are they doing, and why?'.", "zh": "好奇心也驱动着研究动物行为的科学家。例如，简·古道尔没有正式的科学训练，却怀着了解黑猩猩的强烈渴望去了坦桑尼亚的贡贝。她日复一日地观察它们数小时。她的耐心得到了回报：她看到一只黑猩猩从树枝上剥下叶子，用它从蚁丘里钓白蚁——工具！当时，使用工具被认为是人类独有的特征。古道尔应得的声誉源于她愿意简单地观察并提问：‘它们在做什么，为什么？’"}, {"en": "In today's fast-paced world, curiosity often gets \u003cspan class=\"kw\" data-ipa=\"ˈoʊvərˌlukt\" data-def=\"被忽视\"\u003eoverlooked\u003c/span\u003e. We are trained to focus on exams, grades, and career goals. Yet, it is curiosity that fuels innovation and \u003cspan class=\"kw\" data-ipa=\"ˌɪnˈkredəbl\" data-def=\"难以置信的\"\u003eincredible\u003c/span\u003e discoveries. When we stop asking questions, we stop learning. The most successful scientists are those who hold on to the childlike sense of wonder — they are never satisfied with simple answers.", "zh": "在当今快节奏的世界里，好奇心常常被忽视。我们被训练去专注于考试、分数和职业目标。然而，正是好奇心推动了创新和令人难以置信的发现。当我们停止提问时，我们就停止了学习。最成功的科学家是那些保持孩子般好奇心的人——他们从不满足于简单的答案。"}, {"en": "Moreover, curiosity is not limited to professional scientists. Anyone can cultivate it. You can start by asking more questions about everyday things: How does my phone know where I am? Why is the sky blue? Why do onions make me cry? These small inquiries can lead to a deeper \u003cspan class=\"kw\" data-ipa=\"ˌʌndərˈstændɪŋ\" data-def=\"理解\"\u003eunderstanding\u003c/span\u003e of the world. And who knows? One of your 'silly' questions might someday lead to a breakthrough.", "zh": "此外，好奇心并不局限于专业科学家。任何人都可以培养它。你可以从对日常事物提出更多问题开始：我的手机怎么知道我在哪里？为什么天空是蓝色的？为什么洋葱让我流泪？这些小问题可以引导你对世界有更深刻的理解。谁知道呢？你的一个‘愚蠢’问题也许有一天会带来突破。"}, {"en": "To fuel your curiosity, try keeping a 'wonder journal'. Write down one thing each day that made you curious. It doesn't have to be \u003cspan class=\"kw\" data-ipa=\"ˈseriəs\" data-def=\"严肃的；重要的\"\u003eserious\u003c/span\u003e; it could be a weird cloud, a strange sound, or a new word. Then, spend a few minutes researching it. Over time, this \u003cspan class=\"kw\" data-ipa=\"ˈhæbɪt\" data-def=\"习惯\"\u003ehabit\u003c/span\u003e will train your brain to see the extraordinary in the ordinary.", "zh": "为了激发你的好奇心，试着记一本‘好奇日记’。每天记下一件让你感到好奇的事。它不必是严肃的；可以是一朵奇怪的云、一个奇怪的声音或一个新单词。然后，花几分钟研究它。随着时间的推移，这个习惯会训练你的大脑从平凡中看到不平凡。"}, {"en": "In conclusion, curiosity is the engine of scientific progress. It turns an ordinary person into an explorer. As the famous scientist Albert Einstein once said, 'The important thing is not to stop questioning.' So, nurture your curiosity. Ask 'why' and 'what if'. You never know what \u003cspan class=\"kw\" data-ipa=\"ˈsiːkrət\" data-def=\"秘密\"\u003esecret\u003c/span\u003e of the universe you might uncover next.", "zh": "总之，好奇心是科学进步的引擎。它把普通人变成探索者。正如著名科学家阿尔伯特·爱因斯坦所说：‘重要的是不要停止提问。’所以，培养你的好奇心。问‘为什么’和‘如果……会怎样’。你永远不知道你接下来可能会揭示宇宙的什么秘密。"}, {"en": "Remember, every great discovery began with a curious mind. So, let your curiosity lead the way. It might just change the world.", "zh": "记住，每一个伟大的发现都始于一颗好奇的心。所以，让你的好奇心带路。它也许就能改变世界。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["A. Scientists are born with high IQs and training.", "B. Curiosity is the key to many scientific discoveries.", "C. The discovery of stomach ulcers was accidental.", "D. Only professional scientists can make breakthroughs."], "answer": 1, "explain": "文章主旨是说明好奇心驱动了科学发现，通过多个例子（马歇尔、彭齐亚斯和威尔逊、古道尔）论证。选项B正确。"}, {"q": "According to the passage, how did Barry Marshall prove his idea about ulcers?", "options": ["A. He analyzed data from many patients.", "B. He conducted a large clinical trial.", "C. He drank a liquid containing bacteria.", "D. He published a paper in a famous journal."], "answer": 2, "explain": "文章明确指出马歇尔喝下了一瓶含有细菌的液体来证明自己的观点，选项C正确。"}, {"q": "What can be inferred from the story of Penzias and Wilson?", "options": ["A. They intentionally aimed to discover the CMB.", "B. Their discovery was a result of investigating an unexplained noise.", "C. They were the first to propose the Big Bang theory.", "D. Their antenna was originally designed for CMB detection."], "answer": 1, "explain": "彭齐亚斯和威尔逊最初是被一个持续存在的嘶嘶声所困扰，在调查这个噪音来源的过程中发现了宇宙微波背景辐射，所以选项B正确。"}, {"q": "The word 'puzzled' in paragraph 2 is closest in meaning to:", "options": ["A. amused", "B. confused", "C. annoyed", "D. interested"], "answer": 1, "explain": "'puzzled'意为‘困惑的’，与confused意思最为接近。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

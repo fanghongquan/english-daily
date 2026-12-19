@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Coral Reefs: The Underwater Cities That Feed, Protect, and Cure Us</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-21", "level": "CET-4", "title": "Coral Reefs: The Underwater Cities That Feed, Protect, and Cure Us", "title_zh": "珊瑚礁：养育、守护、治愈我们的海底城市", "intro_zh": "本文约839词，介绍珊瑚礁为何重要，涵盖其生物多样性、渔业、海岸保护、经济与药物价值，以及面临的威胁和保护措施。", "paragraphs": [{"en": "Beneath the blue waves, coral reefs often look like colorful gardens filled with fish. But they are much more than pretty scenes. Scientists call them the rainforests of the sea because they support an amazing diversity of life. For centuries, people have been drawn to their beauty, yet few realize how deeply our own lives depend on these underwater structures. In fact, coral reefs are essential to the health of the ocean and to human society in ways that are still being discovered.", "zh": "在蔚蓝的波浪之下，珊瑚礁经常看起来像是充满鱼类的彩色花园。但它们远不止是美丽的景观。科学家称它们为海洋热带雨林，因为它们孕育着惊人的生命多样性。几个世纪以来，人们被它们的美吸引，却很少有人意识到我们自身的生活在多大程度上依赖这些水下结构。事实上，珊瑚礁对海洋健康以及人类社会至关重要，其重要性仍在不断被发现。"}, {"en": "One of the most striking facts about coral reefs is their incredible \u003cspan class=\"kw\" data-ipa=\"/,baɪoʊdɪ\" data-def=\"生物多样性\"\u003ebiodiversity\u003c/span\u003e. Although reefs cover less than one percent of the ocean floor, they are home to about twenty-five percent of all marine species. Thousands of types of fish, mollusks, crustaceans, and plants find food and shelter within these structures. A single reef can host more kinds of creatures than a whole tropical forest. This rich variety not only fascinates scientists but also keeps the ocean's food web balanced. When one species disappears, the whole system can suffer.", "zh": "关于珊瑚礁，最令人惊叹的事实之一是其不可思议的生物多样性。尽管珊瑚礁只覆盖不到百分之一的海洋底部，却养育了大约百分之二十五的海洋物种。成千上万种鱼类、软体动物、甲壳类动物和植物在这些结构中寻找食物和庇护所。一个珊瑚礁可以容纳的生物种类比整片热带森林还要多。这种丰富的多样性不仅让科学家着迷，也维持着海洋食物网的平衡。当一个物种消失时，整个系统都会受损。"}, {"en": "Coral reefs are also a vital source of food for millions of people. In many developing countries, \u003cspan class=\"kw\" data-ipa=\"/ˈkoʊstl/\" data-def=\"沿海的\"\u003ecoastal\u003c/span\u003e communities rely on reef fish as their main source of protein. According to the United Nations, about 500 million people live within 100 kilometers of a coral reef, and many depend on it for their livelihoods. Small-scale fishermen catch fish, crabs, and other seafood that feed families and support local markets. If reefs continue to decline, these communities would lose not only their income but also their daily meals. This is why protecting reefs is directly related to fighting hunger and poverty.", "zh": "珊瑚礁也是数百万人重要的食物来源。在许多发展中国家，沿海社区依赖珊瑚礁鱼类作为主要蛋白质来源。据联合国统计，约五亿人生活在距离珊瑚礁一百公里以内的地区，其中许多人靠珊瑚礁维持生计。小规模渔民捕捞鱼类、螃蟹和其他海产品，养家糊口并支撑当地市场。如果珊瑚礁持续退化，这些社区不仅会失去收入，还会失去日常餐食。这就是为什么保护珊瑚礁直接关系到对抗饥饿和贫困。"}, {"en": "In addition to providing food, coral reefs act as natural barriers that protect coastal areas from waves and storms. The rough structure of a reef breaks the energy of incoming waves, reducing their strength before they reach the shore. This protection helps prevent coastal erosion and reduces the damage caused by typhoons and hurricanes. For example, a healthy reef can lower the height of a storm wave by up to 70 percent. In this way, coral reefs save billions of dollars in flood damages every year. They are a cheaper and more effective solution than building concrete sea walls.", "zh": "除了提供食物，珊瑚礁还充当天然屏障，保护沿海地区免受海浪和风暴的侵袭。珊瑚礁粗糙的结构能分解来袭海浪的能量，削弱其到达海岸前的强度。这种保护有助于防止海岸侵蚀，并减少台风和飓风造成的破坏。例如，健康的珊瑚礁可以将风暴浪高降低多达百分之七十。通过这种方式，珊瑚礁每年节省数十亿美元的洪水损失。它们比建造混凝土海堤更便宜、更有效。"}, {"en": "Coral reefs bring enormous economic benefits through tourism and recreation. Diving, snorkeling, and underwater photography attract millions of travelers every year. The Great Barrier Reef in Australia, for instance, contributes more than 3 billion dollars annually to the country's economy. In many island nations, tourism is a leading industry, and the beauty of coral reefs is the main reason why visitors come. Local hotels, restaurants, boat operators, and guides all depend on healthy reefs. This means that protecting coral reefs is not only an environmental issue but also a smart economic investment.", "zh": "珊瑚礁通过旅游业和休闲活动带来巨大的经济效益。潜水、浮潜和水下摄影每年吸引数百万游客。例如，澳大利亚的大堡礁每年为该国的经济贡献超过三十亿美元。在许多岛国，旅游业是支柱产业，而珊瑚礁的美景正是游客前来的主要原因。当地的酒店、餐厅、船只运营商和导游都依赖健康的珊瑚礁。这意味着保护珊瑚礁不仅是环境问题，也是一项明智的经济投资。"}, {"en": "Perhaps the most surprising treasure of coral reefs is their \u003cspan class=\"kw\" data-ipa=\"/məˈdɪsɪnl/\" data-def=\"药用的\"\u003emedicinal\u003c/span\u003e potential. Many plants and animals that live on reefs produce chemical compounds that can be used to treat human diseases. For instance, some coral species have been used to create drugs for certain types of cancer, while others show promise in fighting infections and heart problems. Sponges and sea squirts found on reefs have also provided substances for new antibiotics. Scientists believe that many more life-saving medicines are waiting to be discovered in these underwater communities. If we destroy these reefs, we may lose cures for diseases that have not yet been solved.", "zh": "也许珊瑚礁最令人惊喜的宝藏是它们的药用潜力。生活在珊瑚礁上的许多动植物会产生可用于治疗人类疾病的化学化合物。例如，一些珊瑚种类已被用于制造治疗某些癌症的药物，而其他珊瑚则显示出对抗感染和心脏问题的前景。在珊瑚礁上发现的海绵和海鞘也为新型抗生素提供了物质。科学家相信，还有更多救命的药物正等待在这些水下群落中被发现。如果我们毁掉这些珊瑚礁，就可能失去尚未被攻克的疾病的治疗方法。"}, {"en": "Despite their importance, coral reefs are in serious danger. The biggest threat is climate change. When water temperatures rise, corals become stressed and expel the tiny algae that give them their color and energy. This process, known as coral \u003cspan class=\"kw\" data-ipa=\"/ˈbliːtʃɪŋ/\" data-def=\"白化\"\u003ebleaching\u003c/span\u003e, can kill entire reef systems. Pollution, overfishing, and destructive fishing practices also damage reefs rapidly. Studies show that nearly half of the world's coral reefs have already been lost or severely damaged. If current trends continue, up to 90 percent of reefs could die within the next few decades. This would cause a catastrophic loss of biodiversity, food supply, and coastal protection.", "zh": "尽管珊瑚礁很重要，但它们正面临严重危险。最大的威胁是气候变化。当水温升高时，珊瑚会感到压力，并排出赋予它们颜色和能量的微小藻类。这个过程被称为珊瑚白化，可以杀死整个珊瑚礁系统。污染、过度捕捞和破坏性捕捞方式也迅速损害珊瑚礁。研究表明，世界上近一半的珊瑚礁已经消失或严重受损。如果当前趋势继续下去，在未来几十年内，高达百分之九十的珊瑚礁可能会死亡。这将导致生物多样性、食物供应和海岸保护的灾难性损失。"}, {"en": "Fortunately, there is hope. \u003cspan class=\"kw\" data-ipa=\"/ˌkɑːnsərˈveɪʃn/\" data-def=\"保护\"\u003eConservation\u003c/span\u003e efforts around the world are helping to restore damaged reefs. Marine protected areas, in which fishing and pollution are controlled, have shown positive results. Scientists are also experimenting with coral farming, planting new corals to replace dead ones. On an individual level, people can help by reducing carbon emissions, using sunscreens that are safe for marine life, and choosing sustainable seafood. Every small action can make a big difference. For example, choosing to walk or bike instead of driving reduces the carbon footprint that warms the ocean.", "zh": "幸运的是，仍有希望。世界各地的保护工作正在帮助恢复受损的珊瑚礁。在禁止捕捞和控制污染的海洋保护区内，已经出现了积极的效果。科学家们还在尝试珊瑚养殖，种植新的珊瑚来替代死去的珊瑚。在个人层面，人们可以通过减少碳排放、使用对海洋生物安全的防晒霜以及选择可持续的海产品来提供帮助。每一个小行动都能带来大改变。例如，选择步行或骑自行车而不是开车，可以减少使海洋变暖的碳足迹。"}, {"en": "In summary, coral reefs are not just beautiful places to visit; they are essential to the survival of both marine life and humans. They feed us, protect our shores, support economies, and may even hold the keys to future medicine. The \u003cspan class=\"kw\" data-ipa=\"/ˈiːkoʊˌsɪstəm/\" data-def=\"生态系统\"\u003eecosystem\u003c/span\u003e services they provide are irreplaceable and often unappreciated. As we face the challenges of climate change, safeguarding coral reefs should be a global priority. Every effort we make today will determine whether these underwater cities continue to thrive for future generations.", "zh": "总之，珊瑚礁不仅是美丽的旅游胜地，更是海洋生物和人类生存的关键。它们为我们提供食物、守护海岸、支撑经济，甚至可能掌握着未来医学的钥匙。它们提供的生态系统服务是不可替代的，而且常常被忽视。当我们面临气候变化的挑战时，保护珊瑚礁应成为全球优先事项。我们今天所做的每一分努力，都将决定这些水下城市能否继续为子孙后代繁荣存在。"}], "questions": [{"q": "What is the main purpose of this article?", "options": ["To describe the beauty of coral reefs", "To explain why coral reefs are important and deserve protection", "To list the economic benefits of tourism", "To discuss techniques of coral farming"], "answer": 1, "explain": "主旨题。文章从生物多样性、渔业、海岸保护、经济和医药价值等方面说明珊瑚礁的重要性，并呼吁保护，因此答案为B。"}, {"q": "According to the passage, coral reefs cover less than 1% of the ocean floor but support about ______ of all marine species.", "options": ["50%", "75%", "25%", "90%"], "answer": 2, "explain": "细节题。第二段明确提到“about twenty-five percent”，即25%，对应C选项。"}, {"q": "What can be inferred from the passage about losing coral reefs?", "options": ["People may have less protein-rich food.", "Coastal erosion may become more serious.", "Some future medicines may be lost forever.", "All of the above."], "answer": 3, "explain": "推断题。文章指出珊瑚礁提供食物、海岸保护及药物资源，失去它们会导致这些方面受损，因此A、B、C都正确，选D。"}, {"q": "The word 'expel' in Paragraph 7 is closest in meaning to ______.", "options": ["push out", "attract", "keep", "absorb"], "answer": 0, "explain": "词义题。根据语境，珊瑚在压力下排出藻类，“expel”意为“排出、逐出”，与push out同义，故选A。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

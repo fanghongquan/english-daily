@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Count the Seconds: The Physics Inside a Thundercloud</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-23", "level": "CET-4", "title": "Count the Seconds: The Physics Inside a Thundercloud", "title_zh": "数着秒数：雷暴云内部的物理学", "intro_zh": "本文约 534 词，围绕雷暴与闪电背后的科学展开，从云的电荷分离讲到雷声与安全常识，适合 CET-4 阅读训练。", "paragraphs": [{"en": "On a hot July afternoon, dark clouds pile up like grey mountains. Then the sky flashes white, and a few seconds later a low rumble rolls across the fields. Most of us count the seconds between the flash and the sound. That simple game hides a remarkable chain of physics, and the science behind a thunderstorm is stranger and more elegant than the noise suggests.", "zh": "在七月炎热的午后，乌云像灰黑色的山峰一样堆叠起来。接着天空刷地一亮，几秒钟后一阵低沉的轰隆声滚过田野。我们大多数人都会数闪光和声音之间隔了几秒。这个简单的小游戏背后藏着一条了不起的物理链条，而雷暴背后的科学比那阵轰鸣所暗示的要更奇特、也更优雅。"}, {"en": "A thunderstorm begins with warm, moist air near the ground. As this air rises, it cools, and the water vapour inside it turns into tiny droplets and, higher up, into ice crystals. A single big cumulonimbus cloud may hold half a million tonnes of water. Rising and falling air keeps those particles moving, and that movement sets the stage for everything that follows.", "zh": "雷暴始于地面附近温暖潮湿的空气。这些空气上升时逐渐冷却，其中的水汽变成微小的水滴，再往高处则变成冰晶。一朵大型积雨云可能容纳五十万吨水。上升和下沉的气流让这些粒子不停运动，而正是这种运动为之后发生的一切搭好了舞台。"}, {"en": "Inside the cloud, ice crystals and soft hail bump into each other millions of times a second. These collisions move electrons from one particle to another, so the particles build up an electric \u003cspan class=\"kw\" data-ipa=\"tʃɑːrdʒ\" data-def=\"电荷；充电；指控\"\u003echarge\u003c/span\u003e. Lighter, positively charged ice crystals drift to the top of the cloud, while heavier, negatively charged hail sinks to the bottom. The result is a cloud with a huge positive top and a huge negative base — a kind of natural battery several kilometres tall.", "zh": "在云内部，冰晶和软雹每秒钟相互碰撞数百万次。这些碰撞把电子从一个粒子转移到另一个粒子上，于是粒子积累起电荷。较轻的带正电的冰晶飘到云的顶部，而较重的带负电的软雹则沉到底部。结果就是一朵顶部带大量正电、底部带大量负电的云——一种高达数公里的天然电池。"}, {"en": "The difference in charge between the cloud base and the ground below can reach 100 million volts or more. Normally air does not \u003cspan class=\"kw\" data-ipa=\"kənˈdʌkt\" data-def=\"传导（电、热等）；进行；指挥\"\u003econduct\u003c/span\u003e electricity well; it acts as an insulator. But when the electric field becomes strong enough, air molecules are torn apart and the air suddenly becomes a path. A faint, invisible channel called a stepped leader reaches down toward the ground in short jumps, about 50 metres at a time.", "zh": "云底与下方地面之间的电荷差可以达到一亿伏甚至更高。通常情况下空气并不善于导电，它起着绝缘体的作用。但当电场强到一定程度时，空气分子被撕裂，空气突然变成了一条通路。一条名为“阶梯先导”的微弱而不可见的通道以短促的跳跃方式向地面延伸，每次大约五十米。"}, {"en": "When the leader meets a streamer rising from a tall object, the circuit closes. A brilliant return stroke races upward at roughly 100,000 kilometres per second, carrying a \u003cspan class=\"kw\" data-ipa=\"ˈkɜːrənt\" data-def=\"电流；水流；气流；当前的\"\u003ecurrent\u003c/span\u003e of about 30,000 amperes. The air along that path is heated to around 30,000 °C — five times hotter than the surface of the Sun. Heated so violently, the air \u003cspan class=\"kw\" data-ipa=\"ɪkˈspænd\" data-def=\"膨胀；扩大；扩展\"\u003eexpands\u003c/span\u003e faster than sound, and the shock wave we hear as thunder is born.", "zh": "当先导通道与从高大物体升起的迎击流相遇时，电路闭合。一道耀眼的回击以大约每秒十万公里的速度向上飞驰，携带约三万安培的电流。沿途的空气被加热到约三万摄氏度——比太阳表面还要热五倍。空气被如此剧烈地加热，便以超过声速的速度膨胀，我们听到的雷声就是由此产生的冲击波。"}, {"en": "That is why we see the flash first. Light covers 300,000 kilometres in a second, while sound crawls along at about 343 metres per second. Counting three seconds between flash and thunder means the \u003cspan class=\"kw\" data-ipa=\"straɪk\" data-def=\"击中；打击；罢工；突然想到\"\u003estrike\u003c/span\u003e was roughly one kilometre away. Ten seconds means it was about three kilometres away — close enough to be worth paying attention to.", "zh": "这就是为什么我们先看到闪光。光一秒钟能走三十万公里，而声音每秒只能慢慢爬行约三百四十三米。如果闪光与雷声之间数到三秒，就意味着雷击地点大约在一公里之外。数到十秒则说明它大约在三公里外——近得值得你留意了。"}, {"en": "Safety advice follows directly from the physics. When thunder arrives within 30 seconds of the flash, go indoors or into a hard-topped car and stay there for 30 minutes after the last rumble. If you cannot reach \u003cspan class=\"kw\" data-ipa=\"ˈʃeltər\" data-def=\"躲避处；庇护；掩蔽\"\u003eshelter\u003c/span\u003e, move away from tall isolated trees and open water, and crouch low on your feet rather than lying flat. A tent or a bus stop offers almost no protection.", "zh": "安全建议直接来自这些物理原理。当雷声在闪光后三十秒内响起时，就进屋或钻进有硬顶的汽车，并在最后一声隆隆声之后再待上三十分钟。如果找不到躲避处，就远离孤立的高树和开阔水域，用双脚蹲低，而不要平躺在地。帐篷或公交候车亭几乎提供不了保护。"}, {"en": "Lightning is not only a threat. Each flash converts nitrogen in the air into compounds that rain carries into the soil, a natural fertiliser worth millions of tonnes a year. Worldwide, about 1.4 billion flashes happen annually, and scientists still debate exactly how a cloud first builds its charge. The next time the sky turns white, you are watching one of nature's great engineering projects — and hearing its report.", "zh": "闪电不只是一种威胁。每一次闪光都会把空气中的氮转化为化合物，再由雨水带入土壤，成为每年价值数百万吨的天然肥料。全球每年大约发生十四亿次闪电，而科学家们仍在争论一朵云究竟是如何首次积累起电荷的。下一次天空变白时，你看到的正是大自然最伟大的工程之一——同时也在听它的报告。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How to repair damage caused by thunderstorms in cities", "The physical processes that produce lightning and thunder", "Why thunderstorms happen more often in July than in winter", "A history of early experiments with electricity in clouds"], "answer": 1, "explain": "全文从云的电荷分离、先导通道、回击，到雷声与安全常识，都在讲闪电和雷声形成的物理过程，故选第二项。第一项只涉及安全的一小部分，第三、四项文中并未展开。"}, {"q": "According to the passage, what makes positive and negative charges separate inside a cloud?", "options": ["Sunlight heats the top of the cloud more strongly than the base", "Collisions between ice crystals and soft hail move electrons between particles", "Warm air from the ground pushes electrons upward into the sky", "Strong winds blow the cloud into two different layers"], "answer": 1, "explain": "第三段明确指出冰晶与软雹每秒碰撞数百万次，这些碰撞把电子从一个粒子转移到另一个粒子，从而使正负电荷分离。其余选项均属无中生有。"}, {"q": "If you count six seconds between a flash and the thunder, about how far away was the strike?", "options": ["One kilometre", "Two kilometres", "Three kilometres", "Six kilometres"], "answer": 1, "explain": "文中说三秒约等于一公里，因此六秒约为两公里。这是一道需要依据文中数据做简单推算的推断题。"}, {"q": "The word 'conduct' in Paragraph 4 is closest in meaning to:", "options": ["carry", "block", "create", "measure"], "answer": 0, "explain": "conduct electricity 意为“导电、传导电流”，与 carry 意思最接近。block 意为阻挡，create 意为创造，measure 意为测量，均不符合语境。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Thunderstorms Unleashed: The Hidden Science of Lightning</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-07", "level": "CET-4", "title": "Thunderstorms Unleashed: The Hidden Science of Lightning", "title_zh": "雷暴释放：闪电背后的隐藏科学", "intro_zh": "本文约944词，难度适中，适合CET-4水平。", "paragraphs": [{"en": "Thunderstorms are among nature's most dramatic displays. They occur across every inhabited continent, from tropical rainforests to dry plains. Every year, about 16 million storms happen around the world, producing roughly 8 million lightning strikes each day. Yet for centuries, people viewed these events as punishments from angry gods. Only in the 1700s did scientists begin to unlock the secrets of thunder and lightning. Today, we know that a thunderstorm is a complex electrical engine powered by heat and \u003cspan class=\"kw\" data-ipa=\"/ˈmɔɪstʃər/\" data-def=\"水分；湿气\"\u003emoisture\u003c/span\u003e. Understanding how it works can help us respect its power and stay safe. In this article, we will explore the birth of a storm, the mystery of lightning, and why a simple metal rod can protect buildings.", "zh": "雷暴是自然界最壮观的景象之一。它们出现在每一块有人居住的大陆，从热带雨林到干旱平原。每年，世界各地大约发生1600万次雷暴，每天产生约800万次闪电。然而几个世纪以来，人们将这些事件视为愤怒神灵的惩罚。直到18世纪，科学家才开始揭开雷暴和闪电的秘密。如今，我们知道雷暴是一台由热量和水分驱动的复杂电力发动机。了解它的工作原理有助于我们敬畏其力量并保持安全。在本文中，我们将探索雷暴的诞生、闪电的奥秘，以及为什么一根简单的金属棒可以保护建筑物。"}, {"en": "The story of a thunderstorm begins with moisture near the ground. When the sun heats the Earth, water evaporates from oceans, lakes, and soil. As the warm, humid air climbs, it cools, and the water vapor condenses into tiny droplets. This process releases latent heat, which makes the air even more buoyant. If the atmosphere is unstable, this updraft continues, forming a towering cumulonimbus cloud. Within this cloud, violent air currents toss the droplets and ice crystals up and down at speeds of 100 kilometers per hour. The cloud may grow to 10 kilometers high, containing enormous amounts of energy. Meteorologists call such a cloud a thunderhead, and it is the birthplace of lightning.", "zh": "雷暴的故事始于地面附近的湿气。当太阳加热地球时，水从海洋、湖泊和土壤中蒸发。随着暖湿空气上升，它冷却下来，水蒸气凝结成微小水滴。这个过程释放潜热，使空气更加浮力十足。如果大气不稳定，这种上升气流继续发展，形成高耸的积雨云。在云内部，强烈的气流以每小时100公里的速度将水滴和冰晶上下抛掷。云可能长到10公里高，蕴含巨大能量。气象学家称这种云为雷暴云砧，它是闪电的诞生地。"}, {"en": "How does lightning form? Inside the cumulonimbus cloud, ice crystals and small hailstones \u003cspan class=\"kw\" data-ipa=\"/kəˈlaɪd/\" data-def=\"碰撞\"\u003ecollide\u003c/span\u003e constantly. These collisions strip electrons from one particle and give them to another. As a result, lighter ice crystals become positively charged, while heavier hailstones become negatively charged. The rising air pushes the positive crystals to the top of the cloud, while the negative ones \u003cspan class=\"kw\" data-ipa=\"/əˈkjuːmjəleɪt/\" data-def=\"积累；积聚\"\u003eaccumulate\u003c/span\u003e at the bottom. This separation of charges creates a huge electric field. When the field becomes strong enough to break down air's resistance, a spark jumps — this is lightning. A single storm cloud can accumulate enough electrical potential to \u003cspan class=\"kw\" data-ipa=\"/dɪsˈtʃɑːrdʒ/\" data-def=\"放电；释放\"\u003edischarge\u003c/span\u003e millions of volts, enough to power a large city for a day.", "zh": "闪电是如何形成的呢？在积雨云内部，冰晶和小冰雹不断碰撞。这些碰撞从一些粒子剥离电子并给予另一些粒子。结果，较轻的冰晶带正电荷，而较重的冰雹带负电荷。上升气流将正冰晶推到云顶，而负冰晶则积聚在云底。这种电荷分离产生了巨大的电场。当电场强到足以击穿空气的阻力时，就会跳出火花——这就是闪电。一朵单一的暴风云可以积聚足够的电势，释放出数百万伏特的电量，足以供一座大城市使用一天。"}, {"en": "Lightning is more than a single flash. A typical lightning bolt goes through several stages. First, a faint stepped leader of electrons zigzags downward from the cloud for about 50 meters, pauses, then continues. When it gets close to the ground, an upward streamer of positive charge rises from tall objects such as trees or buildings. When the two meet, a powerful return stroke surges upward at nearly one-third the speed of light. This stroke is what we see as the bright flash. The entire process takes less than a second, but it carries a current of up to 200,000 amperes and heats the air to 30,000°C — five times hotter than the surface of the sun. The rapid heating causes air to expand explosively, creating the sound we call thunder.", "zh": "闪电不仅仅是一道闪光。一次典型的闪电要经过几个阶段。首先，一股微弱的梯级先导电子从云端蜿蜒而下，大约行进50米后暂停，再继续。当它接近地面时，一股向上的正电荷流从树木或建筑物等高物升起。当两者相遇时，一股强大的回击电流以接近光速三分之一的速度向上猛冲。这道回击就是我们看到的亮光。整个过程不到一秒，但它携带高达20万安培的电流，并将空气加热到3万摄氏度——比太阳表面热五倍。快速加热导致空气急剧膨胀，产生我们称之为雷的声音。"}, {"en": "Because lightning carries such enormous energy, it is important to understand how it affects the ground. When lightning strikes a tree, the water inside the tree may turn instantly to steam, causing the tree to explode. If it strikes a building, the heat can start a fire. However, electricity always follows the path of least resistance. This principle led Benjamin Franklin to invent the lightning rod in 1752, after his famous kite experiment. A lightning rod is a tall metal \u003cspan class=\"kw\" data-ipa=\"/kənˈdʌktər/\" data-def=\"导体；指挥\"\u003econductor\u003c/span\u003e attached to the top of a building, connected to the ground by a thick wire. Due to its shape and position, it attracts lightning and safely guides the charge into the earth. This simple device has saved countless buildings from damage, and it is still used on nearly every skyscraper today.", "zh": "由于闪电携带如此巨大的能量，了解它如何影响地面十分重要。当闪电击中一棵树时，树内的水会瞬间变成蒸汽，导致树木爆裂。如果击中建筑物，热量可能引发火灾。然而，电流总是沿着电阻最小的路径。这一原理促使本杰明·富兰克林在1752年发明了避雷针，当时他刚刚完成著名的风筝实验。避雷针是一根安装在建筑物顶部的金属导体，通过粗导线连接到地面。由于其形状和位置，它吸引闪电并安全地将电荷导入大地。这个简单的装置挽救了无数建筑物免受损害，如今几乎每座摩天大楼仍在使用它。"}, {"en": "Today, lightning rods are just one part of a modern lightning protection system. Buildings may have multiple rods, thick metal cables, and grounding plates that spread the charge safely. Even with these systems, people still need to be careful. If you are caught outside during a thunderstorm, avoid open fields, tall trees, and metal objects such as bicycles or golf clubs. A car is a safe \u003cspan class=\"kw\" data-ipa=\"/ˈʃeltər/\" data-def=\"庇护所；躲避\"\u003eshelter\u003c/span\u003e because its metal body acts as a shield, directing the lightning around the passengers. But remember, that protection works only if you are inside the vehicle with the windows closed. There is no 'safe' place under a tree during a thunderstorm. In fact, hiding under a tree is one of the most dangerous actions you can take.", "zh": "如今，避雷针只是现代雷电防护系统的一部分。建筑物可能安装多根避雷针、粗金属电缆和接地板，以安全分散电荷。即使有这些系统，人们仍需小心。如果在雷暴期间被困在户外，要避开空旷的田野、高树和自行车或高尔夫球杆等金属物体。汽车是安全的藏身之所，因为其金属车身充当屏蔽，将闪电引向乘客周围。但请记住，只有当你待在车内并关闭车窗时，这种保护才有效。雷暴期间树下绝无“安全”之处。事实上，躲在大树下是最危险的行为之一。"}, {"en": "Despite our knowledge, many myths about lightning still exist. For example, some people believe that lightning never strikes the same place twice. In fact, tall buildings such as the Empire State Building are struck many times each year. Another myth is that hiding in a cave is safe. But if the cave is shallow, lightning can jump across the opening. The safest indoor location is a room without plumbing or wiring, such as a central hallway, because water pipes and electrical lines can conduct electricity. Unplugging sensitive electronics is also wise to prevent a sudden surge from damaging them. Some people even think rubber shoes protect them, but they do not provide enough insulation to stop a lightning bolt.", "zh": "尽管我们掌握了知识，许多关于闪电的误解仍然存在。例如，有些人认为闪电不会击中同一个地方两次。事实上，像帝国大厦这样的高层建筑每年会被击中多次。另一个误区是躲在山洞里安全。但如果山洞很浅，闪电可以跳过洞口。室内最安全的位置是没有管道或电线的房间，比如中央走廊，因为水管和电线会导电。拔掉敏感电器的插头也是明智的，以防止突然的浪涌损坏它们。有些人甚至认为橡胶鞋能保护他们，但橡胶鞋的绝缘程度不足以阻止闪电。"}, {"en": "Thunderstorms remind us of the raw power of nature. By studying the science behind them, we turn fear into understanding. The next time you see a flash and hear the rumble, remember that you are witnessing the release of energy from storms that have shaped our planet for billions of years. With proper precautions, we can coexist with these electric giants. Science not only explains the lightning but also gives us the tools to protect ourselves. From ancient myths to modern engineering, our relationship with thunder and lightning has changed tremendously. So stay curious, stay safe, and let the storm be a teacher.", "zh": "雷暴提醒我们大自然的原始力量。通过研究其背后的科学，我们将恐惧转化为理解。下次你看到闪电、听到雷声时，请记住你正在目睹能量释放，这种风暴塑造了地球数十亿年。采取适当预防措施，我们就能与这些电力巨人共存。科学不仅解释闪电，还赋予我们保护自己的工具。从古老神话到现代工程，我们与雷和闪电的关系发生了巨大变化。所以保持好奇，保持安全，让风暴成为老师。"}], "questions": [{"q": "What is the main purpose of the article?", "options": ["To explain the scientific principles behind thunderstorms and lightning.", "To describe the damage caused by lightning around the world.", "To list famous scientists who studied electricity.", "To warn people about the dangers of thunderstorms."], "answer": 0, "explain": "文章主旨是解释雷暴和闪电背后的科学原理，从形成过程到防护措施。虽然也提到危害和安全，但主要目的是科学解释。"}, {"q": "According to the article, what causes the separation of electrical charges inside a storm cloud?", "options": ["The heat released by condensation.", "The collision of ice crystals and hailstones.", "The speed of the updraft.", "The shape of the thunderhead."], "answer": 1, "explain": "第三段明确指出，冰晶和小冰雹的碰撞剥离电子，导致正负电荷分离。"}, {"q": "Why does a lightning rod protect a building?", "options": ["It absorbs all the electrical charge from the cloud.", "It attracts lightning and safely guides the charge to the ground.", "It prevents thunderstorms from forming.", "It uses the building's metal structure to block lightning."], "answer": 1, "explain": "第五段说，避雷针作为金属导体，因其形状和位置吸引闪电，并将电荷安全导入大地。"}, {"q": "The word 'discharge' in the article most nearly means ______.", "options": ["to release electricity", "to stop working", "to fire a weapon", "to leave a place"], "answer": 0, "explain": "根据上下文，放电指的是释放电荷，故选A。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

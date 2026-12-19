@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Living City Under the Waves: Why Coral Reefs Matter More Than They Look</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-07", "level": "CET-4", "title": "A Living City Under the Waves: Why Coral Reefs Matter More Than They Look", "title_zh": "海浪之下的活城市：珊瑚礁为何比看上去更重要", "intro_zh": "本文约 533 词，重点词 6 个，句子难度适中（3/5），理解难度约 85%–90%，适合 CET-4 阅读训练。", "paragraphs": [{"en": "Divers often describe a coral reef as a city under the sea, and the comparison is surprisingly accurate. Although reefs cover less than one percent of the ocean floor, they provide food and shelter for about a quarter of all marine \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e. Take the reef away, and the whole neighborhood falls apart.", "zh": "潜水员常常把珊瑚礁形容为海底的城市，而这个比喻准得令人意外。珊瑚礁占据的海底面积不到百分之一，却为约四分之一的海洋物种提供食物和栖身之所。一旦礁体消失，整个“街区”都会随之瓦解。"}, {"en": "First, it is worth clearing up a common misunderstanding. Coral is not a rock, and it is not a plant. It is a colony of tiny animals called polyps. Each polyp builds a hard cup of limestone around itself, and millions of these cups together form the reef. Inside the tissue of the polyps live microscopic algae that give coral both its color and most of its food.", "zh": "首先，有一个常见的误解值得澄清：珊瑚既不是石头，也不是植物，而是由名叫“珊瑚虫”的小动物组成的群体。每只珊瑚虫都会在自己周围筑起一个坚硬的石灰质小杯，数以百万计的小杯共同构成了礁体。在珊瑚虫的组织里住着微小的藻类，它们赋予珊瑚颜色，也提供它大部分的食物。"}, {"en": "This partnership explains why reefs matter so much. The algae make sugar from sunlight, while the polyps offer protection and nutrients in return. The result is a structure so rich in \u003cspan class=\"kw\" data-ipa=\"ˌbaɪoʊdaɪˈvɜːrsəti\" data-def=\"生物多样性\"\u003ebiodiversity\u003c/span\u003e that scientists still find new creatures there every year: small fish, shrimps, crabs, and animals that hide in the cracks.", "zh": "这种共生关系解释了珊瑚礁为何如此重要。藻类利用阳光制造糖分，珊瑚虫则以保护与养分作为回报。结果便是一座生物多样性极高的结构体，科学家每年仍能在其中发现新的生物：小鱼、虾、蟹，以及藏在缝隙里的各种动物。"}, {"en": "Reefs are also nurseries. Many fish that people eat, such as groupers and snappers, spend their first months among coral branches before swimming out to the open sea. Without that shelter, young fish become easy prey, and the fishing industry loses its future catch. A reef is, in other words, a \u003cspan class=\"kw\" data-ipa=\"ˈhæbɪtæt\" data-def=\"栖息地\"\u003ehabitat\u003c/span\u003e that pays for itself.", "zh": "珊瑚礁也是“育幼场”。人们常吃的石斑鱼、笛鲷等鱼类，在游向开阔海域之前，会先在珊瑚枝间度过最初几个月。没有这层庇护，幼鱼很容易被吃掉，渔业也就失去了未来的渔获。换句话说，珊瑚礁是一种能自己“挣回本钱”的栖息地。"}, {"en": "Second, reefs protect coastlines. A healthy reef can \u003cspan class=\"kw\" data-ipa=\"əbˈzɔːrb\" data-def=\"吸收\"\u003eabsorb\u003c/span\u003e up to ninety-seven percent of a wave's energy. That is why beaches behind reefs suffer far less \u003cspan class=\"kw\" data-ipa=\"ɪˈroʊʒn\" data-def=\"侵蚀\"\u003eerosion\u003c/span\u003e during storms. In countries such as Indonesia and the Philippines, hundreds of millions of people live close to the shore and depend on this natural barrier. In fact, engineers sometimes build artificial reefs to copy the protection that nature provides for free.", "zh": "其次，珊瑚礁守护着海岸线。健康的礁体能吸收高达百分之九十七的海浪能量，这就是为什么礁体之后的海滩在风暴中遭受的侵蚀要小得多。在印度尼西亚、菲律宾等国家，数亿人住在离海岸不远的地方，依赖着这道天然屏障。事实上，工程师有时会建造人工礁，去复制大自然免费提供的这种保护。"}, {"en": "Third, reefs bring in money. Diving, snorkeling, and reef-related fishing attract visitors from around the world and support millions of jobs, from boat captains to hotel cooks. According to one widely quoted estimate, reefs provide goods and services worth about 375 billion dollars a year. Chemicals taken from reef animals have also become medicines, including treatments for pain and some cancers. One researcher described the reef as a library we have barely begun to read.", "zh": "第三，珊瑚礁带来经济收益。潜水、浮潜以及和珊瑚礁相关的渔业吸引着世界各地的游客，并支撑着数百万个工作岗位，从船长到酒店厨师。据一个被广泛引用的估算，珊瑚礁每年提供的商品与服务价值约3750亿美元。从礁区动物中提取的化学物质还变成了药物，包括止痛药和某些抗癌药。一位研究者把珊瑚礁形容为一座我们才刚刚开始翻阅的图书馆。"}, {"en": "Yet reefs are in trouble. When the sea grows too warm, coral pushes out the algae living inside it and turns white. Scientists call this bleaching, and it can kill a reef. The Great Barrier Reef suffered back-to-back bleaching events in 2016 and 2017. Pollution, too much fishing, and anchors dropped on coral add to the pressure, and some reefs may not \u003cspan class=\"kw\" data-ipa=\"sərˈvaɪv\" data-def=\"生存；存活\"\u003esurvive\u003c/span\u003e.", "zh": "然而，珊瑚礁正陷入困境。当海水变得过热，珊瑚会把体内的藻类排出，自己也随之变白。科学家称之为“白化”，它能致礁体于死地。大堡礁在2016年和2017年连续遭遇白化事件。污染、过度捕捞，以及抛在珊瑚上的船锚，都在加重压力，有些珊瑚礁或许无法存活下来。"}, {"en": "The good news is that reefs can recover if we give them a chance. Marine protected areas, cleaner rivers, and coral nurseries, where young corals are grown and then replanted, are already working in parts of the Caribbean and Australia. Daily choices help as well: using less plastic, saving water, and choosing sunscreen that is safe for reefs.", "zh": "好消息是，只要给它机会，珊瑚礁是可以恢复的。海洋保护区、更洁净的河流，以及把幼珊瑚培育后再种回海里的珊瑚苗圃，已在加勒比海和澳大利亚的部分地区取得成效。日常选择同样有帮助：少用塑料、节约用水、选择对珊瑚礁无害的防晒霜。"}, {"en": "A reef looks like stone, but it is really a living city built by animals no bigger than a grain of rice. Protecting it is not only about beautiful scenery. It is about food, safety, and the coastlines where millions of people live.", "zh": "珊瑚礁看起来像石头，其实是一座由比米粒还小的动物建起的活城市。保护它，不只是为了留住美丽的风景，更是为了食物、安全，以及数百万人生存其间的海岸线。"}], "questions": [{"q": "What is the main purpose of the passage?", "options": ["To explain why coral reefs matter and how they can be protected.", "To describe every kind of fish that lives on a coral reef.", "To argue that diving and tourism should be limited near reefs.", "To compare coral reefs with tropical rain forests."], "answer": 0, "explain": "全文从珊瑚的本质、生态价值、护岸作用、经济与药用价值推进到白化危机和保护办法，主旨是说明珊瑚礁的重要性及如何保护，故选第一项。其余选项只是文中细节或文中未提。"}, {"q": "According to the passage, what is coral?", "options": ["A kind of rock shaped by ocean waves.", "A plant that grows in warm, shallow water.", "A large fish that builds cups of limestone.", "A colony of tiny animals called polyps."], "answer": 3, "explain": "第二段明确指出珊瑚不是石头也不是植物，而是由名为 polyps（珊瑚虫）的小动物组成的群体，每只珊瑚虫筑起石灰质小杯。故选第四项。"}, {"q": "What can be inferred about the relationship between coral and the algae inside it?", "options": ["The coral eats the algae and finally destroys them.", "The algae give coral color and food, while coral gives them shelter.", "They compete with each other for sunlight in the same area.", "The algae can only live in very cold sea water."], "answer": 1, "explain": "第二、三段说明藻类为珊瑚提供颜色和大部分食物，珊瑚虫则提供保护与养分，属于互利共生，因此可推断第二项正确。"}, {"q": "The word 'bleaching' in Paragraph 7 most probably refers to ______.", "options": ["the sea becoming clearer and warmer", "fish leaving a reef in large numbers", "coral turning white after losing the algae inside it", "scientists cleaning coral that has been damaged"], "answer": 2, "explain": "第七段指出海水过热时珊瑚排出体内藻类并变白，科学家称之为 bleaching（白化），故第三项最符合词义。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

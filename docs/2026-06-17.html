@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Power of Small Actions</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-06-17", "level": "CET-4", "title": "The Power of Small Actions", "title_zh": "小行动的力量", "intro_zh": "本文约348词，讲述了日常小事如何汇聚成巨大影响，鼓励读者从身边做起。", "paragraphs": [{"en": "Many people believe that only big \u003cspan class=\"kw\" data-ipa=\"/ˈmuvmənts/\" data-def=\"n. 运动；活动\"\u003emovements\u003c/span\u003e or \u003cspan class=\"kw\" data-ipa=\"/ˈɡlɑːbəl/\" data-def=\"adj. 全球的；全面的\"\u003eglobal\u003c/span\u003e changes can make a difference. However, the truth is that small actions, when \u003cspan class=\"kw\" data-ipa=\"/kəmˈbaɪnd/\" data-def=\"v. 结合；联合\"\u003ecombined\u003c/span\u003e, can lead to remarkable results. A simple smile, a kind word, or a moment of patience can brighten someone's day and create a ripple effect that spreads far beyond our imagination.", "zh": "许多人认为只有大运动或全球性的变革才能带来改变。然而，事实是，小行动汇集起来可以带来显著的结果。一个简单的微笑、一句善意的话语或一时的耐心，可以照亮某人的一天，并产生远远超出我们想象的涟漪效应。"}, {"en": "In our daily lives, we often \u003cspan class=\"kw\" data-ipa=\"/ɪɡˈnɔːr/\" data-def=\"v. 忽视；不理会\"\u003eignore\u003c/span\u003e the impact of our choices. For instance, \u003cspan class=\"kw\" data-ipa=\"/ˈrɛsaɪkəlɪŋ/\" data-def=\"n. 回收利用\"\u003erecycling\u003c/span\u003e a plastic bottle or turning off lights when leaving a room may seem \u003cspan class=\"kw\" data-ipa=\"/ɪnˈsɪɡnɪfɪkənt/\" data-def=\"adj. 不重要的；微不足道的\"\u003einsignificant\u003c/span\u003e. Yet, if millions of people adopt such habits, the collective effect can reduce waste and save energy significantly.", "zh": "在日常生活中，我们常常忽视自己选择的影响。例如，回收一个塑料瓶或离开房间时关灯，似乎微不足道。然而，如果数百万人养成这样的习惯，集体效应就能显著减少浪费和节约能源。"}, {"en": "Moreover, small acts of \u003cspan class=\"kw\" data-ipa=\"/ˈkaɪndnəs/\" data-def=\"n. 善良；仁慈\"\u003ekindness\u003c/span\u003e can \u003cspan class=\"kw\" data-ipa=\"/streŋθən/\" data-def=\"v. 加强；增强\"\u003estrengthen\u003c/span\u003e relationships. A brief \u003cspan class=\"kw\" data-ipa=\"/ˈmɛsɪdʒ/\" data-def=\"n. 消息；信息\"\u003emessage\u003c/span\u003e to check on a friend or holding the door for a stranger costs almost nothing but can build trust and warmth in communities. These gestures remind us that we are not alone.", "zh": "此外，小小的善举能增进人际关系。发一条简短信息问候朋友，或为陌生人扶门，几乎不花什么钱，却能在社区中建立信任和温暖。这些举动提醒我们，我们并不孤单。"}, {"en": "In the workplace, small improvements also matter. Paying attention to details, offering help to coworkers, or \u003cspan class=\"kw\" data-ipa=\"/ˈmænɪdʒɪŋ/\" data-def=\"v. 管理；处理\"\u003emanaging\u003c/span\u003e time well can improve \u003cspan class=\"kw\" data-ipa=\"/ˌproʊdʌkˈtɪvəti/\" data-def=\"n. 生产力；效率\"\u003eproductivity\u003c/span\u003e. A company that encourages these behaviors often \u003cspan class=\"kw\" data-ipa=\"/kriˈeɪts/\" data-def=\"v. 创造；产生\"\u003ecreates\u003c/span\u003e a positive atmosphere where everyone feels valued.", "zh": "在工作场所，小的改进也很重要。关注细节、帮助同事或良好地管理时间，都能提高生产力。鼓励这些行为的公司往往会营造出积极的氛围，让每个人感受到被重视。"}, {"en": "Technology has made it easier to spread small actions. With social \u003cspan class=\"kw\" data-ipa=\"/ˈmiːdiə/\" data-def=\"n. 媒体\"\u003emedia\u003c/span\u003e, a single post can \u003cspan class=\"kw\" data-ipa=\"/ɪnˈspaɪər/\" data-def=\"v. 激励；启发\"\u003einspire\u003c/span\u003e thousands to \u003cspan class=\"kw\" data-ipa=\"/pɑːrˈtɪsɪpeɪt/\" data-def=\"v. 参加；参与\"\u003eparticipate\u003c/span\u003e in community clean-ups or fundraising. The internet amplifies our individual efforts, turning a local idea into a global trend.", "zh": "科技使传播小行动变得更容易。借助社交媒体，一篇帖子就能激励数千人参与社区清洁或筹款活动。互联网扩大了我们的个人努力，将本地的想法变成了全球趋势。"}, {"en": "However, we must be careful not to underestimate the \u003cspan class=\"kw\" data-ipa=\"/rɪˈzɪstəns/\" data-def=\"n. 抵抗；阻力\"\u003eresistance\u003c/span\u003e to change. Sometimes \u003cspan class=\"kw\" data-ipa=\"/ˈheɪbɪts/\" data-def=\"n. 习惯\"\u003ehabits\u003c/span\u003e are hard to break, and we may feel \u003cspan class=\"kw\" data-ipa=\"/ˈlɛʒər/\" data-def=\"adj. 空闲的；悠闲的\"\u003eleisure\u003c/span\u003e time is limited. Yet, by starting with one small step—such as using a reusable bag—we can build momentum.", "zh": "然而，我们必须警惕不要低估变革的阻力。有时习惯很难改变，我们可能觉得空闲时间有限。但通过迈出一小步——比如使用可重复使用的袋子——我们可以积累动力。"}, {"en": "Schools and families play a \u003cspan class=\"kw\" data-ipa=\"/ˈvɜːrtʃuəl/\" data-def=\"adj. 虚拟的；实际的\"\u003evital\u003c/span\u003e role in teaching the value of small actions. When children see adults \u003cspan class=\"kw\" data-ipa=\"/dɪˈmɑːnstreɪt/\" data-def=\"v. 展示；证明\"\u003edemonstrate\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/rɪˈspɛkt/\" data-def=\"n. 尊重；尊敬\"\u003erespect\u003c/span\u003e and responsibility, they learn to do the same. This education shapes a generation that values contribution over consumption.", "zh": "学校和家庭在教育小行动的价值方面起着至关重要的作用。当孩子们看到成年人展示尊重和责任感时，他们会效仿。这种教育塑造了一代重视贡献而非消费的人。"}, {"en": "In conclusion, never \u003cspan class=\"kw\" data-ipa=\"/dɪsˈmɪs/\" data-def=\"v. 不考虑；解雇\"\u003edismiss\u003c/span\u003e the power of small actions. Each of us has the ability to make the world a better place, one small step at a time. Whether it's \u003cspan class=\"kw\" data-ipa=\"/ˈvɒlənˌtɪrɪŋ/\" data-def=\"v. 自愿做；志愿\"\u003evolunteering\u003c/span\u003e an hour a week or simply being more \u003cspan class=\"kw\" data-ipa=\"/maɪndˈfʌl/\" data-def=\"adj. 留心的；注意的\"\u003emindful\u003c/span\u003e of our daily choices, every bit counts.", "zh": "总之，永远不要小看小行动的力量。我们每个人都有能力让世界变得更美好，一次一小步。无论是每周志愿服务一小时，还是更加注意日常选择，每一点都很重要。"}], "vocab": [{"w": "movements", "ipa": "/ˈmuvmənts/", "def": "n. 运动；活动"}, {"w": "global", "ipa": "/ˈɡlɑːbəl/", "def": "adj. 全球的；全面的"}, {"w": "combined", "ipa": "/kəmˈbaɪnd/", "def": "v. 结合；联合"}, {"w": "ignore", "ipa": "/ɪɡˈnɔːr/", "def": "v. 忽视；不理会"}, {"w": "recycling", "ipa": "/ˈrɛsaɪkəlɪŋ/", "def": "n. 回收利用"}, {"w": "insignificant", "ipa": "/ɪnˈsɪɡnɪfɪkənt/", "def": "adj. 不重要的；微不足道的"}, {"w": "kindness", "ipa": "/ˈkaɪndnəs/", "def": "n. 善良；仁慈"}, {"w": "strengthen", "ipa": "/ˈstreŋθən/", "def": "v. 加强；增强"}, {"w": "message", "ipa": "/ˈmɛsɪdʒ/", "def": "n. 消息；信息"}, {"w": "managing", "ipa": "/ˈmænɪdʒɪŋ/", "def": "v. 管理；处理"}, {"w": "productivity", "ipa": "/ˌproʊdʌkˈtɪvəti/", "def": "n. 生产力；效率"}, {"w": "creates", "ipa": "/kriˈeɪts/", "def": "v. 创造；产生"}, {"w": "media", "ipa": "/ˈmiːdiə/", "def": "n. 媒体"}, {"w": "inspire", "ipa": "/ɪnˈspaɪər/", "def": "v. 激励；启发"}, {"w": "participate", "ipa": "/pɑːrˈtɪsɪpeɪt/", "def": "v. 参加；参与"}, {"w": "resistance", "ipa": "/rɪˈzɪstəns/", "def": "n. 抵抗；阻力"}, {"w": "habits", "ipa": "/ˈhæbɪts/", "def": "n. 习惯"}, {"w": "leisure", "ipa": "/ˈliːʒər/", "def": "n. 空闲；悠闲"}, {"w": "vital", "ipa": "/ˈvaɪtl/", "def": "adj. 至关重要的"}, {"w": "demonstrate", "ipa": "/ˈdɛmənstreɪt/", "def": "v. 展示；证明"}, {"w": "respect", "ipa": "/rɪˈspɛkt/", "def": "n./v. 尊重；尊敬"}, {"w": "dismiss", "ipa": "/dɪsˈmɪs/", "def": "v. 不考虑；解雇"}, {"w": "volunteering", "ipa": "/ˌvɑːlənˈtɪrɪŋ/", "def": "v. 自愿做；志愿"}, {"w": "mindful", "ipa": "/ˈmaɪndfəl/", "def": "adj. 留心的；注意的"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

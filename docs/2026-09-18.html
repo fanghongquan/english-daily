@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Lines of Light Over Yunnan: How a Meteor Shower Happens</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-18", "level": "CET-4", "title": "Lines of Light Over Yunnan: How a Meteor Shower Happens", "title_zh": "云南上空的光之线：流星雨是怎样发生的", "intro_zh": "本文约 533 词，共 8 个自然段，CET-4 核心词 6 个（spectacular、atmosphere、faint、observe、streak、capture）。文章围绕云南楚雄记录到的流星雨展开，介绍流星雨的成因、秋季与地点对观测的影响，以及肉眼观测和长时间曝光的拍摄方式，难度适中偏上，理解目标 85%–90%。", "paragraphs": [{"en": "In the early hours of September 9, cameras in Chuxiong Yi Autonomous Prefecture, Yunnan Province, recorded a \u003cspan class=\"kw\" data-ipa=\"spekˈtækjələr\" data-def=\"壮观的，令人惊叹的\"\u003espectacular\u003c/span\u003e show in the night sky. Bright lines of light appeared one after another above the dark hills. The pictures spread quickly online, and people far away from Yunnan could see the same event on their screens without leaving home.", "zh": "9月9日凌晨，云南省楚雄彝族自治州的摄像机记录下夜空中一场壮观的景象。明亮的线条一道道出现在幽暗山丘的上空。这些画面很快在网上传播开来，远在云南之外的人们不必出门，就能在屏幕上看到同一场天象。"}, {"en": "A meteor shower is not really about stars falling. It begins when Earth passes through a stream of small particles left behind by a comet long ago. Most of these pieces are no bigger than a grain of sand, and many are much smaller. When they rush into the \u003cspan class=\"kw\" data-ipa=\"ˈætməsfɪr\" data-def=\"大气层\"\u003eatmosphere\u003c/span\u003e, they heat up and burn, and we see them from the ground as short streaks of light. Nothing solid reaches us; the light is produced high above our heads.", "zh": "流星雨其实并不是星星在坠落。当地球穿过很久以前一颗彗星留下的细小颗粒流时，流星雨便开始了。这些颗粒大多不比一粒沙子大，许多还要小得多。当它们高速冲入大气层时会受热燃烧，我们从地面看去，就成了一道道短暂的光条。没有任何固体落到我们身上；这些光产生在离我们头顶很高的地方。"}, {"en": "What made the display easy to notice was the mixture of bright and \u003cspan class=\"kw\" data-ipa=\"feɪnt\" data-def=\"微弱的，暗淡的\"\u003efaint\u003c/span\u003e lines. Some meteors flashed for a moment at the edge of the picture; others crossed the middle of the frame and stayed visible a little longer. Against a dark sky, even a small one draws the eye, and a single bright one can light up a whole photograph. Some of them also showed color — white, blue or green — depending on what the burning particles were made of.", "zh": "让这场天象容易被注意到的是明亮与微弱光线交织在一起。有些流星在画面边缘一闪而过；另一些则划过画面中央，可见的时间稍长一些。在黑暗的天空背景下，哪怕很小的一颗也会吸引目光，而一颗明亮的流星足以照亮整张照片。有些还带有颜色——白色、蓝色或绿色——这取决于燃烧颗粒的成分。"}, {"en": "Autumn is often a good season for watching the sky. Nights grow longer, so there are more hours of darkness to use. In places where the summer rains have ended, the air may hold less water as well, and a clearer sky makes dim light easier to see. Cooler evenings also keep more people indoors, which leaves parks and hillsides quiet.", "zh": "秋天常常是观星的好季节。夜晚变长，可用的黑暗时间更多。在夏雨已经结束的地方，空气中的水汽也可能更少，而更清澈的天空让微弱的光更容易被看见。较凉的夜晚也让更多人待在室内，使公园和山坡变得安静。"}, {"en": "The location mattered too. Chuxiong sits on a highland area of Yunnan, and much of the land around it is open and thinly populated. Away from the glow of large cities, the background sky is darker, so more meteors can be counted in the same amount of time. This is one reason why people travel out of town to \u003cspan class=\"kw\" data-ipa=\"əbˈzɜːrv\" data-def=\"观察，观测\"\u003eobserve\u003c/span\u003e the night sky.", "zh": "地点也很重要。楚雄位于云南的高原地带，周围大片土地开阔、人烟稀少。远离大城市的灯光，背景天空更暗，因此同样的时间里能数到更多流星。这也是人们愿意出城去观察夜空的原因之一。"}, {"en": "Watching these \u003cspan class=\"kw\" data-ipa=\"striːks\" data-def=\"光条，条纹\"\u003estreaks\u003c/span\u003e needs no special equipment. A pair of eyes and a little patience are enough, which is one of the reasons such events attract so many people. It helps to lie back and look at a wide area of sky rather than a single point, and to let the eyes rest for about twenty minutes before starting. One look at a bright phone screen can undo that.", "zh": "观看这些光条不需要特殊设备。一双眼睛和一点耐心就足够了，这也是这类天象能吸引如此多人的原因之一。最好躺下来，望向一大片天空，而不是盯着某一个点，并让眼睛先休息大约二十分钟再开始。看一眼明亮的手机屏幕，就可能让这一切前功尽弃。"}, {"en": "Cameras can \u003cspan class=\"kw\" data-ipa=\"ˈkæptʃər\" data-def=\"捕捉，拍摄\"\u003ecapture\u003c/span\u003e what our eyes miss. With a long exposure, a camera keeps collecting light for many seconds or even minutes, so a single photo may hold several streaks at once. That is how the images from Chuxiong showed so many lines in one frame. Video works in a similar way, joining hundreds of short pictures into a moving record.", "zh": "相机能捕捉到我们眼睛错过的画面。使用长曝光时，相机会持续收集光线许多秒甚至几分钟，因此一张照片里可能同时留下好几道光条。楚雄的那些影像之所以能在一帧画面中呈现如此多的线条，正是这个道理。视频的原理也类似，它把成百上千张短照片连成一段动态记录。"}, {"en": "A night like this is a reminder of something easy to forget. We live on a moving planet that travels through space at high speed, and the sky above us is never truly empty. The shower itself lasted only a short time, but the pictures taken that morning let many more people share in it, long after the sky had grown light again.", "zh": "这样的夜晚提醒我们一件容易被忘记的事。我们生活在一颗高速穿越太空的移动行星上，头顶的天空从不真正空无一物。流星雨本身只持续了很短的时间，但那天早上拍下的照片，让更多人在天空重新变亮很久之后，仍能一同分享它。"}], "questions": [{"q": "What produces the bright lines that people see during a meteor shower?", "options": ["Stars falling out of the sky and landing on the ground.", "Small particles heating up and burning in the atmosphere.", "Light from a comet reaching the surface of Earth.", "Reflections of city lights on high clouds."], "answer": 1, "explain": "细节题。第二段说明流星雨来自彗星留下的小颗粒，它们冲入大气层后受热燃烧，从地面看去就是短促的光条，因此选第二项。第一项与文中“不是星星在坠落”矛盾；第三项与“没有任何固体落到我们身上、光产生在很高的地方”不符；第四项文中未提。"}, {"q": "Why does the passage mention that Chuxiong lies on a highland area with open, thinly populated land?", "options": ["To explain why the region receives more summer rain.", "To show that cameras work better in cold, high places.", "To explain why the area offers darker skies for watching meteors.", "To suggest the shower could only be seen from Yunnan."], "answer": 2, "explain": "推断题。第五段指出该地开阔、人烟稀少，远离大城市灯光，背景天空更暗，因此能数到更多流星，可见提及地形与人口的目的是解释观测条件，故选第三项。其余选项均属无中生有或与文意相反。"}, {"q": "In the third paragraph, the word 'faint' is closest in meaning to", "options": ["weak", "sudden", "colorful", "distant"], "answer": 0, "explain": "词义题。faint 与 bright（明亮的）并列对照，指“微弱的、暗淡的”，与 weak 最接近。sudden 指“突然的”，colorful 指“多彩的”，distant 指“遥远的”，都不是与 bright 相对的含义，故选第一项。"}, {"q": "What is the main idea of the passage?", "options": ["Photos of the night sky are always better than what human eyes can see.", "Meteor showers are rare events that very few people are able to watch.", "A recorded meteor shower in Yunnan is described and explained, together with what makes such displays visible.", "Autumn is the only season in which shooting stars can appear."], "answer": 2, "explain": "主旨题。全文由楚雄拍摄到的流星雨画面切入，解释其成因、季节与地点对观测的影响，以及肉眼与相机的观看方式，第三项概括最全面。第一项过于绝对；第二项与“无需特殊设备、吸引很多人”不符；第四项文中未提，且属于绝对化表述。"}], "source": {"name": "CGTN", "title": "Autumn night aglow with meteor shower in southwest China", "url": "https://news.cgtn.com/news/2026-09-10/Autumn-night-aglow-with-meteor-shower-in-southwest-China--1QkcdlM2zK0/p.html?UTM_Source=cgtn\u0026UTM_Medium=rss\u0026UTM_Campaign=Culture"}};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

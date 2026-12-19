@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Sunshine at 3,000 Meters: The Strange World of Deep-Sea Life</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-01", "level": "CET-4", "title": "Sunshine at 3,000 Meters: The Strange World of Deep-Sea Life", "title_zh": "三千米深处的“阳光”：深海生物的奇特世界", "intro_zh": "本文约518词。文章介绍深海生物如何在黑暗、高压和食物稀少的环境中生存，并配有6个CET-4核心词注释。", "paragraphs": [{"en": "Sunlight can travel only about 200 meters down into the ocean. Below that line lies a cold, black world that covers most of our planet. For a long time, people believed this deep zone was almost empty. Today, scientists know that it is full of life. In fact, more than 80 percent of the ocean has never been mapped or studied closely, so the strange creatures there still surprise us.", "zh": "阳光只能到达海洋约200米深处。那条线以下是一个寒冷、漆黑的世界，覆盖了地球的大部分。很长一段时间，人们认为这片深水区几乎是空的。如今，科学家知道那里充满生命。事实上，超过80%的海洋从未被测绘或仔细研究过，所以那里的奇特生物仍让我们惊讶。"}, {"en": "One of the most amazing tricks is living light. Many deep-sea animals can \u003cspan class=\"kw\" data-ipa=\"rɪˈliːs\" data-def=\"释放；散发出\"\u003erelease\u003c/span\u003e light from their bodies. The lanternfish, for example, has tiny light organs on its belly. The light matches the faint sunlight from above, so the fish's shadow disappears. This helps it hide from predators below. In the dark, a small flash can also confuse an enemy or help two fish find each other.", "zh": "最令人惊奇的把戏之一就是活光。许多深海动物能从身体释放光。例如，灯笼鱼腹部有微小的发光器官。这种光与上方微弱的阳光相匹配，于是鱼的影子消失了。这帮助它躲避下方的捕食者。在黑暗中，一次小闪光还能迷惑敌人，或帮助两条鱼找到彼此。"}, {"en": "Other animals use light to hunt. The female anglerfish carries a long fin over her head like a fishing rod. At its tip is a glowing ball filled with bacteria. In the black water, small fish swim toward this light and come close. Then the anglerfish opens her mouth. This method can \u003cspan class=\"kw\" data-ipa=\"əˈtrækt\" data-def=\"吸引\"\u003eattract\u003c/span\u003e a meal even when food is very rare. Some anglerfish live between 1,000 and 4,000 meters down.", "zh": "其他动物用光捕猎。雌性鮟鱇鱼头顶拖着一根长长的鳍，像钓鱼竿。其尖端是一个充满细菌的发光球。在漆黑的水中，小鱼游向这光并靠近。然后鮟鱇鱼张开嘴。即使食物非常稀少，这种方法也能吸引一顿美餐。有些鮟鱇鱼生活在海面下1000到4000米之间。"}, {"en": "Deep water also brings huge \u003cspan class=\"kw\" data-ipa=\"ˈpreʃər\" data-def=\"压力\"\u003epressure\u003c/span\u003e. For every 10 meters you go down, the pressure increases by about one atmosphere. At 3,000 meters, the pressure is around 300 times that at the surface. Deep-sea animals do not have air-filled spaces like swim bladders. Their bodies are mostly water and jelly, and their proteins are built to work under great weight without being crushed.", "zh": "深水还带来巨大压力。每下潜10米，压力约增加一个大气压。在3000米处，压力约为海面的300倍。深海动物没有像鱼鳔那样充满空气的空间。它们的身体主要由水和胶状物质构成，蛋白质天生适合在巨大重量下工作而不被压碎。"}, {"en": "Food is another challenge. Little sunlight means few plants, so deep-sea creatures cannot \u003cspan class=\"kw\" data-ipa=\"sərˈvaɪv\" data-def=\"生存；存活\"\u003esurvive\u003c/span\u003e on fresh food from above. Instead, they wait for 'marine snow'—bits of dead plants and animals that slowly fall from the sunlit layer. Some animals eat this snow; others eat the snow-eaters. A single dead whale can fall to the bottom and feed a whole community for decades. Scientists call this a whale fall.", "zh": "食物是另一个挑战。阳光少意味着植物少，所以深海生物不能靠上方的新鲜食物生存。相反，它们等待“海洋雪”——从阳光层缓慢落下的死亡动植物碎屑。有些动物吃这些碎屑；另一些吃吃碎屑的动物。一头死鲸能落到海底，养活整个群落几十年。科学家称之为鲸落。"}, {"en": "Life in the deep is often slow. With little food, many \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e grow slowly and live for a long time. The giant isopod, a relative of the woodlouse, can reach the size of a football. Deep-sea corals may live for thousands of years. Some fish have slow hearts and low metabolism, which saves energy in a place where every meal is a gift.", "zh": "深海生活通常很慢。食物少，许多物种生长缓慢、寿命很长。巨型等足虫是潮虫的亲戚，能长到足球大小。深海珊瑚可能活数千年。有些鱼心跳慢、新陈代谢低，这在每顿饭都是礼物的环境里节省能量。"}, {"en": "Finding a mate in the dark is not easy. The male anglerfish is much smaller than the female. In some species, he bites onto her body and stays there for life. Their bodies join, and he becomes a permanent source of sperm. This unusual strategy means the female does not need to search for a partner again. It is one of the strangest family lives on Earth.", "zh": "在黑暗中找配偶并不容易。雄性鮟鱇鱼比雌性小得多。在某些物种中，他咬住她的身体，终生待在那里。它们的身体结合，他成为永久的精子来源。这种不寻常的策略意味着雌性不必再次寻找伴侣。这是地球上最奇怪的家庭生活之一。"}, {"en": "Today, robots called ROVs let scientists film deep-sea animals without harming them. Each dive can discover new facts about the deep \u003cspan class=\"kw\" data-ipa=\"ɪnˈvaɪrənmənt\" data-def=\"环境\"\u003eenvironment\u003c/span\u003e and even new species. But deep-sea mining and fishing may damage these habitats before we understand them. The deep sea is not an empty place. It is a living world that needs our care.", "zh": "如今，被称为ROV的机器人让科学家在不伤害它们的情况下拍摄深海动物。每次下潜都能发现关于深海环境的新事实，甚至新物种。但深海采矿和捕鱼可能在我们了解这些栖息地之前就破坏它们。深海不是空无一物的地方。它是一个需要关爱的生命世界。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How deep-sea creatures survive in a dark and difficult world.", "Why sunlight cannot reach the deep ocean.", "How scientists use ROVs to map the whole ocean.", "The history of deep-sea fishing."], "answer": 0, "explain": "主旨题。文章从发光、压力、食物、繁殖等多方面介绍深海生物如何在黑暗、高压、食物稀少的环境中生存。B只是开头细节，C只在最后一段提及，D未涉及。"}, {"q": "According to the passage, how does the lanternfish use its light?", "options": ["To attract mates from far away.", "To make its shadow disappear and hide from predators.", "To cook small fish before eating them.", "To communicate with large whales."], "answer": 1, "explain": "细节题。第二段提到灯笼鱼腹部的光与上方微弱阳光相匹配，使影子消失，从而躲避下方的捕食者。"}, {"q": "Why can deep-sea animals survive the huge pressure?", "options": ["They have strong swim bladders filled with air.", "Their bodies are mostly water and jelly, with no air-filled spaces.", "They swim to the surface every night.", "They produce light to push the water away."], "answer": 1, "explain": "细节题。第四段指出深海动物没有像鱼鳔那样充满空气的空间，身体主要是水和胶状物质，蛋白质适应高压。"}, {"q": "The phrase 'marine snow' in paragraph 5 refers to ____.", "options": ["ice that forms on the sea surface", "dead plant and animal bits falling from above", "white sand found on the deep-sea floor", "light produced by small fish"], "answer": 1, "explain": "词义题。第五段明确解释marine snow是从阳光层缓慢落下的死亡动植物碎屑，是深海生物的重要食物来源。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

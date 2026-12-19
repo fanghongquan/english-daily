@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Calmer Brain: How a Second Language Changes Your Choices</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-12", "level": "CET-4", "title": "The Calmer Brain: How a Second Language Changes Your Choices", "title_zh": "冷静的大脑：第二语言如何改变你的选择", "intro_zh": "本文约557词，围绕“外语效应”展开，介绍学习第二语言对决策、购物和大脑健康的积极影响。", "paragraphs": [{"en": "A friend asks you to split a restaurant bill. In your native language, you might feel a quick flash of annoyance. In English, you pause and do the math. This small shift is not your imagination. Researchers call it the foreign-language effect, and studies show that learning another language can quietly change how you decide and even see other people. It is a small but real change in the way your mind works.", "zh": "朋友让你分摊餐厅账单。用母语时，你可能会感到一丝不快。用英语时，你会停下来算一算。这种小小的变化并非你的想象。研究人员称之为“外语效应”，研究表明，学习另一门语言能悄悄改变你做决定的方式，甚至改变你看待他人的方式。这是你的思维方式中一个微小但真实的变化。"}, {"en": "In a famous experiment, people faced the 'trolley problem'. Native speakers often \u003cspan class=\"kw\" data-ipa=\"/ˈhezɪteɪt/\" data-def=\"犹豫\"\u003ehesitate\u003c/span\u003e to push one man onto the tracks to save five others. But when the same problem was written in a foreign language, about one in three chose to push him, compared with about one in five in their mother tongue. The foreign words seemed to cool their emotions and let them count the lives more evenly. This difference surprised the researchers themselves.", "zh": "在一项著名实验中，人们面对“电车难题”。母语者常常犹豫是否把一个人推下轨道以救五个人。但当同样的问题用外语呈现时，大约三分之一的人选择推他，而用母语时这一比例约为五分之一。外语词似乎冷却了他们的情绪，让他们更均衡地计算生命。这一差异令研究人员自己也感到惊讶。"}, {"en": "Why does this happen? A foreign language feels less personal. It creates a small distance between you and the words. That distance helps you focus on numbers and results instead of fear or guilt. In other words, you become more \u003cspan class=\"kw\" data-ipa=\"/ˈræʃənl/\" data-def=\"理性的\"\u003erational\u003c/span\u003e. You are not losing feelings; you are giving your calm side a chance to speak. The words are not tied to old memories or strong habits.", "zh": "为什么会这样？外语感觉不那么私人。它在你和词语之间制造了一小段距离。这段距离帮助你专注于数字和结果，而不是恐惧或内疚。换句话说，你变得更理性。你并没有失去感情，只是给了冷静的一面一个说话的机会。这些词语并不与旧的记忆或强烈的习惯相连。"}, {"en": "This does not mean foreign speakers are cold. It means they can \u003cspan class=\"kw\" data-ipa=\"/swɪtʃ/\" data-def=\"切换\"\u003eswitch\u003c/span\u003e between two ways of thinking. One way is fast and emotional; the other is slower and more careful. Learning a language gives you a valuable tool: the ability to choose which way to use. Like a driver changing gears, you learn when to slow down. This mental flexibility is a skill you can practice.", "zh": "这并不意味着讲外语的人冷漠。这意味着他们能在两种思维方式之间切换。一种快速而情绪化；另一种更慢、更谨慎。学习一门语言给了你一件宝贵的工具：选择使用哪种方式的能力。就像司机换挡，你学会何时慢下来。这种思维灵活性是一种可以练习的技能。"}, {"en": "The same effect has an \u003cspan class=\"kw\" data-ipa=\"/ədˈvæntɪdʒ/\" data-def=\"优势\"\u003eadvantage\u003c/span\u003e in daily shopping. People who read product reviews in a second language are less likely to make quick \u003cspan class=\"kw\" data-ipa=\"/ˈpɜːrtʃəs/\" data-def=\"购买\"\u003epurchase\u003c/span\u003es. The language acts like a pause button. It does not stop you from buying, but it gives you a moment to ask, 'Do I really need this?' That extra second can reduce regret. Small choices like this add up over a month.", "zh": "同样的效应在日常购物中也有优势。用第二语言阅读产品评论的人，不太可能快速购买。语言就像一个暂停键。它不会阻止你购买，但会给你片刻问一句：“我真的需要这个吗？”那额外的一秒能减少后悔。像这样的小选择，一个月累积起来就很可观。"}, {"en": "Beyond decisions, language learning strengthens the brain. Studies show that bilinguals are better at switching attention between tasks. They also tend to stay mentally sharp longer. In one large study, people who spoke two languages developed dementia about four years later than those who spoke only one. The benefit appears even if the second language is learned in adulthood. Researchers believe that managing two languages is like a daily workout for the brain.", "zh": "除了决策，语言学习还能强健大脑。研究表明，双语者在任务之间切换注意力方面更擅长。他们也往往保持思维敏锐更久。在一项大型研究中，说两种语言的人比只说一种语言的人晚大约四年患上痴呆症。即使第二语言是在成年后学习的，这种益处也会出现。研究人员认为，管理两种语言就像给大脑做日常锻炼。"}, {"en": "You do not need to be perfect to enjoy these rewards. Even intermediate learners show the foreign-language effect. The act of using a less familiar code forces your brain to slow down and check its first reaction. That habit of checking is itself a \u003cspan class=\"kw\" data-ipa=\"/rɪˈwɔːrd/\" data-def=\"回报，奖励\"\u003ereward\u003c/span\u003e. It builds patience, and patience is useful everywhere. It also helps you listen before you speak.", "zh": "你不需要完美就能享受这些回报。即使是中级学习者也会表现出外语效应。使用一种不太熟悉的代码，会迫使你的大脑慢下来，检查第一反应。这种检查的习惯本身就是一种回报。它培养耐心，而耐心在任何地方都有用。它还能帮助你先倾听再开口。"}, {"en": "So next time you face a hard choice, try writing the options in a language you are learning. You may find that the words feel lighter, and your mind feels clearer. A second language is not just a key to other cultures; it is also a quiet coach for your own thinking. And the lesson may stay with you long after class. You might even find that you enjoy the slower, clearer view.", "zh": "所以下次面对艰难选择时，试着用你正在学的语言写下选项。你可能会发现词语变轻了，头脑也更清晰了。第二语言不仅是通往其他文化的钥匙；它也是你思维的安静教练。而这一课可能在你下课后很久仍留在你身边。你甚至可能发现，自己享受这种更慢、更清晰的视角。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Foreign languages are easier to learn in adulthood.", "A second language can change how people think and decide.", "Bilinguals forget their native language more quickly.", "Shopping in a foreign language is always cheaper."], "answer": 1, "explain": "文章围绕“外语效应”展开，说明第二语言会影响人的决策和思维方式，而非讨论学习难度或购物省钱。"}, {"q": "In the trolley problem experiment, what did researchers find?", "options": ["Foreign-language speakers were more likely to push the man.", "Native speakers always refused to push the man.", "Foreign-language speakers felt stronger emotions.", "Native speakers counted the lives more evenly."], "answer": 0, "explain": "文中提到，用外语呈现问题时，约三分之一的人选择推人，而用母语时约五分之一，说明外语者更可能推人。"}, {"q": "Why can a foreign language help people make more rational choices?", "options": ["It makes people forget the rules of their own culture.", "It provides more numbers and facts than native language.", "It creates a distance that reduces emotional influence.", "It forces people to speak more slowly."], "answer": 2, "explain": "第三段说明外语创造了一种距离感，帮助人关注数字和结果，而不是恐惧或内疚，因此决策更理性。"}, {"q": "The word \"reward\" in Paragraph 7 is closest in meaning to ______.", "options": ["a difficult task", "a strict rule", "a quick decision", "a helpful result"], "answer": 3, "explain": "reward意为“回报、奖励”，文中说检查的习惯本身就是一种回报，即有益的结果。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

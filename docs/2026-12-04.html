@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Pump to Plug: The Everyday Rise of Electric Cars</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-04", "level": "CET-4", "title": "From Pump to Plug: The Everyday Rise of Electric Cars", "title_zh": "从油枪到插头：电动汽车的日常崛起", "intro_zh": "本文约529词，围绕电动汽车如何改变城市日常、成本、充电与环保展开，适合CET-4阅读练习。", "paragraphs": [{"en": "On a quiet street in Shanghai, a bus glides past without the usual roar. A small electric car follows, almost silent. Ten years ago, such scenes were rare. Today, electric cars are part of city life. In 2023, over 14 million were sold worldwide, and China accounted for more than half. Charging points now appear on street corners. The electric car era is no longer a prediction; it is a daily fact.", "zh": "在上海一条安静的街道上，一辆公交车滑行而过，没有往常的轰鸣。一辆小型电动汽车跟在后面，几乎悄无声息。十年前，这样的场景还很罕见。如今，电动汽车已成为城市生活的一部分。2023年，全球销量超过1400万辆，中国占了一半以上。街角如今也出现了充电点。电动汽车时代不再是一种预测，而是日常事实。"}, {"en": "For many families, the first question is money. An electric car often costs more to buy, but it is cheaper to run. Home charging can cost about one yuan per kilowatt-hour, while petrol costs several times more for the same distance. Electric motors also need less maintenance: no oil changes and fewer moving parts. Over five years, these savings can make an electric car surprisingly \u003cspan class=\"kw\" data-ipa=\"/əˈfɔːrdəbl/\" data-def=\"负担得起的\"\u003eaffordable\u003c/span\u003e.", "zh": "对许多家庭来说，第一个问题就是钱。电动汽车购买时往往更贵，但使用起来更便宜。在家充电每千瓦时大约只需一元，而同样距离的汽油费用要高出好几倍。电动机需要的维护也更少：不用换机油，活动部件更少。五年下来，这些节省能让一辆电动汽车出乎意料地负担得起。"}, {"en": "The heart of the car is the \u003cspan class=\"kw\" data-ipa=\"/ˈbætəri/\" data-def=\"电池\"\u003ebattery\u003c/span\u003e. Early models could travel only about 100 kilometers on one charge. Today, many family cars reach 400 to 500 kilometers, enough for a week of city driving. Battery prices have fallen sharply, too. A pack that once cost a fortune now costs a small part of the car's price. Better batteries mean less worry and more everyday use.", "zh": "汽车的核心是电池。早期车型充一次电只能行驶约100公里。如今，许多家用车能跑400到500公里，足够一周的城市驾驶。电池价格也大幅下降。过去贵得离谱的电池组，现在只占车价的一小部分。更好的电池意味着更少的担忧和更多的日常使用。"}, {"en": "\u003cspan class=\"kw\" data-ipa=\"/ˈtʃɑːrdʒɪŋ/\" data-def=\"充电\"\u003eCharging\u003c/span\u003e is becoming easier. In many Chinese cities, a charging point can be found in nearly every new parking lot, shopping mall, and highway service area. Fast chargers can add 200 kilometers in about 30 minutes — just enough time for a coffee. Some mobile apps now help drivers find a free plug. This \u003cspan class=\"kw\" data-ipa=\"/ˈɪnfrəstrʌktʃər/\" data-def=\"基础设施\"\u003einfrastructure\u003c/span\u003e is not perfect, but it is growing fast.", "zh": "充电正变得更容易。在中国许多城市，几乎每个新停车场、购物中心和高速服务区都能找到充电桩。快速充电桩可在约30分钟内增加200公里续航——刚好够喝一杯咖啡。一些手机应用现在能帮驾驶者找到空闲充电桩。这一基础设施并不完美，但发展迅速。"}, {"en": "Electric cars are often praised for having no tailpipe \u003cspan class=\"kw\" data-ipa=\"/ɪˈmɪʃən/\" data-def=\"排放\"\u003eemission\u003c/span\u003e. That is true, but the full story includes the power grid. If the electricity comes from coal, the environmental gain is smaller. In places with wind, solar, and hydropower, the benefit is much clearer. As the grid gets cleaner, every electric car on the road becomes greener over time. This is a quiet advantage that grows year by year.", "zh": "电动汽车常因没有尾气排放而受到称赞。这是事实，但完整的故事还包括电网。如果电力来自煤炭，环境收益就较小。在风能、太阳能和水电丰富的地区，好处要明显得多。随着电网变得更清洁，路上的每一辆电动汽车都会随时间变得更环保。这是一种逐年增长的安静优势。"}, {"en": "Drivers also notice how an electric car feels. It starts smoothly, with instant power, and the cabin stays quiet in traffic. Many owners say they no longer miss the noise of an engine. Inside, conversation is easy even at highway speeds. Yet silence has a risk: pedestrians may not hear a car coming. New rules now require electric cars to make a soft sound at low speeds.", "zh": "驾驶者也会注意到电动汽车的驾驶感受。它起步平顺，动力即时，车厢在车流中保持安静。许多车主说，他们不再怀念发动机的噪音。在车内，即使高速行驶，交谈也很轻松。然而安静也有风险：行人可能听不到汽车驶来。新规现在要求电动汽车在低速时发出柔和的声音。"}, {"en": "Of course, problems remain. In cold winters, \u003cspan class=\"kw\" data-ipa=\"/reɪndʒ/\" data-def=\"续航里程\"\u003erange\u003c/span\u003e can drop by 20 to 30 percent. Fast chargers are sometimes busy during holidays. Old batteries must be recycled carefully, and recycling is still a young industry. Engineers are working on better heat management, more charging parks, and plants that recover lithium and other metals. The goal is to make electric driving normal, not special.", "zh": "当然，问题仍然存在。寒冬里，续航里程可能下降20%到30%。节假日快速充电桩有时会很忙。旧电池必须仔细回收，而回收仍是一个年轻的行业。工程师们正在改进热管理、增加充电园区，并建设能回收锂和其他金属的工厂。目标是让电动驾驶变得平常，而不是特殊。"}, {"en": "The electric car era is not only about machines. It is about quieter streets, cleaner air, and a new relationship between people and energy. No one claims the change is perfect or finished. But when a family plugs in their car at night and wakes to a full battery, the future feels less like a slogan and more like an ordinary morning. The change is already here, one quiet street at a time.", "zh": "电动汽车时代不只是关于机器。它关乎更安静的街道、更清洁的空气，以及人与能源之间新的关系。没有人说这一变化完美或已经完成。但当一家人夜里给车插上电，醒来看到满电的电池时，未来就不像口号，而更像一个平常的早晨。变化已经到来，一条安静的街道接一条安静的街道。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Electric cars are too expensive for most families.", "Electric cars are becoming a normal part of daily life.", "Electric cars will soon replace all public transport.", "Electric cars are mainly a solution to city noise."], "answer": 1, "explain": "文章从销量、使用成本、充电设施、环保和驾驶体验等方面说明电动汽车正融入日常生活，并非强调其昂贵或取代公共交通。"}, {"q": "According to the passage, why can electric cars be cheaper to run?", "options": ["They need no maintenance at all.", "Electricity costs less than petrol for the same distance.", "They are always sold at a lower price.", "They can be charged for free in every city."], "answer": 1, "explain": "第二段指出在家充电每千瓦时约一元，而同样距离的汽油费用高出数倍；维护少并不等于完全不需要维护。"}, {"q": "What can be inferred about the environmental benefit of electric cars?", "options": ["It is the same everywhere.", "It depends partly on how electricity is produced.", "It disappears in cold winters.", "It is limited to wind and solar areas."], "answer": 1, "explain": "第五段说明如果电力来自煤炭，环境收益较小；电网越清洁，电动汽车越环保，因此收益与发电方式有关。"}, {"q": "The word 'range' in paragraph 7 is closest in meaning to ____.", "options": ["price", "distance a car can travel", "speed of charging", "size of the battery"], "answer": 1, "explain": "第七段说冬天range下降20%到30%，这里指电动汽车的续航里程，即汽车能行驶的距离。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Loan From the Future: What a National Park Really Protects</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-24", "level": "CET-4", "title": "A Loan From the Future: What a National Park Really Protects", "title_zh": "一笔来自未来的贷款：国家公园真正保护的是什么", "intro_zh": "本文约 516 词，共 8 段，围绕国家公园的三重意义（保护物种、服务公众、调节旅游压力）展开，含黄石公园、中国首批国家公园与非洲社区旅游等具体事例与数据，重点词约 6 个。", "paragraphs": [{"en": "In 1872, the United States did something no country had done before. It set aside two million acres of land in Wyoming and Montana and declared that the area belonged to no private owner. Yellowstone became the world's first national park. The law said the land was kept for the \u003cspan class=\"kw\" data-ipa=\"ˈbenɪfɪt\" data-def=\"益处；好处\"\u003ebenefit\u003c/span\u003e of the people. That short sentence started a new idea: some places are too valuable to be sold.", "zh": "1872 年，美国做了一件此前没有任何国家做过的事。它在怀俄明州和蒙大拿州划出两百万英亩土地，宣布这片区域不属于任何私人所有者。黄石由此成为世界上第一座国家公园。法律规定，这片土地是为了人民的益处而保留的。这短短一句话开启了一个新观念：有些地方太珍贵，不能拿来出售。"}, {"en": "Today more than 6,000 national parks exist around the world, from the mountains of Nepal to the beaches of Costa Rica. Together they shelter a large share of the world's plant and animal \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e. China joined the movement in 2021, when it named its first five national parks, including Sanjiangyuan on the Qinghai-Tibet Plateau. They cover about 230,000 square kilometres, an area larger than many countries.", "zh": "如今全世界有六千多座国家公园，从尼泊尔的高山到哥斯达黎加的海滩。它们共同庇护着世界上相当大一部分动植物物种。中国于 2021 年加入这一行列，公布首批五个国家公园，其中包括位于青藏高原的三江源。它们覆盖约二十三万平方公里，比许多国家还要大。"}, {"en": "The first job of a national park is to protect life. A park is not just scenery; it is a \u003cspan class=\"kw\" data-ipa=\"rɪˈzɜːrv\" data-def=\"保护区；保留地\"\u003ereserve\u003c/span\u003e where animals can live without being hunted out or pushed away. In Yellowstone, wolves disappeared in the 1920s. Without them, deer stayed near the rivers and ate the young trees. When wolves were brought back in 1995, the whole valley slowly changed: trees grew again, birds returned, and even the rivers ran straighter.", "zh": "国家公园的第一项职责是保护生命。公园不只是风景，它是一个保护区，动物在这里可以生活，不会被猎杀殆尽，也不会被驱赶出去。在黄石，狼在二十世纪二十年代消失了。没有狼，鹿便停留在河边，啃食小树。1995 年狼被重新引入后，整个山谷慢慢发生了变化：树木重新生长，鸟儿回来了，连河道都变得更直了。"}, {"en": "The second job is easier to see. A national park gives ordinary people a place to go. In many countries the most beautiful land once belonged only to the rich. National parks changed that. A factory worker and a professor can stand at the same viewpoint, breathe the same air and pay the same ticket price. This was a quiet revolution in who owns beauty.", "zh": "第二项职责更容易看见。国家公园给普通人一个可去的地方。在许多国家，最美的土地曾经只属于富人。国家公园改变了这一点。一名工厂工人和一位教授可以站在同一个观景点，呼吸同样的空气，付同样的门票钱。这是一场关于“美属于谁”的静悄悄的革命。"}, {"en": "Doctors now take this seriously. Studies in several countries have found that people who spend about two hours a week in green spaces report better health and less stress. A national park is the largest green space many city families can reach. For children who grow up among screens and traffic, it may be the only place where they hear real silence. Some parks even run free bus days for schoolchildren.", "zh": "医生们如今也认真看待这件事。若干国家的研究发现，每周在绿色空间中待上大约两小时的人，自述健康状况更好、压力更小。对许多城市家庭来说，国家公园是他们能到达的最大一片绿。对于在屏幕与车流中长大的孩子，这也许是他们唯一能听见真正安静的地方。一些公园还为学童开设免费巴士日。"}, {"en": "But popularity brings \u003cspan class=\"kw\" data-ipa=\"ˈpreʃər\" data-def=\"压力\"\u003epressure\u003c/span\u003e. Yellowstone receives about 4.5 million visitors a year, and in summer its roads can look like a city street. Rubbish, noise and illegal camping damage the very things people come to see. Rangers say the biggest problem is not the number of visitors but the way they behave. Simple things help: shuttle buses, timed tickets and clear signs.", "zh": "但受欢迎也带来压力。黄石每年接待约四百五十万游客，夏天园内的道路看起来就像城市街道。垃圾、噪音和违规露营，破坏的恰恰是人们前来看的东西。巡护员说，最大的问题不是游客数量，而是他们的行为方式。一些简单的办法有帮助：接驳巴士、分时门票和清晰的标识。"}, {"en": "Money matters too. In some African countries, tourism is now the main \u003cspan class=\"kw\" data-ipa=\"ˈɪnkʌm\" data-def=\"收入\"\u003eincome\u003c/span\u003e of villages near the parks. A lion that is alive earns more than a lion that is shot, and that simple fact saves thousands of animals every year. Still, every park must find a \u003cspan class=\"kw\" data-ipa=\"ˈbæləns\" data-def=\"平衡\"\u003ebalance\u003c/span\u003e: too many rules and people stop coming; too few and the place is ruined.", "zh": "钱也很重要。在一些非洲国家，旅游业如今是公园周边村庄的主要收入来源。一头活着的狮子比一头被射杀的狮子更赚钱，而这个简单的事实每年救下成千上万只动物。不过，每座公园都必须找到平衡：规矩太多，人们就不来了；规矩太少，这个地方就毁了。"}, {"en": "A national park is often called a gift from the past. It is better described as a loan from the future. The people who created Yellowstone could not imagine 4.5 million visitors, but they understood one simple thing: some land should never be sold, because it belongs to everyone, including those not yet born.", "zh": "人们常说国家公园是来自过去的礼物。更准确的说法是，它是一笔来自未来的贷款。创建黄石的人无法想象四百五十万游客，但他们懂得一件简单的事：有些土地永远不该被出售，因为它属于每一个人，包括那些尚未出生的人。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How Yellowstone was built and managed in its early years.", "Why national parks matter and what they have to balance.", "How tourism earns money for villages in African countries.", "Why city children need more green spaces near their homes."], "answer": 1, "explain": "全文先讲国家公园的起源（黄石），再讲三重意义：保护物种、服务公众健康、带动当地收入，最后落到“平衡”与“向未来借来的土地”，所以 B 最全面。A 只覆盖第一段，C 只覆盖第七段，D 只覆盖第五段。"}, {"q": "According to the passage, what happened in Yellowstone after wolves were brought back in 1995?", "options": ["Deer numbers rose quickly along the rivers.", "The park was closed to visitors for several years.", "Trees grew again and even the rivers changed.", "Rangers began to feed deer in the valley."], "answer": 2, "explain": "第三段明确写道：狼回归后树木重新生长、鸟儿回来、连河道都变得更直，故选 C。文中说没有狼时鹿啃食小树，并非鹿数量激增，A 错；B、D 文中均未提及。"}, {"q": "What can be inferred about tourism near some African national parks?", "options": ["It has become the only job for local people.", "It gives local people a reason to keep wild animals alive.", "It has made lions more dangerous than before.", "It brings very little money to the villages."], "answer": 1, "explain": "第七段说“一头活着的狮子比一头被射杀的狮子更赚钱”，因而每年救下大量动物，可推知旅游让当地人有了保护野生动物的经济动机，B 正确。文中只说 tourism 是主要收入之一，并未说是唯一职业，A 过度推断；C、D 与原文相反或无依据。"}, {"q": "The phrase 'a loan from the future' in the last paragraph suggests that a national park is ______.", "options": ["something taken from nature and never given back", "money that future generations will have to pay back", "something we hold for a time and must pass on", "a place that will finally be sold to private owners"], "answer": 2, "explain": "把国家公园比作“来自未来的贷款”，意思是它不属于我们这一代人，我们只是暂时保管，必须完好地传给后代，C 最贴切。A 与“属于每个人”矛盾；B 把比喻误解为金钱债务；D 与全文“永不售卖”的观点相反。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Beyond the Postcard: What Really Happens When You Travel Abroad</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-12", "level": "CET-4", "title": "Beyond the Postcard: What Really Happens When You Travel Abroad", "title_zh": "明信片之外：出国旅行究竟改变了你什么", "intro_zh": "本文约 810 词，围绕旅行如何开阔眼界展开，含 6 个 CET-4 核心词（adapt、unfamiliar、tolerate、curiosity、perspective、confidence），建议阅读时间 10 分钟。", "paragraphs": [{"en": "Maria, a twenty-year-old student from Chengdu, had planned her first trip to Italy for months. She had read the guidebooks, saved maps on her phone, and practiced how to say thank you in Italian. Yet nothing in those books prepared her for the morning she stood in a small bakery in Bologna, pointing at a flat bread she could not name. The woman behind the counter laughed, cut a warm piece, and held it out. 'Try it,' she said in slow English. 'Then you will know.' Maria later told her friends that those five minutes taught her more than a whole term of lectures.", "zh": "来自成都的二十岁学生玛丽亚为她的第一次意大利之行准备了几个月。她读了旅行指南，把地图存在手机里，还练习了如何用意大利语说谢谢。然而那些书里没有任何内容能让她准备好面对那个早晨：她站在博洛尼亚一家小面包店里，指着一个她叫不出名字的扁平面饼。柜台后的女人笑了，切下一块温热的饼递过来。“尝尝看，”她用慢速英语说，“然后你就知道了。”玛丽亚后来告诉朋友，那五分钟教给她的东西比整整一学期的课还多。"}, {"en": "Most of us have heard that travel broadens the mind. The interesting question is why. Researchers who study creativity have found that it is not the number of kilometers you fly that matters, but how deeply you engage with a place. In a well-known study, people who had lived abroad were more likely to come up with creative solutions than people who had never left home. The key, the researchers explained, was the willingness to adapt: those who had to adjust to a new language, new food and new rules of politeness gained something that tourists staying inside a hotel rarely do.", "zh": "我们大多数人都听过“旅行开阔眼界”这句话。有趣的问题是：为什么？研究创造力的学者发现，重要的不是你飞了多少公里，而是你对一个地方的投入有多深。在一项著名研究中，曾在国外生活过的人比从未离开过家乡的人更容易提出有创意的解决方案。研究者解释说，关键在于是否愿意去 \u003cspan class=\"kw\" data-ipa=\"əˈdæpt\" data-def=\"适应；调整\"\u003eadapt\u003c/span\u003e：那些不得不去适应新语言、新食物和新礼貌规则的人，得到了住在酒店里的游客很少得到的东西。"}, {"en": "Your brain is built to notice what is new. When you walk through a street where the signs, smells and sounds are all unfamiliar, the brain works harder: it compares, guesses and stores. Scientists call this novelty, and it activates the same reward system that makes us enjoy music or games. This extra effort is tiring — many travelers feel exhausted after a day of doing very little — but it is exactly the kind of exercise that keeps thinking flexible. A familiar street asks nothing of you; an unfamiliar one asks questions all day long.", "zh": "你的大脑天生就会注意新事物。当你走在一条路牌、气味和声音都 \u003cspan class=\"kw\" data-ipa=\"ˌʌnfəˈmɪljər\" data-def=\"不熟悉的；陌生的\"\u003eunfamiliar\u003c/span\u003e 的街道上，大脑会更加卖力地工作：比较、猜测、储存。科学家把这种现象称为“新奇性”，它会激活与听音乐、玩游戏时相同的奖赏系统。这种额外的努力很累人——许多旅行者几乎没做什么事却觉得精疲力尽——但正是这类“锻炼”让思维保持灵活。熟悉的街道对你毫无要求；陌生的街道则一整天都在向你提问。"}, {"en": "Travel also teaches people to tolerate not knowing. In a foreign train station, you may buy the wrong ticket, miss a stop, or sit in silence because you cannot follow a fast conversation. None of that is comfortable, yet it is rarely dangerous. Over time, travelers learn to live with small uncertainties instead of panicking. Teachers and employers often say this skill matters more than perfect grammar: the ability to stay calm, ask again, and try another way when the first plan fails.", "zh": "旅行还教会人们 \u003cspan class=\"kw\" data-ipa=\"ˈtɑːləreɪt\" data-def=\"容忍；忍受\"\u003etolerate\u003c/span\u003e“不知道”的状态。在国外的火车站，你可能会买错票、坐过站，或者因为听不懂语速很快的对话而沉默地坐着。这些都不舒服，但很少真的危险。随着时间推移，旅行者学会与小小的不确定共处，而不是惊慌失措。老师和雇主常说，这种能力比完美的语法更重要：在第一个计划失败时保持冷静、再问一次、换一种办法。"}, {"en": "Another change is quieter: travel feeds curiosity. At home, most of us stop asking why. We take the bus, buy the milk, and never wonder how anything works. Abroad, everything becomes a question. Why do the shops close for three hours in the afternoon? Why does this family eat from one large plate? Why do people take off their shoes at the door? Asking those questions, and listening to the answers, is a habit that many travelers carry home with them.", "zh": "另一种变化更安静：旅行会滋养 \u003cspan class=\"kw\" data-ipa=\"ˌkjʊriˈɑːsəti\" data-def=\"好奇心\"\u003ecuriosity\u003c/span\u003e。在家里，我们大多数人不再问“为什么”。我们坐公交、买牛奶，从不去想这些东西是怎么运作的。而在国外，一切都成了问题。为什么商店下午要关三个小时？为什么这家人从一个大盘子里一起吃饭？为什么人们进门要脱鞋？提出这些问题，并认真听答案，是许多旅行者会带回家的习惯。"}, {"en": "The biggest gift may be a new perspective on your own life. Standing outside your own culture, you begin to see which habits are choices rather than natural laws. A student from Shanghai who spent a summer in a small German town noticed that her neighbors had dinner at six and spent the evening walking, not working. She did not decide to copy them, but she went home asking a new question: which parts of my busy routine do I actually want? Seeing your own country from a distance is like looking at your handwriting after years of not noticing it.", "zh": "最大的礼物或许是对自己生活的一种新 \u003cspan class=\"kw\" data-ipa=\"pərˈspektɪv\" data-def=\"观点；视角\"\u003eperspective\u003c/span\u003e。站在自己的文化之外，你会开始看清哪些习惯只是选择，而不是自然法则。一位在上海读书、在德国小镇度过一个夏天的学生注意到，她的邻居六点吃晚饭，然后整个晚上都在散步，而不是工作。她并没有决定照搬，但回家时她开始问一个新问题：我忙碌的日程里，哪些部分其实是我真正想要的？从远处看自己的国家，就像多年之后重新端详自己的字迹。"}, {"en": "This shift often shows up as confidence. Booking a hostel, asking a stranger for directions, and eating a dish you cannot identify are small victories, but they add up. A 2019 survey of young travelers found that most reported feeling more independent after a trip of two weeks or more, even when things went wrong. Interestingly, the difficult moments — the lost wallet, the wrong bus — were the ones people remembered as proof that they could manage.", "zh": "这种转变常常表现为 \u003cspan class=\"kw\" data-ipa=\"ˈkɑːnfɪdəns\" data-def=\"自信；信心\"\u003econfidence\u003c/span\u003e。订一家青年旅舍、向陌生人问路、吃一道自己认不出的菜，都是小小的胜利，但它们会累积起来。一项 2019 年针对年轻旅行者的调查发现，大多数人在两周以上的旅行后表示自己更独立了，即使途中出过差错。有趣的是，那些艰难时刻——丢了钱包、坐错车——恰恰是人们记在心里、用来证明“我能应付”的经历。"}, {"en": "Yet travel does not automatically widen the mind. A tour bus that carries you from photo spot to photo spot can leave you with a full camera and an unchanged mind. Resorts and shopping streets look similar in Bangkok, Dubai and Paris. Even independent travelers can spend a whole trip inside a digital bubble, chatting with friends at home and watching videos in their own language. The difference lies in contact: talking to local people, trying food you cannot pronounce, and letting a place interrupt your plans.", "zh": "不过，旅行并不会自动让人开阔眼界。一辆把你从一个拍照点送到另一个拍照点的观光巴士，可能只留给你满满一相机的照片和一颗没变的心。在曼谷、迪拜和巴黎，度假村和购物街看起来都很相似。即使是自由行的旅行者，也可能整趟旅程都待在一个“数字气泡”里，和家里的朋友聊天、看母语的视频。差别在于接触：和当地人交谈、尝试叫不出名字的食物、允许一个地方打乱你的计划。"}, {"en": "So how should you travel if you want the effect? Go slowly. Stay in one city long enough to find your favorite bakery. Learn twenty words of the local language and use them badly. Take the local bus, eat where the queue is full of residents, and travel alone at least once. Keep a small notebook and write down one surprise each day. The passport stamp fades, and the photographs stay in your phone, but the wider way of thinking stays with you.", "zh": "那么，如果你想要这种效果，应该怎么旅行？慢一点。在一座城市待得足够久，久到能找到你最喜欢的那家面包店。学二十个当地语言的词，然后磕磕绊绊地用出来。坐当地的公交车，去排队的都是本地人的地方吃饭，并且至少独自旅行一次。带一个小本子，每天记下一个让你意外的事。护照上的印章会褪色，照片会留在手机里，但那种更开阔的思维方式会一直跟着你。"}], "questions": [{"q": "According to the passage, what did the study of people who had lived abroad suggest?", "options": ["The number of kilometers flown is the main factor in creative thinking.", "Being willing to adapt to a new culture matters more than simply being far from home.", "Living abroad always makes people more intelligent than others.", "Only people who speak two languages can benefit from travel."], "answer": 1, "explain": "第二段明确指出，研究的关键不是飞行距离，而是“the willingness to adapt”，即愿意适应新语言、新食物和新礼貌规则的人收获更多。选项 0 与原文相反，选项 2、3 属于绝对化或原文未提及的推断。"}, {"q": "What does the author mean by 'a digital bubble'?", "options": ["A hotel room that offers very fast internet.", "A travel app that plans every step of a trip.", "Staying connected to home online instead of joining local life.", "A camera that is full of photographs."], "answer": 2, "explain": "第八段说，即使是自由行的旅行者也可能整趟旅程都在“数字气泡”里——和家里的朋友聊天、看母语视频；结合上下文可知它指“身在外地却仍沉浸在手机与家乡的网络世界里，不接触当地生活”。"}, {"q": "Why does the author mention the student from Shanghai who spent a summer in a small German town?", "options": ["To prove that German towns are much quieter than Chinese cities.", "To show that travel can make people question their own daily habits.", "To argue that working in the evening is a harmful habit.", "To explain why Europeans usually eat dinner early."], "answer": 1, "explain": "第六段用这位学生的例子说明，站在自己文化之外能让人看清哪些习惯只是“选择”，并促使她回家后重新审视自己忙碌的日程，这正是旅行带来新视角的体现。"}, {"q": "What is the main purpose of the passage?", "options": ["To persuade readers to give up tour buses completely.", "To explain how travel can widen the mind and how to make it happen.", "To compare the food of Italy, Morocco and Germany.", "To list the dangers of traveling alone in foreign countries."], "answer": 1, "explain": "全文先说明旅行开阔眼界的机制（适应、新奇、容忍不确定、好奇、视角、自信），最后指出并非所有旅行都有效并给出具体建议，因此主旨是“解释旅行如何开阔思维以及如何做到”。其他选项都只是文中的细节或文中并未主张的观点。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

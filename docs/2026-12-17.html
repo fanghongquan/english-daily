@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The 4:15 Email Trap: Mapping the Hidden Minutes of a Busy Day</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-17", "level": "CET-4", "title": "The 4:15 Email Trap: Mapping the Hidden Minutes of a Busy Day", "title_zh": "下午4:15的邮件陷阱：给忙碌一天中看不见的分钟画张地图", "intro_zh": "本文约556词，讲述一位普通上班族通过一次简单的时间审计，发现邮件、任务切换和能量低谷如何悄悄吃掉一天，并用具体安排把时间重新找回来。", "paragraphs": [{"en": "At 6:30 on a Tuesday, Lina closed her laptop and felt tired, but she could not name one important task she had finished. Her calendar looked full, yet her to-do list was almost unchanged. She decided to run a simple time \u003cspan class=\"kw\" data-ipa=\"ˈɔːdɪt\" data-def=\"审计；核查\"\u003eaudit\u003c/span\u003e for one day. Every half hour, she wrote down what she was doing. The goal was not to judge herself but to see where the minutes went. She used a notebook, not an app, because writing by hand slowed her down and made the record more honest.", "zh": "周二下午6:30，莉娜合上笔记本电脑，觉得很累，却说不出自己完成了哪一件重要任务。她的日历看起来排得满满的，待办清单却几乎没有变化。她决定做一次简单的时间审计，持续一天。每半小时，她写下自己正在做什么。目的不是责备自己，而是看清分钟都去了哪里。她用的是笔记本，不是应用程序，因为手写会让她慢下来，也让记录更诚实。"}, {"en": "The record was surprising. Between 9:00 and 10:30, she checked email seven times. Each check lasted only two or three minutes, but each one carried a hidden cost: an \u003cspan class=\"kw\" data-ipa=\"ˌɪntəˈrʌpʃən\" data-def=\"中断；打扰\"\u003einterruption\u003c/span\u003e. A study at George Mason University found that after an interruption, people may need about 23 minutes to return fully to a task. Lina's small checks were not small at all. In her notebook, seven checks became 21 minutes of lost focus, plus the time needed to get back.", "zh": "记录结果令人吃惊。9:00到10:30之间，她查了七次邮件。每次查看只持续两三分钟，但每一次都带着隐藏成本：一次中断。乔治梅森大学的一项研究发现，被打断后，人们可能需要大约23分钟才能完全回到任务中。莉娜那些小小的查看其实一点也不小。在她的笔记本里，七次查看变成了21分钟的注意力流失，还要加上重新集中所需的时间。"}, {"en": "The audit also showed a second pattern. She often did easy tasks during her best hours. At 8:30, when her mind was fresh, she answered messages and scheduled meetings. By 2:00, when her energy dropped, she tried to write a difficult report. No wonder the report felt heavy. Her plan was fighting her body clock. The pattern was clear: she had been spending her sharpest attention on low-value tasks.", "zh": "这次审计还显示出第二个模式。她常常在状态最好的时段做简单任务。8:30，头脑清醒时，她在回消息、安排会议。到了2:00，精力下降时，她才试着写一份困难的报告。难怪报告显得那么沉重。她的计划一直在和生物钟对着干。模式很清楚：她一直把最敏锐的注意力花在价值不高的任务上。"}, {"en": "So Lina made three changes for the next day. First, she moved the report to 8:30 and worked in a 90-minute block with the phone in a drawer. Second, she set two fixed times—11:30 and 4:15—to read email. She called this batch processing. Third, she left a 15-minute \u003cspan class=\"kw\" data-ipa=\"ˈbʌfər\" data-def=\"缓冲；缓冲时间\"\u003ebuffer\u003c/span\u003e between meetings. She wrote these rules on a sticky note and placed it on her monitor.", "zh": "于是莉娜为第二天做了三个改变。第一，她把报告移到8:30，用90分钟整块时间工作，把手机放进抽屉。第二，她设定两个固定时间——11:30和4:15——来读邮件。她把这叫作批量处理。第三，她在会议之间留出15分钟的缓冲时间。她把这些规则写在一张便利贴上，贴在显示器上。"}, {"en": "The buffer mattered more than she expected. On Tuesday, a meeting ran late by ten minutes, and every later appointment became a rush. On Wednesday, the buffer absorbed the delay. Lina arrived at her 11:30 email session calm, not breathless. A small empty space in the calendar protects the plan from ordinary accidents. This was not extra work; it was a shock absorber for a real day.", "zh": "缓冲时间比她预想的更重要。周二，一个会议晚了十分钟，之后的每个安排都变得匆忙。周三，缓冲时间吸收了延误。莉娜在11:30的邮件时段平静地坐下来，没有气喘吁吁。日历里一小块空白，能保护计划不受日常意外的冲击。这不是额外工作，而是真实一天里的减震器。"}, {"en": "Lina also learned to protect her \u003cspan class=\"kw\" data-ipa=\"piːk\" data-def=\"高峰；峰值\"\u003epeak\u003c/span\u003e hours. From 8:30 to 10:00, she now turns off message alerts and keeps one tab open. She does not wait for perfect silence. She simply makes the loudest \u003cspan class=\"kw\" data-ipa=\"dɪˈstrækʃən\" data-def=\"干扰；分心之事\"\u003edistraction\u003c/span\u003e harder to reach. The result is modest but real: she finishes the report by lunch instead of carrying it home. She also kept a paper list of small tasks for the afternoon slump.", "zh": "莉娜还学会了保护自己的高峰时段。8:30到10:00，她现在会关掉消息提醒，只留一个浏览器标签页。她不等待完美的安静，只是让最大的干扰更难够到。结果不算惊人，却很真实：她午饭前就完成了报告，而不是把它带回家。她还为下午的低谷准备了一张纸质小任务清单。"}, {"en": "At 4:15, the email session has a clear limit. Lina answers what needs an answer, moves the rest to a short list, and closes the mailbox. She has learned that email can fill any space offered to it. By giving it a fixed place, she \u003cspan class=\"kw\" data-ipa=\"rɪˈkleɪm\" data-def=\"收回；重新获得\"\u003ereclaims\u003c/span\u003e the ending of her day for planning and rest. The fixed time also stopped the endless 'just one more check' feeling.", "zh": "到了4:15，邮件时段有明确的界限。莉娜回复需要回复的邮件，把其余的移到一张短清单上，然后关掉邮箱。她明白了，邮件能填满你给它的任何空间。通过给邮件一个固定位置，她重新获得了下班前的时间，用来规划和休息。固定时间也止住了那种没完没了的“再看一封”的感觉。"}, {"en": "At 6:30, Lina still feels tired sometimes. But now she can name what she finished. The time audit did not make her day perfect; it made the hidden minutes visible. Once the minutes are visible, a better plan becomes possible. Her Tuesday no longer disappears. It leaves a short, honest record behind. A visible day can be shaped; an invisible day simply slips away.", "zh": "到了6:30，莉娜有时还是会觉得累。但现在她能说出自己完成了什么。时间审计并没有让她的每一天都完美；它只是让看不见的分钟变得可见。一旦分钟变得可见，更好的安排就成为可能。她的周二不再凭空消失，而是留下了一段简短而诚实的记录。看得见的一天可以被塑造；看不见的一天只会悄悄溜走。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["A time audit helped Lina see hidden minutes and plan her day better.", "Lina learned to answer email faster than before.", "Lina's office changed its meeting rules.", "Lina stopped using a calendar entirely."], "answer": 0, "explain": "文章围绕莉娜做时间审计，发现邮件和任务切换吞掉时间，并据此调整安排，因此主旨是时间审计帮助她看见隐藏的分钟并更好地规划一天。"}, {"q": "According to the passage, what did Lina discover about her email checks?", "options": ["They took less than one minute each.", "They caused interruptions that cost more time than they seemed.", "They were only done in the afternoon.", "They helped her finish the report earlier."], "answer": 1, "explain": "第二段指出，每次查邮件虽只两三分钟，但会造成中断，而中断后可能需要约23分钟才能回到任务，因此隐藏成本远大于表面时间。"}, {"q": "What can be inferred about the 15-minute buffer?", "options": ["It made meetings longer.", "It replaced the need for a to-do list.", "It helped Lina handle delays without rushing.", "It was useful only on Tuesdays."], "answer": 2, "explain": "第五段说缓冲时间吸收了会议延误，让莉娜能平静地进入下一项安排，因此可推断它帮助她应对延误而不慌乱。"}, {"q": "The word 'reclaims' in paragraph 7 is closest in meaning to ______.", "options": ["gives away", "takes back", "looks for", "writes down"], "answer": 1, "explain": "reclaim 意为“收回、重新获得”。文中指莉娜通过给邮件固定时间，重新获得下班前的时间用于规划和休息，因此与 takes back 最接近。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

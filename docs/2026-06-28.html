@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Birth of Cinema: How Movies Came to Life</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -248,9 +250,16 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-06-28", "level": "CET-4", "title": "The Birth of Cinema: How Movies Came to Life", "title_zh": "电影的诞生：电影如何活起来", "intro_zh": "本文约375词，讲述了电影的诞生过程，从早期技术到第一部电影的出现，以及技术革新如何塑造现代电影。文章包含具体事例和数据，适合CET-4水平阅读。", "paragraphs": [{"en": "Today, we take movies for \u003cspan class=\"kw\" data-ipa=\"ˈɡræntɪd\" data-def=\"视为理所当然\"\u003egranted\u003c/span\u003e. But have you ever wondered how this \u003cspan class=\"kw\" data-ipa=\"ˌmed.iˈi.vəl\" data-def=\"中世纪的\"\u003emedieval\u003c/span\u003e art form began? The birth of cinema is a story of \u003cspan class=\"kw\" data-ipa=\"ˌɪn.əˈveɪ.ʃən\" data-def=\"创新\"\u003einnovation\u003c/span\u003e and persistence, starting with simple optical toys and evolving into a billion-dollar industry.", "zh": "今天，我们把电影视为理所当然。但你是否想过这门中世纪的古老艺术形式是如何开始的？电影的诞生是一个关于创新和坚持的故事，从简单的光学玩具开始，发展成为一个价值数十亿美元的产业。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"\" data-def=\"起源\"\u003eorigin\u003c/span\u003e of cinema lies in the 19th century. In 1824, scientist Peter Mark Roget discovered the \"persistence of vision\" — the \u003cspan class=\"kw\" data-ipa=\"ˈfɪk.ʃən\" data-def=\"虚构\"\u003efiction\u003c/span\u003e that our eyes hold an image for a split second after it disappears. This principle \u003cspan class=\"kw\" data-ipa=\"ɪnˈspaɪərd\" data-def=\"启发\"\u003einspired\u003c/span\u003e inventors to create devices that showed moving pictures.", "zh": "电影的起源在于19世纪。1824年，科学家彼得·马克·罗杰发现了“视觉暂留”现象——即我们的眼睛在图像消失后会短暂保留影像的错觉。这一原理启发了发明家们创造展示活动影像的设备。"}, {"en": "One early device was the \u003cspan class=\"kw\" data-ipa=\"ˈzəʊ.i.əˌtroʊp\" data-def=\"西洋镜\"\u003ezoetrope\u003c/span\u003e, a spinning drum with slits. Inside, a strip of pictures created the \u003cspan class=\"kw\" data-ipa=\"ɪˈluːʒən\" data-def=\"幻觉\"\u003eillusion\u003c/span\u003e of movement. It was a popular \u003cspan class=\"kw\" data-ipa=\"ˈnɒv.əl.ti\" data-def=\"新奇事物\"\u003enovelty\u003c/span\u003e in Victorian homes. But inventors wanted more: they dreamed of projecting images onto a screen for a large audience.", "zh": "一种早期装置是西洋镜，一种带有狭缝的旋转鼓。内部的一组图片创造了运动的幻觉。它在维多利亚时代的家庭中是一种受欢迎的新奇事物。但发明家们想要的更多：他们梦想着将图像投影到大屏幕上供众人观看。"}, {"en": "The key \u003cspan class=\"kw\" data-ipa=\"ˈbrɛk.θruː\" data-def=\"突破\"\u003ebreakthrough\u003c/span\u003e came with photography. In 1878, photographer Eadweard Muybridge \u003cspan class=\"kw\" data-ipa=\"ˈsək.ses.fəli\" data-def=\"成功地\"\u003esuccessfully\u003c/span\u003e captured a horse in motion using multiple cameras. His famous \"Sallie Gardner at a Gallop\" proved that all four hooves leave the ground at once. This \u003cspan class=\"kw\" data-ipa=\"ɪkˈspɛr.ɪ.mənt\" data-def=\"实验\"\u003eexperiment\u003c/span\u003e laid the foundation for motion pictures.", "zh": "关键突破来自摄影。1878年，摄影师埃德沃德·迈布里奇使用多台相机成功捕捉到一匹奔跑中的马。他著名的“奔跑中的萨利·加德纳”证明了马在奔跑时四蹄会同时离地。这一实验为电影奠定了基础。"}, {"en": "In 1895, the Lumière brothers in France held the first public \u003cspan class=\"kw\" data-ipa=\"skriːnɪŋ\" data-def=\"放映\"\u003escreening\u003c/span\u003e of a film. Their short movie, \"Workers Leaving the Lumière Factory,\" lasted only 46 seconds. The audience was \u003cspan class=\"kw\" data-ipa=\"əˈmeɪzd\" data-def=\"惊奇的\"\u003eamazed\u003c/span\u003e. This event is widely \u003cspan class=\"kw\" data-ipa=\"rɪˈɡɑːrdɪd\" data-def=\"视为\"\u003eregarded\u003c/span\u003e as the birth of cinema. Soon, filmmakers around the world began experimenting with longer stories.", "zh": "1895年，法国的卢米埃尔兄弟举行了首次公开电影放映。他们的短片《工厂大门》仅持续了46秒。观众们惊叹不已。这一事件被广泛视为电影的诞生。很快，世界各地的电影制作人开始尝试更长的故事。"}, {"en": "The early 1900s saw rapid \u003cspan class=\"kw\" data-ipa=\"əˈdvaːnsmənt\" data-def=\"进步\"\u003eadvancement\u003c/span\u003e. In 1903, Edwin S. Porter's \"The Great Train Robbery\" introduced editing techniques like cross-cutting. Then, in 1927, \"The Jazz Singer\" became the first \"talkie\" with \u003cspan class=\"kw\" data-ipa=\"sɪŋkrənaɪzd\" data-def=\"同步的\"\u003esynchronized\u003c/span\u003e sound. This \u003cspan class=\"kw\" data-ipa=\"ˌrev.əˈluː.ʃən\" data-def=\"革命\"\u003erevolution\u003c/span\u003e changed cinema forever. Audiences could now hear actors' voices and music.", "zh": "20世纪初，电影技术迅速进步。1903年，埃德温·S·波特的《火车大劫案》引入了交叉剪辑等编辑技巧。随后在1927年，《爵士歌手》成为第一部同步声音的“有声电影”。这一革命永远改变了电影。观众现在可以听到演员的声音和音乐。"}, {"en": "Color was the next big step. While early films were hand-colored, the 1930s introduced \u003cspan class=\"kw\" data-ipa=\"tekˈnɪkələr\" data-def=\"彩色印片法\"\u003eTechnicolor\u003c/span\u003e, a process that produced vibrant colors. Movies like \"The Wizard of Oz\" (1939) \u003cspan class=\"kw\" data-ipa=\"ˈʃəʊkeɪst\" data-def=\"展示\"\u003eshowcased\u003c/span\u003e this technology, \u003cspan class=\"kw\" data-ipa=\"kæpˈtɪveɪtɪd\" data-def=\"迷住\"\u003ecaptivated\u003c/span\u003e audiences. Today, we have IMAX, 3D, and CGI, but the basic principle remains the same: a series of still images shown quickly creates the illusion of movement.", "zh": "彩色是下一个重大步骤。虽然早期电影是手工上色的，但20世纪30年代引入了彩色印片法，这是一种产生鲜艳色彩的过程。像《绿野仙踪》（1939年）这样的电影展示了这项技术，迷住了观众。今天，我们有IMAX、3D和CGI，但基本原理仍然相同：一系列静止图像快速显示创造了运动的幻觉。"}, {"en": "The film industry today is a global \u003cspan class=\"kw\" data-ipa=\"ˈfɔːrs\" data-def=\"力量\"\u003eforce\u003c/span\u003e. In 2023, the global box office \u003cspan class=\"kw\" data-ipa=\"rɪˈvɛnjuː\" data-def=\"收入\"\u003erevenue\u003c/span\u003e reached over $33 billion. But the magic of cinema began with simple toys and a curious \u003cspan class=\"kw\" data-ipa=\"maɪnd\" data-def=\"思想\"\u003emind\u003c/span\u003e. Next time you watch a movie, remember the inventors who turned a flickering image into a world of stories.", "zh": "今天的电影产业是一股全球力量。2023年，全球票房收入超过330亿美元。但电影的魅力始于简单的玩具和好奇的心灵。下次你看电影时，请记住那些将闪烁图像变成故事世界的发明家们。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["A. How movies are made today.", "B. The technological evolution of cinema from its origins.", "C. The life of early film inventors.", "D. The economics of the film industry."], "answer": 1, "explain": "文章主要讲述了电影从早期光学玩具到现代技术的诞生和发展过程，因此B项（电影从起源的技术演变）是主旨。A项只涉及现代制作，C项是细节，D项是末段部分内容，非主旨。"}, {"q": "According to paragraph 2, what did Peter Mark Roget discover?", "options": ["A. The first motion picture camera.", "B. The principle of persistence of vision.", "C. How to project images onto a screen.", "D. The zoetrope device."], "answer": 1, "explain": "第二段明确提到Peter Mark Roget发现了“persistence of vision”（视觉暂留），因此B项正确。A、C、D均不是他的发现。"}, {"q": "What can be inferred from the last paragraph about the film industry?", "options": ["A. It has declined in revenue.", "B. It is less creative now.", "C. It remains economically significant.", "D. It relies only on modern technology."], "answer": 2, "explain": "末段提到2023年全球票房收入超过330亿美元，表明电影产业在经济上依然重要，因此C项正确。A项与数据相反，B项无依据，D项过于绝对。"}, {"q": "The word \"novelty\" in paragraph 3 is closest in meaning to:", "options": ["A. invention", "B. newness", "C. toy", "D. entertainment"], "answer": 1, "explain": "'novelty'在文中指一种新奇有趣的事物，强调新颖性，因此B项（new新的状态）最接近。A项侧重发明，C项是具体例子，D项范围太广。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-06-28", "level": "CET-4", "title": "The Birth of Cinema: How Movies Came to Life", "title_zh": "电影的诞生：电影如何活起来", "intro_zh": "本文约375词，讲述了电影的诞生过程，从早期技术到第一部电影的出现，以及技术革新如何塑造现代电影。文章包含具体事例和数据，适合CET-4水平阅读。", "paragraphs": [{"en": "Today, we take movies for \u003cspan class=\"kw\" data-ipa=\"ˈɡræntɪd\" data-def=\"视为理所当然\"\u003egranted\u003c/span\u003e. But have you ever wondered how this \u003cspan class=\"kw\" data-ipa=\"ˌmed.iˈi.vəl\" data-def=\"中世纪的\"\u003emedieval\u003c/span\u003e art form began? The birth of cinema is a story of \u003cspan class=\"kw\" data-ipa=\"ˌɪn.əˈveɪ.ʃən\" data-def=\"创新\"\u003einnovation\u003c/span\u003e and persistence, starting with simple optical toys and evolving into a billion-dollar industry.", "zh": "今天，我们把电影视为理所当然。但你是否想过这门中世纪的古老艺术形式是如何开始的？电影的诞生是一个关于创新和坚持的故事，从简单的光学玩具开始，发展成为一个价值数十亿美元的产业。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"\"ˈɔː.ri.dʒɪn\"\" data-def=\"起源\"\u003eorigin\u003c/span\u003e of cinema lies in the 19th century. In 1824, scientist Peter Mark Roget discovered the \"persistence of vision\" — the \u003cspan class=\"kw\" data-ipa=\"ˈfɪk.ʃən\" data-def=\"虚构\"\u003efiction\u003c/span\u003e that our eyes hold an image for a split second after it disappears. This principle \u003cspan class=\"kw\" data-ipa=\"ɪnˈspaɪərd\" data-def=\"启发\"\u003einspired\u003c/span\u003e inventors to create devices that showed moving pictures.", "zh": "电影的起源在于19世纪。1824年，科学家彼得·马克·罗杰发现了“视觉暂留”现象——即我们的眼睛在图像消失后会短暂保留影像的错觉。这一原理启发了发明家们创造展示活动影像的设备。"}, {"en": "One early device was the \u003cspan class=\"kw\" data-ipa=\"ˈzəʊ.i.əˌtroʊp\" data-def=\"西洋镜\"\u003ezoetrope\u003c/span\u003e, a spinning drum with slits. Inside, a strip of pictures created the \u003cspan class=\"kw\" data-ipa=\"ɪˈluːʒən\" data-def=\"幻觉\"\u003eillusion\u003c/span\u003e of movement. It was a popular \u003cspan class=\"kw\" data-ipa=\"ˈnɒv.əl.ti\" data-def=\"新奇事物\"\u003enovelty\u003c/span\u003e in Victorian homes. But inventors wanted more: they dreamed of projecting images onto a screen for a large audience.", "zh": "一种早期装置是西洋镜，一种带有狭缝的旋转鼓。内部的一组图片创造了运动的幻觉。它在维多利亚时代的家庭中是一种受欢迎的新奇事物。但发明家们想要的更多：他们梦想着将图像投影到大屏幕上供众人观看。"}, {"en": "The key \u003cspan class=\"kw\" data-ipa=\"ˈbrɛk.θruː\" data-def=\"突破\"\u003ebreakthrough\u003c/span\u003e came with photography. In 1878, photographer Eadweard Muybridge \u003cspan class=\"kw\" data-ipa=\"ˈsək.ses.fəli\" data-def=\"成功地\"\u003esuccessfully\u003c/span\u003e captured a horse in motion using multiple cameras. His famous \"Sallie Gardner at a Gallop\" proved that all four hooves leave the ground at once. This \u003cspan class=\"kw\" data-ipa=\"ɪkˈspɛr.ɪ.mənt\" data-def=\"实验\"\u003eexperiment\u003c/span\u003e laid the foundation for motion pictures.", "zh": "关键突破来自摄影。1878年，摄影师埃德沃德·迈布里奇使用多台相机成功捕捉到一匹奔跑中的马。他著名的“奔跑中的萨利·加德纳”证明了马在奔跑时四蹄会同时离地。这一实验为电影奠定了基础。"}, {"en": "In 1895, the Lumière brothers in France held the first public \u003cspan class=\"kw\" data-ipa=\"skriːnɪŋ\" data-def=\"放映\"\u003escreening\u003c/span\u003e of a film. Their short movie, \"Workers Leaving the Lumière Factory,\" lasted only 46 seconds. The audience was \u003cspan class=\"kw\" data-ipa=\"əˈmeɪzd\" data-def=\"惊奇的\"\u003eamazed\u003c/span\u003e. This event is widely \u003cspan class=\"kw\" data-ipa=\"rɪˈɡɑːrdɪd\" data-def=\"视为\"\u003eregarded\u003c/span\u003e as the birth of cinema. Soon, filmmakers around the world began experimenting with longer stories.", "zh": "1895年，法国的卢米埃尔兄弟举行了首次公开电影放映。他们的短片《工厂大门》仅持续了46秒。观众们惊叹不已。这一事件被广泛视为电影的诞生。很快，世界各地的电影制作人开始尝试更长的故事。"}, {"en": "The early 1900s saw rapid \u003cspan class=\"kw\" data-ipa=\"əˈdvaːnsmənt\" data-def=\"进步\"\u003eadvancement\u003c/span\u003e. In 1903, Edwin S. Porter's \"The Great Train Robbery\" introduced editing techniques like cross-cutting. Then, in 1927, \"The Jazz Singer\" became the first \"talkie\" with \u003cspan class=\"kw\" data-ipa=\"sɪŋkrənaɪzd\" data-def=\"同步的\"\u003esynchronized\u003c/span\u003e sound. This \u003cspan class=\"kw\" data-ipa=\"ˌrev.əˈluː.ʃən\" data-def=\"革命\"\u003erevolution\u003c/span\u003e changed cinema forever. Audiences could now hear actors' voices and music.", "zh": "20世纪初，电影技术迅速进步。1903年，埃德温·S·波特的《火车大劫案》引入了交叉剪辑等编辑技巧。随后在1927年，《爵士歌手》成为第一部同步声音的“有声电影”。这一革命永远改变了电影。观众现在可以听到演员的声音和音乐。"}, {"en": "Color was the next big step. While early films were hand-colored, the 1930s introduced \u003cspan class=\"kw\" data-ipa=\"tekˈnɪkələr\" data-def=\"彩色印片法\"\u003eTechnicolor\u003c/span\u003e, a process that produced vibrant colors. Movies like \"The Wizard of Oz\" (1939) \u003cspan class=\"kw\" data-ipa=\"ˈʃəʊkeɪst\" data-def=\"展示\"\u003eshowcased\u003c/span\u003e this technology, \u003cspan class=\"kw\" data-ipa=\"kæpˈtɪveɪtɪd\" data-def=\"迷住\"\u003ecaptivated\u003c/span\u003e audiences. Today, we have IMAX, 3D, and CGI, but the basic principle remains the same: a series of still images shown quickly creates the illusion of movement.", "zh": "彩色是下一个重大步骤。虽然早期电影是手工上色的，但20世纪30年代引入了彩色印片法，这是一种产生鲜艳色彩的过程。像《绿野仙踪》（1939年）这样的电影展示了这项技术，迷住了观众。今天，我们有IMAX、3D和CGI，但基本原理仍然相同：一系列静止图像快速显示创造了运动的幻觉。"}, {"en": "The film industry today is a global \u003cspan class=\"kw\" data-ipa=\"ˈfɔːrs\" data-def=\"力量\"\u003eforce\u003c/span\u003e. In 2023, the global box office \u003cspan class=\"kw\" data-ipa=\"rɪˈvɛnjuː\" data-def=\"收入\"\u003erevenue\u003c/span\u003e reached over $33 billion. But the magic of cinema began with simple toys and a curious \u003cspan class=\"kw\" data-ipa=\"maɪnd\" data-def=\"思想\"\u003emind\u003c/span\u003e. Next time you watch a movie, remember the inventors who turned a flickering image into a world of stories.", "zh": "今天的电影产业是一股全球力量。2023年，全球票房收入超过330亿美元。但电影的魅力始于简单的玩具和好奇的心灵。下次你看电影时，请记住那些将闪烁图像变成故事世界的发明家们。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["A. How movies are made today.", "B. The technological evolution of cinema from its origins.", "C. The life of early film inventors.", "D. The economics of the film industry."], "answer": 1, "explain": "文章主要讲述了电影从早期光学玩具到现代技术的诞生和发展过程，因此B项（电影从起源的技术演变）是主旨。A项只涉及现代制作，C项是细节，D项是末段部分内容，非主旨。"}, {"q": "According to paragraph 2, what did Peter Mark Roget discover?", "options": ["A. The first motion picture camera.", "B. The principle of persistence of vision.", "C. How to project images onto a screen.", "D. The zoetrope device."], "answer": 1, "explain": "第二段明确提到Peter Mark Roget发现了“persistence of vision”（视觉暂留），因此B项正确。A、C、D均不是他的发现。"}, {"q": "What can be inferred from the last paragraph about the film industry?", "options": ["A. It has declined in revenue.", "B. It is less creative now.", "C. It remains economically significant.", "D. It relies only on modern technology."], "answer": 2, "explain": "末段提到2023年全球票房收入超过330亿美元，表明电影产业在经济上依然重要，因此C项正确。A项与数据相反，B项无依据，D项过于绝对。"}, {"q": "The word \"novelty\" in paragraph 3 is closest in meaning to:", "options": ["A. invention", "B. newness", "C. toy", "D. entertainment"], "answer": 1, "explain": "'novelty'在文中指一种新奇有趣的事物，强调新颖性，因此B项（new新的状态）最接近。A项侧重发明，C项是具体例子，D项范围太广。"}]};
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

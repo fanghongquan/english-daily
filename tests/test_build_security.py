@@ -22,7 +22,11 @@ class BuildSecurityTest(unittest.TestCase):
             template = Path(build.__file__).with_name("template.html")
             with patch.object(build, "ROOT", root), patch.object(build, "SITE", site), \
                     patch.object(build, "TEMPLATE", template), \
-                    patch.dict("os.environ", {"TTS_API_URL": 'https://example.test/a"b'}):
+                    patch.dict("os.environ", {
+                        "CLOUD_ENDPOINT": 'https://example.test/a"b',
+                        "CLOUD_OAUTH_RELAY": "https://relay.test",
+                        "CLOUD_PUBLISHABLE_KEY": "wbpk_test",
+                    }, clear=False):
                 output = Path(build.build(str(article)))
             page = output.read_text(encoding="utf-8")
 
@@ -30,7 +34,7 @@ class BuildSecurityTest(unittest.TestCase):
         self.assertIn(r"\u003c/script\u003e", page)
         self.assertNotIn('<img src=x onerror=', page)
         self.assertNotIn(r'\u003cimg src=x onerror', page.split('"zh":', 1)[0])
-        self.assertIn('const API_ENDPOINT = "https://example.test/a\\\"b";', page)
+        self.assertIn('"endpoint": "https://example.test/a\\\"b"', page)
         self.assertIn("Content-Security-Policy", page)
 
     def test_template_uses_text_content_for_chinese_translation(self):

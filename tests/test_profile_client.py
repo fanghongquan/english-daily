@@ -1,32 +1,14 @@
 import json
 import io
-import os
+import tempfile
 import unittest
-import urllib.error
 from contextlib import redirect_stderr
-from unittest.mock import patch
+from pathlib import Path
 
 import profile_client
 
 
-TOKEN = "t" * 32
-
-
-class FakeResponse:
-    def __init__(self, body):
-        self.body = body
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, exc_type, exc, traceback):
-        return False
-
-    def read(self):
-        return self.body
-
-
-def valid_response(**overrides):
+def valid_profile(**overrides):
     profile = {
         "profile_version": 1,
         "target_mode": "balanced",
@@ -39,77 +21,63 @@ def valid_response(**overrides):
         "updated_at": "2026-07-28T00:00:00Z",
     }
     profile.update(overrides)
-    return json.dumps({"profile": profile}).encode()
+    return profile
 
 
 class ProfileClientTest(unittest.TestCase):
-    def test_fetches_and_validates_profile(self):
-        with patch("urllib.request.urlopen",
-                   return_value=FakeResponse(valid_response())) as request:
-            profile = profile_client.fetch_profile(
-                "https://profile.test", TOKEN)
+    def _write(self, root, data):
+        p = Path(root) / "profile.json"
+        p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        return str(p)
+
+    def test_reads_and_validates_snapshot(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = self._write(d, {"profile": valid_profile()})
+            profile = profile_client.fetch_profile(path)
         self.assertEqual(7, profile["target_new_words"])
         self.assertEqual("harder", profile["trend"])
-        req = request.call_args.args[0]
-        self.assertEqual(TOKEN, req.headers["X-profile-token"])
-        self.assertEqual(10, request.call_args.kwargs["timeout"])
-        self.assertEqual({"op": "profile_get"},
-                         json.loads(req.data.decode()))
 
-    def test_missing_environment_returns_independent_defaults(self):
-        with patch.dict(os.environ, {}, clear=True):
-            first = profile_client.load_profile_from_env()
-            second = profile_client.load_profile_from_env()
+    def test_accepts_bare_profile_object(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = self._write(d, valid_profile(ability_score=60.0))
+            profile = profile_client.fetch_profile(path)
+        self.assertEqual(60.0, profile["ability_score"])
+
+    def test_missing_file_returns_independent_defaults(self):
+        first = profile_client.fetch_profile("/nonexistent/profile.json")
+        second = profile_client.fetch_profile("/nonexistent/profile.json")
         first["target_new_words"] = 8
         self.assertEqual(6, second["target_new_words"])
 
-    def test_network_and_format_failures_fall_back_without_raising(self):
-        failures = (
-            urllib.error.URLError("offline"),
-            TimeoutError("slow"),
-        )
-        for failure in failures:
-            warning = io.StringIO()
-            with self.subTest(failure=type(failure).__name__), \
-                    patch("urllib.request.urlopen", side_effect=failure), \
-                    redirect_stderr(warning):
-                self.assertEqual(
-                    6,
-                    profile_client.fetch_profile(
-                        "https://profile.test", TOKEN)["target_new_words"])
-
     def test_fallback_warning_is_sanitized(self):
-        warning = io.StringIO()
-        with patch("urllib.request.urlopen",
-                   return_value=FakeResponse(b"private-invalid-body")), \
-                redirect_stderr(warning):
-            profile = profile_client.fetch_profile(
-                "https://private-profile.test/path", TOKEN)
-        output = warning.getvalue()
+        with tempfile.TemporaryDirectory() as d:
+            path = self._write(d, ["not", "an", "object"])
+            warning = io.StringIO()
+            with redirect_stderr(warning):
+                profile = profile_client.fetch_profile(path)
         self.assertEqual(6, profile["target_new_words"])
-        self.assertIn("默认平衡档案", output)
-        self.assertNotIn(TOKEN, output)
-        self.assertNotIn("private-profile.test", output)
-        self.assertNotIn("private-invalid-body", output)
+        self.assertIn("默认平衡档案", output := warning.getvalue())
+        self.assertNotIn("not", output)
 
+    def test_malformed_values_fall_back(self):
         malformed = (
-            b"not-json",
-            json.dumps({"profile": []}).encode(),
-            valid_response(ability_score=0),
-            valid_response(target_new_words=20),
-            valid_response(sentence_level=9),
-            valid_response(trend="unknown"),
+            "not-json",
+            {"profile": []},
+            valid_profile(ability_score=0),
+            valid_profile(target_new_words=20),
+            valid_profile(sentence_level=9),
+            valid_profile(trend="unknown"),
         )
-        for body in malformed:
-            ignored_warning = io.StringIO()
-            with self.subTest(body=body[:40]), \
-                    patch("urllib.request.urlopen",
-                          return_value=FakeResponse(body)), \
-                    redirect_stderr(ignored_warning):
-                self.assertEqual(
-                    6,
-                    profile_client.fetch_profile(
-                        "https://profile.test", TOKEN)["target_new_words"])
+        for value in malformed:
+            with self.subTest(value=str(value)[:40]):
+                with tempfile.TemporaryDirectory() as d:
+                    p = Path(d) / "profile.json"
+                    p.write_text(value if isinstance(value, str)
+                                 else json.dumps(value), encoding="utf-8")
+                    warning = io.StringIO()
+                    with redirect_stderr(warning):
+                        result = profile_client.fetch_profile(str(p))
+                self.assertEqual(6, result["target_new_words"])
 
 
 if __name__ == "__main__":

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A New Shelf in Moscow: A Chinese Textbook Series for Beginners</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-21", "level": "CET-4", "title": "A New Shelf in Moscow: A Chinese Textbook Series for Beginners", "title_zh": "莫斯科的新书架：一套面向初学者的汉语教材", "intro_zh": "本文约 516 词，CET-4 难度，讲述一套汉语学习教材系列在莫斯科书展上亮相，并说明面向初学者的语言教材通常怎样设计、书展对教材与教师的意义。文中标注了 6 个核心词，适合练习细节题、推断题与词义题。", "paragraphs": [{"en": "A book fair held in Moscow from September 2 to 6 brought together publishers, teachers and readers. Among the materials displayed there was a new textbook \u003cspan class=\"kw\" data-ipa=\"ˈsɪriːz\" data-def=\"系列；丛书\"\u003eseries\u003c/span\u003e for people who want to study Chinese. Its title, 'Learn Chinese with Ease', states a simple aim: to make the first steps of a difficult language feel possible for a beginner.", "zh": "9月2日至6日，莫斯科举办了一场书展，出版商、教师和读者齐聚一堂。在展出的资料当中，有一套面向想学汉语的人的新教材系列。它的书名《轻松学中文》点明了一个简单的目标：让一门难学的语言的第一步对初学者来说变得可行。"}, {"en": "The set was developed by two partners working together: a Chinese media organization that reaches audiences around the world, and a university press in Beijing that publishes language-teaching materials. Such \u003cspan class=\"kw\" data-ipa=\"koʊˌɑːpəˈreɪʃn\" data-def=\"合作；协作\"\u003ecooperation\u003c/span\u003e brings two different kinds of experience to the same desk. One side knows how to reach the public; the other knows how a language is taught in a classroom.", "zh": "这套教材由两个伙伴共同开发：一个是触达全球受众的中国媒体机构，另一个是位于北京、出版语言教学材料的大学出版社。这样的合作把两类不同的经验放到同一张桌子上：一方懂得如何触达公众，另一方懂得语言在课堂上是怎么教的。"}, {"en": "Chinese is not an easy first foreign language for most European learners. It uses \u003cspan class=\"kw\" data-ipa=\"ˈkærəktərz\" data-def=\"汉字；文字\"\u003echaracters\u003c/span\u003e instead of an alphabet, and every syllable carries a \u003cspan class=\"kw\" data-ipa=\"toʊn\" data-def=\"声调；音调\"\u003etone\u003c/span\u003e. A beginner has to learn to hear and to produce differences that change meaning. Writing is learned one character at a time, and the full set runs into thousands, so the task is measured in years rather than weeks. Many learners stop during the first months, not because they lack interest, but because the early steps feel endless.", "zh": "对大多数欧洲学习者来说，汉语并不是一门容易上手的第一外语。它使用汉字而不是字母，而且每个音节都带有声调。初学者必须学会听辨并发出会改变意义的差别。书写要一个字一个字地学，而全部汉字数以千计，所以这项任务是以年、而不是以周来衡量的。许多学习者在头几个月就停下来了，不是因为缺乏兴趣，而是因为最初的阶段显得没有尽头。"}, {"en": "Materials for beginners usually answer this problem in a similar way. They begin with sounds and simple phrases before heavy reading, they build short dialogues out of daily situations, and they add written characters a few at a time. The \u003cspan class=\"kw\" data-ipa=\"vəˈkæbjəleri\" data-def=\"词汇；词汇量\"\u003evocabulary\u003c/span\u003e stays small at first, so that a student can use almost every word that appears on a page.", "zh": "面向初学者的教材通常用相似的方式应对这个问题。它们先教发音和简单短语，再进入大量阅读；它们用日常生活场景编出简短对话，并一次只加入少量汉字。词汇量起初保持很小，这样学生几乎能用上页面上出现的每一个词。"}, {"en": "A series is also a plan. A single book cannot carry a learner for long, but a set with several levels can follow a student from the first greeting to longer conversations. For teachers, a series makes course planning easier, because the goals of each stage are already written down and can be checked at any time. Learners who study alone often lose their way; a fixed order of lessons gives them a route to follow.", "zh": "一套系列教材本身也是一份计划。单本书无法陪伴学习者太久，而分级的成套教材可以带着学生从第一句问候走到更长的对话。对教师而言，系列教材让课程规划更容易，因为每个阶段的目标都已写明，随时可以核对。独自学习的人常常会迷失方向；固定的课程顺序给了他们一条可以走的路。"}, {"en": "Book fairs are still an important place for this kind of material. Online shops can list thousands of titles, yet buyers of textbooks want to open a book, read a page or two, and judge whether the explanations are clear. At a fair, teachers can compare several options within an hour, and publishers hear directly what learners find difficult.", "zh": "对这类材料来说，书展仍然是重要的场所。网上书店可以列出成千上万种书目，但教材的购买者想翻开一本书，读上一两页，判断讲解是否清楚。在书展上，教师可以在一小时内比较好几种选择，出版商也能直接听到学习者觉得难的地方。"}, {"en": "For any learner, the value of a new textbook is finally personal. A book cannot hand out \u003cspan class=\"kw\" data-ipa=\"ˈkɑːnfɪdəns\" data-def=\"信心；自信\"\u003econfidence\u003c/span\u003e by itself; that grows from steady practice. Yet a clear and well-organized book can remove one common reason for giving up, which is the feeling that no progress is being made. Short units, small word lists and repeated patterns let a student finish something every week.", "zh": "对任何学习者来说，一本新教材的价值最终是个人的。书本身给不了信心，信心来自持续的练习。不过，一本清晰、组织良好的书可以消除一个常见的放弃理由，那就是感觉不到任何进步。短小的单元、简短的词表和反复出现的句型，能让学生每周都完成一点东西。"}, {"en": "The Moscow fair ran for five days, and visitors could look through the new series beside many other titles. Whether these books reach a wide readership will depend on teachers and students in the months ahead. What the launch offers is a starting point: a set of pages that a beginner can open on the first day of study.", "zh": "莫斯科的这场书展持续了五天，参观者可以在众多书目中翻阅这套新系列。这些书能否获得广泛的读者，将取决于未来几个月里的教师和学生。这次发布所提供的只是一个起点：一套初学者在学习的第一天就能翻开的书页。"}], "questions": [{"q": "According to the passage, when was the book fair held?", "options": ["From September 2 to 6.", "From September 6 to 12.", "From August 2 to 6.", "From October 2 to 6."], "answer": 0, "explain": "细节题。第一段明确写出一场书展于9月2日至6日在莫斯科举行，故答案为第一项。其余时间均为干扰项。"}, {"q": "The word 'cooperation' in Paragraph 2 is closest in meaning to ______.", "options": ["competition", "translation", "disagreement", "working together"], "answer": 3, "explain": "词义题。第二段说这套教材由两个伙伴共同开发，一个是媒体机构，一个是大学出版社，因此 cooperation 指“合作、一起工作”，与 working together 最接近。"}, {"q": "What can be inferred from the last paragraph about the new series?", "options": ["It will be sold only in Moscow.", "Its success depends on teachers and students.", "It has already replaced all other textbooks.", "It was written for advanced learners."], "answer": 1, "explain": "推断题。末段指出这些书能否获得广泛读者“将取决于未来几个月里的教师和学生”，由此可推断其推广效果有赖于师生，故选第二项。"}, {"q": "What is the passage mainly about?", "options": ["The history of Chinese teaching in Europe.", "How to learn Chinese in a few weeks.", "A new Chinese textbook series and its presentation at a Moscow book fair.", "The best online shops for cheap textbooks."], "answer": 2, "explain": "主旨题。全文围绕一套汉语学习教材系列在莫斯科书展上亮相展开，并说明初学者教材的一般设计与书展的作用，第三项概括最全面。"}], "source": {"name": "CGTN", "title": "CGTN introduces Chinese-learning textbook series at Moscow book fair", "url": "https://news.cgtn.com/news/2026-09-08/CGTN-introduces-Chinese-learning-textbook-series-at-Moscow-book-fair-1Qgwyu6XhzW/p.html?UTM_Source=cgtn\u0026UTM_Medium=rss\u0026UTM_Campaign=Culture"}};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

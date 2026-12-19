@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Eleven Days Over the Open Ocean: The Journey a Bird Cannot Skip</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-04", "level": "CET-4", "title": "Eleven Days Over the Open Ocean: The Journey a Bird Cannot Skip", "title_zh": "飞越开阔洋面的十一天：鸟儿无法跳过的旅程", "intro_zh": "本文约 535 词，围绕“候鸟为什么要长途迁徙”展开，从食物与日照变化、遗传本能、能量储备、导航方式、追踪手段与栖息地流失六个角度说明这场旅程的代价与逻辑，含 6 个 CET-4 核心词，句子难度中等，理解目标约 85%-90%。", "paragraphs": [{"en": "Each September, a small brown shorebird called the bar-tailed godwit leaves Alaska and flies south over open ocean. It does not stop for food or rest. About eleven days and 11,000 kilometers later, it lands in New Zealand, thinner but alive. No aircraft could make that trip without refueling. The bird does it on a body that weighs less than a bag of sugar. Why would any animal spend so much energy on a journey?", "zh": "每年九月，一种名叫斑尾塍鹬的棕色小型涉禽离开阿拉斯加，向南飞越开阔的洋面。它中途不停下来觅食，也不休息。大约十一天、11000 公里之后，它降落在新西兰，瘦了些，但还活着。没有哪架飞机会在不加油的情况下完成这趟航程。而这只鸟靠的是一个比一袋糖还轻的身体。为什么会有动物把这么多能量花在一段旅程上呢？"}, {"en": "Staying would be worse. In winter the insects and worms that feed most birds disappear under snow or frozen ground, and daylight falls to a few hours — too little time to find a meal. Flying to a warmer place is not an adventure; it is the cheaper choice. The signal is often simple: shorter days change hormone levels, and the bird grows restless and begins to \u003cspan class=\"kw\" data-ipa=\"ˈmaɪɡreɪt\" data-def=\"迁徙；移居\"\u003emigrate\u003c/span\u003e.", "zh": "留下来反而更糟。冬天，多数鸟类赖以为生的昆虫和蠕虫消失在积雪或冻土之下，白昼缩短到只有几个小时——根本不够找一顿吃的。飞往更温暖的地方不是一场冒险，而是一个更划算的选择。触发信号往往很简单：变短的白昼改变了激素水平，鸟变得躁动不安，于是开始迁徙。"}, {"en": "Nobody teaches them the route. Young cuckoos hatch in summer and fly south weeks after their parents have already gone; they have never seen the way. This is \u003cspan class=\"kw\" data-ipa=\"ˈɪnstɪŋkt\" data-def=\"本能；天性\"\u003einstinct\u003c/span\u003e — a program written into their genes by thousands of generations of birds that made the trip and survived. Birds raised alone in cages, with no adult to copy, still turn their bodies south when autumn comes.", "zh": "没有人教它们路线。幼杜鹃在夏天孵出，在父母早已南去数周之后才独自南飞；它们从未见过那条路。这就是本能——是成千上万代完成过旅程并活下来的鸟写进基因里的一套程序。独自养在笼中、没有成鸟可模仿的鸟，到了秋天依然会把身体转向南方。"}, {"en": "Long flights need fuel. Before departure many birds eat almost without stopping and can nearly double their weight in fat. Their hearts and flight muscles grow larger at the same time, while some even shrink their digestive organs to save energy and rebuild them after landing. Some arrive having burned nearly half their starting weight. Fat is the tank; a smaller gut is the luggage left behind.", "zh": "长途飞行需要燃料。出发前，许多鸟几乎不停地进食，体重可以因脂肪而接近翻倍。与此同时它们的心脏和飞行肌肉会变大，有些鸟甚至会缩小消化器官以节省能量，落地后再重新长回来。有的鸟抵达时几乎烧掉了出发时一半的体重。脂肪是油箱，缩小的肠道是被留在家的行李。"}, {"en": "Finding the way is a second problem. Birds \u003cspan class=\"kw\" data-ipa=\"ˈnævɪɡeɪt\" data-def=\"导航；辨明方向行进\"\u003enavigate\u003c/span\u003e by reading the sun by day and the stars by night, and they can correct for the sun's slow movement across the sky. They also sense the Earth's magnetic field, follow coastlines and rivers, and some may even use smell. In one classic experiment, birds kept from seeing the stars on clear nights grew confused once the sky turned cloudy.", "zh": "找到方向是第二个难题。鸟类靠白天读太阳、夜晚读星辰来导航，并且能够校正太阳在天空中缓慢移动带来的误差。它们还能感知地球磁场，沿着海岸线和河流飞行，有些甚至可能借助气味。在一项经典实验中，被阻止在晴夜看星星的鸟，一旦天空转阴便迷了路。"}, {"en": "Scientists learned much of this by tagging. A tiny ring on the leg, or a satellite tag lighter than a coin, sends back the bird's position. One bar-tailed godwit was tracked for eleven years, flying the same route again and again, always arriving within a few days of the same date. Some birds are now followed hour by hour, which has turned migration from a mystery into a map.", "zh": "科学家很大程度上是通过给鸟做标记了解到这些的。腿上一枚小小的环，或者一枚比硬币还轻的卫星标签，就能发回鸟的位置。有一只斑尾塍鹬被追踪了十一年，一次次飞同一条路线，每次抵达的日期相差不过几天。如今有些鸟能被逐小时跟踪，迁徙由谜团变成了一张地图。"}, {"en": "The journey is hard to \u003cspan class=\"kw\" data-ipa=\"ɪnˈdʊr\" data-def=\"忍受；持续\"\u003eendure\u003c/span\u003e. Storms blow birds far off course; hawks wait at resting places; a single lost wetland can mean a failed flight. The mudflats of the Yellow Sea, where millions of birds refuel each spring, have \u003cspan class=\"kw\" data-ipa=\"dɪˈklaɪn\" data-def=\"下降；减少\"\u003edeclined\u003c/span\u003e by about a third in thirty years. Each stopping place is a link in a chain, and one broken link matters.", "zh": "这段旅程很难忍受。风暴把鸟吹离航线，鹰隼在休息地守候，失去一片湿地就可能意味着一趟失败的飞行。黄海的泥滩是数百万只鸟每年春天补充能量的地方，三十年间已减少约三分之一。每一个停歇地都是链条上的一环，而断掉一环就意味着问题。"}, {"en": "So migration is not a holiday in the sun. It is a calculated risk: the bird trades danger and enormous energy for the chance to eat all winter and return home to breed. When a V of geese crosses a grey October sky, you are watching an animal answer an old question — leave, or starve — with the same answer its ancestors gave.", "zh": "所以迁徙并不是去阳光下度假。它是一场精打细算的冒险：鸟用自己的危险和巨大能量，换取整个冬天有饭吃、并能回家繁殖的机会。当一队排成人字形的大雁掠过十月灰蒙蒙的天空时，你看到的是一只动物在回答一个古老的问题——走，还是饿死——而它给出的答案与祖辈一模一样。"}], "questions": [{"q": "According to the passage, why do most birds leave their summer homes?", "options": ["To escape from hunters and predators", "To follow their parents to a fixed place", "Because food grows scarce and daylight is too short", "To collect new materials for their nests"], "answer": 2, "explain": "细节题。第二段明确指出：冬天昆虫和蠕虫消失，白昼缩短到只有几个小时，找不到食物，因此飞往温暖处是更划算的选择，故选第三项。第一项、第四项文中未提，第二项与第三段幼杜鹃独自南飞相矛盾。"}, {"q": "The word \"instinct\" in paragraph 3 is closest in meaning to", "options": ["a skill learned by watching adults", "a natural ability present from birth", "a habit formed through daily practice", "a memory passed on by a single parent"], "answer": 1, "explain": "词义题。第三段说没人教它们路线，幼鸟从未见过那条路，笼中单独长大的鸟仍会南飞，可见 instinct 指与生俱来的天生能力，故选第二项；第一、三项强调后天学习与练习，与原文相反。"}, {"q": "What can be inferred about stopover sites such as the Yellow Sea mudflats?", "options": ["Their loss can threaten the whole migration route", "They are the birds' final destination each year", "Birds stay there for only a few hours", "They are now protected by international law"], "answer": 0, "explain": "推断题。第七段说每个停歇地都是链条上的一环，断掉一环就意味着问题，而黄海泥滩三十年间减少约三分之一，可推出停歇地消失会威胁整条迁徙路线，故选第一项。第二项错误，终点是新西兰等地；第三、四项文中没有依据。"}, {"q": "What does the author mean by calling migration \"a calculated risk\"?", "options": ["Birds learn their routes by trial and error", "Birds accept danger and high energy costs in exchange for food and breeding", "Migration is a kind of game played by young birds", "Birds migrate only when the weather is fine"], "answer": 1, "explain": "句意/主旨题。末段解释：鸟用危险和巨大能量换取整个冬天有食物、并能回家繁殖的机会，这正是权衡得失后的冒险，故选第二项。第一、四项与文中本能、导航等内容不符；第三项曲解了 calculated risk 的意思。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

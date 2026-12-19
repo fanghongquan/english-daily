@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Ethiopian Highlands to Global Cups: How Coffee Conquered the World</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-06-23", "level": "CET-4", "title": "From Ethiopian Highlands to Global Cups: How Coffee Conquered the World", "title_zh": "从埃塞俄比亚高地到全球杯子：咖啡如何征服世界", "intro_zh": "本文约503词，讲述了咖啡从非洲起源到风靡全球的传播历程，涉及历史传说、贸易路线、文化影响等。", "paragraphs": [{"en": "Today, coffee is one of the most popular \u003cspan class=\"kw\" data-ipa=\"/bɛvərɪdʒ/\" data-def=\"n. 饮料\"\u003ebeverages\u003c/span\u003e worldwide, with over 2.25 billion cups consumed every day. But its journey from a wild plant in Ethiopia to a global \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːmədi/\" data-def=\"n. 商品\"\u003ecommodity\u003c/span\u003e is a fascinating story of trade, culture, and \u003cspan class=\"kw\" data-ipa=\"/ˌɪnɑːˈveɪʃən/\" data-def=\"n. 创新\"\u003einnovation\u003c/span\u003e. This article explores how coffee spread across continents and became an essential part of modern life.", "zh": "如今，咖啡是全球最受欢迎的饮料之一，每天消费超过22.5亿杯。但它从埃塞俄比亚的一种野生植物到成为全球商品的过程，是一个关于贸易、文化和创新的迷人故事。本文探讨了咖啡如何跨越大陆传播，并成为现代生活不可或缺的一部分。"}, {"en": "The story begins in the highlands of Ethiopia, where coffee \u003cspan class=\"kw\" data-ipa=\"/ˈtriːz/\" data-def=\"n. 树（复数）\"\u003etrees\u003c/span\u003e grew wild. According to \u003cspan class=\"kw\" data-ipa=\"/ˈledʒənd/\" data-def=\"n. 传说\"\u003elegend\u003c/span\u003e, a goat herder named Kaldi noticed his goats became very energetic after eating red berries from a certain tree. He tried the berries himself and felt a new \u003cspan class=\"kw\" data-ipa=\"/vɪˈgɔr/\" data-def=\"n. 活力\"\u003evigor\u003c/span\u003e. This discovery soon reached local monks, who used the berries to stay awake during long hours of prayer. By the 15th century, coffee was being cultivated in Yemen, just across the Red Sea.", "zh": "故事始于埃塞俄比亚高地，那里野生着咖啡树。据传说，一位名叫卡尔迪的牧羊人注意到他的山羊在吃了某种树上的红色浆果后变得非常精力充沛。他亲自尝试了浆果，感到一种新的活力。这一发现很快传到了当地僧侣那里，他们用这种浆果在长时间祈祷时保持清醒。到了15世纪，咖啡已经在红海对岸的也门被种植。"}, {"en": "From Yemen, coffee spread to the \u003cspan class=\"kw\" data-ipa=\"/ˈmɪdl̩ iːst/\" data-def=\"n. 中东\"\u003eMiddle East\u003c/span\u003e. In the 16th century, coffeehouses appeared in cities like \u003cspan class=\"kw\" data-ipa=\"/ˈmɛkə/\" data-def=\"n. 麦加\"\u003eMecca\u003c/span\u003e, Cairo, and Istanbul. These places became centers for socializing, music, and \u003cspan class=\"kw\" data-ipa=\"/dɪˈbeɪt/\" data-def=\"n. 辩论\"\u003edebate\u003c/span\u003e. However, some religious leaders viewed coffee as an \u003cspan class=\"kw\" data-ipa=\"/ɪnˈtɑksɪkənt/\" data-def=\"n. 兴奋剂\"\u003eintoxicant\u003c/span\u003e and tried to ban it. Despite such opposition, coffee’s popularity grew, and by the early 1600s, it had reached Europe through Venetian merchants.", "zh": "从也门，咖啡传播到了中东。16世纪，咖啡馆出现在麦加、开罗和伊斯坦布尔等城市。这些地方成为社交、音乐和辩论的中心。然而，一些宗教领袖认为咖啡是兴奋剂，试图禁止它。尽管有这些反对声音，咖啡的受欢迎程度仍在增长，到17世纪初，它通过威尼斯商人传到了欧洲。"}, {"en": "In Europe, coffee was initially met with \u003cspan class=\"kw\" data-ipa=\"/səˈspɪʃən/\" data-def=\"n. 怀疑\"\u003esuspicion\u003c/span\u003e and called the \"bitter invention of Satan.\" But after Pope Clement VIII tasted it and gave his approval, coffee became \u003cspan class=\"kw\" data-ipa=\"/əˈseptəbl/\" data-def=\"adj. 可接受的\"\u003eacceptable\u003c/span\u003e for Christians. Soon, coffeehouses began to \u003cspan class=\"kw\" data-ipa=\"/ˈflʌrɪʃ/\" data-def=\"v. 繁荣\"\u003eflourish\u003c/span\u003e in major European cities like London, Paris, and Vienna. These establishments were nicknamed \"penny universities\" because for the price of a penny, one could engage in \u003cspan class=\"kw\" data-ipa=\"/ˌɪntəˈlektʃuəl/\" data-def=\"adj. 知识的\"\u003eintellectual\u003c/span\u003e conversation and access newspapers.", "zh": "在欧洲，咖啡最初遭到怀疑，被称为“撒旦的苦涩发明”。但在教皇克莱门特八世品尝并认可后，咖啡对基督徒来说变得可接受。很快，咖啡馆开始在伦敦、巴黎和维也纳等欧洲主要城市繁荣起来。这些场所被称为“便士大学”，因为花一便士就可以参与知识性谈话并阅读报纸。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"/ˈkɒlənaɪ/\" data-def=\"n. 殖民地\"\u003ecolony\u003c/span\u003e system played a huge role in coffee’s global spread. European powers planted coffee in their tropical \u003cspan class=\"kw\" data-ipa=\"/kəˈlʌmbəs/\" data-def=\"n. 殖民地\"\u003ecolonies\u003c/span\u003e in Asia, Africa, and the Americas. The Dutch brought coffee to Java (Indonesia) in the 17th century, and the French to the Caribbean. Brazil became the world’s largest coffee producer after a \u003cspan class=\"kw\" data-ipa=\"/ˈskændl/\" data-def=\"n. 丑闻\"\u003escandal\u003c/span\u003e involving a smuggled seedling from French Guiana. By the 19th century, coffee was a major global \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːmədi/\" data-def=\"n. 商品\"\u003ecommodity\u003c/span\u003e.", "zh": "殖民地体系在咖啡的全球传播中发挥了巨大作用。欧洲列强在亚洲、非洲和美洲的热带殖民地种植咖啡。荷兰人在17世纪将咖啡带到爪哇（印度尼西亚），法国人则带到加勒比地区。巴西在一次涉及从法属圭亚那走私幼苗的丑闻后，成为世界上最大的咖啡生产国。到19世纪，咖啡已成为一种主要的全球商品。"}, {"en": "In the 20th century, coffee underwent further \u003cspan class=\"kw\" data-ipa=\"/ˌtrænsfərˈmeɪʃən/\" data-def=\"n. 转变\"\u003etransformation\u003c/span\u003e. The invention of instant coffee in 1901 by a Japanese chemist made it more \u003cspan class=\"kw\" data-ipa=\"/kənˈviːniənt/\" data-def=\"adj. 方便的\"\u003econvenient\u003c/span\u003e to prepare. Meanwhile, companies like Starbucks and Dunkin’ Donuts \u003cspan class=\"kw\" data-ipa=\"/rɪˈvɑːljuːʃənaɪz/\" data-def=\"v. 彻底改变\"\u003erevolutionized\u003c/span\u003e the coffee shop experience, turning it into a global \u003cspan class=\"kw\" data-ipa=\"/ˈtrend/\" data-def=\"n. 趋势\"\u003etrend\u003c/span\u003e. Today, specialty coffee—focusing on single-origin beans and artisanal roasting—has become a \u003cspan class=\"kw\" data-ipa=\"/ˈbʊmɪŋ/\" data-def=\"adj. 繁荣的\"\u003ebooming\u003c/span\u003e industry.", "zh": "20世纪，咖啡经历了进一步的转变。1901年，一位日本化学家发明了速溶咖啡，使其制备更加方便。同时，星巴克和唐恩都乐等公司彻底改变了咖啡店体验，使其成为全球趋势。如今，专注于单一产地豆和手工烘焙的特色咖啡已成为一个蓬勃发展的行业。"}, {"en": "The cultural \u003cspan class=\"kw\" data-ipa=\"/ɪmˈpækt/\" data-def=\"n. 影响\"\u003eimpact\u003c/span\u003e of coffee is undeniable. It has given rise to unique \u003cspan class=\"kw\" data-ipa=\"/ˈrɪtʃuəlz/\" data-def=\"n. 仪式\"\u003erituals\u003c/span\u003e like the Japanese siphon brewing and the Italian espresso. Coffee breaks are a standard part of work culture worldwide. Moreover, coffee farming supports millions of smallholder \u003cspan class=\"kw\" data-ipa=\"/ˈfɑːmərz/\" data-def=\"n. 农民\"\u003efarmers\u003c/span\u003e in developing countries, though the industry also faces challenges such as fair trade and \u003cspan class=\"kw\" data-ipa=\"/səˈsteɪnəbɪlɪti/\" data-def=\"n. 可持续性\"\u003esustainability\u003c/span\u003e.", "zh": "咖啡的文化影响不可否认。它催生了独特的仪式，如日本虹吸壶冲泡和意大利浓缩咖啡。咖啡休息时间已成为全球工作文化的标准部分。此外，咖啡种植业支撑着发展中国家数百万小农的生计，尽管该行业也面临公平贸易和可持续性等挑战。"}, {"en": "From its humble beginnings in Ethiopian forests to the modern espresso machine, coffee’s journey reflects human \u003cspan class=\"kw\" data-ipa=\"/kəˈnɛkʃən/\" data-def=\"n. 联系\"\u003econnection\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"/kriˈeɪtɪvɪti/\" data-def=\"n. 创造力\"\u003ecreativity\u003c/span\u003e. It is more than a drink; it is a global \u003cspan class=\"kw\" data-ipa=\"/ˈfɛnəmɪnən/\" data-def=\"n. 现象\"\u003ephenomenon\u003c/span\u003e that brings people together. Whether you prefer a simple black coffee or a \u003cspan class=\"kw\" data-ipa=\"/ˈleɪti/\" data-def=\"n. 拿铁\"\u003elatte\u003c/span\u003e, you are part of a history that spans centuries and continents.", "zh": "从埃塞俄比亚森林中的不起眼起点到现代浓缩咖啡机，咖啡的旅程反映了人类的联系和创造力。它不仅仅是一种饮品，而是一种将人们聚集在一起的全球现象。无论你喜欢简单的黑咖啡还是拿铁，你都是跨越几个世纪和各大洲的历史的一部分。"}], "vocab": [{"w": "beverage", "ipa": "/ˈbɛvərɪdʒ/", "def": "n. 饮料"}, {"w": "commodity", "ipa": "/kəˈmɑːdəti/", "def": "n. 商品"}, {"w": "innovation", "ipa": "/ˌɪnəˈveɪʃən/", "def": "n. 创新"}, {"w": "legend", "ipa": "/ˈlɛdʒənd/", "def": "n. 传说"}, {"w": "vigor", "ipa": "/ˈvɪɡər/", "def": "n. 活力"}, {"w": "Middle East", "ipa": "/ˈmɪdl iːst/", "def": "n. 中东"}, {"w": "debate", "ipa": "/dɪˈbeɪt/", "def": "n. 辩论"}, {"w": "intoxicant", "ipa": "/ɪnˈtɑksɪkənt/", "def": "n. 兴奋剂"}, {"w": "suspicion", "ipa": "/səˈspɪʃən/", "def": "n. 怀疑"}, {"w": "acceptable", "ipa": "/əkˈsɛptəbəl/", "def": "adj. 可接受的"}, {"w": "flourish", "ipa": "/ˈflɜːrɪʃ/", "def": "v. 繁荣"}, {"w": "intellectual", "ipa": "/ˌɪntəˈlɛktʃuəl/", "def": "adj. 知识的"}, {"w": "colony", "ipa": "/ˈkɑːləni/", "def": "n. 殖民地"}, {"w": "scandal", "ipa": "/ˈskændl/", "def": "n. 丑闻"}, {"w": "transformation", "ipa": "/ˌtrænsfərˈmeɪʃən/", "def": "n. 转变"}, {"w": "convenient", "ipa": "/kənˈviːniənt/", "def": "adj. 方便的"}, {"w": "revolutionize", "ipa": "/ˌrɛvəˈluːʃənaɪz/", "def": "v. 彻底改变"}, {"w": "booming", "ipa": "/ˈbuːmɪŋ/", "def": "adj. 繁荣的"}, {"w": "impact", "ipa": "/ˈɪmpækt/", "def": "n. 影响"}, {"w": "ritual", "ipa": "/ˈrɪtʃuəl/", "def": "n. 仪式"}, {"w": "farmer", "ipa": "/ˈfɑːrmər/", "def": "n. 农民"}, {"w": "sustainability", "ipa": "/səˌsteɪnəˈbɪlɪti/", "def": "n. 可持续性"}, {"w": "phenomenon", "ipa": "/fɪˈnɑːmɪnən/", "def": "n. 现象"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

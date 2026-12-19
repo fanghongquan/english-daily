@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Can You Multitask? The Brain Says No</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -248,9 +250,16 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-06-14", "level": "CET-4", "title": "Can You Multitask? The Brain Says No", "title_zh": "你能多任务处理吗？大脑说不", "intro_zh": "本文约 644 词，通过日常生活和科学实验探讨了多任务处理的真相，强调专注的重要性，鼓励读者培养深度工作的习惯。", "paragraphs": [{"en": "In today's fast-paced world, many people take pride in their ability to \u0026lt;span\u0026gt;multitask\u0026lt;/span\u0026gt;. They believe that doing several things at once makes them more \u0026lt;span\u0026gt;efficient\u0026lt;/span\u0026gt;. For example, a student might check social media while listening to a lecture, or an office worker might write an email while talking on the phone. But is this really a smart way to work? Recent studies show that our brains are not designed to handle multiple tasks at the same time. Instead, what we call multitasking is actually \"task-switching\" — the brain simply moves quickly from one task to another.", "zh": "在当今快节奏的世界里，许多人以自己能够多任务处理而自豪。他们认为同时做几件事会让他们更高效。例如，学生可能一边听课一边看社交媒体，或者上班族可能一边打电话一边写邮件。但这真的是明智的工作方式吗？最近的研究表明，我们的大脑并不是设计来同时处理多个任务的。相反，我们所谓的多任务处理实际上是“任务切换”——大脑只是快速地从一项任务切换到另一项。"}, {"en": "Scientists have discovered that when we try to do two things at once, both tasks become less \u0026lt;span\u0026gt;accurate\u0026lt;/span\u0026gt; and take longer. This is because the brain has limited \u0026lt;span\u0026gt;attention\u0026lt;/span\u0026gt;, just like a computer's processor. When you switch tasks, there is a \"switch cost\" — a delay in reaction time and loss of focus. A famous experiment at Stanford University compared heavy multitaskers with those who rarely multitask. The results were surprising: people who often multitasked were actually worse at focusing and filtering out \u0026lt;span\u0026gt;irrelevant\u0026lt;/span\u0026gt; information.", "zh": "科学家发现，当我们试图同时做两件事时，两项任务都会变得不准确且耗时更长。这是因为大脑的注意力有限，就像电脑的处理器一样。当你切换任务时，会有“切换成本”——反应时间的延迟和注意力的丧失。斯坦福大学一项著名的实验比较了频繁多任务处理者和很少多任务处理者。结果令人惊讶：经常多任务处理的人实际上更不擅长专注和过滤无关信息。"}, {"en": "Why is focus so important? When you concentrate on a single task, your brain enters a state called \"deep work.\" In this state, you can produce work of higher \u0026lt;span\u0026gt;quality\u0026lt;/span\u0026gt; in less time. This is \u0026lt;span\u0026gt;essential\u0026lt;/span\u0026gt; for learning complex skills or solving difficult problems. On the other hand, constant \u0026lt;span\u0026gt;interruption\u0026lt;/span\u0026gt; from notifications or other people makes it hard to think deeply. Even brief distractions can pull your mind away and require several minutes to get back on track.", "zh": "为什么专注如此重要？当你专注于一项任务时，你的大脑会进入一种叫做“深度工作”的状态。在这种状态下，你能在更短的时间内产出更高质量的工作。这对于学习复杂技能或解决难题至关重要。另一方面，来自通知或他人的持续干扰会让人难以深入思考。即使短暂的干扰也会分散你的注意力，需要几分钟才能重新回到正轨。"}, {"en": "Many students \u0026lt;span\u0026gt;underestimate\u0026lt;/span\u0026gt; the influence of their electronic devices. A smartphone may seem harmless, but studies have shown that even having your phone on the table — with the screen turned off — can reduce your focus and \u0026lt;span\u0026gt;cognition\u0026lt;/span\u0026gt;. The brain is constantly fighting the urge to check the phone. This is called \"\u0026lt;span\u0026gt;phubbing\u0026lt;/span\u0026gt;\" (phone snubbing), which not only hurts your own performance but also makes others feel ignored.", "zh": "很多学生低估了电子设备的影响。智能手机看似无害，但研究表明，即使手机放在桌上——屏幕关着——也会降低你的专注力和认知能力。大脑一直在抵抗查看手机的冲动。这被称为“手机冷落行为”，不仅损害你自己的表现，也会让他人感到被忽视。"}, {"en": "Another \u0026lt;span\u0026gt;common\u0026lt;/span\u0026gt; myth is that some people are naturally good at multitasking. While there might be slight differences among individuals, the vast \u0026lt;span\u0026gt;majority\u0026lt;/span\u0026gt; of people experience similar \u0026lt;span\u0026gt;limitation\u0026lt;/span\u0026gt;s. In fact, a study at the University of Utah found that only about 2% of the population can truly multitask effectively. The rest of us simply lose efficiency. So, if you feel tired or stressed when juggling many things, that's normal — your brain is working too hard.", "zh": "另一个常见的误解是有些人天生擅长多任务处理。尽管个体之间可能存在细微差异，但绝大多数人都有类似的局限性。事实上，犹他大学的一项研究发现，只有大约2%的人能够真正有效地进行多任务处理。我们其他人只会降低效率。所以，如果你在同时处理多件事情时感到疲倦或压力大，那是正常的——你的大脑工作得太辛苦了。"}, {"en": "What can we do to improve our ability to focus? First, set \u0026lt;span\u0026gt;clear\u0026lt;/span\u0026gt; goals before starting a task. Know what you want to accomplish. Second, create an environment free of \u0026lt;span\u0026gt;interference\u0026lt;/span\u0026gt;. Put your phone in another room, close unnecessary tabs, and let others know you are busy. Finally, practice focusing for short periods, like 25 minutes, using the Pomodoro Technique. These \u0026lt;span\u0026gt;strategy\u0026lt;/span\u0026gt; can help you train your brain to stay on track.", "zh": "我们能做些什么来提高专注力呢？首先，在开始一项任务之前设定明确的目标。知道自己想要完成什么。其次，创造一个无干扰的环境。把手机放在另一个房间，关闭不必要的标签页，让别人知道你正忙。最后，练习短时间专注，比如25分钟，使用番茄工作法。这些策略可以帮助你训练大脑保持专注。"}, {"en": "The \u0026lt;span\u0026gt;benefit\u0026lt;/span\u0026gt; of single-tasking goes beyond work. When you give full attention to a conversation, you build stronger \u0026lt;span\u0026gt;relation\u0026lt;/span\u0026gt;ships with others. When you focus on eating, you enjoy your food more and eat a healthier \u0026lt;span\u0026gt;amount\u0026lt;/span\u0026gt;. Being present in the moment is also a key part of happiness. So next time you are tempted to multitask, remember: doing one thing at a time is not only more productive, but also more pleasant.", "zh": "单任务处理的好处不仅仅在于工作。当你全神贯注地听一场对话，你会与他人建立更强的联系。当你专注于吃饭，你会更享受食物，吃的量也更健康。活在当下也是幸福的关键部分。所以下次你被诱惑去多任务处理时，记住：一次只做一件事不仅更高效，也更愉快。"}, {"en": "In summary, while multitasking feels like a superpower, the science shows it is actually a weakness. Our brains are wired for \u0026lt;span\u0026gt;depth\u0026lt;/span\u0026gt;, not speed. By reducing distractions and focusing on one task at a time, we can improve our work quality, \u0026lt;span\u0026gt;creativity\u0026lt;/span\u0026gt;, and well-being. Let's give up the illusion of multitasking and enjoy the power of concentration.", "zh": "总之，虽然多任务处理感觉像是一种超能力，但科学表明它实际上是一种弱点。我们的大脑天生适合深度，而非速度。通过减少干扰、一次专注于一个任务，我们可以提高工作质量、创造力和幸福感。让我们放弃多任务处理的幻觉，享受专注的力量。"}], "vocab": [{"w": "multitask", "ipa": "/ˈmʌltiˌtæsk/", "def": "v. 多任务处理"}, {"w": "efficient", "ipa": "/ɪˈfɪʃnt/", "def": "adj. 高效的"}, {"w": "accurate", "ipa": "/əˈkɜːrət/", "def": "adj. 准确的"}, {"w": "attention", "ipa": "/əˈtenʃn/", "def": "n. 注意力"}, {"w": "irrelevant", "ipa": "/ˈɪrəˌvənt/", "def": "adj. 不相关的"}, {"w": "quality", "ipa": "/ˈkwɑːləti/", "def": "n. 质量"}, {"w": "essential", "ipa": "/ɪˈsenʃl/", "def": "adj. 必要的"}, {"w": "interruption", "ipa": "/ɪnˈtɜːrəpʃn/", "def": "n. 打扰"}, {"w": "underestimate", "ipa": "/ˈʌndərˌestɪmeɪt/", "def": "v. 低估"}, {"w": "cognition", "ipa": "/kəɡˈnɪʃn/", "def": "n. 认知"}, {"w": "phubbing", "ipa": "/ˈfəʊmə/", "def": "n. 手机冷落行为"}, {"w": "common", "ipa": "/ˈkɒmən/", "def": "adj. 常见的"}, {"w": "majority", "ipa": "/ˈmeɪdʒəti/", "def": "n. 大多数"}, {"w": "limitation", "ipa": "/ˈlɪmɪˈteɪʃn/", "def": "n. 限制"}, {"w": "clear", "ipa": "/ˈkliər/", "def": "adj. 清晰的"}, {"w": "interference", "ipa": "/ˌɪntərˈferəns/", "def": "n. 干扰"}, {"w": "strategy", "ipa": "/ˈstrætədʒi/", "def": "n. 策略"}, {"w": "benefit", "ipa": "/bɪˈnefɪt/", "def": "n. 好处"}, {"w": "relation", "ipa": "/rɪˈleɪʃn/", "def": "n. 关系"}, {"w": "amount", "ipa": "/əˈmaʊnt/", "def": "n. 数量"}, {"w": "depth", "ipa": "/dɪˈpθ/", "def": "n. 深度"}, {"w": "creativity", "ipa": "/krɪˈeɪtɪvəti/", "def": "n. 创造力"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-06-14", "level": "CET-4", "title": "Can You Multitask? The Brain Says No", "title_zh": "你能多任务处理吗？大脑说不", "intro_zh": "本文约 600 词，通过日常生活和科学实验探讨了多任务处理的真相，强调专注的重要性，鼓励读者培养深度工作的习惯。", "paragraphs": [{"en": "In today's fast-paced world, many people take pride in their ability to \u003cspan class=\"kw\" data-ipa=\"/ˈmʌltiˌtæsk/\"\u003emultitask\u003c/span\u003e. They believe that doing several things at once makes them more \u003cspan class=\"kw\" data-ipa=\"/ɪˈfɪʃnt/\"\u003eefficient\u003c/span\u003e. For example, a student might check social media while listening to a lecture, or an office worker might write an email while talking on the phone. But is this really a smart way to work? Recent studies show that our brains are not designed to handle multiple tasks at the same time. Instead, what we call multitasking is actually \"task-switching\" — the brain simply moves quickly from one task to another.", "zh": "在当今快节奏的世界里，许多人以自己能够多任务处理而自豪。他们认为同时做几件事会让他们更高效。例如，学生可能一边听课一边看社交媒体，或者上班族可能一边打电话一边写邮件。但这真的是明智的工作方式吗？最近的研究表明，我们的大脑并不是设计来同时处理多个任务的。相反，我们所谓的多任务处理实际上是“任务切换”——大脑只是快速地从一项任务切换到另一项。"}, {"en": "Scientists have discovered that when we try to do two things at once, both tasks become less \u003cspan class=\"kw\" data-ipa=\"/əˈkɜːrət/\"\u003eaccurate\u003c/span\u003e and take longer. This is because the brain has limited \u003cspan class=\"kw\" data-ipa=\"/əˈtenʃn/\"\u003eattention\u003c/span\u003e, just like a computer's processor. When you switch tasks, there is a \"switch cost\" — a delay in reaction time and loss of focus. A famous experiment at Stanford University compared heavy multitaskers with those who rarely multitask. The results were surprising: people who often multitasked were actually worse at focusing and filtering out \u003cspan class=\"kw\" data-ipa=\"/ˈɪrəˌvənt/\"\u003eirrelevant\u003c/span\u003e information.", "zh": "科学家发现，当我们试图同时做两件事时，两项任务都会变得不准确且耗时更长。这是因为大脑的注意力有限，就像电脑的处理器一样。当你切换任务时，会有“切换成本”——反应时间的延迟和注意力的丧失。斯坦福大学一项著名的实验比较了频繁多任务处理者和很少多任务处理者。结果令人惊讶：经常多任务处理的人实际上更不擅长专注和过滤无关信息。"}, {"en": "Why is focus so important? When you concentrate on a single task, your brain enters a state called \"deep work.\" In this state, you can produce work of higher \u003cspan class=\"kw\" data-ipa=\"/ˈkwɑːləti/\"\u003equality\u003c/span\u003e in less time. This is \u003cspan class=\"kw\" data-ipa=\"/ɪˈsenʃl/\"\u003eessential\u003c/span\u003e for learning complex skills or solving difficult problems. On the other hand, constant \u003cspan class=\"kw\" data-ipa=\"/ɪnˈtɜːrəpʃn/\"\u003einterruption\u003c/span\u003e from notifications or other people makes it hard to think deeply. Even brief distractions can pull your mind away and require several minutes to get back on track.", "zh": "为什么专注如此重要？当你专注于一项任务时，你的大脑会进入一种叫做“深度工作”的状态。在这种状态下，你能在更短的时间内产出更高质量的工作。这对于学习复杂技能或解决难题至关重要。另一方面，来自通知或他人的持续干扰会让人难以深入思考。即使短暂的干扰也会分散你的注意力，需要几分钟才能重新回到正轨。"}, {"en": "Many students \u003cspan class=\"kw\" data-ipa=\"/ˈʌndərˌestɪmeɪt/\"\u003eunderestimate\u003c/span\u003e the influence of their electronic devices. A smartphone may seem harmless, but studies have shown that even having your phone on the table — with the screen turned off — can reduce your focus and \u003cspan class=\"kw\" data-ipa=\"/kəɡˈnɪʃn/\"\u003ecognition\u003c/span\u003e. The brain is constantly fighting the urge to check the phone. This is called \"\u003cspan class=\"kw\" data-ipa=\"/ˈfəʊmə/\"\u003ephubbing\u003c/span\u003e\" (phone snubbing), which not only hurts your own performance but also makes others feel ignored.", "zh": "很多学生低估了电子设备的影响。智能手机看似无害，但研究表明，即使手机放在桌上——屏幕关着——也会降低你的专注力和认知能力。大脑一直在抵抗查看手机的冲动。这被称为“手机冷落行为”，不仅损害你自己的表现，也会让他人感到被忽视。"}, {"en": "Another \u003cspan class=\"kw\" data-ipa=\"/ˈkɒmən/\"\u003ecommon\u003c/span\u003e myth is that some people are naturally good at multitasking. While there might be slight differences among individuals, the vast \u003cspan class=\"kw\" data-ipa=\"/ˈmeɪdʒəti/\"\u003emajority\u003c/span\u003e of people experience similar \u003cspan class=\"kw\" data-ipa=\"/ˈlɪmɪˈteɪʃn/\"\u003elimitation\u003c/span\u003es. In fact, a study at the University of Utah found that only about 2% of the population can truly multitask effectively. The rest of us simply lose efficiency. So, if you feel tired or stressed when juggling many things, that's normal — your brain is working too hard.", "zh": "另一个常见的误解是有些人天生擅长多任务处理。尽管个体之间可能存在细微差异，但绝大多数人都有类似的局限性。事实上，犹他大学的一项研究发现，只有大约2%的人能够真正有效地进行多任务处理。我们其他人只会降低效率。所以，如果你在同时处理多件事情时感到疲倦或压力大，那是正常的——你的大脑工作得太辛苦了。"}, {"en": "What can we do to improve our ability to focus? First, set \u003cspan class=\"kw\" data-ipa=\"/ˈkliər/\"\u003eclear\u003c/span\u003e goals before starting a task. Know what you want to accomplish. Second, create an environment free of \u003cspan class=\"kw\" data-ipa=\"/ˌɪntərˈferəns/\"\u003einterference\u003c/span\u003e. Put your phone in another room, close unnecessary tabs, and let others know you are busy. Finally, practice focusing for short periods, like 25 minutes, using the Pomodoro Technique. These \u003cspan class=\"kw\" data-ipa=\"/ˈstrætədʒi/\"\u003estrategy\u003c/span\u003e can help you train your brain to stay on track.", "zh": "我们能做些什么来提高专注力呢？首先，在开始一项任务之前设定明确的目标。知道自己想要完成什么。其次，创造一个无干扰的环境。把手机放在另一个房间，关闭不必要的标签页，让别人知道你正忙。最后，练习短时间专注，比如25分钟，使用番茄工作法。这些策略可以帮助你训练大脑保持专注。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"/bɪˈnefɪt/\"\u003ebenefit\u003c/span\u003e of single-tasking goes beyond work. When you give full attention to a conversation, you build stronger \u003cspan class=\"kw\" data-ipa=\"/rɪˈleɪʃn/\"\u003erelation\u003c/span\u003eships with others. When you focus on eating, you enjoy your food more and eat a healthier \u003cspan class=\"kw\" data-ipa=\"/əˈmaʊnt/\"\u003eamount\u003c/span\u003e. Being present in the moment is also a key part of happiness. So next time you are tempted to multitask, remember: doing one thing at a time is not only more productive, but also more pleasant.", "zh": "单任务处理的好处不仅仅在于工作。当你全神贯注地听一场对话，你会与他人建立更强的联系。当你专注于吃饭，你会更享受食物，吃的量也更健康。活在当下也是幸福的关键部分。所以下次你被诱惑去多任务处理时，记住：一次只做一件事不仅更高效，也更愉快。"}, {"en": "In summary, while multitasking feels like a superpower, the science shows it is actually a weakness. Our brains are wired for \u003cspan class=\"kw\" data-ipa=\"/dɪˈpθ/\"\u003edepth\u003c/span\u003e, not speed. By reducing distractions and focusing on one task at a time, we can improve our work quality, \u003cspan class=\"kw\" data-ipa=\"/krɪˈeɪtɪvəti/\"\u003ecreativity\u003c/span\u003e, and well-being. Let's give up the illusion of multitasking and enjoy the power of concentration.", "zh": "总之，虽然多任务处理感觉像是一种超能力，但科学表明它实际上是一种弱点。我们的大脑天生适合深度，而非速度。通过减少干扰、一次专注于一个任务，我们可以提高工作质量、创造力和幸福感。让我们放弃多任务处理的幻觉，享受专注的力量。"}], "vocab": [{"w": "multitask", "ipa": "/ˈmʌltiˌtæsk/", "def": "v. 多任务处理"}, {"w": "efficient", "ipa": "/ɪˈfɪʃnt/", "def": "adj. 高效的"}, {"w": "accurate", "ipa": "/əˈkɜːrət/", "def": "adj. 准确的"}, {"w": "attention", "ipa": "/əˈtenʃn/", "def": "n. 注意力"}, {"w": "irrelevant", "ipa": "/ˈɪrəˌvənt/", "def": "adj. 不相关的"}, {"w": "quality", "ipa": "/ˈkwɑːləti/", "def": "n. 质量"}, {"w": "essential", "ipa": "/ɪˈsenʃl/", "def": "adj. 必要的"}, {"w": "interruption", "ipa": "/ɪnˈtɜːrəpʃn/", "def": "n. 打扰"}, {"w": "underestimate", "ipa": "/ˈʌndərˌestɪmeɪt/", "def": "v. 低估"}, {"w": "cognition", "ipa": "/kəɡˈnɪʃn/", "def": "n. 认知"}, {"w": "phubbing", "ipa": "/ˈfəʊmə/", "def": "n. 手机冷落行为"}, {"w": "common", "ipa": "/ˈkɒmən/", "def": "adj. 常见的"}, {"w": "majority", "ipa": "/ˈmeɪdʒəti/", "def": "n. 大多数"}, {"w": "limitation", "ipa": "/ˈlɪmɪˈteɪʃn/", "def": "n. 限制"}, {"w": "clear", "ipa": "/ˈkliər/", "def": "adj. 清晰的"}, {"w": "interference", "ipa": "/ˌɪntərˈferəns/", "def": "n. 干扰"}, {"w": "strategy", "ipa": "/ˈstrætədʒi/", "def": "n. 策略"}, {"w": "benefit", "ipa": "/bɪˈnefɪt/", "def": "n. 好处"}, {"w": "relation", "ipa": "/rɪˈleɪʃn/", "def": "n. 关系"}, {"w": "amount", "ipa": "/əˈmaʊnt/", "def": "n. 数量"}, {"w": "depth", "ipa": "/dɪˈpθ/", "def": "n. 深度"}, {"w": "creativity", "ipa": "/krɪˈeɪtɪvəti/", "def": "n. 创造力"}]};
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

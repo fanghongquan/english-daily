@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Two Hundred Hours: The Unfashionable Price of a Close Friend</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-30", "level": "CET-4", "title": "Two Hundred Hours: The Unfashionable Price of a Close Friend", "title_zh": "两百个小时：一个挚友背后并不时髦的代价", "intro_zh": "本文约 516 词，围绕“友谊在生活中的意义”展开：用研究数据说明友谊是如何被一点点“用时间造出来”的，并解释为什么我们常常不敢联系老朋友。文中含 6 个 CET-4 核心词，句子难度中等，理解目标约 85%-90%。", "paragraphs": [{"en": "No one introduces a close friend by saying, 'We spent two hundred hours together.' Yet that is roughly the price. In a study at the University of Kansas, researchers asked more than 350 adults to look back at a friendship and describe how it had grown. The answers turned a mysterious process into simple arithmetic: turning a stranger into a casual friend took about 50 hours of shared time, reaching 'friend' took around 90, and reaching 'close friend' took more than 200.", "zh": "没有人在介绍一位挚友时会说：“我们一共相处了两百个小时。”可这恰恰就是代价。在堪萨斯大学的一项研究中，研究者请350多名成年人回想一段友谊，并描述它是如何发展起来的。答案把一个神秘的过程变成了简单的算术：把一个陌生人变成普通朋友，大约需要共处50个小时；成为“朋友”约需90个小时；而成为“挚友”则需要200小时以上。"}, {"en": "Most of those hours were not dramatic at all. They were cups of tea, walks to the bus stop, waiting together for a delayed train, or sitting in the same room saying nothing. The researchers found that the activities mattered far less than the repetition. Friendship does not \u003cspan class=\"kw\" data-ipa=\"tend\" data-def=\"倾向于；往往会\"\u003etend\u003c/span\u003e to grow out of one perfect evening; it grows out of many small evenings that nobody planned to remember.", "zh": "这些时间大多一点也不戏剧化：几杯茶、一起走到公交站、一起等一班晚点的火车，或者坐在同一个房间里一言不发。研究者发现，具体做什么远不如“反复”重要。友谊往往不会从一个完美的夜晚里长出来，而是从许多谁也没打算记住的普通夜晚里长出来。"}, {"en": "Time alone, of course, explains only part of the story. Since 1938, the Harvard Study of Adult Development has followed hundreds of people and their families, tracking jobs, health and marriages. Its best-known conclusion is that the quality of close relationships predicts happiness and physical health better than money, fame or career success. People who \u003cspan class=\"kw\" data-ipa=\"meɪnˈteɪn\" data-def=\"维持；保持\"\u003emaintain\u003c/span\u003e warm connections live longer and report more satisfaction with their lives.", "zh": "当然，单靠时间只能解释故事的一部分。自1938年起，“哈佛成人发展研究”追踪了数百人及其家人，记录他们的工作、健康和婚姻。它最著名的结论是：亲密关系的质量对幸福和身体健康的预测力，超过金钱、名望或事业成功。那些维持着温暖关系的人活得更久，对生活的满意度也更高。"}, {"en": "So why do so many of us stop calling? One reason is a quiet misjudgment. In a series of experiments, psychologists found that after a conversation, people consistently underestimated how much the other person had liked them. We remember our own awkward sentences; the other side remembers a pleasant half hour. That gap between how we think we appear and how we are actually seen keeps many friendships from ever starting.", "zh": "那么，为什么我们这么多人会不再打电话？一个原因是一种无声的误判。在一系列实验中，心理学家发现，一次交谈之后，人们总是低估对方对自己的好感。我们记着自己那些笨拙的句子，对方记住的却是一个愉快的半小时。我们以为自己给人的印象，与别人实际看到的印象之间的这道差距，让许多友谊根本没能开始。"}, {"en": "A 2022 study added a second twist. When people were asked to reach out to someone they had lost touch with, they \u003cspan class=\"kw\" data-ipa=\"ˈhezɪteɪtɪd\" data-def=\"犹豫；迟疑\"\u003ehesitated\u003c/span\u003e, guessing that the message would seem strange or unwelcome. Those who did send it found that the receivers \u003cspan class=\"kw\" data-ipa=\"əˈpriːʃieɪtɪd\" data-def=\"感激；赏识\"\u003eappreciated\u003c/span\u003e it far more than expected. The fear of being a burden is usually imaginary.", "zh": "2022年的一项研究又添了第二个转折。当人们被要求去联系一位久未往来的旧识时，他们会犹豫，猜想这条消息会显得奇怪或不受欢迎。而那些真的发出消息的人发现，对方远比想象中更感激。怕给别人添麻烦的担忧，多半是自己想出来的。"}, {"en": "The cost of that fear is visible in the data. In a 2021 survey of American adults, 12 percent said they had no close friends at all, up from 3 percent in 1990. The middle of life is especially risky: work, children and moving house break the weekly rhythms that once kept people close, and loneliness creeps in without any single dramatic event. Nobody notices the last time they meet a friend for lunch.", "zh": "这种恐惧的代价在数据里看得见。在2021年一项针对美国成年人的调查中，12%的人说自己一个挚友也没有，而1990年这个比例是3%。中年尤其危险：工作、孩子和搬家打破了曾让人彼此亲近的每周节奏，孤独在没有任何戏剧性事件的情况下悄悄潜入。没有人会注意到自己“最后一次和朋友吃午饭”是哪一天。"}, {"en": "The good news is that the repair is small. A fifteen-minute phone call, a shared walk on Sunday morning, a message that mentions a detail from last year - these are the materials of \u003cspan class=\"kw\" data-ipa=\"ˈdʒenjuɪn\" data-def=\"真正的；真诚的\"\u003egenuine\u003c/span\u003e friendship. Researchers suggest one practical rule: put the person on the calendar, not just in your heart. Regular, predictable contact does more than intense, rare contact.", "zh": "好消息是，修补所需的动作很小。一通十五分钟的电话、周日早上一起散步、一条提到去年某个细节的消息——这些都是真诚友谊的原料。研究者给出了一条实用规则：把这个人写进日程表，而不只是放在心上。规律、可预期的联系，比强烈却稀少的联系更有效。"}, {"en": "Friendship, then, is less a lucky discovery than a slow craft. It pays clear \u003cspan class=\"kw\" data-ipa=\"ˈbenɪfɪts\" data-def=\"益处；好处\"\u003ebenefits\u003c/span\u003e - lower stress, better health, a longer life - but it asks for something unglamorous in return: hours. Nobody inherits a close friend. Someone has to keep showing up, one ordinary afternoon at a time.", "zh": "这样看来，友谊与其说是一次幸运的发现，不如说是一门缓慢的手艺。它带来明显的益处——更低的压力、更好的健康、更长的寿命——但它索取的回报并不光鲜：时间。没有人能继承一位挚友。总得有人一次次出现，一个平常的下午接着一个平常的下午。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why Americans today have fewer hobbies than before.", "How friendship is built through time and kept alive by small, regular efforts.", "The health risks of living alone in big cities.", "How to make a good first impression on strangers."], "answer": 1, "explain": "主旨题。全文以堪萨斯大学“50/90/200小时”研究为线索，说明友谊是靠时间累积而成的，并指出规律的小举动（打电话、散步、发消息）能维持友谊，故选B。A、C、D均只是文中细节或未提及。"}, {"q": "According to the University of Kansas study, how long does it take to turn a stranger into a close friend?", "options": ["About 50 hours.", "About 90 hours.", "More than 200 hours.", "More than 350 hours."], "answer": 2, "explain": "细节题。第一段明确写道 reaching 'close friend' took more than 200 hours（成为挚友需要200小时以上）。50小时对应“普通朋友”，90小时对应“朋友”，350是受访人数，故选C。"}, {"q": "What can be inferred from the 2022 study about contacting an old friend?", "options": ["Unexpected messages are usually refused by the receivers.", "We tend to overestimate how welcome our message will be.", "Our worry about bothering others is mostly unnecessary.", "Only very close friends enjoy hearing from us."], "answer": 2, "explain": "推断题。第五段指出，人们犹豫是因为担心消息显得奇怪或不受欢迎，但真正发出消息的人发现对方远比预期更感激，可见“怕给别人添麻烦”多半是想象出来的，故选C。B与文意相反。"}, {"q": "The phrase 'creeps in' in Paragraph 6 is closest in meaning to ______.", "options": ["disappears all of a sudden", "moves in slowly and quietly", "becomes obvious to everyone", "is carefully planned in advance"], "answer": 1, "explain": "词义题。creep 意为“悄悄移动、蹑手蹑脚地走”，结合语境“孤独在没有任何戏剧性事件的情况下……”可知指孤独缓慢而无声地侵入，故选B。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

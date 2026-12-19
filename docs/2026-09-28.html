@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Smoke, Stools and Stories: Why Street Food Wins Hearts</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-28", "level": "CET-4", "title": "Smoke, Stools and Stories: Why Street Food Wins Hearts", "title_zh": "炊烟、小凳与故事：街头美食为何赢得人心", "intro_zh": "本文约 556 词，共 9 段，从价格、感官、社交、食材与近年变化等角度介绍街头美食的魅力，包含曼谷摊贩数量、墨西哥街角塔可、曼谷唐人街与河内老城区等具体事例，并配 4 道 CET-4 阅读理解题。", "paragraphs": [{"en": "Every evening, in cities from Bangkok to Mexico City, the smell of grilled meat and fresh bread drifts through the streets. Long before restaurants open their doors, small carts and stalls are already busy. Street food is not just a quick meal; it is one of the most direct ways to taste a city's culture.", "zh": "每天傍晚，从曼谷到墨西哥城，烤肉的香味和新鲜面包的气息在街头飘散。早在餐馆开门之前，小小的推车和摊位就已经忙碌起来。街头美食不只是快速填饱肚子的一餐，它是品尝一座城市文化最直接的方式之一。"}, {"en": "Bangkok may be the world's street-food capital. According to local guides, the city has more than 100,000 street \u003cspan class=\"kw\" data-ipa=\"ˈvendər\" data-def=\"摊贩；小贩\"\u003evendors\u003c/span\u003e, and many of them sell the same dish for decades. A bowl of noodles there often costs less than two dollars, which is why office workers, students and tourists all eat side by side on the same plastic stools.", "zh": "曼谷也许是世界街头美食之都。据当地导游介绍，这座城市有超过 10 万名街头摊贩，其中许多人几十年来一直卖同一道菜。那里一碗面常常不到两美元，因此上班族、学生和游客会并排坐在同样的塑料凳上吃饭。"}, {"en": "Mexico offers another famous example. Tacos sold from a corner stand usually come with fresh onions, coriander and lime, and the cook prepares them in front of you in less than a minute. This speed matters: street food is designed for people who are walking, chatting or waiting for a bus. In some neighborhoods, the same family has sold the same recipe for three generations, and regular customers know exactly what to order.", "zh": "墨西哥提供了另一个著名的例子。街角摊位卖的塔可通常配上新鲜的洋葱、香菜和青柠，摊主不到一分钟就能在你面前做好。这种速度很重要：街头美食是为那些正在走路、聊天或等公交车的人准备的。在一些街区，同一个家族三代人都在卖同一份配方，老顾客清楚知道自己要点什么。"}, {"en": "One reason street food survives is its price. A vendor has no rent for a large dining room and no expensive furniture, so the cost of an \u003cspan class=\"kw\" data-ipa=\"əˈfɔːrdəbl\" data-def=\"负担得起的；价格合理的\"\u003eaffordable\u003c/span\u003e meal stays low. For many families in Asia, Africa and Latin America, these small businesses are also a first step into the economy, requiring little money to start but offering a daily income.", "zh": "街头美食能延续下来的一个原因是价格。摊贩不用为宽敞的餐厅付租金，也没有昂贵的家具，因此一顿实惠饭菜的成本能保持很低。对亚洲、非洲和拉丁美洲的许多家庭来说，这些小生意也是踏入经济生活的第一步：启动资金不多，却能带来每天的收入。"}, {"en": "But cheap food alone cannot explain its charm. Street food speaks to the senses first. The \u003cspan class=\"kw\" data-ipa=\"əˈroʊmə\" data-def=\"香气；芳香\"\u003earoma\u003c/span\u003e of spices, the sound of oil in a hot pan, the bright colors of fruit on a wooden tray — each one promises a strong \u003cspan class=\"kw\" data-ipa=\"ˈfleɪvər\" data-def=\"味道；风味\"\u003eflavor\u003c/span\u003e. Watching a cook work is part of the pleasure; the meal begins before the first bite.", "zh": "但仅凭便宜并不能解释它的魅力。街头美食首先打动的是感官。香料的香气、热锅里油的声音、木盘上水果的鲜亮色彩——每一样都预示着一股浓郁的风味。看厨师操作本身就是乐趣的一部分；这一餐在第一口之前就已经开始了。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"ˈætməsfɪr\" data-def=\"气氛；氛围\"\u003eatmosphere\u003c/span\u003e is social as well. Strangers share a long table, argue about which stall is best, and recommend dishes to visitors. In many places the market at night becomes a meeting point for the whole neighborhood, a place where grandparents and teenagers eat the same food. In Bangkok's Chinatown or in Hanoi's old quarter, a single street may hold thirty stalls, each specializing in one dish.", "zh": "这里的氛围也是社交性的。陌生人共用一张长桌，争论哪家摊位最好，还向游客推荐菜品。在许多地方，夜市成为整个社区的聚会点，祖辈和青少年在那里吃着同样的食物。在曼谷的唐人街或河内的老城区，一条街上可能有三十个摊位，每个都专做一道菜。"}, {"en": "Fresh \u003cspan class=\"kw\" data-ipa=\"ɪnˈɡriːdiənt\" data-def=\"原料；成分\"\u003eingredients\u003c/span\u003e are another draw. Because vendors buy in small amounts and cook quickly, vegetables and meat often arrive the same morning. A cook who uses yesterday's fish will lose customers fast, so quality is protected by the crowd itself. Language is rarely a problem either, because pointing at a dish and smiling usually works.", "zh": "新鲜的食材是另一个吸引力。因为摊贩每次进货量小、做菜又快，蔬菜和肉常常当天早上才到。用昨天鱼肉的摊主很快就会失去顾客，所以质量是由食客自己守护的。语言也很少成为障碍，指着菜笑一笑通常就够了。"}, {"en": "Street food is changing too. In cities such as Singapore and Portland, food trucks now use apps to tell customers where they will park, and some young cooks mix traditional recipes with new ideas. Health rules have become stricter, which costs money but also makes eating on the street safer than it was twenty years ago.", "zh": "街头美食也在变化。在新加坡、波特兰这样的城市，餐车现在用手机应用告诉顾客自己会停在哪里，一些年轻厨师把传统配方和新想法结合起来。卫生规定变得更严格，这虽然增加了成本，却也让街头饮食比二十年前更安全。"}, {"en": "Perhaps that is the real charm of street food. It is simple, honest and open to everyone, rich or poor, local or foreign. One small paper plate can carry centuries of cooking skill, and the story of a city is served with it. So the next time you travel, skip the hotel restaurant once and follow the smoke and the noise. You may remember that three-dollar meal longer than anything else on the trip.", "zh": "也许这正是街头美食真正的魅力。它简单、真诚，向所有人开放，无论贫富，无论本地人还是外国人。一只小小的纸盘能承载数百年的烹饪技艺，一座城市的故事也随之端上桌。所以下次旅行时，不妨一次跳过酒店餐厅，跟着炊烟和喧闹走。你或许会记得那顿三美元的饭，比旅途中的任何东西都久。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How to open a small food business in a big city.", "Why street food attracts people in different parts of the world.", "The health risks of eating meals cooked outdoors.", "A comparison of restaurant prices in Asia and Latin America."], "answer": 1, "explain": "全文从价格、感官体验、社交氛围、食材新鲜度和近年变化等方面解释街头美食为何受欢迎，并举出曼谷、墨西哥城、新加坡等例子，因此主旨是 B。A、C、D 都只是文中某个细节或文中未强调的内容。"}, {"q": "According to paragraph 4, why can street vendors keep their prices low?", "options": ["They receive money from the local government.", "They buy all their food from large supermarkets.", "They pay no rent for a big dining room or costly furniture.", "They sell only one dish and cook it in large amounts."], "answer": 2, "explain": "第 4 段明确说摊贩没有大餐厅的租金，也没有昂贵家具，所以实惠饭菜的成本很低，故选 C。文中没有提到政府补贴（A）、超市采购（B）或只卖一道菜（D）。"}, {"q": "What can be inferred from paragraph 7 about food quality at street stalls?", "options": ["Vendors seldom care whether their food is fresh.", "The daily choices of customers help keep the food fresh.", "Officials check every stall early each morning.", "Vegetables are usually stored for several days before cooking."], "answer": 1, "explain": "第 7 段说摊贩进货量小、当天早上到货，用隔夜鱼的摊主会很快失去顾客，因此质量由食客自身守护，可推知顾客每天的选择促使摊主保持新鲜，故选 B。A、D 与原文相反，C 文中未提。"}, {"q": "The word 'draw' in paragraph 7 is closest in meaning to ______.", "options": ["attraction", "picture", "problem", "rule"], "answer": 0, "explain": "原文 'Fresh ingredients are another draw' 意为“新鲜食材是另一个吸引力”，draw 在此作名词表示吸引人的事物，与 attraction 最接近，故选 A。picture（图画）、problem（问题）、rule（规则）均不符合语境。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

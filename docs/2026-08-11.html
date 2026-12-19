@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Fireworks: The Accidental Invention That Lights Up Festivals Worldwide</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-11", "level": "CET-4", "title": "Fireworks: The Accidental Invention That Lights Up Festivals Worldwide", "title_zh": "烟花：照亮全球节日的意外发明", "intro_zh": "本文约698词，围绕节日烟花的由来，从中国古代火药的偶然发现讲到烟花传播至全球的历史，配有6个核心词汇和阅读理解题。", "paragraphs": [{"en": "Fireworks light up the night sky during festivals around the world. From the Lunar New Year in China to Independence Day in the United States, people gather to watch the colorful sparks and listen to the loud bangs. But have you ever thought about the long history behind this amazing sight? The origin of fireworks is a story of science, culture, and human imagination. It is a global \u003cspan class=\"kw\" data-ipa=\"ˈsɪmbl\" data-def=\"象征\"\u003esymbol\u003c/span\u003e of celebration that connects the past with the present.", "zh": "节日期间，烟花在世界各地的夜空中绽放。从中国的春节到美国的独立日，人们聚在一起观看五彩缤纷的火花，倾听响亮的爆炸声。但你有没有想过这一壮观景象背后的悠久历史？烟花的起源是一个关于科学、文化和人类想象的故事。它是一种全球性的庆祝象征，将过去与现在连接起来。"}, {"en": "The story begins in ancient China more than two thousand years ago. Alchemists, the earliest researchers of chemistry, were searching for an elixir of life. They mixed sulfur, charcoal, and saltpeter, three common natural substances. One day, while heating a mixture, they were surprised by a sudden burst of flames. This \u003cspan class=\"kw\" data-ipa=\"ˌæksɪˈdentl\" data-def=\"偶然的\"\u003eaccidental\u003c/span\u003e discovery was later called gunpowder. It would become the driving force behind not only weapons but also fireworks.", "zh": "故事始于两千多年前的中国。炼丹术士是最早的化学研究者，他们一直在寻找长生不老药。他们混合了硫磺、木炭和硝石三种常见的天然物质。有一天，在加热混合物时，他们被突然爆发的火焰吓了一跳。这一偶然的发现后来被称为火药。它后来不仅成为武器的驱动力，也成为烟花的驱动力。"}, {"en": "Before fireworks, people used bamboo to create loud noises. They threw green bamboo into a fire, and the expanding air inside made the tube explode with a loud BANG. When gunpowder was available, they mixed it with other materials to create an \u003cspan class=\"kw\" data-ipa=\"ɪnˈɡriːdiənt\" data-def=\"成分\"\u003eingredient\u003c/span\u003e for firecrackers. This mixture was then filled into small paper tubes. According to an ancient legend, a monster named Nian came to the village every New Year's Eve. The villagers found that the noise of firecrackers frightened the monster away. So, setting off firecrackers became a tradition during the Spring Festival.", "zh": "在烟花出现之前，人们用竹子制造响亮的噪音。他们把青竹扔进火里，竹管内膨胀的空气使竹管发出砰的一声爆裂。当火药出现后，人们将其与其他物质混合，制成鞭炮的一种成分。这些混合物随后被装进小纸管中。据古代传说，一个叫“年”的怪兽每年除夕都会来到村庄。村民们发现鞭炮的声音能把怪兽吓跑。因此，放鞭炮成为春节的一项传统。"}, {"en": "During the Song Dynasty (960-1279 AD), Chinese craftsmen began to make more complex fireworks. They packed gunpowder into paper tubes along with different chemicals to create colorful sparks. The first firework displays were held at royal \u003cspan class=\"kw\" data-ipa=\"ˈserəmoʊni\" data-def=\"典礼，仪式\"\u003eceremonies\u003c/span\u003e and important festivals. For example, in 1110 AD, the Emperor of Song watched a grand show with thousands of people. Another record from 1293 mentions a display celebrating a military victory. These early fireworks included rockets that flew high into the sky and exploded into beautiful patterns.", "zh": "在宋代（公元960-1279年），中国工匠开始制作更复杂的烟花。他们把火药和其他化学物质一起装入纸管，以产生五彩缤纷的火花。最早的烟花表演是在皇家典礼和重要节日举行的。例如，公元1110年，宋朝皇帝与上千人一同观看了一场盛大的表演。另一项记载提到1293年曾举行烟花表演来庆祝军事胜利。这些早期烟花包括飞向高空并爆裂成美丽图案的火箭。"}, {"en": "The knowledge of fireworks traveled along the Silk Road to the Middle East and Europe. By the 13th century, European countries had their first taste of Chinese fireworks. The \u003cspan class=\"kw\" data-ipa=\"ˈɔːrɪdʒɪn\" data-def=\"起源\"\u003eorigin\u003c/span\u003e of fireworks in Europe is often linked to the Crusades, but it was the Italians who perfected the art. They made colorful shows in front of kings and queens. During the Renaissance, fireworks became a popular entertainment for royal weddings and national holidays.", "zh": "烟花知识沿着丝绸之路传播到中东和欧洲。到13世纪，欧洲国家首次体验到了中国的烟花。欧洲烟花的起源常常与十字军东征联系在一起，但真正完善这门艺术的是意大利人。他们在国王和王后面前表演多彩的烟花秀。在文艺复兴时期，烟花成为皇室婚礼和国庆节中受欢迎的娱乐活动。"}, {"en": "The 17th century saw a rapid growth in the popularity of fireworks across Europe. They were no longer limited to royal courts; public shows were held in parks and fairgrounds. The \u003cspan class=\"kw\" data-ipa=\"ɪkˈsploʊʒn\" data-def=\"爆炸\"\u003eexplosion\u003c/span\u003e of colors and sounds was a high point for any celebration. Italian pyrotechnicians developed new recipes using metal salts to produce red, green, and blue. In 1749, George Frideric Handel composed the famous \"Music for the Royal Fireworks\" in London, which is still played today.", "zh": "17世纪，烟花在欧洲迅速流行起来。它们不再局限于皇家宫廷；公共演出在公园和集市举行。色彩和声音的爆炸是任何庆祝活动的高潮。意大利烟火师开发了使用金属盐的新配方，以产生红色、绿色和蓝色。1749年，乔治·弗里德里希·亨德尔在伦敦创作了著名的《皇家烟火音乐》，至今仍在演奏。"}, {"en": "Today, fireworks are a global industry. In the United States, the Fourth of July is celebrated with thousands of displays. In Japan, summer festivals feature elaborate \"hanabi\" shows. Modern fireworks use different chemicals to create specific colors: strontium for red, barium for green, copper for blue, and sodium for yellow. Computer-controlled systems allow fireworks to be synchronized with music, creating a magical experience. For example, the Dubai New Year fireworks show is famous for its massive scale and dazzling lights.", "zh": "如今，烟花是一个全球性产业。在美国，七月四日独立日会举行数千场烟花表演。在日本，夏季节日以精美的“花火”表演为特色。现代烟花使用不同的化学物质产生特定颜色：锶产生红色，钡产生绿色，铜产生蓝色，钠产生黄色。计算机控制系统使烟花能与音乐同步，创造出奇幻的体验。例如，迪拜的新年烟花表演以其宏大的规模和耀眼的光芒而闻名。"}, {"en": "However, traditional fireworks have drawbacks. They create smoke and pollution, and they can be dangerous. In recent years, some cities have turned to alternative displays, such as drone light shows or lasers. These are safer and more environmentally friendly. But many people still love the classic firework because of its emotional and historical value. It connects us to our ancestors, who used fire and sound to celebrate and protect their communities.", "zh": "然而，传统烟花也有缺点。它们产生烟雾和污染，并且可能很危险。近年来，一些城市转而采用替代表演，如无人机灯光秀或激光。这些更安全、更环保。但许多人仍然喜爱经典烟花，因为它具有情感和历史价值。它让我们与祖先相连，祖先们曾用火和声音来庆祝和保护他们的社区。"}, {"en": "In conclusion, the origin of fireworks is a beautiful combination of accident and intention, of science and art. It began with a lucky mistake in ancient China and spread to every corner of the world. Whether you are watching a giant festival display or a small backyard show, remember that each spark carries thousands of years of history. Fireworks are not just an old tradition; they are a living symbol of human joy and togetherness.", "zh": "总之，烟花的起源是偶然与有意、科学与艺术的美好结合。它始于古代中国的一次幸运的错误，并传播到世界各个角落。无论你是在观看盛大的节日表演还是后院的小型烟花，请记住每一束火花都承载着数千年的历史。烟花不仅仅是一项古老的传统；它们是人类欢乐与团聚的活生生象征。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["A) The military use of gunpowder in ancient China.", "B) The origin and global spread of fireworks.", "C) The best places to watch fireworks today.", "D) The environmental problems of firework displays."], "answer": 1, "explain": "本文从中国古代火药的偶然发现讲起，介绍了鞭炮、烟花的出现，以及烟花如何传播到欧洲和全世界，所以主旨是烟花的起源与全球传播。A只是细节，C和D不是重点。"}, {"q": "According to the passage, how did people make loud noises before the invention of gunpowder?", "options": ["A) They threw bamboo into fire.", "B) They used paper tubes filled with chemicals.", "C) They fired rockets into the sky.", "D) They used metal salts."], "answer": 0, "explain": "根据第三段，在火药出现前，人们把青竹扔进火里使其爆裂产生响声。B是火药发明后的做法，C和D是更晚的。"}, {"q": "What can be inferred from the legend of Nian?", "options": ["A) Firecrackers were first used to celebrate a monster's birthday.", "B) Firecrackers helped protect people from a monster.", "C) The monster Nian was afraid of the smell of fireworks.", "D) The Spring Festival began because of a firework accident."], "answer": 1, "explain": "传说中年兽害怕鞭炮的响声，人们用放鞭炮吓跑它，从而保护自己。因此可推断鞭炮最初用于驱赶怪物，起到保护作用。A、C、D均与原文不符。"}, {"q": "The word 'accidental' in the passage is closest in meaning to:", "options": ["A) planned", "B) sudden", "C) unplanned", "D) dangerous"], "answer": 2, "explain": "'accidental'意为'偶然的、意外的'，与'unplanned'（非计划中的）最接近。sudden是突然，dangerous是危险，planned是计划的。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

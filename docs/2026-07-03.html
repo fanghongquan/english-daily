@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Plastic Tide: How Our Waste Is Choking the Ocean</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-03", "level": "CET-4", "title": "Plastic Tide: How Our Waste Is Choking the Ocean", "title_zh": "塑料潮：我们的垃圾如何窒息海洋", "intro_zh": "本文约397词，探讨塑料污染对海洋生态的严重影响，包括微塑料的危害、对野生动物的影响以及个人和社会的解决方案。包含四级核心词汇标注、中文翻译和阅读理解题。", "paragraphs": [{"en": "Every minute, the \u003cspan class=\"kw\" data-ipa=\"/ɪˈkwɪvələnt/\" data-def=\"等价的，相当的\"\u003eequivalent\u003c/span\u003e of one garbage truck of plastic enters the ocean. This shocking fact reveals a crisis that is often invisible but deeply \u003cspan class=\"kw\" data-ipa=\"/ɪmˈpækt/\" data-def=\"影响，冲击\"\u003eimpacts\u003c/span\u003e marine life and human health. From the surface to the deepest trenches, plastic has become an unwanted part of the ocean \u003cspan class=\"kw\" data-ipa=\"/ˌekəˈsɪstəm/\" data-def=\"生态系统\"\u003eecosystem\u003c/span\u003e.", "zh": "每分钟，相当于一垃圾车的塑料进入海洋。这一令人震惊的事实揭示了一场通常看不见但深刻影响海洋生物和人类健康的危机。从海面到最深的海沟，塑料已成为海洋生态系统中不受欢迎的一部分。"}, {"en": "The problem starts with our daily habits. Plastic bags, bottles, and packaging are used for minutes but can \u003cspan class=\"kw\" data-ipa=\"/pəˈzɪst/\" data-def=\"持续存在\"\u003epersist\u003c/span\u003e in the environment for hundreds of years. Sunlight, waves, and heat break them down into tiny particles called \u003cspan class=\"kw\" data-ipa=\"/maɪˈkroʊˌplæstɪks/\" data-def=\"微塑料\"\u003emicroplastics\u003c/span\u003e, which are smaller than a grain of rice. These particles are now found everywhere, from Arctic ice to the fish we eat.", "zh": "问题始于我们的日常习惯。塑料袋、瓶子和包装被使用几分钟，却能在环境中持续存在数百年。阳光、海浪和热量将它们分解成称为微塑料的微小颗粒，比米粒还小。这些颗粒现在无处不在，从北极冰到我们吃的鱼。"}, {"en": "Marine animals often mistake plastic for food. Sea turtles \u003cspan class=\"kw\" data-ipa=\"/ˈkɒn.fjuz/\" data-def=\"混淆，迷惑\"\u003econfuse\u003c/span\u003e plastic bags with jellyfish, their favorite meal. Whales and fish swallow large amounts of plastic, which blocks their \u003cspan class=\"kw\" data-ipa=\"/daɪˈdʒɛstɪv/\" data-def=\"消化的\"\u003edigestive\u003c/span\u003e systems and causes starvation. A study found that 90% of seabirds have plastic in their stomachs. By 2050, that number could reach 99%.", "zh": "海洋动物经常将塑料误认为食物。海龟将塑料袋与水母混淆，而水母是它们最喜欢的食物。鲸鱼和鱼类吞下大量塑料，这会阻塞它们的消化系统并导致饥饿。一项研究发现，90%的海鸟胃里有塑料。到2050年，这一数字可能达到99%。"}, {"en": "Microplastics pose an even greater threat. They can \u003cspan class=\"kw\" data-ipa=\"/əbˈzɔːrb/\" data-def=\"吸收\"\u003eabsorb\u003c/span\u003e toxic chemicals from the water, becoming poisonous \u003cspan class=\"kw\" data-ipa=\"/ˈkæpsjuːlz/\" data-def=\"胶囊，囊\"\u003ecapsules\u003c/span\u003e. When smaller fish eat these particles, the chemicals move up the food chain. Eventually, they end up on our dinner plates. Scientists have found microplastics in human blood, lungs, and even \u003cspan class=\"kw\" data-ipa=\"/pləˈsɛntə/\" data-def=\"胎盘\"\u003eplacentas\u003c/span\u003e.", "zh": "微塑料构成了更大的威胁。它们可以从水中吸收有毒化学物质，成为有毒胶囊。当小鱼吃掉这些颗粒时，化学物质会沿着食物链向上移动。最终，它们出现在我们的餐盘上。科学家在人类血液、肺部甚至胎盘中发现了微塑料。"}, {"en": "The good news is that solutions exist. Many countries have banned single-use plastics like straws and bags. In 2022, 175 nations agreed to create a global plastic \u003cspan class=\"kw\" data-ipa=\"/ˈtriːti/\" data-def=\"条约，协议\"\u003etreaty\u003c/span\u003e by 2024. Individuals can also make a difference by reducing \u003cspan class=\"kw\" data-ipa=\"/rɪˈlaɪəns/\" data-def=\"依赖，信任\"\u003ereliance\u003c/span\u003e on plastic and choosing reusable alternatives. Every action counts, no matter how small.", "zh": "好消息是存在解决方案。许多国家已经禁止了一次性塑料制品，如吸管和袋子。2022年，175个国家同意在2024年前制定一项全球塑料条约。个人也可以通过减少对塑料的依赖和选择可重复使用的替代品来做出改变。每一个行动都很重要，无论多么微小。"}, {"en": "Technology also offers hope. Scientists have developed bacteria that can eat plastic, turning it into \u003cspan class=\"kw\" data-ipa=\"/ˈhaɪ.drə.kɑːr.bən/\" data-def=\"碳氢化合物\"\u003ehydrocarbon\u003c/span\u003e fuel. Others have created biodegradable plastics from corn or algae. While these innovations are \u003cspan class=\"kw\" data-ipa=\"/ˈprɒmɪsɪŋ/\" data-def=\"有前途的\"\u003epromising\u003c/span\u003e, they are not yet cheap enough to replace traditional plastics on a large scale.", "zh": "技术也带来了希望。科学家开发了可以吃塑料的细菌，将其转化为碳氢燃料。其他人用玉米或藻类制造了可生物降解的塑料。虽然这些创新很有前景，但它们的成本还不够低，无法大规模替代传统塑料。"}, {"en": "Raising awareness is equally important. Documentaries like 'Blue Planet II' have shown the public the \u003cspan class=\"kw\" data-ipa=\"/ˈɡrɪm/\" data-def=\"严峻的，冷酷的\"\u003egrim\u003c/span\u003e reality of plastic pollution. Schools and communities now teach children about the 3Rs: Reduce, Reuse, \u003cspan class=\"kw\" data-ipa=\"/ˈriːsaɪkəl/\" data-def=\"回收利用\"\u003eRecycle\u003c/span\u003e. With education, the next generation can grow up with a stronger sense of environmental responsibility.", "zh": "提高意识同样重要。像《蓝色星球II》这样的纪录片向公众展示了塑料污染的严峻现实。学校和社区现在教孩子们3R原则：减少、再利用、回收。通过教育，下一代可以带着更强的环境责任感成长。"}, {"en": "The ocean covers 71% of our planet and produces over half of the oxygen we breathe. Protecting it from plastic is not just about saving cute sea creatures; it's about ensuring a \u003cspan class=\"kw\" data-ipa=\"/səˈsteɪnəbl/\" data-def=\"可持续的\"\u003esustainable\u003c/span\u003e future for ourselves. The tide of plastic can be reversed, but only if we act together—starting today.", "zh": "海洋覆盖了地球表面的71%，并产生了我们呼吸的超过一半的氧气。保护海洋免受塑料污染不仅仅是拯救可爱的海洋生物；而是确保我们自己可持续的未来。塑料潮可以被逆转，但只有我们从今天开始共同努力才能实现。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Plastic pollution is a serious problem that affects marine life and humans, but solutions are possible.", "Microplastics are more dangerous than larger plastic items.", "Technology can solve plastic pollution easily.", "Only governments should take action to reduce plastic waste."], "answer": 0, "explain": "文章主旨是塑料污染对海洋和人类的影响以及解决方案。选项A全面概括了问题与希望。选项B只是部分细节，选项C过度乐观，选项D忽略了个人责任。"}, {"q": "According to the passage, how do microplastics enter the human body?", "options": ["By drinking polluted water only.", "Through the food chain, especially by eating fish.", "By breathing air in coastal areas.", "Directly from plastic packaging."], "answer": 1, "explain": "文章第四段提到微塑料被小鱼吃掉后，化学物质沿食物链上升，最终出现在人类的餐盘上。选项B正确，其他选项未提及或不符合原文。"}, {"q": "What does the word \"persist\" in paragraph 2 most likely mean?", "options": ["Disappear quickly.", "Continue to exist.", "Change into something else.", "Move to a different place."], "answer": 1, "explain": "根据上下文，塑料在环境中存在数百年，\"persist\"意为\"持续存在\"，与选项B相符。选项A（快速消失）相反，选项C（变成别的东西）是分解过程，不是persist的含义。"}, {"q": "Which of the following is NOT mentioned as a solution to plastic pollution?", "options": ["Banning single-use plastics.", "Developing bacteria that consume plastic.", "Sinking plastic waste into the deep ocean.", "Educating children about the 3Rs."], "answer": 2, "explain": "文章第五、六、七段分别提到了禁令、细菌技术和教育，但未提及将塑料沉入深海。选项C是错误做法，且文中未提，因此是答案。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

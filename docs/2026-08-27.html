@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From First Salary to First Savings: A Practical Guide to Money Basics for Young Adults</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-27", "level": "CET-4", "title": "From First Salary to First Savings: A Practical Guide to Money Basics for Young Adults", "title_zh": "从第一笔工资到第一笔储蓄：年轻人的理财入门实用指南", "intro_zh": "本文约799词，含6个重点词，难度适中，适合CET-4水平阅读。", "paragraphs": [{"en": "Many young people have a common puzzle: at the end of each month, their wallet is empty, but they cannot remember where the money went. This is not because they spend too much, but because they never pay attention to where it goes. Understanding your money flow is the first step to financial independence. Think of money as water in a pipe: what comes in is income, what goes out is \u003cspan class=\"kw\" data-ipa=\"ɪkˈspɛns\" data-def=\"支出；花费\"\u003eexpense\u003c/span\u003e. If the outflow is larger than the inflow, you face a problem. Learning to manage this flow is a skill everyone needs, especially in today's world.", "zh": "许多年轻人都有一个共同的困惑：每个月月底钱包空空，却想不起钱花在哪里。这并非因为他们花得太多，而是因为他们从未关注过钱的去向。了解你的资金流动是迈向财务独立的第一步。把金钱想象成管道里的水：进来的是收入，出去的是支出。如果流出大于流入，你就会面临问题。学会管理这种流动是每个人都需要掌握的一项技能，尤其是在当今世界。"}, {"en": "The first practical step is to track every single expense for at least a month. Write down everything, from a cup of coffee to a new phone case. You can use a notebook, a spreadsheet, or a mobile app. Many free apps can connect to your bank account and automatically sort your spending into categories like food, transport, and entertainment. After one month, you will see a clear picture of your spending habits. This might surprise you—perhaps you spend more on snacks than on books. That information is priceless because it gives you a starting point for making changes.", "zh": "第一个实际步骤是至少记录一个月的每一笔支出。把一切写下来，从一杯咖啡到新手机壳。你可以使用笔记本、电子表格或手机应用。许多免费应用可以关联你的银行账户，自动将消费分为食物、交通、娱乐等类别。一个月后，你将对你的消费习惯有一个清晰的了解。这可能会让你惊讶——也许你在零食上的花费比书还多。这些信息是无价的，因为它为你提供了做出改变的起点。"}, {"en": "Once you know your spending patterns, it is time to make a \u003cspan class=\"kw\" data-ipa=\"ˈbʌdʒɪt\" data-def=\"预算\"\u003ebudget\u003c/span\u003e. A simple rule is the 50/30/20 plan. Put 50% of your income toward needs like rent, groceries, and utilities. Use 30% for wants, such as dining out, movies, and subscriptions. The remaining 20% goes to savings and investments. This rule is not just for rich people; it works well for anyone with a steady income, even if that income is from a part-time job. The key is to stick to the plan for a few months and adjust the percentages if needed. You can also use the envelope method: put cash in three envelopes labeled Needs, Wants, and Savings.", "zh": "一旦你了解了消费规律，就该制定预算了。一个简单的规则是50/30/20计划。将50%的收入用于必需品，如房租、食品杂货和水电费。30%用于想要的东西，如外出就餐、电影和订阅服务。剩下的20%用于储蓄和投资。这条规则不仅适用于富人，也适用于任何有稳定收入的人，即使收入来自兼职。关键是坚持几个月，如果需要就调整比例。你也可以使用“信封法”：把现金放入三个标有“必需品”、“想要”和“储蓄”的信封中。"}, {"en": "Before you start investing, build an \u003cspan class=\"kw\" data-ipa=\"ɪˈmɜːrdʒənsi\" data-def=\"紧急情况；突发事件\"\u003eemergency\u003c/span\u003e fund. This is money set aside for unexpected events, such as a sudden illness, a broken laptop, or a lost job. Financial experts suggest saving three to six months of living expenses. For a young person just starting out, even one month of expenses is a great first goal. Keep this fund in a separate high-interest savings account, not in your daily spending account. This way, you will not be tempted to spend it. An emergency fund is your safety net; it protects you from falling into debt when life throws surprises at you.", "zh": "在开始投资之前，先建立应急基金。这是为意外事件留出的钱，比如突发疾病、笔记本电脑损坏或失业。财务专家建议存下三到六个月的生活费用。对于刚开始的年轻人来说，哪怕是一个月的生活费也是一个很好的初步目标。把这笔基金放在一个独立的高息储蓄账户中，而不是日常消费账户。这样你不会受到消费诱惑。应急基金是你的安全网，当生活给你惊喜时，它保护你不陷入债务。"}, {"en": "After you have an emergency fund, you can start to \u003cspan class=\"kw\" data-ipa=\"ɪnˈvɛst\" data-def=\"投资\"\u003einvest\u003c/span\u003e your money. Investing means putting money into things that have the potential to grow, like stocks, bonds, or index funds. For beginners, index funds are often recommended because they spread risk across many companies. The magic of investing is compound \u003cspan class=\"kw\" data-ipa=\"ˈɪntrəst\" data-def=\"利息\"\u003einterest\u003c/span\u003e: your money earns returns, and those returns earn returns, like a snowball rolling down a hill. For example, if you invest $100 a month at an average annual return of 7%, you might have more than $12,000 in 10 years. Starting early is more important than investing a large amount.", "zh": "在拥有应急基金之后，你可以开始投资你的资金。投资意味着将资金投入有潜力增值的资产，如股票、债券或指数基金。对于初学者，指数基金通常被推荐，因为它们将风险分散到许多公司。投资的魔力在于复利：你的钱产生回报，这些回报又产生新的回报，就像滚下山坡的雪球。例如，如果你每月投资100美元，年化平均回报率为7%，十年后你可能会拥有超过1.2万美元。及早开始比投入大量资金更重要。"}, {"en": "One of the biggest dangers for young people is credit card \u003cspan class=\"kw\" data-ipa=\"dɛt\" data-def=\"债务\"\u003edebt\u003c/span\u003e. Credit cards are convenient, but they charge high interest if you do not pay the full amount each month. Many cards have interest rates above 20% per year. That means if you owe $1,000, you might pay more than $200 in interest in a year. This makes it easy to fall into a cycle of debt. To avoid this, adopt a simple rule: if you cannot pay for something in full, do not buy it. Remember that a credit card is not extra money; it is a short-term loan. Use it for convenience, not for borrowing.", "zh": "对年轻人最大的危险之一是信用卡债务。信用卡很方便，但如果你每月不全额还款，就要支付高额利息。许多卡的年利率超过20%。这意味着如果你欠1000美元，一年内可能支付超过200美元的利息。这很容易陷入债务循环。为避免这种情况，采用一个简单规则：如果不能全额付款，就不要购买。记住，信用卡不是额外的钱，而是短期贷款。使用它是为了方便，而不是为了借贷。"}, {"en": "Developing a healthy relationship with money also requires a shift in mindset. You do not need to be a math genius or a business professor. Start with small, realistic goals. For example, try to save 10% of any gift money or part-time earnings. Learn to distinguish between a need and a want. When you want to buy something, wait 24 hours before purchasing. This simple trick helps you avoid impulsive decisions. Over time, these small actions become part of your daily routine. But do not confuse this with boring discipline; think of it as building your own financial roadmap for the future.", "zh": "与金钱建立健康的关系也需要心态转变。你不需要是数学天才或商业教授。从现实的小目标开始。例如，试着存下任何礼金或兼职收入的10%。学会区分需要和想要。当你想买东西时，等24小时再购买。这个简单的技巧帮助你避免冲动决定。久而久之，这些小行为成为你日常生活的一部分。但不要把这与枯燥的纪律混淆；把它看作是为自己未来绘制财务路线图。"}, {"en": "In conclusion, money management is not a boring subject reserved for bankers. It is a life skill that helps you feel secure and confident. Start by tracking your expenses, making a budget, saving for emergencies, investing a little, and avoiding debt. You will make mistakes along the way, but every mistake is a lesson. The best time to start was ten years ago; the second-best time is today. So open that savings app, write down your first budget, and give your future self a gift that keeps on giving.", "zh": "总之，理财不是银行家专属的无聊学科。它是一种生活技能，帮助你感到安全和自信。从记录支出、制定预算、为应急储蓄、少量投资和避免债务开始。你会在过程中犯错，但每个错误都是一课。最好的开始时间是十年前，其次是现在。所以打开那个储蓄应用，写下你的第一个预算，给未来的自己一份持续派送的礼物。"}], "questions": [{"q": "What is the main purpose of the article?", "options": ["To warn young people about the danger of credit card debt.", "To teach young people basic money management skills.", "To encourage young people to invest in the stock market.", "To compare different budgeting methods for beginners."], "answer": 1, "explain": "文章主要向年轻人介绍理财入门的基本方法，包括记账、预算、储蓄、投资和避免债务等，因此B正确。A只是文中提到的一个具体问题，不是主旨；C以偏概全；D文章未进行比较。"}, {"q": "According to the article, what is the first step to manage your money?", "options": ["Make a 50/30/20 budget.", "Open a high-interest savings account.", "Track every expense for at least one month.", "Invest in an index fund."], "answer": 2, "explain": "文章第二段第一句明确说“The first practical step is to track every single expense”，所以第一步是记录支出。"}, {"q": "What can be inferred from the example of investing $100 a month in the article?", "options": ["You will definitely get a 7% return every year.", "A small amount invested regularly can grow into a large sum over time.", "You need to invest at least $100 a month to make a profit.", "Index funds are the only safe investment for beginners."], "answer": 1, "explain": "例子说明每月投入100美元，利用复利，十年后可能超过12000美元，说明小额定期投资也能积少成多。B正确。A中“definitely”过于绝对；C无中生有；D中“only”过于绝对。"}, {"q": "The word 'compound' in the phrase 'compound interest' is closest in meaning to ______.", "options": ["simple", "combined", "high", "annual"], "answer": 1, "explain": "compound interest指复利，即利息加入本金再次产生利息，compound意为“复合的、结合的”，故选B。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

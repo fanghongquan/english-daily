@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Second Language Is More Than Words: How It Rewires Your Brain</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-09", "level": "CET-4", "title": "A Second Language Is More Than Words: How It Rewires Your Brain", "title_zh": "第二语言远不止于词语：它如何重塑我们的大脑", "intro_zh": "本文约946词，适合CET-4水平。通过科学研究例子，说明外语学习在认知、健康和社交方面的长期益处。", "paragraphs": [{"en": "On a Monday morning, two new employees sit in a global company. One opens an email written in Spanish and replies confidently in a few minutes. The other must wait for translation software just to understand a short product description in Chinese. Everyone can see the practical advantage of being \u003cspan class=\"kw\" data-ipa=\"ˌbaɪˈlɪŋɡwəl\" data-def=\"双语的\"\u003ebilingual\u003c/span\u003e. But the influence of language study goes far beyond such office moments. In recent decades, brain research has shown that learning a second language creates new connections between neurons, and those changes improve our ability to focus, make decisions, and even control our emotions.", "zh": "周一早晨，在一家全球公司里，两名新员工坐在一起。一人收到一封西班牙语邮件，几分钟内就自信地回复了。另一人却只能等翻译软件去理解一份简短的中文产品说明。任何人都能看出掌握双语的现实优势。但是，语言学习的影响远不止这些办公室时刻。近几十年来，大脑研究表明，学习第二语言会在神经元之间建立新的连接，这些改变会提升我们的专注力、决策力，甚至情绪控制能力。"}, {"en": "One of the strongest findings is that bilingual speakers are better at tasks that require attention switching and self-control. Psychologists call this set of skills the \u003cspan class=\"kw\" data-ipa=\"ɪɡˈzekjətɪv\" data-def=\"执行的；行政的\"\u003eexecutive\u003c/span\u003e function. In a classic card test, people are asked to sort cards first by shape and then by color. Bilingual participants change rules faster and make fewer mistakes than people who speak only one language. Why? Because every time bilinguals open their mouths, both languages are active in the brain, and the mind must choose the correct one while suppressing the other. This process is like doing mental push-ups. After years of practice, the control centers of the brain become stronger, so daily mental challenges feel easier.", "zh": "一个最有说服力的发现是，双语者在需要注意力转换和自我控制的任务中表现更好。心理学家把这组能力称为执行功能。在一个经典卡片测试中，受试者先按形状、再按颜色分类卡片。双语受试者比只说一种语言的人切换规则更快、错误更少。为什么？因为双语者每次开口时，两种语言都在大脑中活跃着，大脑必须选出正确的语言并抑制另一种语言。这个过程就像做脑力俯卧撑。经过多年操练，大脑控制中心变得更强，日常的心智挑战也就显得更轻松。"}, {"en": "The most impressive proof may come from studies of old age. Millions of older people worry about \u003cspan class=\"kw\" data-ipa=\"dɪˈmenʃə\" data-def=\"痴呆\"\u003edementia\u003c/span\u003e, a disease that destroys memory and clear thinking. In Toronto, scientists studied elderly patients in memory clinics and found that bilingual patients first showed symptoms four or five years later than monolingual patients. In another long-term British project, researchers followed 835 people from the age of 11 to over 70. Those who learned a second language, even in middle age, kept sharper memories and scored better in reading tests. The brain seems to use language practice as a kind of savings account: an extra route around damaged areas. Therefore, picking up a new language in adulthood is not a waste of time; it is an insurance for the future mind.", "zh": "最令人印象深刻的证据或许来自对老年的研究。数百万老年人担心痴呆症——一种破坏记忆和清晰思维的疾病。在多伦多，科学家研究了记忆门诊的老年患者，发现双语患者的症状比单语患者晚出现四到五年。在另一项英国长期项目中，研究者从11岁到70多岁追踪了835人。那些在中年甚至更晚学习第二语言的人，保持了更敏锐的记忆力，并在阅读测试中得分更高。大脑似乎将语言练习当作一种储蓄账户：为受损区域提供一条额外线路。因此，成年后学习一门新语言并不是浪费时间，而是为未来的大脑购买保险。"}, {"en": "Languages also open the door to fresh \u003cspan class=\"kw\" data-ipa=\"pərˈsepʃən\" data-def=\"感知；看法\"\u003eperception\u003c/span\u003e of reality. Russian speakers have separate names for light blue and dark blue; as a result, they are faster at telling apart these subtle color differences. Also, members of the Kuuk Thaayorre community in northern Australia say ‘north’ or ‘south’ instead of ‘left’ or ‘right.’ Because their language forces them to keep track of directions, they always know where north is, even inside unfamiliar buildings. When they learn another language such as English, this unusual ability becomes much weaker. These examples suggest that language is not a simple list of labels. It trains the senses to choose certain details. Every new language gives you another lens, allowing you to see aspects of the world that had been invisible before.", "zh": "语言也为我们打开了对现实的全新感知。俄语使用者分别用不同词表示浅蓝和深蓝，因此他们能更快地分辨这些细微色差。在澳大利亚北部的库克泰约雷人社区，人们不说“左”或“右”，只说“北”“南”“东”“西”。由于语言迫使他们注意方向，他们即使在陌生的室内也总能知道北方在哪里。而当他们学了英语等另一种语言后，这种特殊能力会明显减弱。这些例子说明，语言并非简单的标签清单；它训练我们的感官去选择某些细节。每多学一门新语言，就多了一副镜头，让你看见以前看不见的世界面貌。"}, {"en": "Such mental skills would be valuable enough, but language learning also changes how we relate to other people. Imagine traveling in a village where few people speak English. If you have learned ten local phrases, greetings become gifts. A market seller may invite you to taste fruit; an elderly person may tell you a story. These welcoming moments seldom happen for someone who relies only on translation apps. In addition, repeated struggles with grammar and vocabulary develop \u003cspan class=\"kw\" data-ipa=\"ˈempəθi\" data-def=\"同理心；共情\"\u003eempathy\u003c/span\u003e. Once you know how it feels to search for a word, you become patient with foreigners who speak your language incorrectly. You pay less attention to an imperfect accent and more attention to the meaning behind their words. In this way, each language learner becomes a more generous listener and a warmer companion.", "zh": "这类心智能力已经十分宝贵，但语言学习同样改变我们与他人相处的方式。想象你到一个很少有人会说英语的村庄旅行。如果你学了十句当地话，问候就成了礼物。集市摊主可能邀你尝水果，老人可能给你讲个故事。这些温暖时刻很少会发生在只依赖翻译软件的人身上。此外，反复与语法和词汇作斗争会培养同理心。一旦你知道找不到词是什么感受，你对母语说得不地道的外国朋友就会更有耐心。你更少注意不完美的口音，而更多注意对方言语背后的含义。这样，每个语言学习者都会变成更宽容的倾听者和更温暖的伙伴。"}, {"en": "All these \u003cspan class=\"kw\" data-ipa=\"ˈkɑːɡnətɪv\" data-def=\"认知的\"\u003ecognitive\u003c/span\u003e and social benefits send a strong signal to employers. Global companies need people who can solve problems in more than one cultural context. Economic surveys from many countries confirm that employees who use a foreign language at work often earn between 10 and 20 percent more than those who do not. Bilingual engineers, nurses, and customer-service managers can serve larger groups of clients, understand medical histories in the original language, and make fewer mistakes in international teamwork. Perhaps more importantly, an adult who succeeds in learning a language shows discipline, curiosity, and openness - exactly the qualities that are hardest to teach. Consequently, a language on a resume is more than decoration; it is evidence of a flexible mind.", "zh": "所有这些认知与社交优势都会向雇主发出强烈的信号。全球化公司需要能在不止一种文化情境中解决问题的人。许多国家的经济调查证实，工作中使用外语的员工收入通常比不使用外语的人高10%到20%。掌握双语的工程师、护士和客户服务经理能为更多客户服务，可用原语言读懂病历，并在国际团队协作中减少差错。也许更重要的是，能在成年后学好一门语言的人，表现出了自律、好奇心和开放态度——这些恰恰是难以教会的品质。因此，简历上的一门外语不只是装饰，它是有弹性思维的证据。"}, {"en": "Adults sometimes believe that language learning must start in childhood to truly work. That belief is contradicted by brain science: the brain stays plastic throughout life. In the Edinburgh study, older adults attending evening classes saw improvement in attention after just four weeks. The best method is to attach language to something you already love - your favorite songs, sports news, cooking programs, or video games. Use new words when you talk to yourself; change your phone menu to the target language; write one short sentence each day. Such small repeated actions are enough to build a new map in the brain. Perfection does not matter; progress does. After a few months, learners are often surprised to find they can catch the general meaning of an article or a film scene without opening a dictionary.", "zh": "成年人有时认为，语言学习必须在童年开始才真正有效。这种信念被脑科学推翻：大脑终生保持着可塑性。在爱丁堡研究中，上夜校的老年人在仅仅四周后就表现出注意力改善。最好的方法，是把语言和你本来就爱的事物联系在一起——你喜欢的歌曲、体育新闻、烹饪节目或电子游戏。自言自语时用上新词；把手机菜单设成目标语言；每天写一个短句。这样的小小重复足以在大脑中搭建新地图。完美并不重要，进步才是。几个月后，学习者往往会惊讶地发现，不用打开词典就能大致理解一篇文章或一段电影台词了。"}, {"en": "In an age of instant translation, why not simply press a button? Because translation converts words, not understanding. A machine will never explain why an apology in Japanese often begins with a statement rather than a simple ‘sorry.’ It will not tell you how old idioms echo in someone's heart or why humor varies from culture to culture. Learning a foreign tongue is, finally, a way of becoming more completely human. It keeps the brain busy, the senses sharp, and the heart open. Therefore, choose a language that interests you, leave perfectionism behind, and let the new world inside you grow.", "zh": "在即时翻译的时代，为什么不直接按一下按钮呢？因为翻译转换的是词语，而不是理解。机器不会向你解释，为什么日语的道歉往往以一句陈述句开头，而不是简单的“对不起”；也不会告诉你古老习语在某人心中有多少回响，或幽默为何因文化而不同。学习一门外语，归根结底是成为更完整的人的一种途径。它让大脑保持忙碌、感官保持敏锐、内心保持开放。所以，选一门你感兴趣的语言，放下完美主义，让新世界在内心生长吧。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Translation software will soon replace the need for human language learning.", "Learning a foreign language brings benefits to the brain, social life, and career.", "Bilingual people are smarter than monolingual people in every test.", "Language learning should begin in childhood to be effective."], "answer": 1, "explain": "文章从大脑、社交、职业等方面说明学习外语的多种益处；A与最后一段观点相反，C过于绝对，D与第七段矛盾。"}, {"q": "Why did bilingual patients show symptoms of dementia later than monolingual patients in the Toronto study?", "options": ["They had more years of schooling.", "Their brains had extra pathways to deal with damage.", "They could speak to doctors in two languages.", "They exercised more than the monolingual group."], "answer": 1, "explain": "文章第三段提到双语患者能更晚出现症状，因为大脑将语言练习当作储蓄账户，提供“绕开受损区域”的额外线路，对应认知储备。"}, {"q": "What does the example of the Kuuk Thaayorre suggest about language?", "options": ["People in isolated communities are born with an excellent sense of direction.", "The vocabulary we use can affect where we direct our attention.", "English speakers are slower at learning to use maps.", "Direction language is impossible to learn unless you live in Australia."], "answer": 1, "explain": "库克泰约雷人因日常用语强制使用东南西北，才一直保持方向感；这说明语言能训练注意力与感知。A过度归因于天生，C、D文中未提及。"}, {"q": "The phrase “cognitive and social benefits” in Paragraph 6 probably refers to ______.", "options": ["improvements in thinking abilities and in relating to people", "advantages in earning money and traveling cheaply", "changes in physical health and daily diet", "skills in operating computers and translation software"], "answer": 0, "explain": "cognitive 意为“认知的”，social 意为“社交的”，结合上下文指的是思维能力和人际交往方面的好处。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Life in the Extreme: Unveiling the Strange Wonders of the Deep Ocean</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-30", "level": "CET-4", "title": "Life in the Extreme: Unveiling the Strange Wonders of the Deep Ocean", "title_zh": "极端生命：揭秘深海的奇异景象", "intro_zh": "本文约589词，介绍深海生物的奇特适应方式，包括生物发光、透明躯体、巨大化及热液喷口生态系统。适合CET-4水平，含6个核心生词。", "paragraphs": [{"en": "The deep ocean, starting at about 200 meters below the surface, is a realm of total darkness, crushing pressure, and near-freezing temperatures. For centuries, humans thought this environment could not support life. However, modern deep-sea exploration has revealed a world teeming with \u003cspan class=\"kw\" data-ipa=\"/bɪˈzɑr/\" data-def=\"奇异的\"\u003ebizarre\u003c/span\u003e creatures that have evolved incredible \u003cspan class=\"kw\" data-ipa=\"/ˌædæpˈteɪʃən/\" data-def=\"适应\"\u003eadaptation\u003c/span\u003es to survive. From glowing fish to transparent jellyfish, these organisms challenge our understanding of what it means to be alive.", "zh": "深海，从海面下约200米开始，是一个完全黑暗、压力巨大、接近冰点的领域。几个世纪以来，人类认为这种环境无法维持生命。然而，现代深海探索揭示了一个充满奇异生物的世界，它们进化出了难以置信的适应能力以生存。从发光的鱼到透明的水母，这些生物挑战着我们对生命意义的理解。"}, {"en": "One of the most common and fascinating features of deep-sea animals is \u003cspan class=\"kw\" data-ipa=\"/ˌbaɪoʊˌlumɪˈnɛsəns/\" data-def=\"生物发光\"\u003ebioluminescence\u003c/span\u003e — the ability to produce light through chemical reactions in their bodies. About 90% of deep-sea creatures can create light. They use it for various purposes: to attract mates, lure prey, confuse predators, or communicate. For example, the deep-sea anglerfish has a glowing lure on its head that dangles in front of its mouth. Small fish are attracted to the light, and when they get close, the anglerfish snaps them up.", "zh": "深海动物最常见且最迷人的特征之一是生物发光——通过体内化学反应产生光的能力。约90%的深海生物能发光。它们利用这种能力达到多种目的：吸引配偶、引诱猎物、迷惑捕食者或交流。例如，深海鮟鱇鱼头部有一个发光的诱饵，在嘴前晃动。小鱼被光吸引，当它们靠近时，鮟鱇鱼就一口吞下。"}, {"en": "Another strange survival strategy is transparency. Many deep-sea creatures, such as certain jellyfish and squid, have bodies so clear that they are nearly invisible. This helps them avoid \u003cspan class=\"kw\" data-ipa=\"/ˈprɛdətər/\" data-def=\"捕食者\"\u003epredator\u003c/span\u003es in the dark water where there is no place to hide. One extreme example is the glass octopus, whose body is almost completely transparent except for its eyes and digestive organs. It can drift through the water undetected.", "zh": "另一种奇特的生存策略是透明。许多深海生物，如某些水母和鱿鱼，身体极其透明，几乎看不见。这有助于它们在无处可藏的黑暗海水中躲避捕食者。一个极端的例子是玻璃章鱼，它的身体除了眼睛和消化器官外几乎完全透明，可以在水中不受察觉地漂流。"}, {"en": "The deep sea also produces creatures of \u003cspan class=\"kw\" data-ipa=\"/trɪˈmɛndəs/\" data-def=\"巨大的\"\u003etremendous\u003c/span\u003e size. The giant squid, which can reach lengths of up to 13 meters, is a legendary inhabitant of the deep. For a long time, it was only known from dead specimens washed ashore. In 2004, Japanese scientists managed to photograph a live giant squid in its natural habitat for the first time. Such large size may help these animals travel long distances in search of food or mates in the vast, food-scarce ocean.", "zh": "深海也孕育了体型巨大的生物。巨乌贼体长可达13米，是深海的传奇居民。很长一段时间里，人们只能从冲上岸的死亡标本中了解它。2004年，日本科学家首次在自然栖息地拍摄到活的巨乌贼。如此巨大的体型可能有助于这些动物在广阔、食物匮乏的海洋中长距离迁徙寻找食物或配偶。"}, {"en": "Perhaps the most incredible deep-sea ecosystems are the \u003cspan class=\"kw\" data-ipa=\"/ˌhaɪdroʊˈθɜrməl/\" data-def=\"热液的\"\u003ehydrothermal\u003c/span\u003e vents. These are cracks in the ocean floor where superheated water, rich in minerals, erupts from below. The water can reach over 400°C, but the extreme pressure keeps it from boiling. Around these vents, entire communities of life thrive without sunlight. Bacteria use chemicals from the vents to produce energy through chemosynthesis, and in turn feed clams, shrimp, tube worms, and other organisms. Some tube worms can grow to over 2 meters long.", "zh": "也许最不可思议的深海生态系统是热液喷口。这些是海底的裂缝，富含矿物质的超热水从中喷出。水温可超过400°C，但极高的压力阻止了沸腾。在这些喷口周围，整个生物群落无需阳光就能繁衍生息。细菌利用喷口中的化学物质通过化学合成产生能量，进而养活蛤、虾、管虫等生物。有些管虫可长到2米以上。"}, {"en": "Despite the hostile conditions, deep-sea creatures have also evolved an amazing ability to withstand pressure. At depths of 4,000 meters, the pressure is about 400 times greater than at the surface. The bodies of deep-sea fish lack swim bladders (which would collapse), and their cells contain special proteins and molecules that keep their structures stable under high pressure. Some species, like the snailfish, have been found at depths of over 8,000 meters, making them the deepest-dwelling fish known.", "zh": "尽管环境恶劣，深海生物还进化出了惊人的抗压能力。在4000米深处，压力是海面的约400倍。深海鱼类的身体没有鳔（否则会塌陷），它们的细胞含有特殊的蛋白质和分子，能在高压下保持结构稳定。有些物种如狮子鱼，曾在8000多米深处被发现，成为已知栖息最深的鱼类。"}, {"en": "In recent years, deep-sea mining and fishing have threatened these unique ecosystems. The ocean floor contains valuable metals like manganese and cobalt, and companies want to extract them. However, scientists warn that disturbing these habitats could destroy species we haven't even discovered yet. Understanding and protecting the deep ocean is becoming increasingly urgent. After all, we know more about the surface of Mars than about the deepest parts of our own planet.", "zh": "近年来，深海采矿和捕捞威胁着这些独特的生态系统。海底含有锰、钴等贵重金属，公司希望开采它们。然而，科学家警告，干扰这些栖息地可能会摧毁我们尚未发现的物种。了解和保护深海变得越来越紧迫。毕竟，我们对火星表面的了解超过了对地球最深处的了解。"}, {"en": "In conclusion, the deep ocean is a testament to life's ability to adapt to the most extreme conditions. From bioluminescent lures to transparent bodies, from giant squid to heat-loving tube worms, these creatures remind us that there are still countless wonders waiting to be discovered beneath the waves. As technology advances, we will continue to unveil the secrets of this dark, mysterious world.", "zh": "总之，深海证明了生命适应极端条件的能力。从生物发光诱饵到透明身体，从巨乌贼到嗜热管虫，这些生物提醒我们，海浪之下仍有无数奇观等待发现。随着技术进步，我们将继续揭示这个黑暗神秘世界的秘密。"}], "questions": [{"q": "What is the main purpose of bioluminescence in deep-sea creatures as described in the passage?", "options": ["To produce heat in cold water", "To attract mates, lure prey, confuse predators, or communicate", "To help them see in the dark", "To scare away other animals"], "answer": 1, "explain": "根据文章第二段，生物发光用于吸引配偶、引诱猎物、迷惑捕食者或交流（attract mates, lure prey, confuse predators, or communicate），因此选项B正确。"}, {"q": "According to the passage, how do some deep-sea creatures avoid being seen by predators?", "options": ["By swimming very fast", "By burying themselves in sand", "By having transparent bodies", "By producing bright flashes"], "answer": 2, "explain": "第三段明确指出，许多深海生物通过透明身体（transparent bodies）来避免被捕食者发现，例如玻璃章鱼几乎完全透明。所以选C。"}, {"q": "What does the word \"tremendous\" in paragraph 4 most probably mean?", "options": ["Tiny", "Ordinary", "Huge", "Dangerous"], "answer": 2, "explain": "第四段描述巨乌贼时用了“tremendous size”，后面提到其长度可达13米，因此“巨大”符合语境。选项C“huge”正确。"}, {"q": "What can be inferred from the last paragraph about the deep ocean?", "options": ["It is fully explored by scientists.", "It has no valuable resources.", "It still holds many undiscovered species.", "It is similar to the surface of Mars."], "answer": 2, "explain": "最后一段提到“there are still countless wonders waiting to be discovered”，以及“we know more about the surface of Mars than about the deepest parts of our own planet”，暗示深海仍有大量未发现物种。选项C正确。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

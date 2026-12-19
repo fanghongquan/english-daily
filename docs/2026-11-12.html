@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · One Leaf, Many Cups: Tea Rituals Across the World</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-12", "level": "CET-4", "title": "One Leaf, Many Cups: Tea Rituals Across the World", "title_zh": "一片叶子，多种杯子：世界各地的茶俗", "intro_zh": "本文约569词，介绍了世界各地的茶文化，包括中国、日本、英国、摩洛哥、印度和西藏等地的饮茶方式，适合CET-4阅读练习。", "paragraphs": [{"en": "Tea is the most consumed drink in the world after water. People drink about two billion cups every day. Yet the way people prepare and enjoy it differs greatly from country to country. In some places, tea is a quick morning drink; in others, it is a slow \u003cspan class=\"kw\" data-ipa=\"ˈrɪtʃuəl\" data-def=\"仪式；例行公事\"\u003eritual\u003c/span\u003e that brings people together. Behind every cup there is a story of local taste, climate and \u003cspan class=\"kw\" data-ipa=\"ˈkʌstəm\" data-def=\"习俗\"\u003ecustom\u003c/span\u003e.", "zh": "茶是世界上最受欢迎的饮料之一，仅次于水。人们每天大约喝掉二十亿杯茶。然而，不同国家的人准备和享用茶的方式差别很大。在一些地方，茶是早晨匆匆喝下的一杯饮料；在另一些地方，它却是一种让人聚在一起的缓慢仪式。每一杯茶的背后，都藏着当地口味、气候和习俗的故事。"}, {"en": "China is often called the home of tea. Legend says Emperor Shen Nong discovered it when leaves fell into his boiling water almost 5,000 years ago. In the Tang Dynasty, people began to \u003cspan class=\"kw\" data-ipa=\"stiːp\" data-def=\"浸泡；陡峭的\"\u003esteep\u003c/span\u003e tea leaves in hot water instead of boiling them with other ingredients. Scholars and monks valued tea for keeping the mind calm and alert. Today, Chinese tea culture still includes careful water temperature, small cups and quiet conversation.", "zh": "中国常被称为茶的故乡。传说神农皇帝发现茶，是因为几片叶子落进了他正在煮沸的水里，那大约是五千年前的事。到了唐代，人们开始把茶叶浸泡在热水中，而不是和其他原料一起煮。文人和僧侣看重茶，因为它能让头脑保持平静和清醒。今天，中国的茶文化仍然讲究水温、小杯和安静的交谈。"}, {"en": "In Japan, tea drinking became a formal \u003cspan class=\"kw\" data-ipa=\"ˈserəmoʊni\" data-def=\"典礼；仪式\"\u003eceremony\u003c/span\u003e. Matcha, a fine green powder, is whisked with hot water in a bowl. Guests enter a small tea room through a low door, which reminds everyone to leave social rank outside. Every movement—how to hold the bowl, when to bow, how to admire the cup—is practiced with care. The aim is not just to drink tea but to enjoy the present moment.", "zh": "在日本，饮茶变成了一种正式的仪式。抹茶是一种细腻的绿色粉末，要在碗中用热水搅打。客人要穿过一扇低矮的门进入小茶室，这提醒每个人把社会地位留在门外。每个动作——怎样端碗、何时鞠躬、怎样欣赏茶杯——都要认真练习。目的不只是喝茶，而是享受当下这一刻。"}, {"en": "Britain is famous for afternoon tea. It began in the 1840s when Anna, the seventh Duchess of Bedford, felt hungry around four o'clock. Dinner was served late, so she asked for tea, bread and butter, and cake in her room. Soon friends joined her, and the habit spread. Afternoon tea became a social event where people shared news and relaxed. Today it is often a treat for visitors, with small sandwiches and scones.", "zh": "英国以下午茶闻名。下午茶始于19世纪40年代，当时贝德福德公爵夫人安娜在下午四点左右感到饿了。晚餐开得晚，于是她让人把茶、面包黄油和蛋糕送到房间里。很快朋友们也加入进来，这个习惯便传播开来。下午茶成了一种社交活动，人们在那里分享消息、放松身心。今天，下午茶常常是招待游客的一种享受，配着小三明治和司康饼。"}, {"en": "Morocco offers a very different picture. Green tea with fresh mint and sugar is poured from a height into small glasses. The tall pour creates a thin foam on top and is seen as a sign of \u003cspan class=\"kw\" data-ipa=\"ˌhɑːspɪˈtæləti\" data-def=\"好客；殷勤招待\"\u003ehospitality\u003c/span\u003e. Refusing a glass can seem impolite. The drink is sweet and strong, and it is served at almost any time of day—at home, in shops, or with friends. For many Moroccans, making tea is a way to welcome guests and slow down.", "zh": "摩洛哥呈现出完全不同的景象。绿茶加上新鲜薄荷和糖，从小玻璃杯上方高高倒入。高高的倒法会在表面形成一层薄薄的泡沫，被视为好客的标志。拒绝一杯茶可能会显得不礼貌。这种饮料又甜又浓，几乎一天中任何时候都能喝到——在家里、在商店里，或和朋友在一起时。对许多摩洛哥人来说，泡茶是欢迎客人和放慢节奏的方式。"}, {"en": "In India, tea is often made with milk, sugar and spices such as cardamom, ginger and cinnamon. This \u003cspan class=\"kw\" data-ipa=\"blend\" data-def=\"混合物；混合\"\u003eblend\u003c/span\u003e is called masala chai. Vendors boil the mixture on street corners and serve it in small glass cups. The drink is hot, sweet and full of flavor. For millions of workers, a cup of chai is a short break and a chance to talk. It costs little but gives comfort and energy.", "zh": "在印度，茶通常和牛奶、糖以及豆蔻、生姜、肉桂等香料一起煮。这种混合物叫做马萨拉茶。小贩在街角煮好这种混合饮料，装在小玻璃杯里出售。这种茶热、甜、风味十足。对数百万工人来说，一杯印度香料茶是短暂的休息，也是聊天的机会。它花费不多，却能带来舒适和能量。"}, {"en": "Tibet has its own special tea. Butter tea is made by boiling tea leaves, then mixing the liquid with butter and salt in a wooden tube. The result is thick, salty and warming. In the cold, high mountains, this drink provides energy and helps keep the body warm. Families drink it many times a day. Serving butter tea to visitors is a sign of respect and friendship.", "zh": "西藏有自己特别的茶。酥油茶是把茶叶煮沸，然后把茶汤和黄油、盐一起放进木筒里搅拌而成。成品浓稠、咸香、暖身。在寒冷的高山上，这种饮料提供能量，帮助身体保暖。人们一天要喝很多次。用酥油茶招待客人，是尊重和友谊的象征。"}, {"en": "Today tea is changing again. Iced tea, bubble tea and tea bags have made the drink faster and more convenient. Some people worry that old customs will disappear. But tea houses are also opening in new cities, and young people are learning about loose-leaf tea online. Whether it is whisked, poured high, or shaken with milk and sugar, tea still brings people together, one cup at a time.", "zh": "今天，茶又在发生变化。冰茶、珍珠奶茶和茶包让这种饮料变得更快、更方便。有些人担心旧习俗会消失。但茶馆也在新的城市里开张，年轻人通过网络了解散叶茶。无论是搅打、高冲，还是加奶加糖摇匀，茶仍然把人们聚在一起，一杯接一杯。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Tea is the most popular drink in the world after water.", "Different cultures have developed their own special ways of preparing and enjoying tea.", "Britain and Morocco have very similar tea traditions.", "Tea drinking is disappearing among young people."], "answer": 1, "explain": "文章分别介绍了中国、日本、英国、摩洛哥、印度和西藏等地的饮茶方式，主旨是茶文化的多样性。A项只是开头提到的细节；C项与文中英国下午茶和摩洛哥薄荷茶差异很大的描述不符；D项与最后一段年轻人学习散叶茶的内容矛盾。"}, {"q": "According to the passage, why did afternoon tea begin in Britain?", "options": ["Because workers needed a short break in the afternoon.", "Because a duchess felt hungry before dinner and asked for tea and food.", "Because tea was cheaper than coffee at that time.", "Because doctors advised people to drink tea at four o'clock."], "answer": 1, "explain": "第四段提到，贝德福德公爵夫人安娜在下午四点左右感到饿了，而晚餐开得晚，于是她要了茶、面包黄油和蛋糕，后来朋友们加入，这个习惯便传播开来。"}, {"q": "What can we infer about Moroccan mint tea from the passage?", "options": ["It is usually served cold in tall glasses.", "It is poured from a height as a way to show welcome.", "It is made only with black tea and milk.", "It is considered impolite to add sugar."], "answer": 1, "explain": "第五段说摩洛哥薄荷茶从小玻璃杯上方高高倒入，形成泡沫，被视为好客的标志；拒绝一杯可能不礼貌。A项错误，文中未说冷饮且用的是小玻璃杯；C项错误，茶中有薄荷和糖；D项与文中加糖的描述相反。"}, {"q": "The word “blend” in paragraph 6 is closest in meaning to ______.", "options": ["a mixture", "a ceremony", "a custom", "a container"], "answer": 0, "explain": "第六段中blend指牛奶、糖和豆蔻、生姜、肉桂等香料混合而成的饮料，即马萨拉茶，因此a mixture最接近。ceremony是仪式，custom是习俗，container是容器，均不符合语境。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

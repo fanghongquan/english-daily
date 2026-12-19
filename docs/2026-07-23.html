@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Bite of Culture: How Sharing Meals Bridges Differences</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-23", "level": "CET-4", "title": "A Bite of Culture: How Sharing Meals Bridges Differences", "title_zh": "文化一口尝：共享美食如何弥合差异", "intro_zh": "本文约 599 词，通过具体事例探讨跨文化交流的乐趣，尤其是通过食物这一媒介增进理解与友谊。", "paragraphs": [{"en": "When Chinese exchange student Li Wei first arrived in Texas, he was \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspəʊʒər/\" data-def=\"暴露\"\u003eexposed\u003c/span\u003e to a completely different food culture. His host family served him a plate of fried chicken with mashed potatoes covered in thick gravy. Wei felt \u003cspan class=\"kw\" data-ipa=\"/kənˈfjuːzɪd/\" data-def=\"困惑的\"\u003econfused\u003c/span\u003e — why would anyone eat such a heavy meal? Yet, out of politeness, he tried it. To his surprise, the combination was delicious. This small act of trying unfamiliar food became his first step into understanding American culture. Food, he realized, is more than nutrition; it is a \u003cspan class=\"kw\" data-ipa=\"/ˈlæŋɡwɪdʒ/\" data-def=\"语言\"\u003elanguage\u003c/span\u003e that speaks of history, geography, and values.", "zh": "当中国交换生李伟第一次来到德克萨斯州时，他接触到了完全不同的饮食文化。他的寄宿家庭给他端上一盘炸鸡配土豆泥，上面浇着厚厚的肉汁。伟感到困惑——为什么会有人吃这么油腻的一餐？但出于礼貌，他尝了尝。令他惊讶的是，这种搭配很美味。尝试陌生食物这一小举动成为他理解美国文化的第一步。他意识到，食物不仅仅是营养；它是一种讲述历史、地理和价值观的语言。"}, {"en": "Food is a \u003cspan class=\"kw\" data-ipa=\"/ˈjuːnɪvərsəl/\" data-def=\"普遍的\"\u003euniversal\u003c/span\u003e entry point for cross-cultural communication. In many cultures, sharing a meal is a sign of trust and friendship. For example, in China, business lunches or dinners are not just about eating; they are \u003cspan class=\"kw\" data-ipa=\"/ˈɔːltaɪm/\" data-def=\"关键的\"\u003ecrucial\u003c/span\u003e for building relationships. Similarly, in Italy, Sunday family lunches can last for hours, with multiple courses and lively conversations. When people from different backgrounds sit at the same table, they start to \u003cspan class=\"kw\" data-ipa=\"/əˈpriːʃieɪt/\" data-def=\"欣赏\"\u003eappreciate\u003c/span\u003e each other's customs and lifestyles. A simple dish of dumplings or tacos can become a bridge that connects hearts across continents.", "zh": "食物是跨文化交流的普遍切入点。在许多文化中，共享一餐是信任和友谊的标志。例如，在中国，商务午餐或晚餐不仅仅是关于吃；它们对建立关系至关重要。同样，在意大利，周日的家庭午餐可以持续数小时，有多道菜和热烈的交谈。当来自不同背景的人坐在同一张桌子旁时，他们开始欣赏彼此的习俗和生活方式。一盘简单的饺子或玉米饼可以成为连接各大洲心灵的桥梁。"}, {"en": "The joy of cross-cultural dining often comes from \u003cspan class=\"kw\" data-ipa=\"/dɪsˈkʌvəri/\" data-def=\"发现\"\u003ediscovery\u003c/span\u003e. When a Brazilian student tasted her first Chinese hot pot, she was amazed by the way ingredients were cooked in a bubbling spicy broth. She learned that the Chinese \u003cspan class=\"kw\" data-ipa=\"/ˈkʌstəm/\" data-def=\"习俗\"\u003ecustom\u003c/span\u003e of sharing food from the same pot symbolizes unity. In return, she introduced her Chinese friends to churrasco, a Brazilian barbecue where large cuts of meat are grilled over open fire. This cultural \u003cspan class=\"kw\" data-ipa=\"/ɪkˈstʃeɪndʒ/\" data-def=\"交换\"\u003eexchange\u003c/span\u003e was not just about taste; it opened minds to different philosophies of life. One might find that a spicy dish can be as bonding as a heartfelt conversation.", "zh": "跨文化用餐的乐趣往往来自发现。当一个巴西学生第一次品尝中国的火锅时，她对食材在翻滚的辣汤中煮熟的方式感到惊奇。她了解到中国人共享同一锅食物的习俗象征着团结。作为回报，她向中国朋友介绍了巴西烤肉，一种在大火上烤大块肉的烧烤方式。这种文化交流不仅关乎味道；它打开了通往不同生活哲学的大门。人们可能会发现，一道辛辣的菜品可以像一次真诚的交谈一样增进感情。"}, {"en": "However, food can also cause \u003cspan class=\"kw\" data-ipa=\"/ˌmɪsʌndərˈstændɪŋ/\" data-def=\"误解\"\u003emisunderstandings\u003c/span\u003e. For instance, some Westerners might find the Chinese habit of ordering too many dishes wasteful, while Chinese may feel that Westerners' individual portions are too \u003cspan class=\"kw\" data-ipa=\"/ˈlɪmɪtɪd/\" data-def=\"有限的\"\u003elimited\u003c/span\u003e. But these differences are opportunities for learning. By explaining the meaning behind their food choices, people can break down \u003cspan class=\"kw\" data-ipa=\"/ˈstɛriətaɪps/\" data-def=\"刻板印象\"\u003estereotypes\u003c/span\u003e. A Korean student once said that her American friends were shocked to see her eating kimchi for breakfast. After she explained that kimchi is a fermented food rich in probiotics, they became curious and tried it themselves.", "zh": "然而，食物也可能引起误解。例如，一些西方人可能认为中国人点太多菜的习惯很浪费，而中国人可能觉得西方人份量太小。但这些差异是学习的机会。通过解释食物选择背后的含义，人们可以打破刻板印象。一位韩国学生曾说，她的美国朋友看到她早餐吃泡菜时很震惊。在她解释泡菜是一种富含益生菌的发酵食品后，他们变得好奇并亲自尝试了。"}, {"en": "To fully enjoy cross-cultural dining, one needs an \u003cspan class=\"kw\" data-ipa=\"/ˈoʊpənmaɪndɪd/\" data-def=\"开放的\"\u003eopen-minded\u003c/span\u003e attitude. This means being willing to try new things and asking questions, such as \"How is this dish prepared?\" or \"What does this food mean in your culture?\" Such \u003cspan class=\"kw\" data-ipa=\"/ɪnˈkwaɪəri/\" data-def=\"询问\"\u003einquiries\u003c/span\u003e show respect and genuine interest. Moreover, learning a few cooking skills from another culture can be a fun way to deepen understanding. A study found that international students who participated in cooking classes together reported higher levels of \u003cspan class=\"kw\" data-ipa=\"/səˈtɪsfækʃən/\" data-def=\"满意度\"\u003esatisfaction\u003c/span\u003e with their cross-cultural experiences.", "zh": "要尽情享受跨文化用餐，需要有开放的态度。这意味着愿意尝试新事物并提问，比如“这道菜是怎么做的？”或“这种食物在你们文化中意味着什么？”这样的询问显示出尊重和真诚的兴趣。此外，从另一种文化中学习一些烹饪技巧可以是加深理解的有趣方式。一项研究发现，一起参加烹饪课的国际学生对跨文化体验的满意度更高。"}, {"en": "Furthermore, food festivals can serve as a microcosm of cultural exchange. Take the annual \"Global Bites\" festival in London, where vendors from over 30 countries offer traditional dishes. Visitors can sample Ethiopian injera, Japanese takoyaki, and Mexican tamales all in one afternoon. This kind of event not only \u003cspan class=\"kw\" data-ipa=\"/ɪˈnhaɪtɪn/\" data-def=\"点燃\"\u003eignites\u003c/span\u003e curiosity but also fosters a sense of \u003cspan class=\"kw\" data-ipa=\"/kəˈmjʊnɪti/\" data-def=\"社区\"\u003ecommunity\u003c/span\u003e. People walk away with full stomachs and \u003cspan class=\"kw\" data-ipa=\"/ˈlɑːstɪŋ/\" data-def=\"持久的\"\u003elasting\u003c/span\u003e memories of flavors and conversations.", "zh": "此外，美食节可以作为文化交流的缩影。以伦敦一年一度的“全球美味”节为例，来自30多个国家的摊贩提供传统菜肴。游客可以在一个下午品尝到埃塞俄比亚的英吉拉、日本的章鱼烧和墨西哥的玉米粽。这类活动不仅点燃了好奇心，还培养了社区感。人们带着饱足的胃和对口味与对话的持久记忆离开。"}, {"en": "In conclusion, the pleasure of cross-cultural communication often begins at the dining table. Through food, we can \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspɪriəns/\" data-def=\"体验\"\u003eexperience\u003c/span\u003e the world without leaving our seats. It teaches us that despite our differences, we all share the basic need for nourishment and \u003cspan class=\"kw\" data-ipa=\"/kəˈnekt/\" data-def=\"连接\"\u003econnect\u003c/span\u003e through shared meals. So next time you have a chance to try an unfamiliar dish, say yes. You might just make a new friend and gain a wider perspective on life.", "zh": "总之，跨文化交流的乐趣往往始于餐桌。通过食物，我们足不出户就能体验世界。它教会我们，尽管存在差异，但我们都共享对营养的基本需求，并通过共享餐食建立联系。所以下次有机会尝试一道不熟悉的菜肴时，请答应。你可能会结交一个新朋友，并获得更广阔的生活视角。"}], "questions": [{"q": "What is the main idea of this passage?", "options": ["Sharing meals can lead to cross-cultural misunderstandings.", "Food serves as an effective bridge for cross-cultural communication and understanding.", "Learning to cook foreign dishes is the best way to experience culture.", "Food festivals are the only places to experience diverse cuisines."], "answer": 1, "explain": "文章通过多个例子说明食物是跨文化交流的有效媒介，可以增进理解和友谊，因此选项B正确。选项A片面，虽然提到误解，但主旨是关于乐趣和沟通；选项C过于绝对；选项D以偏概全。"}, {"q": "According to the passage, why did Li Wei feel confused when he first had fried chicken and mashed potatoes?", "options": ["Because he didn't like the taste.", "Because he thought the meal was too light.", "Because he was unfamiliar with such a heavy combination.", "Because his host family was rude to him."], "answer": 2, "explain": "第一段提到Li Wei感到困惑，因为他来自不同的饮食文化，不习惯这种油腻的搭配，选项C正确。选项A未提及；选项B相反，他觉得太油腻；选项D与文意不符。"}, {"q": "What does the author suggest to fully enjoy cross-cultural dining?", "options": ["To stick to one's own food preferences.", "To avoid asking questions about unfamiliar dishes.", "To adopt an open-minded attitude and show curiosity.", "To only attend food festivals."], "answer": 2, "explain": "第五段明确提到需要‘open-minded attitude’，并且鼓励提问和学习，因此选项C正确。选项A和B相反，选项D过于局限。"}, {"q": "The word \"ignites\" in paragraph 6 is closest in meaning to:", "options": ["Satisfies", "Stimulates", "Reduces", "Replaces"], "answer": 1, "explain": "‘ignites curiosity’意为‘点燃好奇心’，即激发，与stimulates同义，选项B正确。A满足，C减少，D替换，均不符合语境。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

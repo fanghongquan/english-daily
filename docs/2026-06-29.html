@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Spices and Silk: Stories from the Silk Road</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-06-29", "level": "CET-4", "title": "Spices and Silk: Stories from the Silk Road", "title_zh": "香料与丝绸：丝绸之路上的故事", "intro_zh": "本文约489词，介绍丝绸之路上香料和丝绸贸易的生动故事，包括骆驼商队、沿途城市和不同文化的交流。", "paragraphs": [{"en": "The \u003cspan class=\"kw\" data-ipa=\"/ˈspaɪsiz/\" data-def=\"香料\"\u003espices\u003c/span\u003e we use today have traveled long distances. Over a thousand years ago, the Silk Road was not just a single path but a \u003cspan class=\"kw\" data-ipa=\"/ˈnetˌwɜːrk/\" data-def=\"网络\"\u003enetwork\u003c/span\u003e of routes connecting East and West. It got its name from the precious silk that Chinese merchants traded, but many other goods were also \u003cspan class=\"kw\" data-ipa=\"/ˈeksˌtʃeɪndʒd/\" data-def=\"交换\"\u003eexchanged\u003c/span\u003e. Among them, spices like cinnamon, pepper, and ginger were highly valued.", "zh": "我们今天使用的香料经历了漫长的旅程。一千多年前，丝绸之路不仅仅是一条单一的道路，而是一个连接东西方的路线网络。它因中国商人交易的珍贵丝绸而得名，但许多其他商品也被交换。其中，肉桂、胡椒和生姜等香料非常珍贵。"}, {"en": "Camels were the main \u003cspan class=\"kw\" data-ipa=\"/ˈviːɪklz/\" data-def=\"交通工具\"\u003evehicles\u003c/span\u003e for traveling across deserts. A typical caravan could have hundreds of camels carrying heavy loads. The journey was \u003cspan class=\"kw\" data-ipa=\"/ˈdeɪndʒərəs/\" data-def=\"危险的\"\u003edangerous\u003c/span\u003e due to extreme weather, thieves, and lack of water. Yet, traders were willing to take risks because the profits were enormous. A small bag of pepper could be worth a fortune in Europe.", "zh": "骆驼是穿越沙漠的主要交通工具。一个典型的商队可能有数百头骆驼驮着沉重的货物。由于极端天气、盗贼和缺水，旅程十分危险。然而，商人愿意冒险，因为利润巨大。一小袋胡椒在欧洲可能价值连城。"}, {"en": "One important stop on the Silk Road was the city of Samarkand. Located in present-day Uzbekistan, it was a \u003cspan class=\"kw\" data-ipa=\"/ˈhʌb/\" data-def=\"中心\"\u003ehub\u003c/span\u003e where merchants from China, India, Persia, and Rome met. They not only traded goods but also shared ideas, religions, and technologies. For instance, the Chinese brought papermaking, while the Indians introduced Buddhism. This cultural \u003cspan class=\"kw\" data-ipa=\"/ɪkˈstʃeɪndʒ/\" data-def=\"交流\"\u003eexchange\u003c/span\u003e changed the world.", "zh": "丝绸之路上的一个重要站点是撒马尔罕。位于今天的乌兹别克斯坦，它是中国、印度、波斯和罗马商人会面的中心。他们不仅交易商品，还分享思想、宗教和技术。例如，中国人带来了造纸术，而印度人介绍了佛教。这种文化交流改变了世界。"}, {"en": "Silk was not just a fabric; it was a symbol of wealth and power. Roman \u003cspan class=\"kw\" data-ipa=\"/ˈempərərz/\" data-def=\"皇帝\"\u003eemperors\u003c/span\u003e wore silk robes, and the demand was so high that the Roman Senate tried to ban it because too much gold was flowing out. Chinese officials kept the secret of silk production for centuries. According to legend, a Chinese princess \u003cspan class=\"kw\" data-ipa=\"/ˈsmʌɡld/\" data-def=\"走私\"\u003esmuggled\u003c/span\u003e silkworm eggs in her headdress, thus spreading sericulture to other lands.", "zh": "丝绸不仅仅是一种布料；它是财富和权力的象征。罗马皇帝穿着丝绸长袍，需求如此之高，以至于罗马元老院试图禁止它，因为太多黄金流出了。中国官员几个世纪都保守着丝绸生产的秘密。根据传说，一位中国公主将蚕卵藏在头饰中走私，从而将养蚕业传播到了其他地方。"}, {"en": "Spices were used not only for flavor but also for preserving food and making medicine. Before \u003cspan class=\"kw\" data-ipa=\"/rɪˈfrɪdʒəˌreɪtər/\" data-def=\"冰箱\"\u003erefrigeration\u003c/span\u003e, people relied on salt and spices to keep meat from spoiling. Pepper was so valuable that it was sometimes used as money. The search for new spice routes led to the Age of Exploration. Christopher Columbus was actually trying to find a shorter way to the Spice Islands when he \u003cspan class=\"kw\" data-ipa=\"/dɪsˈkʌvərd/\" data-def=\"发现\"\u003ediscovered\u003c/span\u003e America.", "zh": "香料不仅用于调味，还用于保存食物和制药。在冰箱发明之前，人们依靠盐和香料防止肉类变质。胡椒非常珍贵，有时被用作货币。寻找新的香料路线导致了地理大发现时代。克里斯托弗·哥伦布实际上是在试图找到通往香料群岛的更短路线时发现了美洲。"}, {"en": "The Silk Road was not always peaceful. Wars and political changes often \u003cspan class=\"kw\" data-ipa=\"/ˌɪntəˈrʌptɪd/\" data-def=\"打断\"\u003einterrupted\u003c/span\u003e trade. However, the connections it created lasted long after the routes themselves declined. Today, we can still see the influence in languages, food, and art. For example, the word 'pepper' comes from the Sanskrit 'pippali', showing how trade \u003cspan class=\"kw\" data-ipa=\"/ˈspreɪd/\" data-def=\"传播\"\u003espread\u003c/span\u003e words across continents.", "zh": "丝绸之路并非总是和平的。战争和政治变化常常中断贸易。然而，它所建立的连接在路线本身衰落之后仍然长期存在。今天，我们仍然可以在语言、食物和艺术中看到其影响。例如，'pepper'这个词来自梵语'pippali'，表明贸易如何将词汇传播到各大洲。"}, {"en": "One fascinating story involves a Chinese monk named Xuanzang. He traveled along the Silk Road to India to study Buddhism, facing many \u003cspan class=\"kw\" data-ipa=\"/ˈhɑːrdʃɪps/\" data-def=\"艰难\"\u003ehardships\u003c/span\u003e. His journey took 17 years, and he brought back many Buddhist scriptures. His records provide valuable information about the regions he passed through. Today, his story is still told and even adapted into movies and TV shows.", "zh": "一个引人入胜的故事涉及一位名叫玄奘的中国僧人。他沿着丝绸之路前往印度学习佛教，面临许多艰难困苦。他的旅程历时17年，带回了许多佛经。他的记录提供了关于他经过地区的宝贵信息。今天，他的故事仍在流传，甚至被改编成电影和电视剧。"}, {"en": "In conclusion, the Silk Road was more than a trade route. It was a bridge between civilizations. The \u003cspan class=\"kw\" data-ipa=\"/ɪnˈkaʊntərz/\" data-def=\"相遇\"\u003eencounters\u003c/span\u003e between different peoples led to \u003cspan class=\"kw\" data-ipa=\"/ɪnˈnoʊveɪʃənz/\" data-def=\"创新\"\u003einnovations\u003c/span\u003e in science, art, and culture. Understanding this history helps us appreciate the connected world we live in today. Next time you use a spice or wear silk, remember the long journey it took to reach you.", "zh": "总之，丝绸之路不仅仅是一条贸易路线。它是文明之间的桥梁。不同民族之间的相遇导致了科学、艺术和文化的创新。理解这段历史有助于我们欣赏今天这个相互联系的世界。下次你使用香料或穿丝绸时，请记住它走过的那段漫长旅程。"}], "questions": [{"q": "What is the main idea of this passage?", "options": ["The Silk Road only traded silk and spices.", "The Silk Road was a network that facilitated trade and cultural exchange.", "Merchants on the Silk Road faced no dangers.", "The Silk Road declined because of wars."], "answer": 1, "explain": "文章主要讲述了丝绸之路作为连接东西方的贸易网络，不仅交易丝绸和香料，还促进了文化交流。选项A太片面，选项C与文中描述的dangerous不符，选项D不是主旨。"}, {"q": "According to the passage, why were spices highly valued?", "options": ["They were used only for flavor.", "They could preserve food and were used as medicine.", "They were easy to grow in Europe.", "They had no practical use."], "answer": 1, "explain": "文中提到‘Spices were used not only for flavor but also for preserving food and making medicine.’，因此选项B正确。选项A不完整，选项C和D错误。"}, {"q": "What can be inferred about the demand for silk in ancient Rome?", "options": ["It was low because silk was cheap.", "It was high enough to cause economic concerns.", "Roman emperors did not wear silk.", "The Roman Senate encouraged silk imports."], "answer": 1, "explain": "文中说‘the demand was so high that the Roman Senate tried to ban it because too much gold was flowing out’，可推断出需求高导致经济担忧。选项A、C、D与原文相反。"}, {"q": "The word 'smuggled' in paragraph 4 is closest in meaning to:", "options": ["bought legally", "carried secretly", "sold openly", "destroyed"], "answer": 1, "explain": "‘smuggled’意为‘走私’，即秘密携带。选项B‘秘密携带’符合。选项A‘合法购买’、C‘公开出售’、D‘破坏’都不对。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

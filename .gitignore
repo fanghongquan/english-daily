@@ -15,3 +15,8 @@ scf/zibSzbxm
 
 # WorkBuddy 项目记忆，不属于项目源码
 .workbuddy/
+.wbapp_*.genie
+
+# 运行时从云数据库导出的档案快照
+state/profile.json
+state/profile_new.json

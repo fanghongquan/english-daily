@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Rooftop Beans to Pocket Parks: How Cities Grow Room to Breathe</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-06", "level": "CET-4", "title": "From Rooftop Beans to Pocket Parks: How Cities Grow Room to Breathe", "title_zh": "从屋顶菜园到口袋公园：城市如何长出呼吸的空间", "intro_zh": "本文约 548 词，共 8 段。文章以城市绿地为主题，介绍口袋公园、树木降温、城市生物多样性、居民健康收益、屋顶农场等具体做法与数据，也指出维护成本与分布不均的问题。含 6 个 CET-4 核心词，句子复杂度中等，理解难度约 85%-90%。", "paragraphs": [{"en": "On a warm Tuesday at noon, hundreds of office workers in central Shanghai walk two blocks, sit down on a bench under a row of plane trees, and eat lunch while birds argue above them. Twenty minutes later they return to their desks. For city planners, scenes like this explain a quiet change: green space is no longer seen as decoration, but as basic equipment for city life.", "zh": "在一个温暖的周二中午，上海中心城区的数百名上班族走过两个街区，在梧桐树下的长椅上坐下，一边吃午饭，一边听鸟儿在头顶吵闹。二十分钟后，他们回到办公桌前。对城市规划者来说，这样的场景解释了一种悄然的变化：绿地不再被看作装饰，而被视为城市生活的基本配置。"}, {"en": "The most visible form of this change is the pocket park — a small plot, sometimes no bigger than a tennis court, squeezed between buildings. New York has built more than 500 of them since the 1960s; Shanghai opened over 80 in 2023 alone. Size is not the point. A single mature tree with a broad \u003cspan class=\"kw\" data-ipa=\"ˈkænəpi\" data-def=\"树冠；华盖\"\u003ecanopy\u003c/span\u003e can cool the air beneath it, cut traffic noise, and give a tired worker a place to sit.", "zh": "这种变化最明显的形式是“口袋公园”——一小块土地，有时不比一个网球场大，被挤在楼宇之间。纽约自20世纪60年代以来已建成500多个这样的公园；仅2023年，上海就开放了80多个。面积并不是关键。一棵树冠宽阔的大树，就能让它下方的空气变凉、削减交通噪音，还能给疲惫的上班族一个坐下的地方。"}, {"en": "Heat is the strongest argument. Asphalt and concrete \u003cspan class=\"kw\" data-ipa=\"əbˈzɔːrb\" data-def=\"吸收\"\u003eabsorb\u003c/span\u003e sunlight all day and release it at night, so city centres can be 3 to 5 °C warmer than nearby villages. Trees work in the opposite way. Their leaves take in much of the sunlight that would otherwise hit the pavement, and water evaporating from those leaves cools the surrounding air. Measurements in Madrid found that a shaded street was up to 12 °C cooler at noon than an open one a block away.", "zh": "高温是最有力的理由。沥青和混凝土整天吸收阳光，到了夜里又把热量释放出来，因此市中心可能比附近的乡村高出3到5℃。树木的作用恰好相反。树叶拦下原本会打在路面上的一部分阳光，而叶片蒸发出的水分又让周围空气变凉。马德里的实测发现，中午时一条有树荫的街道，比一个街区外没有遮挡的街道最多低12℃。"}, {"en": "Green space also brings back \u003cspan class=\"kw\" data-ipa=\"ˌbaɪoʊdaɪˈvɜːrsəti\" data-def=\"生物多样性\"\u003ebiodiversity\u003c/span\u003e, the variety of living things. Singapore, which calls itself a city in a garden, keeps about 47 per cent of its land under green cover and has recorded more than 500 species of birds, butterflies and dragonflies inside the city. Even a small garden with native flowers can support bees and other insects that have almost disappeared from the surrounding streets.", "zh": "绿地还带回了生物多样性，也就是生物的多样化。自称“花园中的城市”的新加坡，约47%的土地保持绿色覆盖，并在城市范围内记录到500多种鸟类、蝴蝶和蜻蜓。哪怕只是一小块种着本地花卉的花园，也能养活那些几乎从周边街道消失的蜜蜂和其他昆虫。"}, {"en": "For \u003cspan class=\"kw\" data-ipa=\"ˈrezɪdənts\" data-def=\"居民\"\u003eresidents\u003c/span\u003e, the benefits are personal. Researchers in Britain followed 20,000 people and found that those who spent at least 120 minutes a week in parks reported better health and greater happiness — and it did not matter whether the time was spent in one long visit or several short ones. Parents with young children, older people and shift workers gain the most, because they are least able to leave the city for the countryside.", "zh": "对居民来说，好处是切身而个人的。英国的研究人员跟踪了两万人，发现每周至少在公园里待120分钟的人，报告的健康状况和幸福感更好——而且这些时间是集中一次用完还是分成几次短访，并没有区别。家里有幼儿的父母、老年人和倒班工作者受益最大，因为他们最没有条件离开城市去乡下。"}, {"en": "Some cities are now looking upward. On a rooftop in Brooklyn, an area of about one acre has been turned into a farm that produces roughly 20 tonnes of vegetables a year and holds rainwater that would otherwise flood the drains below. Similar projects in Hong Kong and Rotterdam help \u003cspan class=\"kw\" data-ipa=\"rɪˈstɔːr\" data-def=\"恢复；修复\"\u003erestore\u003c/span\u003e soil, cool buildings and feed local markets.", "zh": "一些城市现在开始向上看。在布鲁克林的一处屋顶上，约一英亩的地方被改造成农场，每年出产大约20吨蔬菜，并蓄住原本会涌入下方排水沟的雨水。香港和鹿特丹的类似项目则有助于恢复土壤、为建筑降温，并向本地市场供应食物。"}, {"en": "Not every project succeeds. Roof gardens need strong floors, constant water and careful maintenance, and a young tree may die in its first dry summer. Critics also warn that green space is not spread fairly: richer districts usually have more of it, while crowded neighbourhoods have less. A park cannot replace a forest, and it will not solve air pollution on its own.", "zh": "并非每个项目都能成功。屋顶花园需要坚固的楼板、持续的水源和细致的维护，一棵小树也可能在第一个干旱的夏天死去。批评者还警告说，绿地的分布并不公平：较富裕的城区通常绿地更多，而拥挤的街区则更少。一座公园无法取代一片森林，也无法独自解决空气污染。"}, {"en": "Still, the direction is clear. Cities that once competed for the tallest tower now compete for the coolest street and the busiest garden. When a child in a crowded district can watch a butterfly land on a flower five minutes from home, something important is happening. Green space is not a luxury added at the end of the plan; it is what allows a city, and the people in it, to \u003cspan class=\"kw\" data-ipa=\"θraɪv\" data-def=\"茁壮成长；兴旺\"\u003ethrive\u003c/span\u003e.", "zh": "尽管如此，方向是明确的。曾经比谁的高楼更高的城市，如今比谁的街道更凉爽、谁的花园更热闹。当一个拥挤街区里的孩子能在离家五分钟的地方看蝴蝶落在花上，就说明有重要的事情正在发生。绿地不是规划末尾添上的奢侈品；它正是让一座城市以及其中的人们得以茁壮成长的东西。"}], "questions": [{"q": "What is the main message of the passage?", "options": ["Pocket parks cost far less to build than large country forests.", "Urban green space should be treated as necessary city equipment, not just decoration.", "Wealthy districts should give their parks to crowded neighbourhoods.", "Rooftop farms can take the place of traditional farming in the countryside."], "answer": 1, "explain": "全文从口袋公园、降温、生物多样性、居民健康到屋顶农场，都在说明绿地已成为城市生活的基本配置，而不只是点缀。A、C、D均为文中未提或与原文相悖的推断。"}, {"q": "According to paragraph 3, how do trees help lower the temperature of a street?", "options": ["They block the wind so that cool air stays in the street.", "Their leaves take in sunlight and the water they release cools the air.", "They send heat back into the sky during the night.", "They prevent asphalt from being laid on the road."], "answer": 1, "explain": "第三段说树叶拦下本会打在路面上的阳光（take in much of the sunlight），叶片蒸发的水分使周围空气变凉，故选B。吸收并夜间释放热量的是沥青和混凝土，而非树木。"}, {"q": "What can be inferred from the British study mentioned in paragraph 5?", "options": ["Only long visits to a park can improve people's health.", "The health benefits depend on how often a person visits a park.", "Several short visits a week can work as well as one long visit.", "People must take exercise in parks in order to feel happier."], "answer": 2, "explain": "原文指出120分钟无论是一次长访还是几次短访，效果没有差别（it did not matter whether...），可推出C。A、B与原文相反，D属于文中未提及的推断。"}, {"q": "The word 'thrive' in the last paragraph is closest in meaning to", "options": ["grow and do well", "become larger in size", "spend money freely", "move more quickly"], "answer": 0, "explain": "thrive意为“茁壮成长、兴旺发达”，与grow and do well最接近。B只强调体积变大，C、D与语境无关。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

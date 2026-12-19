@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FeedbackQueueRuntimeTest(unittest.TestCase):
+    """用 Node 跑前端反馈队列切片，mock 云数据库，验证离线队列语义不变。"""
+
     def run_scenario(self, scenario):
         html = (ROOT / "template.html").read_text(encoding="utf-8")
         section = html[
@@ -30,12 +32,10 @@ const document = {
   getElementById: id => statusNode,
   querySelectorAll: () => [],
 };
-let accessKeyValue='saved-key';
-function storedAccessKey(){ return accessKeyValue; }
-const cloudOn=true;
+let session = {user:{name:'tester'}};
+let upsertHandler = async()=>({error:null});
+const cloud = {database:{from:()=>({upsert:payload=>upsertHandler(payload)})}};
 function addEventListener(){}
-let requestHandler=async()=>({ok:true,json:async()=>({ok:true,profile:{trend:'stable'}})});
-async function protectedFetch(payload,options){ return requestHandler(payload,options); }
 """
         script = prelude + section + "\n(async()=>{" + scenario + r"""
 })().catch(error=>{ console.error(error.stack||error); process.exitCode=1; });
@@ -52,14 +52,14 @@ async function protectedFetch(payload,options){ return requestHandler(payload,op
     def test_drains_prior_dates_and_does_not_create_blank_current_event(self):
         self.run_scenario(r"""
 const sent=[];
-requestHandler=async payload=>{
+upsertHandler=async payload=>{
   sent.push(payload);
-  return {ok:true,json:async()=>({ok:true,profile:{trend:'stable'}})};
+  return {error:null};
 };
 writeFeedbackQueue({
-  '2026-07-27':{op:'feedback_put',article_date:'2026-07-27',difficulty:'hard',
+  '2026-07-27':{article_date:'2026-07-27',difficulty:'hard',
     completed:true,quiz_first_score:2,quiz_total:4,word_action_count:8,phrase_action_count:1},
-  '2026-07-28':{op:'feedback_put',article_date:'2026-07-28',difficulty:'balanced',
+  '2026-07-28':{article_date:'2026-07-28',difficulty:'balanced',
     completed:true,quiz_first_score:3,quiz_total:4,word_action_count:6,phrase_action_count:1},
 });
 await syncLearningFeedback(false);
@@ -75,21 +75,21 @@ if(sent.length!==2)throw new Error('empty retry synthesized a new observation');
 let releaseFirst;
 const firstResponse=new Promise(resolve=>{releaseFirst=resolve;});
 const sent=[];
-requestHandler=async payload=>{
+upsertHandler=async payload=>{
   sent.push(JSON.parse(JSON.stringify(payload)));
   if(sent.length===1)return firstResponse;
-  return {ok:true,json:async()=>({ok:true,profile:{trend:'easier'}})};
+  return {error:null};
 };
-queueLearningFeedback({op:'feedback_put',article_date:'2026-07-28',difficulty:'easy',
+queueLearningFeedback({article_date:'2026-07-28',difficulty:'easy',
   completed:true,quiz_first_score:4,quiz_total:4,word_action_count:2,phrase_action_count:0});
 const running=syncLearningFeedback(false);
 await new Promise(resolve=>setTimeout(resolve,0));
-queueLearningFeedback({op:'feedback_put',article_date:'2026-07-28',difficulty:'hard',
+queueLearningFeedback({article_date:'2026-07-28',difficulty:'hard',
   completed:true,quiz_first_score:4,quiz_total:4,word_action_count:2,phrase_action_count:0});
-releaseFirst({ok:true,json:async()=>({ok:true,profile:{trend:'harder'}})});
+releaseFirst({error:null});
 await running;
 if(sent.length!==2)throw new Error('newer payload was not retried');
-if(sent[1].difficulty!=='hard')throw new Error('newer difficulty was lost');
+if(sent[1].payload.difficulty!=='hard')throw new Error('newer difficulty was lost');
 if(Object.keys(readFeedbackQueue()).length)throw new Error('latest payload remains queued');
 """)
 
@@ -97,13 +97,23 @@ if(Object.keys(readFeedbackQueue()).length)throw new Error('latest payload remai
         self.run_scenario(r"""
 let scheduled=0;
 global.setTimeout=(callback,delay)=>{ scheduled+=1; return scheduled; };
-requestHandler=async()=>({ok:false,status:502,json:async()=>({})});
-queueLearningFeedback({op:'feedback_put',article_date:'2026-07-28',difficulty:'hard',
+upsertHandler=async()=>({error:{message:'upstream down'}});
+queueLearningFeedback({article_date:'2026-07-28',difficulty:'hard',
   completed:true,quiz_first_score:2,quiz_total:4,word_action_count:8,phrase_action_count:1});
 const result=await syncLearningFeedback(false);
 if(result!==false)throw new Error('failed sync must return false');
 if(scheduled!==0)throw new Error('failed sync scheduled an automatic retry');
 if(Object.keys(readFeedbackQueue()).length!==1)throw new Error('failed payload was lost');
+""")
+
+    def test_sync_waits_for_login(self):
+        self.run_scenario(r"""
+session=null;
+queueLearningFeedback({article_date:'2026-07-28',difficulty:'hard',
+  completed:true,quiz_first_score:2,quiz_total:4,word_action_count:8,phrase_action_count:1});
+const result=await syncLearningFeedback(false);
+if(result!==false)throw new Error('sync without login must return false');
+if(Object.keys(readFeedbackQueue()).length!==1)throw new Error('offline payload was lost');
 """)
 
 

@@ -1,30 +1,33 @@
 #!/usr/bin/env python3
-"""本机每日流程（WorkBuddy automation 调用）。
+"""本机每日流程（WorkBuddy automation 调用，分阶段）。
 
-生成文章 → 构建 HTML → 提交并推送 Pages → 等待页面上线 → 飞书私聊推送 → 标记已推送。
+两阶段（automation 用）：
+  --stage prepare   生成文章 → 构建 HTML → 提交并推送 GitHub（归档）
+                    之后由 agent 用 MCP 工具同步云端数据 + 用 sites 工具发布站点
+  --stage notify    页面已发布后，发飞书私聊 → 标记已推送 → 回写 state
 
-与 GitHub Actions 的 daily.yml 等价，但调度在本机、推送改为飞书私聊（lark-cli）。
-云端 workflow 的定时已停，只保留手动触发（workflow_dispatch）作兜底。
+旧行为（手动调试用）：
+  python local_daily.py               # all：生成+构建+提交+飞书+标记（不含站点发布）
 
-关键差异（相对原来的云端流程）：
-  - 飞书通道：群机器人 webhook → 私聊（--as user 发给 FEISHU_OPEN_ID）
-  - 去重：沿用 state/<date>.json 的 feishu_pushed 标记，云端本机共用同一份仓库状态
-  - 等待发布：用 Python urllib + sha256 校验，不依赖 curl/sha256sum
+关键架构：云端数据和站点发布都必须在 agent 侧用 MCP 工具完成，本机 Python 无凭证：
+  - 云数据库：agent 用 workbuddy_cloudservice_db_* 读写
+  - 站点发布：agent 用 workbuddy_sites_deploy 发布 docs/
+  - 档案快照：agent 导出到 state/profile.json，get_article.py 通过 profile_client 读取
 
-环境变量（前两项有默认值，一般不用改）：
-  SITE_BASE_URL   页面根地址，默认 https://fanghongquan.github.io/english-daily
+环境变量（有默认值，一般不用改）：
+  SITE_BASE_URL   页面根地址，默认 https://english-daily-38353.app.workbuddy.host
+  SITE_SHARECODE  分享访问码，默认 DNK5EAWV66（页面链接必须带）
   FEISHU_OPEN_ID  接收私聊的 open_id，默认房鸿权
   LARK_CLI        lark-cli 可执行路径（Windows 下 Python 子进程调不到 Git Bash 的
                   wrapper，默认走 node + run.js 直调；设置此变量可覆盖）
-  LLM 密钥由 secret.env 提供（envload 自动读），与云端 workflow 隔离
+  LLM 密钥由 secret.env 提供（envload 自动读）
 
 用法：
-  python local_daily.py                      # 处理今天
-  python local_daily.py --date 2026-12-19    # 指定日期
-  python local_daily.py --force              # 强制重做（忽略去重标记）
-  python local_daily.py --use-latest         # 不生成，用 articles/ 里最新一篇
-  python local_daily.py --no-push            # 只生成+构建+提交，不发飞书（调试）
-  python local_daily.py --dry-run            # 预演，不改文件、不提交、不发消息
+  python local_daily.py --stage prepare [--date YYYY-MM-DD] [--force]
+  python local_daily.py --stage notify  [--date YYYY-MM-DD]
+  python local_daily.py --date 2026-12-19 --use-latest   # 复用最新文章
+  python local_daily.py --no-push            # 只生成+构建+提交，不发飞书
+  python local_daily.py --dry-run            # 预演
 """
 import argparse
 import datetime
@@ -43,7 +46,8 @@ import build
 from delivery_state import is_pushed, mark_pushed
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_BASE = "https://fanghongquan.github.io/english-daily"
+DEFAULT_BASE = "https://english-daily-38353.app.workbuddy.host"
+DEFAULT_SHARECODE = "DNK5EAWV66"
 DEFAULT_OPEN_ID = "ou_26298815490286f3fbe1121e20358119"
 # lark-cli 的 Git Bash wrapper 在 Python(Windows CreateProcess) 下调不到，
 # 而 .cmd 批处理会吞掉参数里的 & 。直接 node 跑 run.js 最稳。
@@ -157,6 +161,8 @@ def main():
     ap.add_argument("--use-latest", action="store_true", help="不生成，用 articles/ 最新一篇")
     ap.add_argument("--no-push", action="store_true", help="不发飞书（调试用）")
     ap.add_argument("--dry-run", action="store_true", help="只打印计划，不改任何东西")
+    ap.add_argument("--stage", choices=("all", "prepare", "notify"), default="all",
+                    help="all=全流程(旧行为); prepare=生成+构建+提交; notify=飞书+标记")
     a = ap.parse_args()
 
     date = a.date or datetime.date.today().isoformat()
@@ -167,9 +173,11 @@ def main():
         return
 
     base = (os.environ.get("SITE_BASE_URL") or DEFAULT_BASE).rstrip("/")
+    sharecode = os.environ.get("SITE_SHARECODE", DEFAULT_SHARECODE)
     open_id = os.environ.get("FEISHU_OPEN_ID") or DEFAULT_OPEN_ID
     lark = os.environ.get("LARK_CLI") or "lark-cli"
-    url = f"{base}/{date}.html"
+    suffix = f"?sharecode={sharecode}" if sharecode else ""
+    url = f"{base}/{date}.html{suffix}"
 
     if a.dry_run:
         log(f"[dry-run] 日期={date} 文章={ROOT / 'articles' / (date + '.json')}")
@@ -178,47 +186,47 @@ def main():
         log("[dry-run] 结束，未修改任何文件、未发消息")
         return
 
-    # 1. 生成 + 构建
     art = ROOT / "articles" / f"{date}.json"
-    if a.use_latest:
-        files = sorted((ROOT / "articles").glob("*.json"))
-        if not files:
-            raise SystemExit("articles/ 下没有文章")
-        art = files[-1]
-        date = art.stem
-        url = f"{base}/{date}.html"
-        log(f"改用最新文章：{date}")
-    elif a.force or not art.exists():
-        run([sys.executable, str(ROOT / "get_article.py"),
-             "--source", "ai", "--date", date])
-    if not art.exists():
-        raise SystemExit(f"文章未生成：{art}")
-    build.build(str(art))
     page = ROOT / "docs" / f"{date}.html"
-    if not page.exists():
-        raise SystemExit(f"页面未构建：{page}")
-    log(f"已构建 {page}")
 
-    # 2. 提交文章/页面并推送，触发 Pages 部署
-    git("add", "articles", "docs", "state")
-    git("commit", "-m", f"daily: {date}", check=False)  # 无改动时 exit 1，属正常
-    git_push_with_retry()
+    if a.stage in ("all", "prepare"):
+        # 1. 生成 + 构建
+        if a.use_latest:
+            files = sorted((ROOT / "articles").glob("*.json"))
+            if not files:
+                raise SystemExit("articles/ 下没有文章")
+            art = files[-1]
+            date = art.stem
+            page = ROOT / "docs" / f"{date}.html"
+            url = f"{base}/{date}.html{suffix}"
+            log(f"改用最新文章：{date}")
+        elif a.force or not art.exists():
+            # 生成前先读档案快照（agent 已从云数据库导出到 state/profile.json）
+            run([sys.executable, str(ROOT / "get_article.py"),
+                 "--source", "ai", "--date", date])
+        if not art.exists():
+            raise SystemExit(f"文章未生成：{art}")
+        build.build(str(art))
+        if not page.exists():
+            raise SystemExit(f"页面未构建：{page}")
+        log(f"已构建 {page}")
 
-    if a.no_push:
-        log("--no-push：跳过等待发布与飞书推送")
-        return
+        # 2. 提交文章/页面并推送（GitHub 继续作归档；发布由 agent 用 sites 工具做）
+        git("add", "articles", "docs", "state")
+        git("commit", "-m", f"daily: {date}", check=False)
+        git_push_with_retry()
+        log(f"prepare 完成：{date}（下一步：agent 同步云端数据 + 发布站点）")
 
-    # 3. 等页面真正上线（sha256 对比，确认线上就是刚推的版本）
-    expected = hashlib.sha256(_normalize_bytes(page.read_bytes())).hexdigest()
-    if not wait_published(url, expected):
-        raise SystemExit(f"页面 3 分钟内未上线：{url}（下次备用时段会重试推送）")
+        if a.stage == "prepare" or a.no_push:
+            return
 
-    # 4. 飞书私聊
+    # 3. notify 阶段：页面已由 agent 发布，直接发飞书 + 标记
+    if not art.exists():
+        raise SystemExit(f"文章不存在（先跑 --stage prepare）：{art}")
     data = json_load(art)
     feishu_notify(date, data.get("title", ""), data.get("title_zh", ""),
                   url, open_id, lark)
 
-    # 5. 标记并回写 state
     mark_pushed(ROOT / "state", date, date, url)
     git("add", "state")
     git("commit", "-m", f"delivery: {date}", check=False)

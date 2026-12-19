@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Smartphone Effect: How Our Daily Lives Are Being Redesigned</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-30", "level": "CET-4", "title": "The Smartphone Effect: How Our Daily Lives Are Being Redesigned", "title_zh": "智能手机效应：我们的日常生活如何被重新设计", "intro_zh": "本文约791词，围绕智能手机在时间感知、记忆、空间认知、健康、支付和社交方面的影响展开，包含6个核心词汇，适合CET-4水平阅读训练。", "paragraphs": [{"en": "Smartphones have become a \u003cspan class=\"kw\" data-ipa=\"juːˈbɪkwɪtəs\" data-def=\"无处不在的\"\u003eubiquitous\u003c/span\u003e presence in modern life. According to a 2023 report, there are over 4.5 billion smartphone users worldwide, and the average person spends nearly three hours a day on their device. Yet most of us rarely stop to think about how deeply this small gadget has reshaped our daily routines, our relationships, and even our minds.", "zh": "智能手机已成为现代生活中无处不在的存在。根据2023年的一份报告，全球有超过45亿智能手机用户，平均每人每天在设备上花费近三个小时。然而，我们大多数人很少停下来思考这个小设备在多大程度上重塑了我们的日常生活、人际关系甚至思维。"}, {"en": "One of the most striking changes is our perception of time. With constant notifications and endless streams of short videos, our attention is pulled in many directions. We \u003cspan class=\"kw\" data-ipa=\"ˈlɪŋɡər\" data-def=\"逗留；流连\"\u003elinger\u003c/span\u003e on a funny clip, then jump to a breaking news alert, then reply to a message—all within a few minutes. Research from the University of California shows that office workers check their phones about every 12 minutes, which makes time feel fragmented and hectic. However, smartphones also allow us to fill small gaps—waiting for a bus or standing in line—with useful activities like reading news or learning a new word. The same device that scatters attention can also help us gather it, if used wisely.", "zh": "最显著的变化之一是我们对时间的感知。由于不断的通知和源源不断的短视频，我们的注意力被拉向多个方向。我们在一个有趣的片段上流连，然后跳到突发事件警报，再回复一条信息——所有这一切都在几分钟内完成。加州大学的研究表明，办公室职员大约每12分钟查看一次手机，这让时间感到支离破碎、忙碌不堪。然而，智能手机也让我们利用零碎时间——等公交或排队时——阅读新闻或学习新单词。同一个设备既可以分散注意力，也可以帮助集中注意力，只要使用得当。"}, {"en": "Memory is another area where smartphones have changed our \u003cspan class=\"kw\" data-ipa=\"ˈkɑːɡnətɪv\" data-def=\"认知的\"\u003ecognitive\u003c/span\u003e habits. In the past, we memorized phone numbers, addresses, and meeting times. Now we store everything in the device and rely on reminders. Psychologists call this the Google effect: we tend to forget information that we know can be easily found online. But this does not mean we are becoming less intelligent. Instead, our brains are freed to focus on higher-level thinking, such as analyzing, creating, and making decisions. A study at Columbia University found that people are more likely to remember where to find information than the information itself, which suggests our memory is adapting to the digital age.", "zh": "记忆是智能手机改变我们认知习惯的另一个领域。过去，我们记忆电话号码、地址和会议时间。现在我们把一切都存储在设备中，并依赖提醒。心理学家称这种现象为谷歌效应：我们倾向于忘记那些我们知道可以轻松在网上找到的信息。但这并不意味着我们正在变得更不聪明。相反，我们的大脑被解放出来，专注于更高层次的思考，如分析、创造和决策。哥伦比亚大学的一项研究发现，人们更可能记住信息在哪里可以找到，而不是信息本身，这表明我们的记忆正在适应数字时代。"}, {"en": "Our sense of space and direction has also been transformed. Before GPS, we had to read paper maps, ask strangers for directions, and pay attention to landmarks. Now, a simple voice navigator guides us to any address, even in an unfamiliar city. This has made travel easier, but some researchers worry about our ability to find our way without technology. Scientists at University College London discovered that the brain's hippocampus, which is critical for spatial memory, becomes less active when people rely on GPS. However, the same technology gives us the confidence to explore new places, expanding our worlds in ways that were previously intimidating. The \u003cspan class=\"kw\" data-ipa=\"ˈɪntrɪkət\" data-def=\"错综复杂的\"\u003eintricate\u003c/span\u003e relationship between tool and mind is fascinating.", "zh": "我们的空间感和方向感也发生了转变。在GPS出现之前，我们必须阅读纸质地图，向陌生人问路，注意地标。现在，一个简单的语音导航就能引导我们到达任何地址，即使在一个陌生的城市。这让旅行变得更容易，但一些研究者担心我们在没有技术的情况下辨别方向的能力。伦敦大学学院的科学家发现，当人们依赖GPS时，对空间记忆至关重要的大脑海马体变得不那么活跃。然而，同样的技术也给了我们探索新地方的信心，以先前令人生畏的方式扩展了我们的世界。工具与思维之间错综复杂的关系令人着迷。"}, {"en": "Smartphones have also become personal health assistants. Built-in accelerometers count our steps, and apps can monitor sleep, heart rate, and even stress levels. A study published in the Journal of Medical Internet Research found that people who used pedometer apps walked an average of 2,000 more steps per day than those who did not. Yet there is a \u003cspan class=\"kw\" data-ipa=\"ˈperədɑːks\" data-def=\"悖论；自相矛盾的事物\"\u003eparadox\u003c/span\u003e: while the phone encourages movement, it also encourages sitting and scrolling. The key is discipline. By setting daily goals and tracking progress, we can use the phone as a coach rather than a couch.", "zh": "智能手机也成了个人健康助理。内置加速器计算我们的步数，应用程序可以监测睡眠、心率甚至压力水平。一项发表在《医学互联网研究杂志》上的研究发现，使用计步器应用的人比不使用的人平均每天多走2000步。然而，这里有一个悖论：当手机鼓励运动时，它也鼓励久坐和滑动。关键在于自律。通过设定每日目标和跟踪进展，我们可以把手机当作教练，而不是沙发。"}, {"en": "The rise of mobile payment has fundamentally changed our spending habits. In China, platforms like WeChat Pay and Alipay dominate daily transactions, even for street vendors selling fruit. The convenience is enormous: no need to carry cash or worry about change. According to the People's Bank of China, mobile payment transactions reached 46.8 trillion yuan in 2023, accounting for over half of all payments. This shift also affects how we perceive money. Studies show that people tend to spend more when paying by phone than with cash, because the payment feels less real. Being aware of this tendency can help us control our budgets and save more.", "zh": "移动支付的兴起从根本上改变了我们的消费习惯。在中国，微信支付和支付宝主导着日常交易，甚至包括卖水果的街头小贩。这带来了极大的便利：无需携带现金，也无需担心找零。据中国人民银行称，2023年移动支付交易额达46.8万亿元人民币，占所有支付的一半以上。这一转变也影响了我们对金钱的看法。研究表明，用手机支付时，人们往往比用现金支付花费更多，因为支付感觉不那么真实。意识到这种倾向可以帮助我们控制预算并节省更多。"}, {"en": "Finally, smartphones have transformed social bonds. They allow us to stay in constant touch with family and friends across the globe through video calls, instant messaging, and social media. A survey by the Pew Research Center found that 72% of American teens say smartphones help them stay connected with people they care about. However, there is a downside: excessive use can be \u003cspan class=\"kw\" data-ipa=\"ˌdetrɪˈmentl\" data-def=\"有害的\"\u003edetrimental\u003c/span\u003e to face-to-face communication. The urge to check notifications during conversations may make others feel ignored. The solution is not to abandon smartphones, but to set boundaries, such as putting the phone away during meals or creating phone-free zones at home.", "zh": "最后，智能手机改变了社会联系。它们让我们通过视频通话、即时消息和社交媒体与全球各地的家人和朋友保持不断的联系。皮尤研究中心的一项调查发现，72%的美国青少年表示智能手机帮助他们与关心的人保持联系。然而，这也有一个缺点：过度使用可能对面对面交流有害。在交谈中查看通知的冲动可能让其他人感到被忽视。解决办法不是放弃智能手机，而是设定界限，比如在用餐时收好手机，或在家中创造无手机区域。"}, {"en": "In conclusion, smartphones are not merely tools; they are silent partners in our everyday lives. They alter our perception of time, memory, space, health, money, and relationships. While the effects are not all positive, they are largely beneficial if we stay mindful. The future will bring even deeper integration, from augmented reality to AI assistants. It is up to us to decide whether we will be masters of our devices or passive followers. By understanding how smartphones reshape us, we can make conscious choices to harness their power for a richer, more balanced life.", "zh": "总之，智能手机不仅仅是工具；它们是我们日常生活中无声的伙伴。它们改变了我们对时间、记忆、空间、健康、金钱和人际关系的感知。虽然这些影响并非全是积极的，但如果我们保持清醒，它们在很大程度上是有益的。未来将带来更深入的融合，从增强现实到人工智能助手。决定权在于我们：是成为设备的主人还是被动的跟随者。通过理解智能手机如何重塑我们，我们可以做出明智的选择，利用它们的力量来获得更丰富、更平衡的生活。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["A. Smartphones have many disadvantages.", "B. Smartphones have changed our lives in various ways.", "C. Smartphones are necessary for modern life.", "D. Smartphones should be used less."], "answer": 1, "explain": "主旨题。文章从时间感知、记忆、空间认知、健康、支付和社交等多个方面说明了智能手机如何改变我们的生活，因此选B。A过于片面，C不是重点，D是文章最后提到的建议但非主旨。"}, {"q": "According to the passage, what is the 'Google effect'?", "options": ["A. People remember information better when they use Google.", "B. People forget information they know can be found online.", "C. People prefer to use Google for searching.", "D. People rely on Google for memory improvement."], "answer": 1, "explain": "细节题。第三段解释谷歌效应：我们倾向于忘记那些知道可以轻松在网上找到的信息，对应B。"}, {"q": "What can be inferred about the author's attitude toward smartphones?", "options": ["A. They are entirely harmful.", "B. They are useful but should be used with caution.", "C. They will be replaced by other devices.", "D. They are only good for entertainment."], "answer": 1, "explain": "推断题。文章既提到智能手机的积极影响，也指出如社交伤害等缺点，最后强调要明智使用，因此作者持谨慎乐观态度，选B。"}, {"q": "The word 'detrimental' in paragraph 7 is closest in meaning to:", "options": ["A. helpful", "B. harmful", "C. important", "D. common"], "answer": 1, "explain": "词义题。'detrimental'意为'有害的'，与B选项harmful同义，且上下文提到过度使用对面对面交流有负面影响。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

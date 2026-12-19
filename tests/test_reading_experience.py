@@ -92,7 +92,7 @@ class ReadingExperienceContractTest(unittest.TestCase):
             "function queueCurrentLearningFeedback",
             "Object.keys(queue).sort()",
             "feedbackSyncPromise",
-            "JSON.stringify(latest)===JSON.stringify(payload)",
+            "JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)",
             "if(!dates.length)return true",
         ):
             self.assertIn(marker, html)

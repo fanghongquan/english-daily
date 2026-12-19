@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Half a Plate of Colour: Small Truths About Eating Well</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-26", "level": "CET-4", "title": "Half a Plate of Colour: Small Truths About Eating Well", "title_zh": "半盘色彩：关于吃得好的几个小真相", "intro_zh": "本文约 519 词，围绕“健康饮食的小常识”展开，从食物颜色、餐盘比例、膳食纤维、含糖饮料、进食速度到隐形盐，给出具体数据与可操作建议，含 6 个 CET-4 核心词，适合四级阅读训练。", "paragraphs": [{"en": "Stand in any supermarket and you will see shelves full of promises: low-fat biscuits, sugar-free sweets, vitamin water. Yet the plainest advice from doctors is also the hardest to follow — eat more plants, less salt, and stop before you feel full. The good news is that a few \u003cspan class=\"kw\" data-ipa=\"ˈsensəbl\" data-def=\"明智的；合理的\"\u003esensible\u003c/span\u003e rules can make a real difference, and they cost almost nothing.", "zh": "站在任何一家超市里，你都会看到货架上满是承诺：低脂饼干、无糖糖果、维生素水。然而医生给出的最朴素的建议，往往也最难做到——多吃植物性食物，少吃盐，在感到饱之前就停下。好消息是，几条明智的小规则就能带来实实在在的改变，而且几乎不花什么钱。"}, {"en": "The first rule is colour. The World Health Organization suggests that adults eat at least 400 grams of fruit and vegetables a day — about five small \u003cspan class=\"kw\" data-ipa=\"ˈpɔːrʃn\" data-def=\"一份；（食物的）份额\"\u003eportions\u003c/span\u003e. Each colour carries its own \u003cspan class=\"kw\" data-ipa=\"ˈnuːtriənt\" data-def=\"营养素\"\u003enutrients\u003c/span\u003e: orange carrots provide vitamin A, red tomatoes provide lycopene, and dark green leaves provide iron and calcium. A plate with three colours is usually a plate with three kinds of protection.", "zh": "第一条规则是颜色。世界卫生组织建议成年人每天至少吃 400 克水果和蔬菜——大约五小份。每种颜色都带着自己的营养素：橙色的胡萝卜提供维生素 A，红色的番茄提供番茄红素，深绿色的叶子菜提供铁和钙。一盘有三种颜色的食物，通常就是三种保护。"}, {"en": "Nutritionists often draw a plate instead of writing a list. Imagine yours cut into four parts: two filled with vegetables or salad, one with rice, bread or noodles, and one with fish, eggs, beans or meat. Nothing is banned; the shape of the meal does the work. People who arrange food this way tend to eat more vegetables without ever feeling that they are on a diet.", "zh": "营养学家常常画一只餐盘，而不是列一张清单。设想把你的盘子分成四份：两份装满蔬菜或沙拉，一份装米饭、面包或面条，一份装鱼、蛋、豆类或肉。没有什么是被禁止的；是这一餐的形状在起作用。这样摆放食物的人往往吃到更多蔬菜，却从不觉得自己在节食。"}, {"en": "The second rule is \u003cspan class=\"kw\" data-ipa=\"ˈfaɪbər\" data-def=\"纤维；膳食纤维\"\u003efiber\u003c/span\u003e. Adults need about 25 to 30 grams a day, yet most of us get barely half that. Fiber slows the release of sugar into the blood and keeps you full for longer. An apple offers about 4 grams; a bowl of beans, about 15. Whole grains, nuts and vegetables are the cheapest sources, and they \u003cspan class=\"kw\" data-ipa=\"ˈsætɪsfaɪ\" data-def=\"使满足；使有饱足感\"\u003esatisfy\u003c/span\u003e hunger far better than a bag of crisps.", "zh": "第二条规则是膳食纤维。成年人每天需要大约 25 到 30 克，而我们大多数人连一半都吃不到。纤维能减缓糖分进入血液的速度，并让你更长时间不饿。一个苹果约含 4 克，一碗豆子约含 15 克。全谷物、坚果和蔬菜是最便宜的来源，而且它们解除饥饿的效果远胜一袋薯片。"}, {"en": "Then read the back of the packet, not the front. A 500-millilitre bottle of fruit juice may hold 50 grams of sugar — ten teaspoons — even though the picture on it shows a sunny orchard. WHO advises keeping free sugars below 10 percent of daily energy, and says 5 percent brings extra benefit. Checking the sugar line on a label takes five seconds and can save you a hundred grams a day.", "zh": "然后请看包装的背面，而不是正面。一瓶 500 毫升的果汁可能含 50 克糖——十茶匙——尽管瓶身上的图片画着一片阳光下的果园。世界卫生组织建议把游离糖控制在每日能量的 10% 以下，并表示降到 5% 会带来额外好处。看一眼标签上的糖那一行只花五秒，却能让你每天少摄入上百克糖。"}, {"en": "Slow down. Your brain needs about twenty minutes to receive the signal that food has arrived. People who finish a meal in eight minutes often reach for a second helping before that message lands. Putting the fork down between bites, or drinking a glass of water first, gives the body time to catch up. Studies of large groups repeatedly link fast eating with higher body weight.", "zh": "慢一点。你的大脑大约需要二十分钟才能接收到“食物到了”的信号。八分钟吃完一餐的人，往往在那条信息到达之前就又添了一份。每吃几口就把叉子放下，或者先喝一杯水，能留给身体追赶的时间。对大规模人群的研究一再把吃得太快与更高的体重联系起来。"}, {"en": "Salt hides where you least expect it: in bread, instant noodles, soy sauce and processed meat. WHO suggests less than 5 grams of salt a day — roughly one level teaspoon — yet many of us eat twice that. Water is the simplest drink, while sweet tea and cola add sugar with no nutrients at all. A useful \u003cspan class=\"kw\" data-ipa=\"swɑːp\" data-def=\"替换；交换\"\u003eswap\u003c/span\u003e: sparkling water with lemon instead of a fizzy drink, or a handful of nuts instead of biscuits at four o'clock.", "zh": "盐藏在你最想不到的地方：面包、方便面、酱油和加工肉制品里。世界卫生组织建议每天吃盐少于 5 克——大约一平茶匙——可我们许多人吃的是这个量的两倍。水是最简单的饮品，而甜茶和可乐只增加糖，毫无营养。一个有用的替换办法：用加柠檬的气泡水代替碳酸饮料，或者在下午四点用一把坚果代替饼干。"}, {"en": "No single food decides your health, and no single meal ruins it. What matters is the pattern you repeat over weeks: a little more colour, a little more fiber, a little less salt and sugar. Start with one change you can keep — a piece of fruit at breakfast, perhaps — and let the rest follow.", "zh": "没有哪一种食物能决定你的健康，也没有哪一顿饭会把它毁掉。真正重要的是你几周以来重复的那个模式：多一点颜色，多一点纤维，少一点盐和糖。从一项你能坚持的改变开始——比如早餐加一个水果——其余的会随之而来。"}], "questions": [{"q": "What is the main purpose of the passage?", "options": ["To explain why supermarkets sell unhealthy products.", "To warn readers that fruit and vegetables can be harmful.", "To offer practical, science-based tips for eating better.", "To compare home cooking with restaurant meals."], "answer": 2, "explain": "全文围绕健康饮食的几条小常识展开：颜色多样、餐盘比例、纤维、看标签、放慢速度、隐形盐和替换饮品，属于“提供实用且基于科学的饮食建议”，故选第三项。第一项只是开头场景，第二项与原文相反，第四项文中未作比较。"}, {"q": "According to the passage, how much fiber do adults need each day?", "options": ["About 4 grams.", "About 15 grams.", "Between 25 and 30 grams.", "At least 50 grams."], "answer": 2, "explain": "第四段明确写道 Adults need about 25 to 30 grams a day。4 克是一个苹果的纤维含量，15 克是一碗豆子的含量，50 克是果汁里可能含的糖量，均为干扰项。"}, {"q": "Why does the author mention that the brain needs about twenty minutes to get the message that food has arrived?", "options": ["To show that preparing a meal takes a long time.", "To explain why people who eat fast tend to eat more.", "To prove that water is better than juice.", "To argue that lunch should last at least an hour."], "answer": 1, "explain": "第六段说明大脑接收饱腹信号需要约二十分钟，吃得太快的人在信号到达前就已添了第二份，因此该细节是为了解释吃饭快的人为何吃得更多，选第二项。文中并未主张午餐要吃一小时。"}, {"q": "The word 'swap' in the seventh paragraph is closest in meaning to ____.", "options": ["exchange", "addition", "recipe", "warning"], "answer": 0, "explain": "该句举例说明用加柠檬的气泡水代替碳酸饮料、用坚果代替饼干，因此 swap 意为“替换、交换”，与 exchange 最接近。addition（增加）、recipe（食谱）、warning（警告）均不符合语境。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Tiny Pieces, Big Trouble: The Plastic That Never Really Leaves the Sea</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-05", "level": "CET-4", "title": "Tiny Pieces, Big Trouble: The Plastic That Never Really Leaves the Sea", "title_zh": "微小的碎片，巨大的麻烦：从未真正离开海洋的塑料", "intro_zh": "本文约 539 词，CET-4 难度，含 6 个重点词（debris, swallow, accumulate, consume, fragile, crucial），适合练习主旨、细节、推断与词义题。", "paragraphs": [{"en": "In 1997, a sailor named Charles Moore was sailing home across the Pacific Ocean when he noticed something strange: plastic bottles, caps and fishing nets floating around his boat, day after day, hundreds of miles from the nearest city. He had accidentally found what scientists now call the Great Pacific Garbage Patch, a huge area of ocean where gentle currents gather waste from many countries at once.", "zh": "1997年，一位名叫查尔斯·摩尔的帆船手正驾船穿越太平洋返航，这时他注意到一件怪事：塑料瓶、瓶盖和渔网日复一日地漂在他的船周围，而这里离最近的城市有数百英里。他无意中发现了如今科学家所说的“太平洋大垃圾带”——一片巨大的海域，温和的洋流把来自许多国家的垃圾汇聚到一起。"}, {"en": "Many people imagine a solid island of rubbish there. In fact, most of the patch cannot be seen. Sunlight, salt and waves slowly break plastic into smaller and smaller pieces. Any piece shorter than five millimetres is called a microplastic. This \u003cspan class=\"kw\" data-ipa=\"dəˈbriː\" data-def=\"碎片；残骸\"\u003edebris\u003c/span\u003e can float for decades and travel thousands of kilometres.", "zh": "很多人以为那里是一座实心的垃圾岛。事实上，垃圾带的大部分是看不见的。阳光、盐分和海浪慢慢把塑料分解成越来越小的碎片。任何小于五毫米的碎片都被称为微塑料。这些碎片能在海上漂浮几十年，漂移数千公里。"}, {"en": "Sea animals do not read labels. Fish, shrimp and even tiny plankton mistake the colourful bits for food and \u003cspan class=\"kw\" data-ipa=\"ˈswɑːloʊ\" data-def=\"吞下；吞咽\"\u003eswallow\u003c/span\u003e them. A 2019 study found microplastics in the stomachs of fish caught in nearly every ocean. Researchers have also found them in Arctic ice, in mountain rain, and in the water coming out of our taps. Nobody knows exactly how much plastic is floating out there, but some estimates run into the millions of tonnes.", "zh": "海洋动物不会看标签。鱼、虾甚至微小的浮游生物都会把这些五颜六色的碎片误当成食物吞下去。2019年的一项研究发现，在几乎每个大洋捕获的鱼的胃里都有微塑料。研究人员还在北极的冰、山区的雨水以及从我们水龙头里流出的水中发现了它们。没有人确切知道海上漂着多少塑料，但有些估计达到数百万吨。"}, {"en": "When a small fish eats plastic, the plastic does not disappear. Larger fish eat those small fish, and the particles \u003cspan class=\"kw\" data-ipa=\"əˈkjuːmjəleɪt\" data-def=\"积累；积聚\"\u003eaccumulate\u003c/span\u003e inside their bodies. This means people who regularly \u003cspan class=\"kw\" data-ipa=\"kənˈsuːm\" data-def=\"吃；摄入；消耗\"\u003econsume\u003c/span\u003e seafood may also take in a small amount of plastic. Scientists are still studying how harmful this is, but most agree that reducing plastic in the sea matters for our health.", "zh": "小鱼吃下塑料后，塑料并不会消失。大鱼吃掉这些小鱼，颗粒便在它们体内不断累积。这意味着经常吃海鲜的人也可能摄入少量塑料。科学家仍在研究这有多大危害，但大多数人认为，减少海洋中的塑料对我们的健康是有影响的。"}, {"en": "The scale of the problem is easy to underestimate. Most of the waste starts as something we use only once: bags, cups, packaging and bottles. The United Nations estimates that about eleven million tonnes of plastic enter the ocean every year, which is like emptying one rubbish truck into the sea every minute. A plastic bottle needs roughly 450 years to break down completely. By 2040, without action, the amount could almost triple.", "zh": "这一问题的规模很容易被低估。大部分垃圾最初都只是我们只用一次的东西：袋子、杯子、包装和瓶子。联合国估计，每年约有1100万吨塑料进入海洋，相当于每分钟往海里倒一卡车垃圾。一个塑料瓶大约需要450年才能完全降解。如果再不采取行动，到2040年这个数量几乎会翻三倍。"}, {"en": "Wildlife pays the price first. Seabirds feed plastic pieces to their chicks without knowing, and many chicks do not survive. Turtles mistake floating bags for jellyfish. Lost fishing nets, called ghost nets, continue to catch fish for years. Plastic also carries harmful chemicals that can enter the bodies of the animals that eat it. Even coral, already \u003cspan class=\"kw\" data-ipa=\"ˈfrædʒl\" data-def=\"脆弱的；易碎的\"\u003efragile\u003c/span\u003e, is easily damaged by plastic that blocks sunlight.", "zh": "最先付出代价的是野生动物。海鸟在不知情的情况下把塑料碎片喂给雏鸟，许多雏鸟因此活不下来。海龟会把漂浮的塑料袋误认成水母。遗失的渔网——被称为“幽灵网”——会持续捕鱼多年。塑料还携带有害化学物质，会进入吃下它的动物体内。就连本就脆弱的珊瑚，也很容易被遮挡阳光的塑料伤害。"}, {"en": "Yet there is real progress. Such efforts play a \u003cspan class=\"kw\" data-ipa=\"ˈkruːʃl\" data-def=\"至关重要的；关键的\"\u003ecrucial\u003c/span\u003e part, even though they cannot solve the problem alone. A Dutch project called The Ocean Cleanup has built long floating barriers that collect plastic while letting fish swim underneath. Its river machines, named Interceptors, catch rubbish before it reaches the sea. In 2008, Rwanda became one of the first countries to ban thin plastic bags, and its capital is now noticeably cleaner. In Kenya, plastic bags were banned in 2017, and many shoppers now carry cloth bags without thinking twice. More than 100 countries have since passed similar laws.", "zh": "不过也有实实在在的进展。这些努力发挥着关键作用，尽管单靠它们无法解决问题。荷兰的一个名为“海洋清理”的项目建造了长长的浮动屏障，在收集塑料的同时让鱼从下面游过。它的河道机器名为“拦截者”，能在垃圾入海之前将其截住。2008年，卢旺达成为最早禁止薄塑料袋的国家之一，其首都如今明显更干净了。在肯尼亚，塑料袋于2017年被禁止，许多购物者现在会毫不犹豫地自带布袋。此后已有100多个国家通过了类似的法令。"}, {"en": "Scientists say the answer is not only cleaning up, but producing less. Choosing a reusable bottle, refusing a plastic straw and joining a local beach clean all help, even if the effect of one person seems small. The sea has carried our waste quietly for decades; it is time we carried the responsibility instead.", "zh": "科学家说，答案不只是清理，而是少生产。选择一个可重复使用的水瓶、拒绝一根塑料吸管、参加一次当地的净滩活动，这些都有帮助，哪怕一个人的作用看起来很小。几十年来，海洋一直默默承载着我们的垃圾；现在该轮到我们承担责任了。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How a sailor discovered a floating island of rubbish.", "Why plastic waste in the ocean is a growing problem and what is being done about it.", "Why fish in the Pacific Ocean are becoming smaller.", "How to build machines that clean up rivers."], "answer": 1, "explain": "全文从发现太平洋垃圾带谈起，说明塑料在海中如何破碎、进入食物链并危害生物，最后介绍治理措施，因此 B 最全面。A 只是开头的引子；C 文中并未提及鱼变小；D 只是第七段的一个细节。"}, {"q": "According to the passage, what happens to most plastic in the ocean?", "options": ["It is eaten by seabirds within a few years.", "It sinks to the bottom and disappears.", "It is gradually broken into tiny pieces by sunlight, salt and waves.", "It is collected by ships from more than 100 countries."], "answer": 2, "explain": "第二段明确指出阳光、盐分和海浪把塑料分解成越来越小的碎片，故 C 正确。A、B 与原文不符；D 是对第七段立法的曲解，文中并未说船只收集垃圾。"}, {"q": "What can be inferred from the last two paragraphs?", "options": ["Individual actions make no difference at all.", "Both technology and government policy play a part in reducing plastic waste.", "Rwanda was the first country to ban all plastic products.", "The Ocean Cleanup has already removed all the plastic from the sea."], "answer": 1, "explain": "最后两段既提到技术手段（浮动屏障、拦截者河道机器），也提到政府立法（卢旺达、肯尼亚及100多个国家），可推断两者都在发挥作用，故选 B。A 与末段“这些都有帮助”相矛盾；C 中卢旺达禁止的是薄塑料袋，并非所有塑料制品；D 过于绝对。"}, {"q": "The word 'accumulate' in Paragraph 4 is closest in meaning to ______.", "options": ["build up", "break down", "give off", "wash away"], "answer": 0, "explain": "accumulate 意为“积累、聚积”，与 build up 意思最接近。break down 意为“分解”，give off 意为“散发”，wash away 意为“冲走”，均与上下文不符。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

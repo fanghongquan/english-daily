@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Seat Saved at Lunch: How Friendship Quietly Holds a Life Together</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-16", "level": "CET-4", "title": "A Seat Saved at Lunch: How Friendship Quietly Holds a Life Together", "title_zh": "午餐时留的一个座位：友谊如何悄悄支撑我们的生活", "intro_zh": "本文约526词，围绕友谊在日常生活中的意义展开，包含研究数据与具体事例，难度适合CET-4阅读训练。", "paragraphs": [{"en": "On a rainy Monday at a university in Wuhan, Lin Yue saved a seat next to her in the crowded cafeteria. Her friend arrived late, wet and tired, but the warm bowl of noodles and the small wave of a hand made the day feel lighter. This ordinary moment shows what friendship often does: it does not shout; it quietly stands beside us and makes a hard day easier.", "zh": "在武汉一所大学一个下雨的周一，林悦在拥挤的食堂里给朋友留了旁边的座位。朋友来晚了，又湿又累，但那碗热面和一个小小的挥手让这一天轻松了许多。这个普通的时刻展现了友谊常常做的事：它不喧哗，只是安静地站在我们身旁，让艰难的一天变得好过一些。"}, {"en": "Friendship means more than birthday parties or long messages. It is the daily \u003cspan class=\"kw\" data-ipa=\"kəmˈpænjənʃɪp\" data-def=\"陪伴\"\u003ecompanionship\u003c/span\u003e that turns a hard morning into a manageable one. A friend remembers that you hate spicy food, notices when you are quiet, and asks a simple question: 'Are you okay?' Such small acts create a sense of safety that large gestures rarely match, because they say: I see you, and I am here.", "zh": "友谊不仅仅意味着生日聚会或长篇信息。正是日常的陪伴，把一个艰难的早晨变得可以应付。朋友记得你不吃辣，注意到你安静下来，并问一个简单的问题：‘你还好吗？’这些小小的举动创造了一种安全感，这是盛大姿态很少能比拟的，因为它们表达的是：我看见你，我在这里。"}, {"en": "Research supports this everyday experience. The Harvard Study of Adult Development has followed a group of men since 1938 and later studied their families. It found that close relationships are one of the strongest predictors of happiness and health in later life. Money and fame mattered less. People who kept warm connections tended to be happier, healthier, and more satisfied with their lives.", "zh": "研究支持这种日常经验。哈佛成人发展研究自1938年起追踪一组男性，后来又研究了他们的家庭。研究发现，亲密关系是晚年幸福与健康最有力的预测因素之一。金钱和名声的重要性反而较小。保持温暖联系的人往往更快乐、更健康，对生活也更满意。"}, {"en": "Friendship also protects against \u003cspan class=\"kw\" data-ipa=\"ˈloʊnlinəs\" data-def=\"孤独\"\u003eloneliness\u003c/span\u003e. A 2015 analysis of many studies found that loneliness raised the risk of early death by about 26 percent. Loneliness is not just a sad feeling; it can affect sleep, stress, and even immune function. A weekly phone call, a shared meal, or a short walk can make a real difference, especially for people who live alone or have moved to a new city.", "zh": "友谊还能抵御孤独。2015年对多项研究的分析发现，孤独会使早逝风险增加约26%。孤独不只是一种悲伤的感觉；它会影响睡眠、压力，甚至免疫功能。每周一次电话、一顿一起吃的饭或一段短途散步都能带来真正的改变，尤其是对独居或刚搬到新城市的人而言。"}, {"en": "Consider Chen Hao, a sophomore who fell ill before a final exam. His roommate posted notes on the door, brought hot soup, and walked with him to the clinic. Chen said later that the medicine helped, but what really calmed him was knowing someone was there. Friendship provides practical \u003cspan class=\"kw\" data-ipa=\"səˈpɔːrt\" data-def=\"支持\"\u003esupport\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"ɪˈmoʊʃənl\" data-def=\"情绪上的\"\u003eemotional\u003c/span\u003e comfort at the same time. It turns a scary week into a shared problem, and a shared problem is easier to carry.", "zh": "看看陈浩，一个大二学生，在期末考试前病倒了。他的室友把笔记贴在门上，带来热汤，还陪他走到诊所。陈浩后来说，药有帮助，但真正让他安心的是知道有人在身边。友谊同时提供实际支持和情绪安慰。它把可怕的一周变成共同的问题，而共同的问题更容易承担。"}, {"en": "Good friendship is not automatic; it grows through small, repeated actions. Send a message when a friend mentions a bad day. Share a snack. Walk together to class. These actions build \u003cspan class=\"kw\" data-ipa=\"trʌst\" data-def=\"信任\"\u003etrust\u003c/span\u003e. Trust means you can be honest without fear, and you can ask for help without shame. It is the quiet base that lets people relax and be themselves. Without trust, even a long friendship can feel thin and careful.", "zh": "好的友谊不是自动形成的；它通过细小而反复的行动成长。朋友提到糟糕的一天时发条信息。分享一份零食。一起走去上课。这些行动建立信任。信任意味着你可以不怕地说真话，也可以不羞愧地寻求帮助。它是让人放松、做自己的安静基础。没有信任，即使长久的友谊也可能显得单薄而拘谨。"}, {"en": "Friends also help us grow. A true friend may tell you that your plan is weak or that you have been unfair. That honesty can hurt for a minute, but it often saves us from bigger mistakes. In a healthy friendship, people challenge each other gently and celebrate each other's success without jealousy. This kind of connection supports long-term \u003cspan class=\"kw\" data-ipa=\"ˌwel ˈbiːɪŋ\" data-def=\"幸福安康\"\u003ewell-being\u003c/span\u003e and gives us courage to try new things.", "zh": "朋友也帮助我们成长。真正的朋友可能会告诉你，你的计划不够扎实，或者你做得不公平。这种诚实可能让人一时难受，但常常让我们免于更大的错误。在健康的友谊中，人们温和地彼此挑战，并毫无嫉妒地庆祝对方的成功。这种联系支持长期的幸福安康，并给我们尝试新事物的勇气。"}, {"en": "Friendship is not a luxury; it is a basic part of a healthy life. It can be a seat saved at lunch, a soup delivered at night, or a message that says 'I remember.' These small choices add up. Tomorrow, try to be that friend for someone else.", "zh": "友谊不是奢侈品；它是健康生活的基本组成部分。它可以是午餐时留的一个座位，夜里送来的一碗汤，或一条写着‘我记得’的信息。这些小小的选择会累积起来。明天，试着为别人做那样的朋友吧。"}], "questions": [{"q": "What is the main message of the passage?", "options": ["Friendship is mainly about big celebrations and expensive gifts.", "Small, regular acts of friendship support health and happiness.", "People should avoid loneliness by working harder.", "Harvard researchers studied money and fame for many years."], "answer": 1, "explain": "文章用留座位、送汤、发信息等小事说明友谊的价值，并引用研究说明亲密关系有助于健康和幸福，因此B最符合主旨。"}, {"q": "According to the Harvard Study of Adult Development, close relationships are ______.", "options": ["less important than money and fame", "a strong predictor of later happiness and health", "only useful for young people", "easy to build without any effort"], "answer": 1, "explain": "第三段明确指出，亲密关系是晚年幸福与健康最有力的预测因素之一，金钱和名声的重要性反而较小。"}, {"q": "Why does the author mention Chen Hao's experience?", "options": ["To show that roommates often argue.", "To explain how to cure a cold.", "To illustrate practical and emotional support from friends.", "To prove that exams are too stressful."], "answer": 2, "explain": "陈浩生病时，室友送汤、送笔记并陪他去诊所，例子用来说明友谊能同时提供实际支持和情绪安慰。"}, {"q": "What does the word 'thin' in paragraph 6 most probably mean?", "options": ["Not thick in size.", "Weak and lacking depth.", "Very formal in manner.", "Short in length."], "answer": 1, "explain": "第六段说没有信任，即使长久的友谊也会显得'thin and careful'，这里指关系单薄、缺乏深度，因此B最合适。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

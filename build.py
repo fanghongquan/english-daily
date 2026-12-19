@@ -7,6 +7,8 @@
 """
 import json, sys, glob, os, html
 from pathlib import Path
+import envload
+envload.load()
 from article_validation import prepare_article
 
 ROOT = Path(__file__).parent
@@ -30,6 +32,7 @@ ARCHIVE_TMPL = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>每日英语 · 历史目录</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <script>
 (function(){try{var t=localStorage.getItem('theme');
   if(t!=='light'&&t!=='dark') t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
@@ -129,12 +132,18 @@ def pick_latest():
 
 def build(json_path: str) -> str:
     data = prepare_article(json.loads(Path(json_path).read_text(encoding="utf-8")))
-    api_endpoint = os.environ.get("TTS_API_URL", "")   # 云函数地址(GitHub 变量 TTS_API_URL)
+    # WorkBuddy 云服务公开配置：endpoint / publishableKey / oauthRelayBaseUrl
+    # 由 publicConfig 提供，写在 secret.env（gitignore），注入前端初始化。
+    cloud_cfg = {
+        "endpoint": os.environ.get("CLOUD_ENDPOINT", ""),
+        "oauthRelayBaseUrl": os.environ.get("CLOUD_OAUTH_RELAY", ""),
+        "publishableKey": os.environ.get("CLOUD_PUBLISHABLE_KEY", ""),
+    }
     tpl = TEMPLATE.read_text(encoding="utf-8")
     page = (tpl
             .replace("__ARTICLE_DATA__", _json_for_script(data))
             .replace("__TITLE__", html.escape(data.get("title", "每日英语")))
-            .replace("__API_ENDPOINT__", _json_for_script(api_endpoint)))
+            .replace("__CLOUD_CONFIG__", _json_for_script(cloud_cfg)))
     SITE.mkdir(exist_ok=True)
     out = SITE / f"{data['date']}.html"
     out.write_text(page, encoding="utf-8")

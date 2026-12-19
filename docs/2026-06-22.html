@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Why the Sky Appears Blue: The Science Behind the Colors of Our World</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-06-22", "level": "CET-4", "title": "Why the Sky Appears Blue: The Science Behind the Colors of Our World", "title_zh": "为什么天空是蓝色的：我们世界色彩背后的科学", "intro_zh": "本文约664词，解释瑞利散射的科学原理，说明为何天空呈现蓝色、日出日落时变红，以及云朵为何是白色。内容贴近生活，包含具体事例和数据。", "paragraphs": [{"en": "Have you ever looked up at a clear blue sky and wondered why it is blue? It is a question that has fascinated humans for centuries. The answer lies not in the sky itself, but in the way sunlight interacts with Earth's \u003cspan class=\"kw\" data-ipa=\"/ˈætməsˌfɪr/\" data-def=\"n. 大气层\"\u003eatmosphere\u003c/span\u003e. When sunlight reaches our planet, it is made up of many colors, just like a rainbow. These colors travel in waves, and each color has a different wavelength. Blue light has a shorter wavelength than red light, which makes it more easily \u003cspan class=\"kw\" data-ipa=\"/ˈskætərəd/\" data-def=\"v. 散射\"\u003escattered\u003c/span\u003e by the tiny molecules of air and other particles in the sky. This scattering process, known as Rayleigh scattering, is what gives the sky its \u003cspan class=\"kw\" data-ipa=\"/ˈkærəktərɪstɪk/\" data-def=\"adj. 特有的\"\u003echaracteristic\u003c/span\u003e blue hue.", "zh": "你是否曾仰望清澈的蓝天，好奇它为什么是蓝色的？这个问题已经困扰了人类几个世纪。答案并不在于天空本身，而在于太阳光与地球大气层相互作用的方式。当阳光到达我们的星球时，它由许多颜色组成，就像彩虹一样。这些颜色以波的形式传播，每种颜色都有不同的波长。蓝光的波长比红光短，这使得它更容易被空气中微小的分子和其他颗粒散射。这种被称为瑞利散射的散射过程，赋予了天空特有的蓝色色调。"}, {"en": "To understand this better, imagine a game of pool. When you hit a cue ball into a group of balls, the smaller balls tend to scatter more easily. Similarly, blue light, with its short wavelength, interacts more frequently with the small gas molecules in the \u003cspan class=\"kw\" data-ipa=\"/əˈtɪəriə/\" data-def=\"adj. 大气的\"\u003eatmospheric\u003c/span\u003e layer, bouncing in all directions. This scattered blue light then reaches our eyes from every part of the sky, making the entire dome appear blue. On the other hand, red light, with its longer wavelength, travels more \u003cspan class=\"kw\" data-ipa=\"/ˈstɜrɛkli/\" data-def=\"adv. 径直地\"\u003estraightly\u003c/span\u003e and is scattered less. That is why the sun itself looks yellowish-white; the blue light has been removed from the direct sunlight, leaving a mix of other colors.", "zh": "为了更好地理解这一点，想象一下打台球。当你用主球撞击一堆球时，较小的球往往更容易散开。类似地，蓝光由于其较短的波长，更频繁地与大气的微小气体分子相互作用，向各个方向散射。这些散射的蓝光从天空的各个部分进入我们的眼睛，使整个穹顶看起来是蓝色的。另一方面，红光波长较长，传播更直接，散射较少。这就是为什么太阳本身看起来是黄白色的；蓝光从直射阳光中被移除，留下了其他颜色的混合光。"}, {"en": "Now, have you noticed that the sky is not always blue? During sunrise and sunset, the sky often turns red, orange, or pink. This happens because the sun is lower in the sky, and its light has to pass through a thicker layer of the \u003cspan class=\"kw\" data-ipa=\"/ˈætməsˌfɪr/\" data-def=\"n. 大气层\"\u003eatmosphere\u003c/span\u003e to reach our eyes. As a result, almost all of the blue light is scattered away before it gets to us, leaving the longer wavelength colors like red and orange \u003cspan class=\"kw\" data-ipa=\"/dəˈmɪnənt/\" data-def=\"adj. 主要的\"\u003edominant\u003c/span\u003e. The same \u003cspan class=\"kw\" data-ipa=\"/ˈfenəmənən/\" data-def=\"n. 现象\"\u003ephenomenon\u003c/span\u003e is responsible for the reddish colors we see in the smoke from fires or in the dust of a desert sky.", "zh": "那么，你是否注意到天空并不总是蓝色的呢？在日出和日落时，天空常常变成红色、橙色或粉色。这是因为太阳位置较低，其光线必须穿过更厚的大气层才能到达我们眼中。结果，几乎所有的蓝光都在到达我们之前被散射掉了，留下波长较长的颜色如红色和橙色占据主导。同样的现象也解释了为什么我们在火灾的烟雾中或沙漠天空的尘土中会看到偏红的颜色。"}, {"en": "What about clouds? They are white because the water \u003cspan class=\"kw\" data-ipa=\"/ˈdrɒplɪt/\" data-def=\"n. 小滴\"\u003edroplets\u003c/span\u003e or ice crystals inside them are much larger than the molecules of air. For these larger particles, all colors of light are scattered equally—a process called Mie scattering. So when sunlight hits a cloud, all the colors are reflected toward our eyes at once, resulting in white. However, if a cloud is thick enough, it can block most of the sunlight, making it appear gray or dark. The \u003cspan class=\"kw\" data-ipa=\"/ˈsaɪz/\" data-def=\"n. 大小\"\u003esize\u003c/span\u003e of the particles determines which scattering process occurs.", "zh": "那么云朵呢？它们是白色的，因为云中的水滴或冰晶比空气分子大得多。对于这些较大的颗粒，所有颜色的光都被等量地散射——这个过程称为米氏散射。所以当阳光照射到云朵上时，所有颜色同时被反射到我们眼中，结果呈现白色。然而，如果云层很厚，它可能会阻挡大部分阳光，使其看起来是灰色或暗色。颗粒的大小决定了哪种散射过程会发生。"}, {"en": "The blue sky we see is actually a result of a \u003cspan class=\"kw\" data-ipa=\"/ˈkɒmplɪkətɪd/\" data-def=\"adj. 复杂的\"\u003ecomplicated\u003c/span\u003e interplay of light and matter. Without the atmosphere, the sky would be black, like it is on the moon. During the day, the moon's sky remains dark because there is no air to scatter sunlight. This \u003cspan class=\"kw\" data-ipa=\"/kənˈtræst/\" data-def=\"n. 对比\"\u003econtrast\u003c/span\u003e highlights the importance of Earth's gaseous envelope in creating the colorful world we live in. Interestingly, the same Rayleigh scattering also explains why the sky appears \u003cspan class=\"kw\" data-ipa=\"/ˈlævəndər/\" data-def=\"adj. 淡紫色的\"\u003elavender\u003c/span\u003e or purple under certain conditions, though our eyes are less sensitive to those wavelengths.", "zh": "我们看到的蓝天实际上是光与物质复杂相互作用的结果。如果没有大气层，天空会是黑色的，就像月球上那样。在白天，月球的天空仍然是黑暗的，因为没有空气来散射阳光。这种对比突显了地球气态外壳在创造我们生活的多彩世界中的重要性。有趣的是，同样的瑞利散射也解释了为什么在某些条件下天空会呈现淡紫色或紫色，尽管我们的眼睛对这些波长不那么敏感。"}, {"en": "This knowledge is not just for \u003cspan class=\"kw\" data-ipa=\"/ˈθɪəri/\" data-def=\"n. 理论\"\u003etheory\u003c/span\u003e; it has practical applications. For example, scientists use Rayleigh scattering to study the composition of \u003cspan class=\"kw\" data-ipa=\"/ˈætməsfɪrz/\" data-def=\"n. 大气层（复数）\"\u003eatmospheres\u003c/span\u003e of other planets. By analyzing the colors of light scattered from a planet's atmosphere, they can deduce what gases are present. Similarly, meteorologists use the colors of the sky to predict weather. A red sky at night might indicate clear weather, while a red sky in the morning could mean storms are coming. These \u003cspan class=\"kw\" data-ipa=\"/ˈpræktɪkəl/\" data-def=\"adj. 实际的\"\u003epractical\u003c/span\u003e observations have been used for centuries.", "zh": "这一知识不仅仅是理论，它还有实际应用。例如，科学家利用瑞利散射来研究其他行星大气层的成分。通过分析从行星大气中散射出来的光的颜色，他们可以推断出存在哪些气体。同样，气象学家利用天空的颜色来预测天气。晚上天边泛红可能预示晴朗天气，而早晨天边泛红则可能意味着风暴即将来临。这些实际的观测方法已经被使用了几个世纪。"}, {"en": "Next time you gaze at the sky, remember that the beautiful blue you see is a \u003cspan class=\"kw\" data-ipa=\"/ˈmɪrəkl/\" data-def=\"n. 奇迹\"\u003emiracle\u003c/span\u003e of physics. It is a daily \u003cspan class=\"kw\" data-ipa=\"/rɪˈmaɪndər/\" data-def=\"n. 提醒物\"\u003ereminder\u003c/span\u003e of the invisible processes that shape our world. From the scattering of light to the composition of the air, every element plays a role. So, the next time someone asks, 'Why is the sky blue?', you can explain it with confidence, and maybe even spark a curiosity for science in them.", "zh": "下次当你凝视天空时，请记住你看到的美丽蓝色是物理学的奇迹。它每天提醒着我们那些塑造世界的无形过程。从光的散射到空气的组成，每一个元素都在发挥作用。所以，当下次有人问“为什么天空是蓝色的？”时，你可以自信地解释，甚至可能在他们的心中点燃对科学的好奇心。"}], "vocab": [{"w": "atmosphere", "ipa": "/ˈætməsˌfɪr/", "def": "n. 大气层"}, {"w": "scatter", "ipa": "/ˈskætər/", "def": "v. 散射，分散"}, {"w": "characteristic", "ipa": "/ˌkɛrəktəˈrɪstɪk/", "def": "adj. 特有的，典型的"}, {"w": "atmospheric", "ipa": "/ˌætməsˈfɛrɪk/", "def": "adj. 大气的"}, {"w": "straightly", "ipa": "/ˈstreɪtli/", "def": "adv. 径直地，直接地"}, {"w": "dominant", "ipa": "/ˈdɑmənənt/", "def": "adj. 主要的，占优势的"}, {"w": "phenomenon", "ipa": "/fəˈnɑmənɑn/", "def": "n. 现象"}, {"w": "droplet", "ipa": "/ˈdrɑplət/", "def": "n. 小滴，微滴"}, {"w": "size", "ipa": "/saɪz/", "def": "n. 大小，尺寸"}, {"w": "complicated", "ipa": "/ˈkɑmplɪkeɪtɪd/", "def": "adj. 复杂的"}, {"w": "contrast", "ipa": "/ˈkɑntræst/", "def": "n. 对比，差异"}, {"w": "lavender", "ipa": "/ˈlævəndər/", "def": "adj. 淡紫色的"}, {"w": "theory", "ipa": "/ˈθɪri/", "def": "n. 理论"}, {"w": "atmospheres", "ipa": "/ˈætməsfɪrz/", "def": "n. 大气层（复数）"}, {"w": "practical", "ipa": "/ˈpræktɪkəl/", "def": "adj. 实际的，实用的"}, {"w": "miracle", "ipa": "/ˈmɪrəkəl/", "def": "n. 奇迹"}, {"w": "reminder", "ipa": "/rɪˈmaɪndər/", "def": "n. 提醒物，提示"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

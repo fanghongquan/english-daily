@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · One Word on a Robot: What Really Drives a Scientist</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-23", "level": "CET-4", "title": "One Word on a Robot: What Really Drives a Scientist", "title_zh": "一台机器人身上的一个词：真正驱动科学家的是什么", "intro_zh": "本文约549词，CET-4难度。文章以火星车“好奇号”的命名为例，说明科学家的好奇心更多是有耐心的观察、对意外现象的追问和对自身偏见的警惕，并配有彭齐亚斯与威尔逊、凯库勒、居里夫人等真实事例。正文含6个四级核心词（好奇心、观察、耐心、意外的、证据、怀疑）。", "paragraphs": [{"en": "In 2009, a twelve-year-old girl named Clara Ma won a national essay contest with a few short paragraphs. Her prize was unusual: she got to name a robot. The machine was a car-sized laboratory that would soon travel to Mars and never come back. Clara chose one word — \u003cspan class=\"kw\" data-ipa=\"ˌkjʊriˈɑːsəti\" data-def=\"好奇心\"\u003ecuriosity\u003c/span\u003e. Her reason was simple. Science, she wrote, is not about knowing everything. It is about wanting to know more.", "zh": "2009年，一个名叫克拉拉·马的十二岁女孩凭一篇短短的文章赢得了全国作文比赛。她的奖品很特别：她可以给一台机器人命名。那台机器是一座汽车大小的实验室，很快将飞往火星，并且一去不回。克拉拉选了一个词——好奇。她的理由很简单：科学不是无所不知，而是想知道得更多。"}, {"en": "That word describes a real working habit rather than a personality type. When we picture a scientist, we imagine a white coat, a microscope and a sudden shout of discovery. In fact, most of the job looks dull. It is \u003cspan class=\"kw\" data-ipa=\"əbˈzɜːrv\" data-def=\"观察\"\u003eobserving\u003c/span\u003e the same detail again, cleaning instruments, and recording numbers that nobody will read for years. Curiosity in daily life is mostly \u003cspan class=\"kw\" data-ipa=\"ˈpeɪʃns\" data-def=\"耐心\"\u003epatience\u003c/span\u003e with small things.", "zh": "这个词描述的是一种真实的工作习惯，而不是一种性格类型。我们想象中的科学家，是白大褂、显微镜，还有突然的一声“发现了”。事实上，这份工作的大部分内容看起来很枯燥：反复观察同一个细节，清洗仪器，记录一些多年以后才有人翻看的数字。日常生活里的好奇心，多半是对小事的耐心。"}, {"en": "Take the strangest accident in modern astronomy. In 1964, two young radio engineers, Arno Penzias and Robert Wilson, were testing a huge horn-shaped antenna in New Jersey. A soft hiss would not go away. They pointed the antenna at empty sky — the hiss stayed. They checked the wires, the amplifiers, the connections, everything they could think of.", "zh": "以现代天文学中最奇特的一次意外为例。1964年，两位年轻的无线电工程师阿诺·彭齐亚斯和罗伯特·威尔逊正在新泽西州测试一台巨大的喇叭形天线。一种轻微的嘶嘶声始终不消失。他们把天线对准空旷的天空，那声音还在。他们检查了电线、放大器、接头，以及一切能想到的地方。"}, {"en": "Then they discovered pigeons nesting inside the dish. They trapped the birds, cleaned out the nests and the droppings, and tried again. The hiss was still there. Many people would have called the machine broken and moved on to a different project. These two men kept asking. That \u003cspan class=\"kw\" data-ipa=\"ˌʌnɪkˈspektɪd\" data-def=\"出乎意料的\"\u003eunexpected\u003c/span\u003e noise turned out to be the oldest light in the universe, the faint echo of the Big Bang. They received the Nobel Prize in 1978.", "zh": "后来他们发现，有鸽子在反射面里筑巢。他们捉住鸽子，清掉鸟巢和鸟粪，又重新测试。嘶嘶声依然存在。换作很多人，早就断定机器坏了，转去做别的项目。这两位却一直追问下去。那个出乎意料的噪音，结果是宇宙中最古老的光——大爆炸微弱的回声。1978年他们获得了诺贝尔奖。"}, {"en": "Not every curious person is chasing a prize. Sometimes curiosity simply refuses to accept a clean, complete explanation. The chemist August Kekulé spent years puzzled by the shape of the benzene molecule, a problem that blocked an entire field. He later said the solution came to him while he was half asleep, dreaming of a snake biting its own tail. The closed ring was the missing piece.", "zh": "并非每个好奇的人都在追逐奖项。有时候，好奇心只是拒绝接受一个干净又完整的答案。化学家奥古斯特·凯库勒为苯分子的形状困惑多年，这个问题卡住了整个领域。他后来说，答案是在半睡半醒之间来的，他梦见一条蛇咬住了自己的尾巴。那个闭合的环，正是缺失的那一块。"}, {"en": "This kind of work demands patience as much as cleverness. Marie Curie and her husband spent four years in a cold, leaking shed, boiling tons of rock to separate less than a gram of radium. Nobody promised them success. They kept going because the next question was always more interesting than the last answer, and because a slow result they could trust felt better than a fast one they could not.", "zh": "这类工作对耐心的要求，不亚于对聪明的要求。居里夫人和丈夫在一间寒冷漏风的棚屋里待了四年，煮沸成吨的矿石，只为分离出不到一克的镭。没有人向他们保证会成功。他们坚持下去，因为下一个问题总比上一个答案更有趣，也因为一个慢而可信的结果，胜过一个快却不敢信的结果。"}, {"en": "Curiosity also has enemies. One is the fear of looking foolish in front of colleagues. Another is speed, because a quick answer feels more satisfying than an honest 'I don't know'. A third is pride: we naturally favour \u003cspan class=\"kw\" data-ipa=\"ˈevɪdəns\" data-def=\"证据\"\u003eevidence\u003c/span\u003e that agrees with what we already believe. Careful scientists train themselves to notice when they badly hope a result is true, since that is exactly the moment they should \u003cspan class=\"kw\" data-ipa=\"daʊt\" data-def=\"怀疑\"\u003edoubt\u003c/span\u003e it.", "zh": "好奇心也有敌人。一是怕在同事面前显得愚蠢；二是求快，因为一个快答案总比一句诚实的“我不知道”更让人舒服；三是自尊：我们天生偏爱那些和自己已有看法一致的证据。谨慎的科学家会训练自己留意：什么时候自己特别希望某个结果是真的——而那恰恰是最该怀疑它的时候。"}, {"en": "The habit can be practised by anyone, at any age. Write your questions down before they vanish. Stay a little longer with a result that confuses you. Talk to people outside your own field, because their ordinary question may become your best idea. Clara Ma's single word is now crossing Mars, still sending home photographs of stones that nobody has named. Curiosity, it turns out, is a good name for a machine and a better one for a mind.", "zh": "这种习惯任何人都能练，任何年龄都能练。趁问题还没消失，把它记下来；面对一个让你困惑的结果，多停留一会儿；和本行之外的人聊聊，因为他们随口一问，可能就是你最好的想法。克拉拉·马的那个词如今正穿越火星，不断把一块块无人命名过的石头的照片传回地球。看来，“好奇”这个名字，对一台机器来说很好，对一颗头脑来说更好。"}], "questions": [{"q": "What did Penzias and Wilson do after they removed the pigeons and cleaned the antenna?", "options": ["They sold the antenna to another laboratory.", "They reported that the machine was completely broken.", "They went on looking for the source of the noise.", "They gave up radio astronomy and changed fields."], "answer": 2, "explain": "细节题。第四段说他们捉住鸽子、清掉鸟巢和鸟粪后“tried again”，嘶嘶声仍在，而“These two men kept asking”，即他们继续追查噪声来源，因此选C。"}, {"q": "The phrase 'a clean, complete explanation' in paragraph 5 most probably means ______.", "options": ["a final answer that leaves no question open", "an explanation written in simple English", "a reply given by a famous expert", "a solution reached in a dream"], "answer": 0, "explain": "词义/句意题。第五段以凯库勒为例，说明好奇心“拒绝接受一个干净又完整的答案”，即拒绝接受那种看似把问题一次说清、不再留有余地的解释，故选A。"}, {"q": "Which of the following best states the main idea of the passage?", "options": ["Curiosity is a childish quality that real scientists soon lose.", "Curiosity is a working skill built on patience, doubt and attention to small details.", "Almost all scientific discoveries come from dreams and accidents.", "Scientists depend far more on luck than on training."], "answer": 1, "explain": "主旨题。全文从“好奇号”命名出发，用彭齐亚斯与威尔逊、凯库勒、居里夫人等例子说明好奇心是耐心观察、追问异常、警惕自身偏见的职业能力，故选B。A、C、D均与文意不符或过度绝对。"}, {"q": "What can we infer from the last paragraph?", "options": ["Only young students can develop a curious mind.", "The Mars photographs are the greatest result curiosity has produced.", "Asking people in other fields may help create new ideas.", "Writing down questions is a waste of time."], "answer": 2, "explain": "推断题。末段建议“Talk to people outside your own field, because their ordinary question may become your best idea”，可推知跨领域的提问有助于产生新想法，故选C。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

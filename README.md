@@ -24,85 +24,90 @@
 
 ```
 english-daily/
-├─ template.html          网页模板（阅读交互逻辑都在这里）
+├─ template.html          网页模板（阅读交互 + WorkBuddy 登录 + 云数据库读写）
 ├─ articles/
 │   └─ 2026-06-13.json     一天一篇的文章数据（schema 见此文件）
-├─ docs/                   构建产物：每天一个 HTML + index.html（GitHub Pages 从 /docs 部署）
+├─ docs/                   构建产物：每天一个 HTML + index.html（发布到 WorkBuddy 站点）
 ├─ get_article.py          生成当日文章 JSON（AI 生成 / 抓取）
-├─ build.py                把 JSON 渲染成网页
-├─ push_feishu.py          向飞书 webhook 推交互卡片
-├─ daily.py                一键：生成→构建→推送
-└─ .github/workflows/daily.yml   GitHub Actions 每天定时跑
+├─ build.py                把 JSON 渲染成网页（含云配置注入）
+├─ local_daily.py          本机每日流程（prepare / notify 两阶段）
+├─ cloud_sync.py           档案重算 + 墨墨队列的纯计算（agent 调用）
+├─ profile_client.py       读 state/profile.json 的档案快照
+├─ push_feishu.py          飞书私聊卡片（lark-cli）
+├─ daily.py                旧的一键脚本（手动调试用）
+└─ .github/workflows/daily.yml   GitHub Actions（定时已停，仅手动兜底）
 ```
 
 ---
 
-## 部署建议：GitHub Pages + GitHub Actions（推荐，免费、免服务器）
+## 部署：本机 WorkBuddy 调度 + WorkBuddy 云服务
 
-你之前问「跑在哪里」——最省事的方案是**完全不用买服务器**：
-用 GitHub Pages 托管网页，用 GitHub Actions 当定时器。每天自动生成文章、构建网页、
-推送飞书卡片，零成本。
+当前架构（2026-12-19 起）：**调度在本机 WorkBuddy，网页发布到 WorkBuddy 站点，
+后端数据存 WorkBuddy 云数据库**，不再依赖 GitHub Actions 定时、腾讯云 SCF/COS 和访问码。
 
-**步骤：**
+- **调度**：WorkBuddy automation「每日英语阅读推送·WorkBuddy云服务版」每天 08:40 触发。
+  本机需开机且 WorkBuddy 在运行，否则当天断更（automation 失败不会自动补推）。
+- **网页**：发布在 `https://english-daily-38353.app.workbuddy.host/`，文章链接为
+  `https://english-daily-38353.app.workbuddy.host/<日期>.html?sharecode=DNK5EAWV66`。
+  **链接必须带 sharecode**，否则 403。站点由 automation 每天重新发布（`docs/` 目录）。
+- **GitHub**：仓库仅作代码和历史文章的归档，`daily.yml` 的定时已停，保留手动触发兜底。
+- **推送**：飞书私聊（lark-cli，发给房鸿权），不再是群机器人 webhook。
 
-1. 新建一个 GitHub 仓库（比如 `english-daily`），把本目录所有文件传上去。
-2. 仓库 Settings → Pages → Source 选 `Deploy from a branch`，分支选 `main`、目录选 `/site`。
-   保存后你会得到一个地址：`https://<你的用户名>.github.io/english-daily/`
-3. 仓库 Settings → Secrets and variables → Actions 里配置：
-   - **Secrets**（机密）：`FEISHU_WEBHOOK`、`FEISHU_SECRET`（开了加签才填）、
-     以及内容生成用的 `ANTHROPIC_API_KEY` 或 `OPENAI_API_KEY`
-   - **Variables**（变量）：`SITE_BASE_URL` = 上一步的 Pages 地址（去掉结尾斜杠）；
-     用 OpenAI 兼容服务时再填 `OPENAI_BASE_URL`、`OPENAI_MODEL`
-4. `.github/workflows/daily.yml` 已设好定时，目标送达时间是**北京时间 08:40 左右**。
-   注意 cron 槽位设在北京 06:13，因为 GitHub 的定时触发实测会推迟 2-3 小时，
-   槽位是按这个反推的（不是准时触发），改动原因见那段注释。
-   先在 Actions 页面点 `Run workflow` 手动跑一次，验证能收到飞书卡片。
+### 每日流程（automation 执行，分 6 步）
 
-> 备选方案：如果你有一台常开的电脑 / 云服务器 / 云函数，也可以直接 `crontab` 调
-> `python daily.py`。GitHub Actions 的好处是不用自己维护机器。
+1. `state/` 去重，当天已推送则跳过。
+2. 从云数据库读学习档案快照 → `state/profile.json`。
+3. `python local_daily.py --stage prepare`：生成约 500 词文章、构建纯阅读版 HTML、提交 GitHub。
+4. 重算学习档案（复用 `cloud_sync.py`）、处理墨墨待加词队列。
+5. 用 sites 工具发布 `docs/` 到 WorkBuddy 站点。
+6. `python local_daily.py --stage notify`：飞书私聊推送 + 标记已推送。
+
+本机 Python 无云数据库凭证，第 2/4/5 步由 automation 的 agent 用 MCP 工具完成
+（数据库用 `mode=migrate` 绕过 owner RLS，因为 agent 没有终端用户身份）。
+
+### 本机配置
+
+密钥和云配置写在 `secret.env`（已 gitignore，不进仓库）：
+- `OPENAI_API_KEY` / `OPENAI_BASE_URL` / `OPENAI_MODEL`：LLM（deepseek-flash）。
+- `CLOUD_ENDPOINT` / `CLOUD_OAUTH_RELAY` / `CLOUD_PUBLISHABLE_KEY`：WorkBuddy 云服务公开配置，
+  构建时注入前端，用于 SDK 初始化和登录。
+- `MAIMEMO_TOKEN`：墨墨开放 API token，仅本机 `cloud_sync.py` 使用，不下发前端。
 
 ---
 
 ## 飞书配置
 
-本项目用的是**群自定义机器人 webhook**：
-飞书群 → 设置 → 群机器人 → 添加「自定义机器人」→ 复制 webhook 地址。
-如果你勾选了「签名校验」，把那串密钥配成 `FEISHU_SECRET`。
-卡片里的「开始阅读」按钮会直接跳转到当天的网页。
+推送走**飞书私聊**：lark-cli 以用户身份（`--as user`）发给 `FEISHU_OPEN_ID`
+（默认房鸿权）。首次使用需飞书连接器已授权，user token 到期后需重新授权。
+卡片里的「开始阅读」按钮跳转到当天带 sharecode 的网页。
 
 ### 自动任务的可靠性
 
-每日任务先生成并校验文章、提交到 GitHub Pages，确认当天页面可以访问后才推送飞书。
-飞书明确返回成功后，任务才会在 `state/YYYY-MM-DD.json` 记录完成。备用定时任务依据
-`state/` 去重，而不是依据 HTML 是否存在。
-
-如果飞书推送失败，Actions 会显示红色，且不会写成功状态；后续备用时段会继续重试。
-如果 AI 生成失败，任务同样会失败并等待下一次重试，不再静默推送旧文章。修复配置后也可在
-Actions 页面手动执行工作流恢复。
+每日任务先生成文章、重算档案、发布站点，确认发布成功后才推送飞书。
+飞书明确返回成功后，任务才会在 `state/YYYY-MM-DD.json` 记录完成。
+飞书推送失败时不会写成功状态，下次运行会重试；automation 无备用时段，也需人工处理或等次日。任一步失败都会报告错误，不会静默推送旧文章。
 
 ---
 
-## 云端能力（墨墨生词 · 学习档案）
+## 云端能力（WorkBuddy 云数据库 · WorkBuddy 账号登录）
 
-加生词、难度反馈同步和学习档案读写走一个 SCF 云函数，用个人访问码保护：
-SCF 中配置 `APP_ACCESS_KEY` 和精确的 `ALLOW_ORIGIN`；网页首次使用加生词时输入访问码。
-公开访客不输入访问码仍可正常阅读、答题，只是不能写入墨墨和同步反馈。
-完整部署、API 网关限流和访问码轮换方法见 `SCF_DEPLOY.md`。
+网页用 **WorkBuddy 账号登录**（工具条「使用 WorkBuddy 登录」），登录后才能加生词和同步反馈。
+首次登录在该浏览器自动记住，之后无感。公开访客不登录仍可正常阅读、答题。
+数据存云数据库四张表（`forgetlib` / `feedback_events` / `learning_profile` / `maimemo_queue`），
+按 owner 隔离，RLS 保障不串号。旧的腾讯云 SCF/COS 和访问码机制已废弃。
 
-### 自适应阅读难度（零新增预算）
+### 自适应阅读难度
 
 每篇文章末尾有三级反馈。系统综合你的选择、首次答题得分、阅读完成情况和本篇单词/短语
 操作数量，派生下一篇的新词数和句子复杂度目标（正文长度固定约 500 词，不随能力变化）。
 目标是大约理解 85%–90%，同时每篇遇到 5–8 个值得学习的新词。
 
-- 只复用现有 SCF、私有 COS、GitHub Actions 和每天原本的一次 DeepSeek 生成，不增加模型调用。
-- 手机端自动同步不会弹出访问码；没有已保存访问码时先留在本机，主动点击反馈时才允许输入。
 - 客户端**不上传具体单词或短语**，只上传不重复的操作数量。
+- 加生词先写入 `maimemo_queue`，由每日任务经 `cloud_sync.py` 调墨墨 API 真正写入。
 - 学习档案不可用时自动使用**默认平衡档案**，不会阻断每天发布。
-- GitHub Actions Secret `PROFILE_READ_TOKEN` 与 SCF 同名环境变量必须一致，且不得写进网页。
+- 正文长度由生成端强制 500–580 词，不随档案变化。
 
-为保持零新增预算，不新建云函数、存储桶、付费 Runner 或资源包，也不接受购买/升级提示。
-详细配置和回滚方式见 `SCF_DEPLOY.md`。
+旧的 `SCF_DEPLOY.md` 是历史部署文档，仅作存档，当前不再使用。
 
 ---
 
@@ -133,13 +138,14 @@ SCF 中配置 `APP_ACCESS_KEY` 和精确的 `ALLOW_ORIGIN`；网页首次使用�
 python build.py articles/2026-06-13.json
 open docs/2026-06-13.html      # macOS；其他系统用浏览器打开
 
-# 用 AI 生成今天的文章（需先 export ANTHROPIC_API_KEY 或 OPENAI_API_KEY）
+# 用 AI 生成今天的文章（密钥在 secret.env）
 python get_article.py --source ai
 python build.py
 
-# 一键生成+构建+推飞书（需 export SITE_BASE_URL / FEISHU_WEBHOOK ...）
-python daily.py
-python daily.py --no-push       # 调试时只生成不推送
+# 本机流程（automation 用的两阶段）
+python local_daily.py --stage prepare            # 生成+构建+提交
+python local_daily.py --stage notify             # 飞书+标记
+python local_daily.py --date 2026-12-19 --force --dry-run   # 预演
 ```
 
 ---

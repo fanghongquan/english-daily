@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From a Galloping Horse to a Moving Train: How Cinema Was Born</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-30", "level": "CET-4", "title": "From a Galloping Horse to a Moving Train: How Cinema Was Born", "title_zh": "从疾驰的马到进站的火车：电影如何诞生", "intro_zh": "本文约 552 词。从光学玩具、奔马实验到卢米埃尔兄弟的首次公开放映，讲述电影诞生的关键步骤。", "paragraphs": [{"en": "Today we watch movies on phones and huge screens. But little more than a century ago, moving pictures did not exist. The idea that a photograph could come alive seemed impossible. Yet a few curious inventors and artists turned that dream into reality. Their experiments with light, paper and machines gave the world a new way to tell stories. No one knew it then, but a new art form was about to appear.", "zh": "如今我们在手机和巨幕上看电影。但仅仅一个多世纪前，会动的画面还不存在。照片能活起来，这个想法似乎不可能。然而几位好奇的发明家和艺术家把这个梦想变成了现实。他们在光、纸和机器上的实验，给世界带来了一种讲述故事的新方式。当时无人知晓，但一种新的艺术形式即将出现。"}, {"en": "The journey began with simple optical toys. In the 1830s, a device called the zoetrope used a spinning drum and paper strips. When a person looked through small holes, a series of drawings appeared to move. This was an \u003cspan class=\"kw\" data-ipa=\"ɪˈluːʒn\" data-def=\"错觉；幻觉\"\u003eillusion\u003c/span\u003e created by the human eye. The brain holds an image for a split second, so separate pictures blend into smooth action.", "zh": "旅程始于简单的光学玩具。19世纪30年代，一种叫西洋镜的装置用旋转的鼓和纸条。当人通过小孔看时，一连串图画似乎动了起来。这是人眼产生的错觉。大脑会把一个图像保留一瞬间，所以分开的图片混合成流畅的动作。"}, {"en": "A major step came from a bet about a horse. In 1878, the photographer Eadweard Muybridge set up 24 cameras along a racetrack in California. As a horse galloped past, it broke thin wires that triggered each camera. The result was a \u003cspan class=\"kw\" data-ipa=\"ˈsiːkwəns\" data-def=\"一连串；顺序\"\u003esequence\u003c/span\u003e of still photos. For the first time, people could see that all four of a horse’s feet leave the ground during a gallop. Muybridge had captured motion in separate frames. This experiment proved that photography could freeze time.", "zh": "一个关于马的赌局带来了重大进步。1878年，摄影师埃德沃德·迈布里奇在加利福尼亚一条赛马道旁架起24台相机。当马疾驰而过，它碰断细线，依次触发每台相机。结果是一连串静态照片。人们第一次看到，马在疾驰时四蹄同时离地。迈布里奇用一个个画面捕捉了运动。这个实验证明摄影可以定格时间。"}, {"en": "Others pushed the idea further. In 1888, a French inventor named Louis Le Prince used a single camera to record a short scene of people walking in a garden. It is often called the first film. Meanwhile, in the United States, Thomas Edison’s team built the Kinetoscope, a box that showed moving pictures to one person at a time. These early devices were exciting, but they were not yet a shared public experience.", "zh": "其他人把这个想法推进得更远。1888年，法国发明家路易·勒普林斯用一台相机录下人们在花园里走动的短场景。它常被称为第一部电影。与此同时，在美国，托马斯·爱迪生的团队制造了电影视镜，一种一次只给一个人看活动画面的盒子。这些早期装置令人兴奋，但还不是共享的公众体验。"}, {"en": "The real breakthrough came from two French brothers, Auguste and Louis Lumière. They invented the Cinématographe, a machine that could both take pictures and project them onto a screen. On December 28, 1895, they held the first public paid screening in Paris. About 30 people watched short films, including one of a train arriving at a station. Some in the \u003cspan class=\"kw\" data-ipa=\"ˈɔːdiəns\" data-def=\"观众；听众\"\u003eaudience\u003c/span\u003e were so surprised that they reportedly jumped back.", "zh": "真正的突破来自法国两兄弟奥古斯特和路易·卢米埃尔。他们发明了电影机，一种既能拍摄又能把画面投射到银幕上的机器。1895年12月28日，他们在巴黎举行了第一次公开收费放映。大约30人观看了短片，其中一部是火车进站。据说有些观众惊讶得往后跳。"}, {"en": "Why did this moment matter so much? Because film could do something no other art form could. It could \u003cspan class=\"kw\" data-ipa=\"ˈkæptʃər\" data-def=\"捕捉；记录\"\u003ecapture\u003c/span\u003e the real world in motion and show it to many people at once. A play changes every night, and a painting stands still. But a film is exactly the same every time it is shown. This \u003cspan class=\"kw\" data-ipa=\"ɪnˈvenʃn\" data-def=\"发明；创造\"\u003einvention\u003c/span\u003e opened the door to news, education and entertainment for the masses.", "zh": "为什么这一刻如此重要？因为电影能做到其他艺术形式做不到的事。它能捕捉运动中的真实世界，并同时展示给许多人。戏剧每晚都在变，绘画静止不动。但电影每次放映都完全相同。这项发明为大众打开了新闻、教育和娱乐的大门。"}, {"en": "The early films were very short—often less than a minute. Cameras were heavy, and film was expensive. Yet within 20 years, filmmakers learned to tell stories with close-ups, different camera angles and editing. Small theaters called nickelodeons appeared in cities, charging just five cents for a show. Cinema was no longer a scientific curiosity; it had become a popular \u003cspan class=\"kw\" data-ipa=\"ˈɪndəstri\" data-def=\"行业；工业\"\u003eindustry\u003c/span\u003e. By 1915, feature-length films were drawing millions of viewers.", "zh": "早期电影非常短——常常不到一分钟。相机很重，胶片很贵。然而20年内，电影制作者学会了用特写、不同机位和剪辑来讲故事。城市里出现了叫五分钱影院的小电影院，看一场只要五美分。电影不再是科学奇观，它已经成为一个流行产业。到1915年，长片已经吸引了数百万观众。"}, {"en": "From a spinning paper toy to a global art form, the birth of cinema was a chain of small discoveries. Each inventor solved one piece of the puzzle. Together, they changed how we see the world and how we share its stories. The next time you watch a film, remember the galloping horse and the arriving train that started it all.", "zh": "从旋转的纸玩具到全球艺术形式，电影的诞生是一连串小发现。每位发明家解决了拼图的一块。他们共同改变了我们看世界以及分享故事的方式。下次你看电影时，请记住那匹疾驰的马和那列进站的火车，它们开启了一切。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["The history of photography from 1830 to 1900.", "The scientific principles behind optical toys.", "How cinema developed from early experiments to a popular industry.", "Why Edison and the Lumière brothers were rivals."], "answer": 2, "explain": "文章从光学玩具、奔马实验、爱迪生和卢米埃尔兄弟的贡献，讲到电影成为流行产业，故主旨为电影如何从早期实验发展成为流行产业。C正确。"}, {"q": "According to the passage, what did Eadweard Muybridge’s experiment in 1878 show?", "options": ["That horses can run faster than trains.", "That all four of a horse’s feet leave the ground during a gallop.", "That a single camera can record a horse in motion.", "That photographs could be projected onto a screen."], "answer": 1, "explain": "第三段明确提到，迈布里奇的实验第一次让人们看到马在疾驰时四蹄同时离地。B正确。"}, {"q": "What can be inferred about the first public screening by the Lumière brothers?", "options": ["It was free for everyone to attend.", "It lasted for more than an hour.", "It had a strong physical effect on some viewers.", "It was shown in the United States."], "answer": 2, "explain": "第五段提到有些观众惊讶得往后跳，说明放映对部分观众产生了强烈的身体反应。C正确。"}, {"q": "The word \"illusion\" in Paragraph 2 is closest in meaning to ______.", "options": ["a false belief or perception", "a clear photograph", "a scientific machine", "a type of drawing"], "answer": 0, "explain": "illusion 意为“错觉、幻觉”，与 a false belief or perception 最接近。A正确。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

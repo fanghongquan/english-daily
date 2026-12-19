@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The 7:40 Subway and the 5:50 Rooster: Two Clocks of City and Country Life</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-10", "level": "CET-4", "title": "The 7:40 Subway and the 5:50 Rooster: Two Clocks of City and Country Life", "title_zh": "7:40的地铁与5:50的鸡鸣：城市与乡村生活的两套时钟", "intro_zh": "本文约524词，围绕城市生活与乡村生活的不同节奏展开，涉及通勤、便利、社区、压力、技术与平衡等角度，适合CET-4阅读训练。", "paragraphs": [{"en": "On a Monday morning in Shanghai, Li Wei joins the 7:40 subway crowd, coffee in one hand and phone in the other. Ninety minutes later he reaches his office. In a village in Anhui, his cousin Zhang Lan wakes to a rooster at 5:50, opens the door to wet grass, and is already at her small tea shop by 7:00. The two cousins live in the same country, but their mornings run on different clocks.", "zh": "周一早晨在上海，李伟加入7:40地铁的人流，一手咖啡一手手机。90分钟后他到达办公室。在安徽的一个村庄，他的表妹张兰在5:50被公鸡叫醒，推开门看到带露水的草，7:00已经在她的小茶馆里。两表兄妹住在同一个国家，但他们的早晨运行在不同的时钟上。"}, {"en": "This difference is not only about scenery. It is about \u003cspan class=\"kw\" data-ipa=\"kəˈmjuːt\" data-def=\"通勤\"\u003ecommute\u003c/span\u003e. The daily commute shapes what people can do with their time. City workers often spend 45 to 60 minutes each way, while many rural residents travel less than 20 minutes to work, school or a market. Yet the country bus may come only three times a day, so a missed ride can cost half a morning.", "zh": "这种差异不只是风景。它关乎通勤。日常通勤决定了人们能把时间花在什么上。城市上班族常常单程花45到60分钟，而许多农村居民去上班、上学或去市场不到20分钟。然而乡村公交一天可能只来三趟，所以错过一班车可能损失半个上午。"}, {"en": "City life offers \u003cspan class=\"kw\" data-ipa=\"kənˈviːniəns\" data-def=\"便利\"\u003econvenience\u003c/span\u003e within reach: hospitals, libraries, night classes, and food from every province. A resident can order medicine at 10 p.m. and receive it in 30 minutes. Rural life offers something different: quieter streets, lower rent, and food grown close to home. In many villages, however, \u003cspan class=\"kw\" data-ipa=\"ˈækses\" data-def=\"使用或获得的机会\"\u003eaccess\u003c/span\u003e to specialist doctors or high-level training still requires a trip to the county town.", "zh": "城市生活近在手边就有便利：医院、图书馆、夜校，以及来自各省的食物。居民晚上10点还能订药，30分钟送达。乡村生活提供不同的东西：更安静的街道、更低的租金、离家很近种出来的食物。但在许多村庄，要看专科医生或获得高水平培训，仍需去县城。"}, {"en": "Social ties work differently too. In a city, a person may know five neighbors but meet forty colleagues a week. In a village, the \u003cspan class=\"kw\" data-ipa=\"kəˈmjuːnəti\" data-def=\"社区\"\u003ecommunity\u003c/span\u003e is smaller and more visible: people notice when an old man's gate stays closed, or when a child needs a ride. Loneliness exists in both places, but it wears different clothes. Cities can be crowded and private; villages can be open and watchful.", "zh": "社会关系也不同。在城市，一个人可能认识五个邻居，但一周会见四十个同事。在村庄，社区更小也更显眼：老人家的门一直关着，或者孩子需要搭车，人们都会注意到。孤独在两个地方都存在，但穿着不同的外衣。城市可以拥挤而私密；村庄可以开放而充满关注。"}, {"en": "Health and \u003cspan class=\"kw\" data-ipa=\"stres\" data-def=\"压力\"\u003estress\u003c/span\u003e are part of the comparison. Research on urban living often finds more noise, longer travel and higher living costs. Rural life can bring cleaner air and more walking, but also fewer emergency services and less anonymity. The point is not that one life is healthier. The point is that each place asks for a different kind of preparation. A city apartment needs earplugs; a country house needs a car, or a good bicycle.", "zh": "健康与压力也是比较的一部分。关于城市生活的研究常常发现更多噪音、更长通勤和更高生活成本。乡村生活可能带来更干净的空气和更多步行，但紧急服务更少，匿名性也更低。重点不是哪种生活更健康。重点是每个地方要求不同的准备。城市公寓需要耳塞；乡村房子需要一辆车，或一辆好自行车。"}, {"en": "Technology is changing the argument. Broadband now reaches most rural areas in China, and remote work lets a designer in a mountain village serve clients in Shenzhen. Online classes bring city teachers to small schools. At the same time, delivery apps rarely reach remote lanes, and fast internet cannot replace a nearby clinic. The gap is narrowing, but it has not closed.", "zh": "技术正在改变这场讨论。宽带如今覆盖中国大多数农村地区，远程工作让山村里的设计师为深圳客户服务。在线课程把城市教师带到小学校。与此同时，外卖应用很少到达偏远小路，快速网络也不能取代附近的诊所。差距在缩小，但尚未闭合。"}, {"en": "Many people are now looking for \u003cspan class=\"kw\" data-ipa=\"ˈbæləns\" data-def=\"平衡\"\u003ebalance\u003c/span\u003e rather than a final answer. Some young families move to small towns for cheaper housing and shorter school runs, then visit big cities for concerts and hospitals. Some older people leave the city after retirement, grow vegetables, and return for winter. Life is less a choice between two boxes than a set of daily arrangements.", "zh": "许多人现在寻找的是平衡，而不是最终答案。一些年轻家庭搬到小城镇，为了更便宜的住房和更短的上学路程，然后去大城市听音乐会和看病。一些老年人退休后离开城市，种菜，冬天再回来。生活与其说是在两个盒子之间选择，不如说是一组日常安排。"}, {"en": "The 7:40 subway and the 5:50 rooster do not compete. They simply remind us that a good life has many timetables. The useful question is not 'Which is better?' but 'What do I need this season, and what am I willing to trade for it?' Once that question is clear, the city and the country can both become possible homes.", "zh": "7:40的地铁和5:50的鸡鸣并不竞争。它们只是提醒我们，好的生活有许多时间表。有用的问题不是“哪个更好？”，而是“这个季节我需要什么，我愿意为此交换什么？”一旦这个问题清楚了，城市和乡村都可以成为可能的家。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why city workers should move to villages for cleaner air.", "How city and country life differ in time, services and social ties, and how people choose between them.", "How technology has solved all differences between urban and rural areas.", "Why the 7:40 subway is more efficient than the 5:50 rooster."], "answer": 1, "explain": "主旨题。文章从通勤、便利、社区、压力、技术和平衡等角度比较城市与乡村生活，并指出人们可根据需要作出安排，故选B。"}, {"q": "According to the passage, what can be a disadvantage of rural life?", "options": ["Higher rent than in cities.", "Fewer specialist doctors within easy reach.", "Too many delivery apps.", "Longer subway rides."], "answer": 1, "explain": "细节题。第三段指出在许多村庄，要看专科医生或获得高水平培训仍需去县城，说明就近获得专科医疗服务不便，故选B。"}, {"q": "What does the author suggest about technology in paragraph 6?", "options": ["It has completely closed the rural-urban gap.", "It helps but cannot replace nearby medical services.", "It makes country buses unnecessary.", "It only benefits city designers."], "answer": 1, "explain": "推断题。第六段说宽带和远程工作带来帮助，但也指出外卖应用很少到达偏远小路，快速网络不能取代附近诊所，故选B。"}, {"q": "The word 'anonymity' in paragraph 5 is closest in meaning to ______.", "options": ["the state of being unknown or not noticed by others", "the quality of having many emergency services", "the cost of living in a country house", "the noise produced by city traffic"], "answer": 0, "explain": "词义题。第五段说乡村生活紧急服务更少、anonymity 也更低，结合上下文指不被人注意、不匿名的状态，故选A。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

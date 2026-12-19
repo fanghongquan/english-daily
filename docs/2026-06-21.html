@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Power of Habit: How Small Changes Can Transform Your Life</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -248,9 +250,16 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-06-21", "level": "CET-4", "title": "The Power of Habit: How Small Changes Can Transform Your Life", "title_zh": "习惯的力量：小改变如何改变你的生活", "intro_zh": "本文约 505 词，探讨习惯对生活的影响，以及如何通过小改变建立积极习惯，适合 CET-4 水平。", "paragraphs": [{"en": "Have you ever wondered why some people seem to achieve their goals effortlessly while others struggle? The answer often lies in their \u003cspan class=\"kw\" data-ipa=\"/ˈhæbɪt/\" data-def=\"n. 习惯\"\u003ehabits\u003c/span\u003e. According to research, about 40% of our daily actions are driven by habits, not conscious decisions. This means that by changing our habits, we can \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspɪriəns/\" data-def=\"v. 经历，体验\"\u003eexperience\u003c/span\u003e significant improvements in our \u003cspan class=\"kw\" data-ipa=\"/ˈfɪtnəs/\" data-def=\"n. 健康，适合\"\u003efitness\u003c/span\u003e, productivity, and overall happiness. Understanding how habits work is the first step to taking control of your life.", "zh": "你有没有想过，为什么有些人似乎毫不费力地实现目标，而另一些人却苦苦挣扎？答案往往在于他们的习惯。根据研究，我们每天约40%的行为由习惯驱动，而非有意识的决定。这意味着通过改变习惯，我们可以在健康、生产力和整体幸福感方面体验显著改善。了解习惯如何运作是掌控生活的第一步。"}, {"en": "A habit consists of three parts: a cue, a routine, and a reward. For example, many people feel \u003cspan class=\"kw\" data-ipa=\"/ˈstres/\" data-def=\"n. 压力\"\u003estress\u003c/span\u003e after work (cue), then they go for a run (routine), and finally they feel relaxed (reward). This \u003cspan class=\"kw\" data-ipa=\"/ˈsaɪkl/\" data-def=\"n. 循环\"\u003ecycle\u003c/span\u003e becomes automatic over time. The key to changing a habit is to keep the same cue and reward but replace the routine with a \u003cspan class=\"kw\" data-ipa=\"/hɛlθi/\" data-def=\"adj. 健康的\"\u003ehealthy\u003c/span\u003e one. For instance, instead of eating junk food when stressed, you could take a short walk.", "zh": "一个习惯由三部分组成：提示、惯常行为和奖赏。例如，很多人下班后感到压力（提示），然后去跑步（惯常行为），最后感到放松（奖赏）。这个循环随着时间的推移会变成自动的。改变习惯的关键是保持相同的提示和奖赏，但用健康的惯常行为代替原来的。例如，当你感到压力时，与其吃垃圾食品，不如散散步。"}, {"en": "One powerful way to build new habits is to start with small changes. James Clear, author of \u0026lt;em\u0026gt;Atomic Habits\u0026lt;/em\u0026gt;, suggests the \"2-minute rule\": start by doing a new habit for just two minutes. Want to read more? Read one page. Want to exercise? Put on your sneakers. These small \u003cspan class=\"kw\" data-ipa=\"/ˈækʃənz/\" data-def=\"n. 行动\"\u003eactions\u003c/span\u003e may seem \u003cspan class=\"kw\" data-ipa=\"/ɪnˈsiɡnɪfɪkənt/\" data-def=\"adj. 不重要的\"\u003einsignificant\u003c/span\u003e, but they build \u003cspan class=\"kw\" data-ipa=\"/ˈmoʊməntəm/\" data-def=\"n. 动力，势头\"\u003emomentum\u003c/span\u003e. Once you start, it becomes easier to continue. The secret is to make the habit so easy that you can't say no.", "zh": "培养新习惯的一个有效方法是从小改变开始。《原子习惯》的作者詹姆斯·克利尔建议“两分钟规则”：开始时只做两分钟的新习惯。想多读书？读一页。想锻炼？穿上运动鞋。这些小的行动可能看起来微不足道，但它们能积累动力。一旦开始，继续下去就更容易了。秘诀是让习惯变得简单到无法拒绝。"}, {"en": "Another important factor is your \u003cspan class=\"kw\" data-ipa=\"/ɪnˈvaɪrənmənt/\" data-def=\"n. 环境\"\u003eenvironment\u003c/span\u003e. Your surroundings can \u003cspan class=\"kw\" data-ipa=\"/ɪnˈfluːəns/\" data-def=\"v. 影响\"\u003einfluence\u003c/span\u003e your behavior more than you think. If you want to eat healthier, keep fruits visible and hide junk food. If you want to focus on work, put your phone in another room. By designing your environment, you make good habits easier and bad habits harder. This \u003cspan class=\"kw\" data-ipa=\"/ˈstrætədʒi/\" data-def=\"n. 策略\"\u003estrategy\u003c/span\u003e doesn't require willpower—it works because it's convenient.", "zh": "另一个重要因素是环境。你的周围环境对你的行为影响比你以为的更大。如果你想吃得健康，把水果放在显眼处，把垃圾食品藏起来。如果你想专注于工作，把手机放在另一个房间。通过设计环境，你可以让好习惯更容易，坏习惯更难。这个策略不需要意志力——它有效是因为方便。"}, {"en": "Habits also shape our identity. When you \u003cspan class=\"kw\" data-ipa=\"/ˈpræktɪs/\" data-def=\"v. 练习，实践\"\u003epractice\u003c/span\u003e a habit repeatedly, you start to believe in a new identity. For example, if you run every day, you begin to see yourself as a \"runner.\" This identity then \u003cspan class=\"kw\" data-ipa=\"/rɪˈnfoːrs/\" data-def=\"v. 加强，强化\"\u003ereinforces\u003c/span\u003e the habit. To make a habit stick, focus on who you want to become, not just what you want to achieve. Ask yourself: \"What would a healthy person do?\" and let that \u003cspan class=\"kw\" data-ipa=\"/maɪnd/\" data-def=\"n. 思想，心态\"\u003emind\u003c/span\u003e guide your actions.", "zh": "习惯也塑造我们的身份认同。当你反复实践一个习惯时，你开始相信一种新的身份。例如，如果你每天跑步，你开始把自己看作“跑者”。这种身份反过来又强化了习惯。要让习惯持久，关注你想成为什么样的人，而不仅仅是达成什么目标。问问自己：“一个健康的人会怎么做？”让这种心态指导你的行动。"}, {"en": "Of course, you will face \u003cspan class=\"kw\" data-ipa=\"/ˈtʃælɪndʒɪz/\" data-def=\"n. 挑战\"\u003echallenges\u003c/span\u003e along the way. It's normal to slip up sometimes. The key is not to let one mistake turn into a total collapse. Researchers call this the \"don't miss twice\" rule: even if you miss a day, make sure you get back on track the next day. \u003cspan class=\"kw\" data-ipa=\"/ˈsteɪbɪl/\" data-def=\"adj. 稳定的\"\u003eStable\u003c/span\u003e progress is more important than \u003cspan class=\"kw\" data-ipa=\"/pərˈfɛkʃən/\" data-def=\"n. 完美\"\u003eperfection\u003c/span\u003e. Remember that every small step counts, and consistency is what leads to long-term change.", "zh": "当然，在此过程中你会面临挑战。偶尔犯错是正常的。关键是不让一次失误变成全面崩溃。研究人员称之为“不连续错过两次”规则：即使你错过了一天，确保第二天回到正轨。稳定的进步比完美更重要。记住每一步都算数，持续性是带来长期改变的关键。"}, {"en": "Finally, track your progress. Use a \u003cspan class=\"kw\" data-ipa=\"/ˈdʒɜːrnl/\" data-def=\"n. 日记，日志\"\u003ejournal\u003c/span\u003e or an app to record your habits. Seeing your \u003cspan class=\"kw\" data-ipa=\"/əˈtʃiːvmənt/\" data-def=\"n. 成就，成绩\"\u003eachievement\u003c/span\u003e can boost your motivation. Also, share your goals with friends or join a \u003cspan class=\"kw\" data-ipa=\"/ˈkɒmjənəti/\" data-def=\"n. 社区，团体\"\u003ecommunity\u003c/span\u003e of like-minded people. Social support makes habits more enjoyable and sustainable. Remember, the journey of a thousand miles begins with a single step. Start today, and your future self will thank you.", "zh": "最后，追踪你的进展。使用日记或应用程序记录你的习惯。看到自己的成就可以提升动力。此外，和朋友分享目标，或加入志同道合的人组成的社区。社会支持让习惯更愉快、更可持续。记住，千里之行始于足下。从今天开始，未来的你会感谢自己。"}], "vocab": [{"w": "habit", "ipa": "/ˈhæbɪt/", "def": "n. 习惯"}, {"w": "experience", "ipa": "/ɪkˈspɪriəns/", "def": "v./n. 经历，体验"}, {"w": "fitness", "ipa": "/ˈfɪtnəs/", "def": "n. 健康，适合"}, {"w": "stress", "ipa": "/ˈstres/", "def": "n./v. 压力"}, {"w": "cycle", "ipa": "/ˈsaɪkl/", "def": "n./v. 循环"}, {"w": "healthy", "ipa": "/ˈhɛlθi/", "def": "adj. 健康的"}, {"w": "action", "ipa": "/ˈækʃən/", "def": "n. 行动"}, {"w": "insignificant", "ipa": "/ˌɪnsɪɡˈnɪfɪkənt/", "def": "adj. 不重要的"}, {"w": "momentum", "ipa": "/moʊˈmɛntəm/", "def": "n. 动力，势头"}, {"w": "environment", "ipa": "/ɪnˈvaɪrənmənt/", "def": "n. 环境"}, {"w": "influence", "ipa": "/ˈɪnfluəns/", "def": "v./n. 影响"}, {"w": "strategy", "ipa": "/ˈstrætədʒi/", "def": "n. 策略"}, {"w": "practice", "ipa": "/ˈpræktɪs/", "def": "v./n. 练习，实践"}, {"w": "reinforce", "ipa": "/ˌriːɪnˈfɔːrs/", "def": "v. 加强"}, {"w": "mind", "ipa": "/maɪnd/", "def": "n. 思想，心态；v. 介意"}, {"w": "challenge", "ipa": "/ˈtʃælɪndʒ/", "def": "n./v. 挑战"}, {"w": "stable", "ipa": "/ˈsteɪbəl/", "def": "adj. 稳定的"}, {"w": "perfection", "ipa": "/pərˈfɛkʃən/", "def": "n. 完美"}, {"w": "journal", "ipa": "/ˈdʒɜːrnl/", "def": "n. 日记，日志"}, {"w": "achievement", "ipa": "/əˈtʃiːvmənt/", "def": "n. 成就"}, {"w": "community", "ipa": "/kəˈmjuːnəti/", "def": "n. 社区，团体"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-06-21", "level": "CET-4", "title": "The Power of Habit: How Small Changes Can Transform Your Life", "title_zh": "习惯的力量：小改变如何改变你的生活", "intro_zh": "本文约 503 词，探讨习惯对生活的影响，以及如何通过小改变建立积极习惯，适合 CET-4 水平。", "paragraphs": [{"en": "Have you ever wondered why some people seem to achieve their goals effortlessly while others struggle? The answer often lies in their \u003cspan class=\"kw\" data-ipa=\"/ˈhæbɪt/\" data-def=\"n. 习惯\"\u003ehabits\u003c/span\u003e. According to research, about 40% of our daily actions are driven by habits, not conscious decisions. This means that by changing our habits, we can \u003cspan class=\"kw\" data-ipa=/ɪkˈspɪriəns/ data-def=\"v. 经历，体验\"\u003eexperience\u003c/span\u003e significant improvements in our \u003cspan class=\"kw\" data-ipa=/ˈfɪtnəs/ data-def=\"n. 健康，适合\"\u003efitness\u003c/span\u003e, productivity, and overall happiness. Understanding how habits work is the first step to taking control of your life.", "zh": "你有没有想过，为什么有些人似乎毫不费力地实现目标，而另一些人却苦苦挣扎？答案往往在于他们的习惯。根据研究，我们每天约40%的行为由习惯驱动，而非有意识的决定。这意味着通过改变习惯，我们可以在健康、生产力和整体幸福感方面体验显著改善。了解习惯如何运作是掌控生活的第一步。"}, {"en": "A habit consists of three parts: a cue, a routine, and a reward. For example, many people feel \u003cspan class=\"kw\" data-ipa=\"/ˈstres/\" data-def=\"n. 压力\"\u003estress\u003c/span\u003e after work (cue), then they go for a run (routine), and finally they feel relaxed (reward). This \u003cspan class=\"kw\" data-ipa=\"/ˈsaɪkl/\" data-def=\"n. 循环\"\u003ecycle\u003c/span\u003e becomes automatic over time. The key to changing a habit is to keep the same cue and reward but replace the routine with a \u003cspan class=\"kw\" data-ipa=/hɛlθi/ data-def=\"adj. 健康的\"\u003ehealthy\u003c/span\u003e one. For instance, instead of eating junk food when stressed, you could take a short walk.", "zh": "一个习惯由三部分组成：提示、惯常行为和奖赏。例如，很多人下班后感到压力（提示），然后去跑步（惯常行为），最后感到放松（奖赏）。这个循环随着时间的推移会变成自动的。改变习惯的关键是保持相同的提示和奖赏，但用健康的惯常行为代替原来的。例如，当你感到压力时，与其吃垃圾食品，不如散散步。"}, {"en": "One powerful way to build new habits is to start with small changes. James Clear, author of \u003cem\u003eAtomic Habits\u003c/em\u003e, suggests the \"2-minute rule\": start by doing a new habit for just two minutes. Want to read more? Read one page. Want to exercise? Put on your sneakers. These small \u003cspan class=\"kw\" data-ipa=\"/ˈækʃənz/\" data-def=\"n. 行动\"\u003eactions\u003c/span\u003e may seem \u003cspan class=\"kw\" data-ipa=\"/ɪnˈsiɡnɪfɪkənt/\" data-def=\"adj. 不重要的\"\u003einsignificant\u003c/span\u003e, but they build \u003cspan class=\"kw\" data-ipa=\"/ˈmoʊməntəm/\" data-def=\"n. 动力，势头\"\u003emomentum\u003c/span\u003e. Once you start, it becomes easier to continue. The secret is to make the habit so easy that you can't say no.", "zh": "培养新习惯的一个有效方法是从小改变开始。《原子习惯》的作者詹姆斯·克利尔建议“两分钟规则”：开始时只做两分钟的新习惯。想多读书？读一页。想锻炼？穿上运动鞋。这些小的行动可能看起来微不足道，但它们能积累动力。一旦开始，继续下去就更容易了。秘诀是让习惯变得简单到无法拒绝。"}, {"en": "Another important factor is your \u003cspan class=\"kw\" data-ipa=\"/ɪnˈvaɪrənmənt/\" data-def=\"n. 环境\"\u003eenvironment\u003c/span\u003e. Your surroundings can \u003cspan class=\"kw\" data-ipa=\"/ɪnˈfluːəns/\" data-def=\"v. 影响\"\u003einfluence\u003c/span\u003e your behavior more than you think. If you want to eat healthier, keep fruits visible and hide junk food. If you want to focus on work, put your phone in another room. By designing your environment, you make good habits easier and bad habits harder. This \u003cspan class=\"kw\" data-ipa=\"/ˈstrætədʒi/\" data-def=\"n. 策略\"\u003estrategy\u003c/span\u003e doesn't require willpower—it works because it's convenient.", "zh": "另一个重要因素是环境。你的周围环境对你的行为影响比你以为的更大。如果你想吃得健康，把水果放在显眼处，把垃圾食品藏起来。如果你想专注于工作，把手机放在另一个房间。通过设计环境，你可以让好习惯更容易，坏习惯更难。这个策略不需要意志力——它有效是因为方便。"}, {"en": "Habits also shape our identity. When you \u003cspan class=\"kw\" data-ipa=\"/ˈpræktɪs/\" data-def=\"v. 练习，实践\"\u003epractice\u003c/span\u003e a habit repeatedly, you start to believe in a new identity. For example, if you run every day, you begin to see yourself as a \"runner.\" This identity then \u003cspan class=\"kw\" data-ipa=\"/rɪˈnfoːrs/\" data-def=\"v. 加强，强化\"\u003ereinforces\u003c/span\u003e the habit. To make a habit stick, focus on who you want to become, not just what you want to achieve. Ask yourself: \"What would a healthy person do?\" and let that \u003cspan class=\"kw\" data-ipa=\"/maɪnd/\" data-def=\"n. 思想，心态\"\u003emind\u003c/span\u003e guide your actions.", "zh": "习惯也塑造我们的身份认同。当你反复实践一个习惯时，你开始相信一种新的身份。例如，如果你每天跑步，你开始把自己看作“跑者”。这种身份反过来又强化了习惯。要让习惯持久，关注你想成为什么样的人，而不仅仅是达成什么目标。问问自己：“一个健康的人会怎么做？”让这种心态指导你的行动。"}, {"en": "Of course, you will face \u003cspan class=\"kw\" data-ipa=\"/ˈtʃælɪndʒɪz/\" data-def=\"n. 挑战\"\u003echallenges\u003c/span\u003e along the way. It's normal to slip up sometimes. The key is not to let one mistake turn into a total collapse. Researchers call this the \"don't miss twice\" rule: even if you miss a day, make sure you get back on track the next day. \u003cspan class=\"kw\" data-ipa=\"/ˈsteɪbɪl/\" data-def=\"adj. 稳定的\"\u003eStable\u003c/span\u003e progress is more important than \u003cspan class=\"kw\" data-ipa=\"/pərˈfɛkʃən/\" data-def=\"n. 完美\"\u003eperfection\u003c/span\u003e. Remember that every small step counts, and consistency is what leads to long-term change.", "zh": "当然，在此过程中你会面临挑战。偶尔犯错是正常的。关键是不让一次失误变成全面崩溃。研究人员称之为“不连续错过两次”规则：即使你错过了一天，确保第二天回到正轨。稳定的进步比完美更重要。记住每一步都算数，持续性是带来长期改变的关键。"}, {"en": "Finally, track your progress. Use a \u003cspan class=\"kw\" data-ipa=\"/ˈdʒɜːrnl/\" data-def=\"n. 日记，日志\"\u003ejournal\u003c/span\u003e or an app to record your habits. Seeing your \u003cspan class=\"kw\" data-ipa=\"/əˈtʃiːvmənt/\" data-def=\"n. 成就，成绩\"\u003eachievement\u003c/span\u003e can boost your motivation. Also, share your goals with friends or join a \u003cspan class=\"kw\" data-ipa=\"/ˈkɒmjənəti/\" data-def=\"n. 社区，团体\"\u003ecommunity\u003c/span\u003e of like-minded people. Social support makes habits more enjoyable and sustainable. Remember, the journey of a thousand miles begins with a single step. Start today, and your future self will thank you.", "zh": "最后，追踪你的进展。使用日记或应用程序记录你的习惯。看到自己的成就可以提升动力。此外，和朋友分享目标，或加入志同道合的人组成的社区。社会支持让习惯更愉快、更可持续。记住，千里之行始于足下。从今天开始，未来的你会感谢自己。"}], "vocab": [{"w": "habit", "ipa": "/ˈhæbɪt/", "def": "n. 习惯"}, {"w": "experience", "ipa": "/ɪkˈspɪriəns/", "def": "v./n. 经历，体验"}, {"w": "fitness", "ipa": "/ˈfɪtnəs/", "def": "n. 健康，适合"}, {"w": "stress", "ipa": "/ˈstres/", "def": "n./v. 压力"}, {"w": "cycle", "ipa": "/ˈsaɪkl/", "def": "n./v. 循环"}, {"w": "healthy", "ipa": "/ˈhɛlθi/", "def": "adj. 健康的"}, {"w": "action", "ipa": "/ˈækʃən/", "def": "n. 行动"}, {"w": "insignificant", "ipa": "/ˌɪnsɪɡˈnɪfɪkənt/", "def": "adj. 不重要的"}, {"w": "momentum", "ipa": "/moʊˈmɛntəm/", "def": "n. 动力，势头"}, {"w": "environment", "ipa": "/ɪnˈvaɪrənmənt/", "def": "n. 环境"}, {"w": "influence", "ipa": "/ˈɪnfluəns/", "def": "v./n. 影响"}, {"w": "strategy", "ipa": "/ˈstrætədʒi/", "def": "n. 策略"}, {"w": "practice", "ipa": "/ˈpræktɪs/", "def": "v./n. 练习，实践"}, {"w": "reinforce", "ipa": "/ˌriːɪnˈfɔːrs/", "def": "v. 加强"}, {"w": "mind", "ipa": "/maɪnd/", "def": "n. 思想，心态；v. 介意"}, {"w": "challenge", "ipa": "/ˈtʃælɪndʒ/", "def": "n./v. 挑战"}, {"w": "stable", "ipa": "/ˈsteɪbəl/", "def": "adj. 稳定的"}, {"w": "perfection", "ipa": "/pərˈfɛkʃən/", "def": "n. 完美"}, {"w": "journal", "ipa": "/ˈdʒɜːrnl/", "def": "n. 日记，日志"}, {"w": "achievement", "ipa": "/əˈtʃiːvmənt/", "def": "n. 成就"}, {"w": "community", "ipa": "/kəˈmjuːnəti/", "def": "n. 社区，团体"}]};
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

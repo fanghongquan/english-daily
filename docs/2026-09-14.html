@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Twenty-Four Hours, One Question: Who Really Decides Your Day?</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-14", "level": "CET-4", "title": "Twenty-Four Hours, One Question: Who Really Decides Your Day?", "title_zh": "二十四小时，一个问题：到底是谁在决定你的一天？", "intro_zh": "本文约 869 词，CET-4 难度，共 9 个自然段，重点词 6 个。文章从时间使用调查、计划偏差、精力节律、任务中断等角度，说明“高效安排一天”背后的证据与可操作方法，难度适中，适合四级阅读训练。", "paragraphs": [{"en": "It is nine o'clock on a Tuesday evening. You meant to finish a report, answer two emails and go for a run. Instead you watched three cooking videos, replied to a group chat, and looked up to find the whole evening gone. 'Where did the day go?' you ask. The question feels like a mystery, but researchers who study how people use time say it is not. The day did not vanish; it was simply never noticed. When people keep a written record of one ordinary day, most are surprised by what they find — not by how little they did, but by how little they remember doing.", "zh": "周二晚上九点。你本来打算完成一份报告、回两封邮件、再出去跑个步。结果你看了三个做饭视频，回复了群聊，再抬头时整个晚上已经没了。“时间都去哪儿了？”你问。这个问题听起来像个谜，但研究人们如何使用时间的研究者说，它并不是。时间并没有消失，只是从未被注意过。当人们为普通的一天做书面记录时，多数人都会对看到的结果感到惊讶——不是惊讶于自己做得太少，而是惊讶于自己几乎不记得做过什么。"}, {"en": "Memory is a poor accountant, and our plans suffer for it. Ask people to \u003cspan class=\"kw\" data-ipa=\"ˈestɪmeɪt\" data-def=\"估计，估算\"\u003eestimate\u003c/span\u003e how long a familiar task takes — cooking dinner, clearing an inbox — and they are usually wrong, and almost always too hopeful. In one well-known study, students at a British university were asked when they would finish their final papers. Nearly all believed they would be done weeks early. In fact, about half finished in the last week, and some handed the work in late. We plan for the day we wish we had, not the day we actually have.", "zh": "记忆是个糟糕的会计，我们的计划因此遭殃。让人们估计一件熟悉的事情要花多久——做晚饭、清空收件箱——他们通常会估错，而且几乎总是过于乐观。在一项著名的研究中，英国一所大学的学生被问到什么时候能写完期末论文。几乎所有人都相信自己会提前几周完成。事实上，大约一半人在最后一周才写完，还有些人迟交。我们是在为“希望拥有的那一天”做计划，而不是为“实际拥有的这一天”。"}, {"en": "Begin with the arithmetic. Everybody gets the same twenty-four hours. Eight normally go to sleep and eight to work or school, which leaves about eight — and meals, travel and housework quietly take a share of those. What remains is the part you control, and it is bigger than most people assume. Time-use surveys in the United States show that the average adult spends roughly two and a half hours a day watching television, and less than twenty minutes on exercise. These are not moral judgments; they are measurements. You cannot decide what to do with your free hours until you know what is already happening to them.", "zh": "先从算术开始。每个人都同样拥有二十四小时。八小时通常用于睡觉，八小时用于工作或上学，剩下大约八小时——而吃饭、通勤和家务又会悄悄占掉其中一部分。剩下的那部分才是你能掌控的，而且比多数人以为的要多。美国的“时间使用调查”显示，普通成年人每天大约花两个半小时看电视，而锻炼时间不到二十分钟。这些不是道德评判，而是测量数据。在弄清你空余时间已经在发生什么之前，你无法决定要用它做什么。"}, {"en": "Not all hours are equal. The body follows a daily \u003cspan class=\"kw\" data-ipa=\"ˈrɪðəm\" data-def=\"节律，节奏\"\u003erhythm\u003c/span\u003e, and people differ by as much as four hours in when they feel sharpest. A difficult task placed at your personal \u003cspan class=\"kw\" data-ipa=\"piːk\" data-def=\"高峰，顶点；高峰的\"\u003epeak\u003c/span\u003e may take forty minutes; the same task at four in the afternoon may swallow two hours and still be done badly. Nurses and pilots have understood this for decades, which is why hospital work is arranged in shifts rather than wishes. The practical rule is to stop asking, 'When do I have time?' and start asking, 'When do I have a brain?'", "zh": "并非所有的小时都等价。身体遵循某种每日节律，而人们在“何时最清醒”这一点上相差可达四小时。把困难任务放在你个人的高峰时段，可能四十分钟就能做完；同一件事放到下午四点，可能吞掉两个小时还做得不好。护士和飞行员几十年前就懂这一点，这也是医院按轮班而不是按心愿来安排工作的原因。实用的规则是：别再问“我什么时候有时间？”，而要开始问“我什么时候有脑子？”。"}, {"en": "Unfinished business also eats time. In the 1920s a Russian psychologist, Bluma Zeigarnik, noticed that waiters remembered orders that had not yet been paid for, and forgot the rest. The pattern still holds: an unfinished task stays in the mind, taking up space even while you are doing something else. That is why a small job you \u003cspan class=\"kw\" data-ipa=\"poʊˈspoʊn\" data-def=\"推迟，延期\"\u003epostpone\u003c/span\u003e for a week can feel heavier than a large job you complete. The cure is not more willpower but writing things down. Once a task has a time and a place on paper, the mind is willing to let it go.", "zh": "未完成的事也在耗时间。20世纪20年代，俄罗斯心理学家布卢玛·蔡格尼克注意到，服务员会记住尚未结账的点单，而忘记其余的。这个规律如今依然成立：未完成的任务会留在脑中，即使你在做别的事，它也占着空间。这就是为什么一件被你推迟一周的小事，可能比一件你已经完成的大事还让你觉得沉重。解药不是更多意志力，而是把事情写下来。一旦一项任务在纸上有了时间和位置，大脑就愿意放手。"}, {"en": "Then come interruptions. Gloria Mark, a researcher at the University of California, Irvine, followed office workers and found that they were \u003cspan class=\"kw\" data-ipa=\"ˌɪntəˈrʌptɪd\" data-def=\"被打断，被中断\"\u003einterrupted\u003c/span\u003e roughly every few minutes, and that after each interruption it took about twenty-three minutes to return fully to the original task. The cost is invisible, which is exactly why we ignore it. One 'quick question' at ten in the morning can quietly ruin a whole morning. The fix is modest: leave your phone in another room during one focused block, and tell people when you will be free. Nobody needs to be unreachable — only reachable later.", "zh": "接着是打扰。加州大学欧文分校的研究者格洛丽亚·马克跟踪了办公室职员，发现他们每隔几分钟就会被打断一次，而每次被打断后，大约需要二十三分钟才能完全回到原来的任务上。这种代价是看不见的，而这正是我们忽视它的原因。上午十点的一句“问个小问题”，能悄悄毁掉整个上午。解决办法很朴素：在一段专注时段把手机放到另一个房间，并告诉同事你什么时候有空。没有人需要“随时可联系”，只需要“稍后可联系”。"}, {"en": "Some hours, however, cannot be defended. They sit in small pockets between other things: the queue at the bank, twenty minutes on a bus, the wait before a meeting begins. Most of us fill these pockets with scrolling, which feels like rest but rarely is. \u003cspan class=\"kw\" data-ipa=\"rɪˈzɜːrv\" data-def=\"保留，留出；储备\"\u003eReserve\u003c/span\u003e a few of them for something you genuinely want — a podcast in a foreign language, one chapter of a book, a short walk outside. Ten minutes a day, five days a week, adds up to more than forty hours a year. That is a full working week, handed back to you.", "zh": "不过，有些小时是守不住的。它们藏在事情之间的小缝隙里：银行排队的几分钟、公交上的二十分钟、开会前的等待。我们大多数人用刷手机填满这些缝隙，那感觉像休息，其实很少是。把其中几个缝隙留给你真正想做的事——一集外语播客、书的一章、到外面走一小段。每天十分钟、每周五天，一年下来超过四十小时。那等于一整周的工作时间，被还给了你。"}, {"en": "None of this requires a colour-coded calendar. Over-planned days usually collapse within a week, because they leave no room for real life. It is more useful to hold three simple anchors. First, protect one block at your best hour for the hardest task. Second, set a fixed stopping time in the evening, so that the day ends on purpose rather than by exhaustion. Third, spend five minutes before bed looking back: what actually happened, and what single thing should move to tomorrow. An experiment like this costs nothing and can be tested in a week.", "zh": "这一切都不需要一张配色齐全的日历。安排过满的日子通常一周之内就会崩塌，因为它没给真实生活留余地。更有用的是守住三个简单的锚点。第一，在你状态最好的时段保护出一段完整时间，用来做最难的任务。第二，在晚上设一个固定的停止时间，让一天是“有意结束”而不是“累到结束”。第三，睡前花五分钟回顾：实际发生了什么，以及哪一件事该挪到明天。这样的实验不花一分钱，一周就能验证。"}, {"en": "The tired question, 'Where did the day go?', assumes that time is something we lose, like keys. A quieter and more useful question is: who decided? Twenty-four hours arrive every morning whether we are ready or not. Time is not found; it is chosen, five minutes at a time. So track one ordinary day — tomorrow, perhaps. Most people discover the same two things: they have more hours than they thought, and fewer decisions than they would like.", "zh": "那句疲惫的追问“时间都去哪儿了？”，预设了时间像钥匙一样是被我们弄丢的东西。一个更安静也更有用的问题是：是谁做的决定？每天早上二十四小时都会到来，不管我们有没有准备好。时间不是被找回来的，它是由一次次五分钟的选择决定的。所以，请记录一个普通的日子——也许就从明天开始。多数人会发现同样两件事：他们的时间比想象中更多，而需要做的决定比想象中更少。"}], "questions": [{"q": "According to the passage, why does a day often seem to disappear?", "options": ["Because people today simply work far more hours than before.", "Because people do not notice or remember how they actually spend their time.", "Because sleep takes up more of the day than most people realize.", "Because time seems to pass faster as people get older."], "answer": 1, "explain": "第一段指出，研究者认为一天并没有消失，只是“从未被注意过”；做书面记录的人会惊讶于自己几乎不记得做过什么。故答案为 B（人们没有留意或记不住时间的真实去向）。A、C、D 文中均未提及。"}, {"q": "What did the study of British university students show about their final papers?", "options": ["Most of them finished weeks earlier than they had predicted.", "None of them managed to meet the deadline at all.", "Many of them finished much later than they had expected.", "Students who made detailed plans always finished on time."], "answer": 2, "explain": "第二段提到，学生几乎都以为会提前几周完成，实际上约一半人最后一周才写完，还有人迟交。这说明实际完成时间远晚于预期，故选 C。A 与事实相反；B 过于绝对；D 文中没有依据。"}, {"q": "What does the author suggest about planning a day?", "options": ["A strict minute-by-minute timetable is the most reliable method.", "It is more important to match hard work to your best hours than to find extra time.", "Interruptions cannot be reduced, so they should simply be accepted.", "Watching television is the main reason people lose control of their day."], "answer": 1, "explain": "第四段强调“并非所有小时都等价”，难任务应放在个人高峰时段，并把问题从“我什么时候有时间”改为“我什么时候有脑子”，故 B 正确。第八段明确反对排得过满的日程，排除 A；第六段提出减少干扰的具体办法，排除 C；第三段仅把看电视作为测量数据，并未称其为失去时间的主因，排除 D。"}, {"q": "The word 'anchors' in Paragraph 8 most probably means ___.", "options": ["heavy metal objects that keep a boat in one place", "fixed points that give a day stability", "chores that slow a person down", "rewards that people give themselves"], "answer": 1, "explain": "第八段先反对排得过满的日历，随后提出三个“anchors”，即保护高峰时段、设定固定停止时间、睡前五分钟回顾——这些都是给一天提供稳定结构的固定支点，故选 B（字面义为锚，此处为比喻义）。A 是字面义，不符语境；C、D 与文意不符。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

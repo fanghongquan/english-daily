@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Flight of Bees: Nature&#x27;s Most Delicate Collaboration</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-08-01", "level": "CET-4", "title": "The Flight of Bees: Nature's Most Delicate Collaboration", "title_zh": "蜜蜂的飞行：自然界最精巧的协作", "intro_zh": "本文约661词，实际目标词数约661词，新词6个，难度适中。内容讲述蜜蜂授粉的机制、生态价值与面临的挑战。", "paragraphs": [{"en": "Every spring, when flowers begin to bloom, a quiet but vital process takes place all around us. Bees, those tiny buzzing creatures, are not just making honey — they are performing an essential service for the natural world. \u003cspan class=\"kw\" data-ipa=\"/ˈpɑːləneɪt/\" data-def=\"授粉\"\u003ePollinate\u003c/span\u003e is the act of transferring pollen from the male part of a flower to the female part, enabling fertilization and the production of seeds and fruits. Without bees, many of the foods we enjoy would simply disappear.", "zh": "每年春天，当花朵开始绽放时，一个安静但至关重要的过程就在我们身边发生。蜜蜂，这些嗡嗡作响的小生物，不仅仅是在酿蜜——它们还在为自然界提供一种必不可少的服务。授粉是将花粉从花的雄性部分传到雌性部分的行为，从而促进受精并产生种子和果实。没有蜜蜂，我们享用的许多食物就会消失。"}, {"en": "The process of pollination is a wonderful example of cooperation. When a bee lands on a flower, it is usually looking for \u003cspan class=\"kw\" data-ipa=\"/ˈnektər/\" data-def=\"花蜜\"\u003enectar\u003c/span\u003e, a sweet liquid that provides energy for the bee. As the bee pushes its head deep into the flower to drink the nectar, its body brushes against the pollen-producing parts. The yellow dust, known as \u003cspan class=\"kw\" data-ipa=\"/ˈpɑːlən/\" data-def=\"花粉\"\u003epollen\u003c/span\u003e, sticks to the bee's hairy body. When the bee then flies to the next flower, some of this pollen rubs off onto the female part of that flower, completing the pollination.", "zh": "授粉过程是合作的一个绝妙例证。当蜜蜂落在一朵花上时，它通常是在寻找花蜜，一种为蜜蜂提供能量的甜味液体。当蜜蜂将头部深深探入花朵吸食花蜜时，它的身体会擦过产生花粉的部分。被称为花粉的黄色粉尘会粘在蜜蜂毛茸茸的身体上。当蜜蜂随后飞到下一朵花时，其中一些花粉就会蹭到那朵花的雌性部分，从而完成授粉。"}, {"en": "Bees have evolved with remarkable skill for this task. Their bodies are covered with fine hairs that act like tiny brushes, making it easy for pollen to attach. Some bees even have special structures called pollen baskets on their hind legs. Unlike other insects, bees deliberately collect pollen, mixing it with a little nectar to form a sticky ball that they carry back to their \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːləni/\" data-def=\"群体，蜂群\"\u003ecolony\u003c/span\u003e. This purposeful behavior makes them far more efficient pollinators than butterflies, birds or beetles.", "zh": "蜜蜂进化出了非凡的能力来完成这项任务。它们的身体覆盖着细小的绒毛，就像微型刷子，使花粉很容易附着。有些蜜蜂甚至在后腿上有叫做花粉筐的特殊结构。与其他昆虫不同，蜜蜂会刻意收集花粉，将花粉与少量花蜜混合成黏性小球，带回它们的蜂群。这种有目的的行为使它们比蝴蝶、鸟类或甲虫高效得多。"}, {"en": "The numbers are astonishing. Scientists estimate that bees are responsible for pollinating about 75-85% of the world's flowering plant species. In agriculture, honeybees alone contribute to the production of more than 90 commercial crops, including apples, almonds, blueberries and tomatoes. The global economic value of insect pollination is estimated at over 235 billion US dollars per year. In China, where many fruit orchards depend on bees, the loss of these pollinators would cause a severe drop in fruit yields and a sharp rise in food prices.", "zh": "这些数字令人惊叹。科学家估计，世界上大约75%至85%的开花植物物种都依赖蜜蜂授粉。在农业中，仅蜜蜂就为90多种商业作物做出了贡献，包括苹果、杏仁、蓝莓和西红柿。昆虫授粉的全球经济价值估计每年超过2350亿美元。在中国，许多果园依赖蜜蜂，这些传粉者的丧失将导致水果产量急剧下降和食品价格大幅上涨。"}, {"en": "Take the almond as a concrete example. In California, which produces more than 80% of the world's almonds, every spring beekeepers transport millions of hives to almond orchards. The trees rely almost entirely on bees for pollination; without them, an almond blossom would never become an almond. This shows how a single \u003cspan class=\"kw\" data-ipa=\"/ˈiːkoʊsɪstəm/\" data-def=\"生态系统\"\u003eecosystem\u003c/span\u003e relies on the delicate balance between animal and plant. Even tiny changes in bee populations can lead to huge effects on our plates.", "zh": "以杏仁为具体例子。在加利福尼亚，该地生产世界80%以上的杏仁，每年春天蜂农会将数百万个蜂箱运到杏仁果园。杏仁树几乎完全依赖蜜蜂授粉；没有蜜蜂，一朵杏花永远不会变成杏仁。这表明一个生态系统如何依赖于动植物之间的微妙平衡。即使是蜜蜂种群数量的微小变化，也会对我们的餐桌产生巨大影响。"}, {"en": "However, bees are in trouble. Over the past few decades, beekeepers around the world have reported a worrying phenomenon called colony collapse disorder, where worker bees suddenly disappear from a hive, leaving the queen and young bees to die. The causes are complex but include the use of \u003cspan class=\"kw\" data-ipa=\"/ˈpɛstɪsaɪd/\" data-def=\"杀虫剂\"\u003epesticide\u003c/span\u003e, loss of wildflower habitats, climate change, and mites that attack bee colonies. In China, intensive farming and urban expansion have also reduced the places where bees can find food and shelter.", "zh": "然而，蜜蜂正陷入困境。在过去的几十年里，世界各地的养蜂人报告了一种令人担忧的现象，称为蜂群崩溃综合症，工蜂突然从蜂巢中消失，留下蜂王和幼蜂面临死亡。原因很复杂，但包括使用杀虫剂、野花栖息地丧失、气候变化，以及攻击蜂群的螨虫。在中国，集约农业和城市扩张也减少了蜜蜂寻找食物和庇护所的场所。"}, {"en": "The loss of bees would be a disaster not only for agriculture but for the whole natural world. Many wild plants rely on bees to reproduce, and the animals that eat those plants would also suffer. For example, if bees disappeared, the seeds of many wildflowers would not form, and the insects that feed on them would starve, leading to a collapse of entire food chains. This ripple effect reminds us that every species, no matter how small, has a role in the web of life.", "zh": "蜜蜂的消失不仅是农业的灾难，也是整个自然界的灾难。许多野生植物依赖蜜蜂繁殖，而食用这些植物的动物也会受到影响。例如，如果蜜蜂消失，许多野花的种子就无法形成，以它们为食的昆虫会饿死，导致整个食物链崩溃。这种连锁效应提醒我们，每一个物种，无论多么微小，都在生命之网中扮演一个角色。"}, {"en": "But there is hope. People around the world are taking action to protect bees. Some farmers are reducing the use of pesticides and planting strips of wildflowers along the edges of fields. City dwellers are creating rooftop gardens and balcony planters with bee-friendly plants. Scientists are breeding bees that are more resistant to disease. In China, the government has placed increasing importance on ecological protection. Every one of us can help by planting a flower or avoiding garden chemicals. A small effort can make a big difference for our buzzing little friends.", "zh": "但仍有希望。世界各地的人们正在采取行动保护蜜蜂。一些农民正在减少使用杀虫剂，并在田边种植野花带。城市居民正在创建屋顶花园和阳台种植箱，种植对蜜蜂友好的植物。科学家正在培育更能抵抗疾病的蜜蜂种群。在中国，政府越来越重视生态保护。我们每个人都可以通过种植一朵花或避免使用园艺化学品来提供帮助。小小的努力可以为我们嗡嗡作响的小朋友带来巨大的改变。"}], "questions": [{"q": "What is the main purpose of this article?", "options": ["A. To explain how bees make honey", "B. To describe the importance of bee pollination and the dangers bees face", "C. To compare different types of pollinators", "D. To show how to keep bees as pets"], "answer": 1, "explain": "主旨题。文章首先说明蜜蜂授粉的重要性，然后详细介绍授粉过程、经济价值、面临的威胁以及保护措施。因此主要目的是描述蜜蜂授粉的重要性及其面临的危险。选项A只提到酿蜜，C和D不是文章重点。"}, {"q": "According to the article, which of the following is NOT a reason for the decline of bees?", "options": ["A. Pesticide use", "B. Loss of wildflower habitats", "C. The increasing number of bee colonies", "D. Climate change"], "answer": 2, "explain": "细节题。第六段列举了蜜蜂减少的原因，包括杀虫剂、栖息地丧失、气候变化和螨虫。选项C（蜂群数量增加）不是原因，因此是正确答案。"}, {"q": "What can be inferred about the relationship between bees and almond trees?", "options": ["A. Almond trees do not need bees for fertilization", "B. Bees only produce honey from almond flowers", "C. Almond trees rely almost entirely on bees for pollination", "D. Without bees, almond trees would still produce as many almonds"], "answer": 2, "explain": "推断题。第五段明确指出杏仁树几乎完全依赖蜜蜂授粉；没有蜜蜂，杏花永远不会变成杏仁。因此推断为C。A和D与文意相反，B在文中未提及。"}, {"q": "The word 'pollinate' in the first paragraph probably means ______.", "options": ["A. to make honey from flowers", "B. to transfer pollen to enable fertilization", "C. to collect nectar from flowers", "D. to protect flowers from insects"], "answer": 1, "explain": "词义题。第一段中“Pollinate”后的解释是“transferring pollen from the male part of a flower to the female part, enabling fertilization”，即传递花粉以完成受精。所以选B。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

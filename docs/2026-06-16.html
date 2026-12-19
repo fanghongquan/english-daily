@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Power of Daily Reading</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-06-16", "level": "CET-4", "title": "The Power of Daily Reading", "title_zh": "日常阅读的力量", "intro_zh": "本文约314词，探讨日常阅读对个人成长的影响，适合CET-4水平。文章包含核心词汇标注，每段附中文翻译。", "paragraphs": [{"en": "Have you ever thought about how a simple \u003cspan class=\"kw\" data-ipa=\"/ˈhæbɪt/\" data-def=\"n. 习惯\"\u003ehabit\u003c/span\u003e like reading can \u003cspan class=\"kw\" data-ipa=\"/trænsˈfɔːrm/\" data-def=\"v. 改变，转变\"\u003etransform\u003c/span\u003e your life? Many people \u003cspan class=\"kw\" data-ipa=\"/ʌnˈdestɪmeɪt/\" data-def=\"v. 低估\"\u003eunderestimate\u003c/span\u003e the power of reading just 20 minutes a day. In fact, this small daily practice can significantly improve your knowledge, vocabulary, and even emotional well-being.", "zh": "你是否想过，像阅读这样简单的习惯能够改变你的生活？许多人低估了每天只需阅读20分钟的力量。事实上，这种微小的日常实践能显著提升你的知识、词汇量，甚至情绪健康。"}, {"en": "Reading broadens your \u003cspan class=\"kw\" data-ipa=\"/ˈhɔːrɪzən/\" data-def=\"n. 视野，眼界\"\u003ehorizon\u003c/span\u003e by exposing you to new ideas and \u003cspan class=\"kw\" data-ipa=\"/ˈkʌltʃər/\" data-def=\"n. 文化\"\u003eculture\u003c/span\u003e. Whether you read fiction or non-fiction, each book is a window into a different world. It helps you understand people from various backgrounds and \u003cspan class=\"kw\" data-ipa=\"/ˈsɪvəlaɪz/\" data-def=\"v. 使文明，教化\"\u003ecivilize\u003c/span\u003e your mind with diverse perspectives.", "zh": "阅读通过让你接触新思想和文化来拓宽你的视野。无论你读的是小说还是非虚构作品，每本书都是一扇通往不同世界的窗户。它帮助你理解来自不同背景的人，并用多元的视角教化你的心灵。"}, {"en": "Moreover, reading regularly can improve your \u003cspan class=\"kw\" data-ipa=\"/ˈlæŋɡwɪdʒ/\" data-def=\"n. 语言\"\u003elanguage\u003c/span\u003e skills. When you read, you naturally learn new words and \u003cspan class=\"kw\" data-ipa=\"/ɪkˈsprɛʃən/\" data-def=\"n. 表达\"\u003eexpression\u003c/span\u003es. This not only helps in exams like CET-4 but also in daily \u003cspan class=\"kw\" data-ipa=\"/ˌkɒmjʊnɪˈkeɪʃən/\" data-def=\"n. 交流，沟通\"\u003ecommunication\u003c/span\u003e. Your writing and speaking become more fluent and accurate.", "zh": "此外，定期阅读能提高你的语言技能。阅读时，你会自然习得新单词和表达。这不仅有助于像四级这样的考试，也有助于日常交流。你的写作和口语会变得更加流利和准确。"}, {"en": "Reading also has a positive \u003cspan class=\"kw\" data-ipa=\"/ɪˈfɛkt/\" data-def=\"n. 效果，影响\"\u003eeffect\u003c/span\u003e on your \u003cspan class=\"kw\" data-ipa=\"/ˈmoʊtɪveɪʃən/\" data-def=\"n. 动力，积极性\"\u003emotivation\u003c/span\u003e. Many successful people attribute their achievements to reading. For example, Bill Gates reads about 50 books a year. Their stories can \u003cspan class=\"kw\" data-ipa=\"/ɪnˈspaɪər/\" data-def=\"v. 激励，启发\"\u003einspire\u003c/span\u003e you to set higher goals and work harder.", "zh": "阅读对你的积极性也有正面影响。许多成功人士将其成就归功于阅读。例如，比尔·盖茨每年大约读50本书。他们的故事可以激励你设定更高的目标并更加努力。"}, {"en": "But how can you develop a reading \u003cspan class=\"kw\" data-ipa=\"/ˈhæbɪt/\" data-def=\"n. 习惯\"\u003ehabit\u003c/span\u003e? First, choose books that \u003cspan class=\"kw\" data-ipa=\"/ɪnˈtrɪɡ/\" data-def=\"v. 引起兴趣\"\u003eintrigue\u003c/span\u003e you. It could be a novel, a biography, or a science magazine. Second, set a \u003cspan class=\"kw\" data-ipa=\"/ˈʃɛdjuːl/\" data-def=\"n. 时间表\"\u003eschedule\u003c/span\u003e – for instance, read before bed. Consistency is key.", "zh": "但如何培养阅读习惯呢？首先，选择让你感兴趣的书。可以是小说、传记或科学杂志。其次，制定一个时间表——例如，睡前阅读。坚持是关键。"}, {"en": "Another \u003cspan class=\"kw\" data-ipa=\"/əˈdvaɪs/\" data-def=\"n. 建议\"\u003eadvice\u003c/span\u003e is to join a reading group. Sharing thoughts with others can deepen your \u003cspan class=\"kw\" data-ipa=\"/ˌʌndərˈstændɪŋ/\" data-def=\"n. 理解\"\u003eunderstanding\u003c/span\u003e and make reading more enjoyable. You can also keep a reading \u003cspan class=\"kw\" data-ipa=\"/ˈdaɪəri/\" data-def=\"n. 日记，日志\"\u003ediary\u003c/span\u003e to record what you learn and feel.", "zh": "另一个建议是加入阅读小组。与他人分享思考可以加深你的理解，并使阅读更有趣。你也可以写阅读日记，记录你所学的和所感的。"}, {"en": "In today's digital age, reading is more \u003cspan class=\"kw\" data-ipa=\"/ɪkˈsɛsəbl/\" data-def=\"adj. 可接近的，易获取的\"\u003eaccessible\u003c/span\u003e than ever. E-books and online articles allow you to read anytime, anywhere. However, try to avoid \u003cspan class=\"kw\" data-ipa=\"/ˌdɪstrækˈʃən/\" data-def=\"n. 分心的事物\"\u003edistraction\u003c/span\u003es like social media. Focus on the material to get the most out of it.", "zh": "在当今数字时代，阅读比以往任何时候都更容易。电子书和在线文章让你随时随地阅读。然而，要尽量避免社交媒体等分心事物。专注于材料以最大限度获益。"}, {"en": "Finally, remember that reading is a \u003cspan class=\"kw\" data-ipa=\"/ˈdʒɜːrni/\" data-def=\"n. 旅程\"\u003ejourney\u003c/span\u003e, not a race. Don't be \u003cspan class=\"kw\" data-ipa=\"/ˈæŋkʃəs/\" data-def=\"adj. 焦虑的\"\u003eanxious\u003c/span\u003e if you read slowly. The important thing is to enjoy the process. Over time, you will see how reading \u003cspan class=\"kw\" data-ipa=\"/ɪnˈrɪtʃ/\" data-def=\"v. 使丰富\"\u003eenrich\u003c/span\u003ees your life in many ways.", "zh": "最后，记住阅读是一场旅程，而不是比赛。如果读得慢，不要焦虑。重要的是享受过程。久而久之，你会看到阅读如何从多方面丰富你的生活。"}], "vocab": [{"w": "habit", "ipa": "/ˈhæbɪt/", "def": "n. 习惯"}, {"w": "transform", "ipa": "/trænsˈfɔːrm/", "def": "v. 改变，转变"}, {"w": "underestimate", "ipa": "/ˌʌndərˈɛstɪmeɪt/", "def": "v. 低估"}, {"w": "horizon", "ipa": "/həˈraɪzən/", "def": "n. 视野，眼界"}, {"w": "culture", "ipa": "/ˈkʌltʃər/", "def": "n. 文化"}, {"w": "civilize", "ipa": "/ˈsɪvəlaɪz/", "def": "v. 使文明，教化"}, {"w": "language", "ipa": "/ˈlæŋɡwɪdʒ/", "def": "n. 语言"}, {"w": "expression", "ipa": "/ɪkˈsprɛʃən/", "def": "n. 表达"}, {"w": "communication", "ipa": "/kəˌmjuːnɪˈkeɪʃən/", "def": "n. 交流，沟通"}, {"w": "effect", "ipa": "/ɪˈfɛkt/", "def": "n. 效果，影响"}, {"w": "motivation", "ipa": "/ˌmoʊtɪˈveɪʃən/", "def": "n. 动力，积极性"}, {"w": "inspire", "ipa": "/ɪnˈspaɪər/", "def": "v. 激励，启发"}, {"w": "intrigue", "ipa": "/ɪnˈtriːɡ/", "def": "v. 引起兴趣"}, {"w": "schedule", "ipa": "/ˈskɛdʒuːl/", "def": "n. 时间表"}, {"w": "advice", "ipa": "/ədˈvaɪs/", "def": "n. 建议"}, {"w": "understanding", "ipa": "/ˌʌndərˈstændɪŋ/", "def": "n. 理解"}, {"w": "diary", "ipa": "/ˈdaɪəri/", "def": "n. 日记，日志"}, {"w": "accessible", "ipa": "/ækˈsɛsəbəl/", "def": "adj. 可接近的，易获取的"}, {"w": "distraction", "ipa": "/dɪˈstrækʃən/", "def": "n. 分心的事物"}, {"w": "journey", "ipa": "/ˈdʒɜːrni/", "def": "n. 旅程"}, {"w": "anxious", "ipa": "/ˈæŋkʃəs/", "def": "adj. 焦虑的"}, {"w": "enrich", "ipa": "/ɪnˈrɪtʃ/", "def": "v. 使丰富"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

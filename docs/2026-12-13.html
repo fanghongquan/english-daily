@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Novel at 9:30: How Reading Switches Off Stress and Switches On Joy</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-13", "level": "CET-4", "title": "A Novel at 9:30: How Reading Switches Off Stress and Switches On Joy", "title_zh": "九点半的一本小说：阅读怎样关掉压力、打开愉悦", "intro_zh": "本文约 575 词，从压力、好奇心、心流、想象力与陪伴感五个角度说明阅读为什么让人觉得快乐，含 6 个 CET-4 核心词和 4 道阅读理解题。", "paragraphs": [{"en": "At 9:30, Lin Wei closed his laptop and picked up a novel from the living-room table. Within ten minutes his shoulders had dropped and his breathing had slowed a little. He had not tried to relax — he simply wanted to know what would happen in the story. But the change came anyway. Scientists say there are real mechanisms behind that shift, and this is why a good book sometimes feels like a warm blanket that wraps you up at the end of a long day.", "zh": "九点半，林伟合上笔记本电脑，从客厅的桌上拿起一本小说。十分钟之内，他的肩膀就松了下来，呼吸也稍稍慢了一点。他并不是有意要放松——他只是想知道故事接下来会怎样。可变化还是发生了。科学家说，这种转变背后有真实的机制，而这个机制正是为什么一本好书有时让人觉得像一条温暖的毯子，在漫长的一天结束时把你裹住。"}, {"en": "The numbers on reading are direct. In 2009, researchers at the University of Sussex found that just six minutes of quiet reading lowered stress levels by up to 68% — more effectively than listening to music or going for a walk. Later surveys point the same way: adults who spend half an hour with a book each day report less anxiety than those who give the same time to their phones and short videos. Reading offers a cheap way to \u003cspan class=\"kw\" data-ipa=\"rɪˈliːv\" data-def=\"缓解；减轻\"\u003erelieve\u003c/span\u003e stress, and slowing down is half of the reason.", "zh": "关于阅读，数据是很直接的。2009年，萨塞克斯大学的研究者发现，仅仅安静地读六分钟书，就能让压力水平下降最多68%——比听音乐或出去散步更有效。后来的调查也指向同一个结论：每天花半小时读书的成年人，报告的焦虑水平低于那些把同样时间交给手机和短视频的人。阅读提供了一种廉价的缓解压力的方式，而慢下来正是其中一半的原因。"}, {"en": "\u003cspan class=\"kw\" data-ipa=\"ˌkjʊriˈɑːsəti\" data-def=\"好奇心\"\u003eCuriosity\u003c/span\u003e is the key. A good story raises a question it does not answer — what happens next? — and then leaves it hanging. The brain hates open questions, so we keep turning pages. Waiting pulls your attention tight; when the answer finally arrives, the brain gives itself a small reward. This loop is why readers sometimes stay up far past bedtime; it is also where the satisfaction of a last page comes from.", "zh": "好奇心是关键。一个好故事会抛出一个它并不回答的问题——接下来会怎样？——然后把它悬在那里。大脑讨厌没有答案的问题，于是我们一页接一页地翻。等待把注意力绷得紧紧的；当答案终于出现，大脑会给自己一个小小的奖赏。这个循环正是读者有时会读到远远超过睡觉时间的原因，也正是翻过最后一页时那种满足感的来源。"}, {"en": "Then comes immersion. When we truly \u003cspan class=\"kw\" data-ipa=\"ɪˈmɜːrs\" data-def=\"使沉浸；使专注\"\u003eimmerse\u003c/span\u003e ourselves in a good book, we stop hearing the street and forget the phone. Psychologists call this state flow: attention is so fully taken that time disappears. Worries have nowhere to stay — the \u003cspan class=\"kw\" data-ipa=\"ˈtenʃn\" data-def=\"紧张；张力\"\u003etension\u003c/span\u003e of work, the tasks of tomorrow, all gently pushed aside. Reading itself becomes rest.", "zh": "接着是沉浸。当我们真正沉浸在一本好书中，就听不见街道的声音，也忘了手机。心理学家把这种状态称为“心流”：注意力被完全占据，时间也随之消失。烦心事无处可留——工作的紧张、明天的任务，都被轻轻推到一边。阅读本身变成了休息。"}, {"en": "Reading also exercises the \u003cspan class=\"kw\" data-ipa=\"ɪˌmædʒɪˈneɪʃn\" data-def=\"想象力\"\u003eimagination\u003c/span\u003e. In a novel we feel and think along with a character, and we often guess what they will do before they do it. Studies suggest that people who read stories often are better at understanding other people's emotions. That is why reading can make us less lonely in a way phones cannot — and perhaps a little kinder to strangers.", "zh": "阅读也在锻炼想象力。读小说时，我们会跟着人物一起感受和思考，而且常常在他们开口之前就猜到下一步会做什么。研究显示，经常读故事的人在理解他人情绪方面更出色。这就是为什么阅读能以刷手机做不到的方式让我们不那么孤独——也许还会让我们对陌生人友善一点点。"}, {"en": "A book can be a \u003cspan class=\"kw\" data-ipa=\"kəmˈpæniən\" data-def=\"同伴；陪伴者\"\u003ecompanion\u003c/span\u003e, too. People who read alone in the evening rarely feel bored. Characters become acquaintances, and the sound of pages turns into a familiar room. Many readers speak of the emptiness they feel when a book ends — not because the ending was sad, but because a companionship was over. Children who beg for 'one more chapter' are really asking for that company.", "zh": "书也可以是一位陪伴者。晚上独自读书的人很少感到无聊。人物成了熟人，书页的声音变成了一间熟悉的房间。许多读者会说起一本书结束时的那种空落感——不是因为结局悲伤，而是因为一段陪伴结束了。缠着大人要“再读一章”的孩子，真正想要的就是这种陪伴。"}, {"en": "The choice of text matters, though. Reading news and feeds does not give the same feeling. A light paper book often works better than a screen, which glows and keeps calling you with notifications. The pleasure of reading comes from choice rather than pressure, so pick a story you want and give it twenty quiet minutes. Close the door and leave the phone in another room. Some readers like to read at the same time every day, on the bus or just before sleep, because a fixed hour turns into something to look forward to.", "zh": "不过，读什么很重要。读新闻和刷信息流并不会带来同样的感觉。一本轻松的纸质书往往比屏幕更有效，因为屏幕会发光，还会不停地用通知来召唤你。阅读的快乐来自选择而不是压力，所以挑一个你真正想读的故事，给它二十分钟安静的时间。关上门，把手机放到另一个房间。有些读者喜欢每天在同一时间阅读，比如在公交车上或睡前，因为固定的时段会变成一件值得期待的事。"}, {"en": "Reading does not have to be a task. It is a small pleasure you can repeat a few times a week: it calms you down, feeds your curiosity, and leaves you a little less alone. Twenty minutes a day, plus a comfortable chair, is enough. The book will do the rest.", "zh": "阅读不必是一项任务。它是一种可以一周重复几次的小快乐：它让你平静下来，满足你的好奇心，让你稍微少一点孤单。每天二十分钟，加上一把舒服的椅子就够了。剩下的，书会替你做。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why reading gives people pleasure, and what lies behind that process", "How to double your reading speed within one year", "The long history of paper books and electronic screens", "Why reading news has become a habit among adults"], "answer": 0, "explain": "全文从降压、好奇心、心流、想象力与陪伴感几个角度解释阅读为何让人快乐，属于主旨题，选第一个。"}, {"q": "What did the 2009 study at the University of Sussex show?", "options": ["Most adults read for less than six minutes a day.", "Just six minutes of quiet reading can lower stress clearly.", "Listening to music works better than going for a walk.", "Short stories help readers get higher exam scores."], "answer": 1, "explain": "第二段明确说六分钟安静阅读可让压力水平下降最多68%，比听音乐或散步更有效，故答案为第二个选项。"}, {"q": "According to paragraph 5, what are frequent story readers better at?", "options": ["Remembering exactly what they have read", "Falling asleep faster at night", "Understanding the feelings of other people", "Writing longer and more complex sentences"], "answer": 2, "explain": "第五段指出经常读故事的人更善于理解他人的情绪（better at understanding other people's emotions），因此选第三个。"}, {"q": "What can we reasonably infer the writer would agree with from the last two paragraphs?", "options": ["Short news on a bright screen is the best way to relax.", "Leaving the phone in another room helps you read calmly.", "Everyone should finish at least one book every day.", "Screen reading is completely useless for all people."], "answer": 1, "explain": "倒数第二段建议“关上门，把手机放到另一个房间”以获得安静的二十分钟，可推知作者认同这一做法；其余选项或过于绝对，或无中生有。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Sixty Thousand Courses, One Laptop: The Quiet Rise of Online Learning</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-03", "level": "CET-4", "title": "Sixty Thousand Courses, One Laptop: The Quiet Rise of Online Learning", "title_zh": "六万门课程，一台笔记本电脑：在线学习的悄然兴起", "intro_zh": "本文约 536 词，适合 CET-4 阅读训练。文章从一门免费公开课的意外成功讲起，介绍在线学习在中国和偏远地区的实际作用、成年人如何利用它，也坦率地谈到完成率低、容易分心等现实问题，并给出哪些设计真正有效的答案。全文含 6 个四级核心词汇（已用音标与释义标注），句子难度中等，建议先通读再做题。", "paragraphs": [{"en": "In the autumn of 2011, a Stanford professor put his artificial intelligence course online for free. He expected a few thousand students. Instead, 160,000 people from 190 countries signed up, and 23,000 of them finished the whole thing. No one had planned a revolution that morning, but universities around the world began to pay attention.", "zh": "2011 年秋天，斯坦福大学的一位教授把自己的人工智能课程免费放到了网上。他本以为会有几千名学生。结果，来自 190 个国家的 16 万人报了名，其中 2.3 万人完整地学完了课程。那天早上没有人计划要发动一场革命，但全世界的大学开始注意到这件事。"}, {"en": "China moved quickly. By 2023, the country's main MOOC platforms offered more than 60,000 courses, and the number of people who had \u003cspan class=\"kw\" data-ipa=\"ɪnˈroʊl\" data-def=\"报名；注册（课程、学校等）\"\u003eenrolled\u003c/span\u003e in at least one of them passed 400 million. A student in a small county town can now sit in on a lecture given by a professor in Beijing — the same slides, the same homework, the same exam. Most of these courses cost nothing to try, which is a quiet kind of fairness.", "zh": "中国的反应很快。到 2023 年，国内主要慕课平台提供的课程已超过六万门，至少\u003cspan class=\"kw\" data-ipa=\"ɪnˈroʊl\" data-def=\"报名；注册（课程、学校等）\"\u003e报名\u003c/span\u003e过其中一门课程的人数超过了 4 亿。如今，一个小县城里的学生也能听北京教授讲的课——同样的幻灯片、同样的作业、同样的考试。这些课程大多免费即可试学，这是一种安静的公平。"}, {"en": "That matters most where good teachers are few. A high school in a \u003cspan class=\"kw\" data-ipa=\"ˈrʊrəl\" data-def=\"农村的；乡村的\"\u003erural\u003c/span\u003e part of Yunnan once went a whole term without a physics teacher. With a projector and one laptop, the class joined a live online lesson three times a week. Test scores rose, and so did something less measurable: the students began to believe that physics was something they could do. The teacher was still far away, but no longer out of reach.", "zh": "在好老师稀缺的地方，这件事尤为重要。云南\u003cspan class=\"kw\" data-ipa=\"ˈrʊrəl\" data-def=\"农村的；乡村的\"\u003e乡村\u003c/span\u003e地区的一所高中，曾经整整一个学期没有物理老师。借助一台投影仪和一台笔记本电脑，这个班每周三次接入在线直播课。考试成绩提高了，还有一些不易衡量的东西也提高了：学生们开始相信，物理是自己也能学好的东西。老师依旧在远方，但已不再遥不可及。"}, {"en": "Adults use it differently. A nurse who wants to move into management, a driver learning to read a balance sheet, a mother who studies between nine and eleven at night — for all of them the real gift is that online courses are \u003cspan class=\"kw\" data-ipa=\"ˈfleksəbl\" data-def=\"灵活的；可变通的\"\u003eflexible\u003c/span\u003e. A lecture can be paused, rewound and watched twice. Nobody has to choose between a shift and a class.", "zh": "成年人的用法不同。一位想转做管理的护士、一位正在学着看资产负债表的司机、一位晚上九点到十一点学习的母亲——对他们所有人来说，在线课程真正的礼物是\u003cspan class=\"kw\" data-ipa=\"ˈfleksəbl\" data-def=\"灵活的；可变通的\"\u003e灵活\u003c/span\u003e。一节课可以暂停、可以倒回、可以看两遍。没有人必须在上班和上课之间二选一。"}, {"en": "Then comes the uncomfortable number. Free courses often lose most of their students: completion rates below 15 percent are common, and some studies put them closer to five. Signing up takes ten seconds; finishing takes sixty hours. A young man I know signed up for four courses in one week and finished none. The gap between those two facts is where most of the disappointment lives.", "zh": "接下来是一个令人不太舒服的数字。免费课程往往会流失大部分学生：完成率低于 15% 很常见，有些研究给出的数字更接近 5%。报名只需十秒，学完却要六十个小时。我认识的一个年轻人一周之内报了四门课，一门都没学完。失望大多就生长在这两个事实之间的落差里。"}, {"en": "Part of the reason is simple. At home the phone buzzes, the doorbell rings, a roommate starts a video; small things \u003cspan class=\"kw\" data-ipa=\"dɪˈstrækt\" data-def=\"使分心；转移（注意力）\"\u003edistract\u003c/span\u003e you every few minutes. Online study has no fixed hour and no one waiting at the other end, so it is easily interrupted, easily abandoned. And a screen, however clear, is a poor place to \u003cspan class=\"kw\" data-ipa=\"ˌɪntərˈækt\" data-def=\"互动；相互作用\"\u003einteract\u003c/span\u003e — asking a question in a real room still feels easier than typing it into a chat box that may never answer.", "zh": "部分原因很简单。在家里，手机在响、门铃在响、室友开始外放视频，每隔几分钟就有小事让你\u003cspan class=\"kw\" data-ipa=\"dɪˈstrækt\" data-def=\"使分心；转移（注意力）\"\u003e分心\u003c/span\u003e。在线学习没有固定的时间，也没有人在另一端等着你，所以它很容易被打断，也很容易被放弃。而一块屏幕无论多清晰，都不是\u003cspan class=\"kw\" data-ipa=\"ˌɪntərˈækt\" data-def=\"互动；相互作用\"\u003e互动\u003c/span\u003e的好地方——在真实的教室里提问，仍然比把问题打进一个可能永远不回应的对话框里要容易。"}, {"en": "The courses that work tend to be built, not merely filmed. Videos of eight to twelve minutes. A deadline every Sunday. A discussion group of five people who notice when you disappear. And a \u003cspan class=\"kw\" data-ipa=\"sərˈtɪfɪkət\" data-def=\"证书；证明\"\u003ecertificate\u003c/span\u003e that an employer will actually look at. Several universities report that small changes — a weekly quiz, a reminder email — can lift completion rates by a third. Structure, in other words, matters more than the camera.", "zh": "真正有效的课程往往是设计出来的，而不只是拍出来的。八到十二分钟的视频；每周日的一个截止时间；一个五人讨论小组，你消失时有人会注意到；以及一张雇主真正会看的\u003cspan class=\"kw\" data-ipa=\"sərˈtɪfɪkət\" data-def=\"证书；证明\"\u003e证书\u003c/span\u003e。若干大学报告说，一些小小的改动——每周一次小测、一封提醒邮件——就能把完成率提高三分之一。换句话说，结构比摄像机更重要。"}, {"en": "Online learning has not replaced the classroom, and it probably never will. What it has done is move the question. It used to be: where do you live, and which school is near you? Now, for millions of people, it is: how do you study, and who will keep you going? The second question is harder, and also more honest.", "zh": "在线学习并没有取代课堂，大概也永远不会。它真正做到的，是把问题挪了个位置。过去的问题是：你住在哪里，附近有哪所学校？如今对数百万人来说，问题变成了：你怎样学习，谁会让你坚持下去？第二个问题更难，也更诚实。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["The history of Stanford University's computer science department.", "How online learning has changed who can study, and what makes it actually work.", "Why free online courses are especially popular among teenagers.", "Why traditional classrooms will disappear within a few years."], "answer": 1, "explain": "主旨题。全文先讲在线课程的兴起与普及，再讲它帮到的人群（乡村学生、成年人），接着分析完成率低的原因，最后指出真正有效的课程靠的是结构。B 概括最全面；A 只是开头的一个例子，C 文中未提及青少年为主，D 与末段“并没有取代课堂”相反。"}, {"q": "What happened in the example of the school in Yunnan?", "options": ["The school hired a new physics teacher from Beijing.", "The class joined live online lessons and their test scores improved.", "The physics class was cancelled for a whole term.", "Parents taught the students physics at home."], "answer": 1, "explain": "细节题。第三段明确说这个班用投影仪和一台笔记本每周三次接入在线直播课，考试成绩提高了，学生们也开始相信自己能学好物理。A、D 文中没有；C 混淆了“一学期没有物理老师”这一背景，而非解决办法。"}, {"q": "What can be inferred about free online courses from the passage?", "options": ["Most people who sign up do not manage to finish them.", "They are too expensive for ordinary families.", "Employers never accept any certificate from them.", "They are always more effective than classroom lessons."], "answer": 0, "explain": "推断题。第五段指出免费课程完成率常低于 15%，有的研究甚至接近 5%，并说“报名十秒、学完六十小时”，可见多数报名者并未完成，故选 A。B 与“多数课程免费试学”矛盾；C 与第七段“雇主真正会看的证书”矛盾；D 过于绝对，文中强调课堂并未被取代。"}, {"q": "The word 'lift' in paragraph 7 is closest in meaning to ____.", "options": ["raise", "carry", "remove", "copy"], "answer": 0, "explain": "词义题。原句说每周一次小测、一封提醒邮件这类小改动能把完成率提高三分之一，lift 在此意为“提高、提升”，与 raise 最接近。carry 指“搬运”，remove 指“移除”，copy 指“复制”，均不符合语境。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>

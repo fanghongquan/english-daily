@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Countryside Calling: Why More Chinese Are Trading Skyscrapers for Scenery</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -204,10 +206,10 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="access-key">🔑 访问码</button>
+    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,8 +251,15 @@
 
 <script>
 const ARTICLE = {"date": "2026-07-22", "level": "CET-4", "title": "The Countryside Calling: Why More Chinese Are Trading Skyscrapers for Scenery", "title_zh": "乡村的呼唤：为何更多中国人用摩天楼换风景", "intro_zh": "本文约684词，探讨城市与乡村生活的不同魅力，以及近年来中国出现的‘返乡潮’现象，通过具体数据和事例分析乡村生活的优势与挑战。", "paragraphs": [{"en": "For decades, the \u003cspan class=\"kw\" data-ipa=\"/ˈɡlæmər/\" data-def=\"魅力，吸引力\"\u003eglamour\u003c/span\u003e of city life has been a powerful magnet for millions of Chinese. Bright lights, endless job opportunities, and modern conveniences like subways and shopping malls made urban living seem like the only path to success. However, a growing number of people are now questioning this assumption. They are looking beyond the concrete jungles and rediscovering the \u003cspan class=\"kw\" data-ipa=\"/ˈpiːsflnəs/\" data-def=\"宁静\"\u003epeacefulness\u003c/span\u003e and slower pace of the countryside. This shift in mindset is not just a personal choice but a reflection of changing values in Chinese society.", "zh": "几十年来，城市生活的魅力一直像强磁铁一样吸引着数百万中国人。明亮的灯光、无尽的工作机会以及地铁和购物中心等现代便利设施，使城市生活看起来像是通往成功的唯一道路。然而，现在越来越多的人开始质疑这一假设。他们正在把目光投向混凝土丛林之外，重新发现乡村的宁静和慢节奏。这种心态的转变不仅是个人选择，也反映了中国社会价值观的变化。"}, {"en": "One major reason for this trend is the rising cost of living in big cities. In places like Beijing and Shanghai, a one-bedroom apartment can cost more than half of a young professional's monthly salary. Meanwhile, with the development of high-speed internet and improved \u003cspan class=\"kw\" data-ipa=\"/ɪnˈfrəstrʌktʃər/\" data-def=\"基础设施\"\u003einfrastructure\u003c/span\u003e, many jobs can now be done remotely. This has enabled a new wave of 'digital nomads' to move to rural areas while still earning a city-level income. According to a 2022 survey, over 30% of Chinese workers in their 20s and 30s expressed a desire to leave first-tier cities within five years.", "zh": "这一趋势的主要原因之一是大城市不断上涨的生活成本。在北京和上海这样的地方，一间一居室公寓的租金可能超过年轻职场人士月薪的一半。与此同时，随着高速互联网的发展和基础设施的改善，许多工作现在可以远程完成。这使得新一波'数字游民'能够搬到农村地区，同时仍能赚取城市水平的收入。根据2022年的一项调查，超过30%的20多岁和30多岁的中国上班族表示希望在五年内离开一线城市。"}, {"en": "Countryside living offers distinct advantages that cities cannot match. Cleaner air, more space, and a closer connection to nature are often cited as the biggest \u003cspan class=\"kw\" data-ipa=\"/ˈbɛnɪfɪts/\" data-def=\"好处，益处\"\u003ebenefits\u003c/span\u003e. For families with young children, the lower crime rate and friendly community atmosphere are especially appealing. In many villages, neighbors know each other well and often help out, creating a strong sense of belonging. A recent report showed that rural residents in China report higher levels of life satisfaction in terms of \u003cspan class=\"kw\" data-ipa=\"/ˌɛmoʊʃənl/\" data-def=\"情感的\"\u003eemotional\u003c/span\u003e wellbeing compared to their urban counterparts.", "zh": "乡村生活具有城市无法比拟的独特优势。更干净的空气、更广阔的空间以及与自然更紧密的联系常被认为是最大的好处。对于有小孩的家庭来说，较低的犯罪率和友好的社区氛围尤其吸引人。在许多村庄，邻居们彼此熟悉，经常互相帮助，从而产生强烈的归属感。最近的一份报告显示，在情感幸福感方面，中国农村居民的生活满意度高于城市居民。"}, {"en": "However, rural life is not without its \u003cspan class=\"kw\" data-ipa=\"/ˈtʃælɪndʒɪz/\" data-def=\"挑战\"\u003echallenges\u003c/span\u003e. Public services, such as healthcare and education, are often less developed in the countryside. For instance, a top hospital or a good high school might be hours away. Additionally, job opportunities remain limited for those who cannot work online. The lack of entertainment options can also make some young people feel isolated. Therefore, the decision to move is not an easy one and requires careful \u003cspan class=\"kw\" data-ipa=\"/ˌkɑnsɪdəˈreɪʃən/\" data-def=\"考虑\"\u003econsideration\u003c/span\u003e.", "zh": "然而，乡村生活并非没有挑战。公共服务，如医疗和教育，在农村往往不太发达。例如，一家顶级医院或一所好高中可能远在数小时车程之外。此外，对于那些无法在线工作的人来说，就业机会仍然有限。娱乐选择的缺乏也会让一些年轻人感到孤立。因此，搬家的决定并不容易，需要仔细考虑。"}, {"en": "The Chinese government has also been promoting rural revitalization policies to make the countryside more attractive. These include tax breaks for businesses that set up in villages, subsidies for organic farming, and investment in high-speed rail lines connecting remote areas to cities. As a result, some rural towns have experienced a revival. For example, the village of Daji in Zhejiang Province has transformed from a declining farming community into a popular tourist destination, attracting urban visitors with its traditional architecture and \u003cspan class=\"kw\" data-ipa=\"/ˈpɪktʃərɛsk/\" data-def=\"风景如画的\"\u003epicturesque\u003c/span\u003e scenery.", "zh": "中国政府也在推行乡村振兴政策，以使农村更具吸引力。这些政策包括对在农村落户的企业给予税收减免、对有机农业提供补贴，以及投资修建连接偏远地区与城市的高速铁路。因此，一些农村城镇经历了复兴。例如，浙江省的大漈村已从一个衰落的农业社区转变为受欢迎的旅游目的地，以其传统建筑和风景如画的景色吸引城市游客。"}, {"en": "Another factor driving the shift is a change in people's values. Many young Chinese now prioritize quality of life over material success. They are tired of the 'rat race' and are seeking a more \u003cspan class=\"kw\" data-ipa=\"/ˈminɪŋfl/\" data-def=\"有意义的\"\u003emeaningful\u003c/span\u003e existence. Social media has also played a role, with influencers sharing idyllic scenes of rural living — from farming to cooking fresh produce. This has created a romanticized view of the countryside, but for some, it has become a reality. The key is to find a \u003cspan class=\"kw\" data-ipa=\"/ˈbæləns/\" data-def=\"平衡\"\u003ebalance\u003c/span\u003e between the convenience of the city and the tranquility of the village.", "zh": "推动这一转变的另一个因素是人们价值观的变化。许多中国年轻人现在优先考虑生活质量而不是物质成功。他们厌倦了'激烈竞争'，正在寻求更有意义的生活。社交媒体也发挥了作用，网红们分享着田园生活的田园诗般场景——从农耕到烹饪新鲜农产品。这创造了一种对乡村的浪漫化看法，但对一些人来说，它已成为现实。关键是在城市的便利和村庄的宁静之间找到平衡。"}, {"en": "In recent years, some cities have even seen a reverse migration, where people move from the countryside back to urban areas after realizing the practical difficulties of rural life. This suggests that the ideal living environment varies from person to person. Some thrive in the hustle and bustle of the city, while others find \u003cspan class=\"kw\" data-ipa=\"/ˈkʌmfərt/\" data-def=\"安慰，舒适\"\u003ecomfort\u003c/span\u003e in the quiet rhythms of the countryside. The important thing is to make an informed choice based on one's own needs and \u003cspan class=\"kw\" data-ipa=\"/prɪˈfɜːrəns/\" data-def=\"偏好\"\u003epreferences\u003c/span\u003e.", "zh": "近年来，一些城市甚至出现了反向迁移，即人们在意识到乡村生活的实际困难后，从农村搬回城市。这表明理想的生活环境因人而异。有些人在城市的喧嚣中茁壮成长，而另一些人则在乡村的宁静节奏中找到舒适。重要的是根据自己的需求和偏好做出明智的选择。"}, {"en": "Ultimately, the choice between city and country life is not a simple one. Both have their unique merits and drawbacks. The trend of people moving to the countryside, however, highlights a growing desire for authenticity and connection with nature. As China continues to urbanize, the countryside will likely become not just a place to escape to, but a viable long-term \u003cspan class=\"kw\" data-ipa=\"/ˈrɛzɪdəns/\" data-def=\"居住地\"\u003eresidence\u003c/span\u003e for a significant portion of the population. The future may see a more balanced distribution of people between urban and rural areas, creating a healthier and more diverse society.", "zh": "最终，在城市和乡村生活之间做出选择并不简单。两者都有其独特的优点和缺点。然而，人们迁往乡村的趋势凸显了对真实性和与自然联系的日益增长的渴望。随着中国继续城市化，乡村很可能不仅是一个逃避之地，而且将成为相当一部分人口可行的长期居住地。未来可能会看到城市和农村地区之间更均衡的人口分布，从而创造一个更健康、更多样化的社会。"}], "questions": [{"q": "What is the main reason for the growing trend of people moving from cities to the countryside, according to the passage?", "options": ["A. The high cost of living in big cities and the ability to work remotely.", "B. The government's policy of closing all urban factories.", "C. The lack of entertainment in rural areas.", "D. The increasing crime rates in villages."], "answer": 0, "explain": "答案：A。文章第二段明确指出，大城市生活成本高涨以及远程工作成为可能是主要驱动力。选项B、C、D与文章内容不符。"}, {"q": "What does the word 'revival' in paragraph 5 most probably mean?", "options": ["A. Decline", "B. Rebirth or renewal", "C. Destruction", "D. Stagnation"], "answer": 1, "explain": "答案：B。结合上下文，Daji village从衰落的农业社区转变为旅游目的地，说明经历了复兴，'revival'意为'复兴、复苏'，与B选项同义。选项A、C、D均为负面含义。"}, {"q": "Which of the following is NOT mentioned as a challenge of rural life?", "options": ["A. Limited access to advanced healthcare.", "B. Fewer job opportunities for non-remote workers.", "C. Poor internet connection.", "D. Feelings of isolation due to lack of entertainment."], "answer": 2, "explain": "答案：C。文章第四段提到了医疗教育不发达、就业机会有限以及娱乐不足导致的孤立感，但并未提到网络连接差。相反，第二段提到高速互联网是支持远程工作的优势。"}, {"q": "What can be inferred from the last paragraph?", "options": ["A. City life is superior to country life.", "B. The countryside will eventually disappear as urbanization continues.", "C. The population distribution between urban and rural areas may become more balanced in the future.", "D. Most people prefer to live in cities for better entertainment."], "answer": 2, "explain": "答案：C。末段指出'未来可能会看到城市和农村地区之间更均衡的人口分布'，因此C正确。A与文章主旨相反；B与末段'乡村成为可行居住地'矛盾；D未提及。"}]};
-const API_ENDPOINT = "";
-const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
+const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
+const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
+const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: CLOUD_CONFIG.endpoint,
+  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+  publishableKey: CLOUD_CONFIG.publishableKey,
+}) : null;
+let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -268,36 +277,59 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
-const encoder=new TextEncoder();
-function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
-function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
-function accessKey(){
-  let key=storedAccessKey();
-  if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
-  if(key) localStorage.setItem('APP_ACCESS_KEY',key);
-  return key;
-}
-async function protectedFetch(payload,options={}){
-  const key=options.allowPrompt===false?storedAccessKey():accessKey();
-  if(!key) throw new Error('未提供访问码');
-  const body=JSON.stringify(payload);
-  const timestamp=String(Math.floor(Date.now()/1000));
-  const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
-  const digest=hex(await crypto.subtle.digest('SHA-256',encoder.encode(body)));
-  const cryptoKey=await crypto.subtle.importKey('raw',encoder.encode(key),
-    {name:'HMAC',hash:'SHA-256'},false,['sign']);
-  const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
-    encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
-    'Content-Type':'application/json','X-App-Timestamp':timestamp,
-    'X-App-Nonce':nonce,'X-App-Signature':signature},body});
-  if(response.status===401||response.status===403){
-    localStorage.removeItem('APP_ACCESS_KEY');
-    throw new Error('访问码无效或已过期，请重新输入');
+/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
+/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+async function restoreAuth(){
+  if(!cloud){ loginNote('云服务未就绪'); return; }
+  const url=new URL(location.href);
+  if(url.searchParams.has('code')||url.searchParams.has('error')){
+    const provider=url.searchParams.get('provider');
+    if(provider!=='workbuddy'){
+      loginNote('登录回调无效，请重试'); return;
+    }
+    const handler=cloud.auth.handleWorkBuddyCallback;
+    if(typeof handler!=='function'){
+      loginNote('SDK 版本不匹配，请刷新重试'); return;
+    }
+    const {data:s,error}=await handler.call(cloud.auth);
+    if(error){ loginNote('登录失败：'+error.message); return; }
+    for(const k of ['code','state','provider']) url.searchParams.delete(k);
+    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
+    session=s||null;
+  }else{
+    const {data:s}=await cloud.auth.getSession();
+    session=s||null;
   }
-  return response;
+  renderLogin();
+  if(session) scheduleLearningFeedbackSync();
 }
+function renderLogin(){
+  const btn=document.getElementById('login-btn');
+  if(!btn) return;
+  if(session){
+    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.disabled=true;
+    loginNote('生词与反馈会同步到你的账号');
+  }else{
+    btn.textContent='使用 WorkBuddy 登录';
+    btn.disabled=false;
+    loginNote('登录后可保存生词和阅读反馈');
+  }
+}
+function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
+async function doLogin(){
+  if(!cloud){ toast('云服务未就绪'); return; }
+  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
+  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
+  const back=new URL(location.href);
+  for(const k of ['code','state','provider']) back.searchParams.delete(k);
+  const {data,error}=await cloud.auth.signInWithOAuth({
+    provider:'workbuddy', redirectTo:back.toString()});
+  if(error){ toast('登录失败'); return; }
+  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+}
+document.getElementById('login-btn').onclick=doLogin;
+if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -312,7 +344,7 @@ function writeFeedbackQueue(queue){
   try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
 function learningFeedbackPayload(){
-  return {op:'feedback_put',article_date:ARTICLE.date,
+  return {article_date:ARTICLE.date,
     difficulty:progressState.difficultyFeedback||null,
     completed:!!progressState.completed,
     quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
@@ -338,13 +370,8 @@ function renderDifficultyFeedback(){
   feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
     String(button.dataset.value===progressState.difficultyFeedback)));
 }
-function trendText(trend){
-  return trend==='harder'?'后续会稍微提高难度':
-    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
-}
 let feedbackSyncPromise=null;
-async function drainLearningFeedback(interactive){
-  let sentCurrent=false,lastProfile=null;
+async function drainLearningFeedback(){
   while(true){
     const queue=readFeedbackQueue();
     const dates=Object.keys(queue).sort();
@@ -353,43 +380,37 @@ async function drainLearningFeedback(interactive){
     if(!hasMeaningfulFeedback(payload)){
       delete queue[articleDate]; writeFeedbackQueue(queue); continue;
     }
-    const response=await protectedFetch(payload,{allowPrompt:interactive});
-    interactive=false;
-    if(!response.ok)throw new Error('http '+response.status);
-    const result=await response.json();
-    if(!result.ok)throw new Error(result.error||'sync failed');
+    // 只写不可变观察事件；档案重算由每日生成任务统一处理。
+    const {error}=await cloud.database.from('feedback_events').upsert(
+      {article_date:articleDate,payload:payload},
+      {onConflict:'owner_id,article_date,payload'});
+    if(error)throw new Error(error.message||'sync failed');
     const latestQueue=readFeedbackQueue();
-    const latest=latestQueue[articleDate];
-    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+    if(JSON.stringify(latestQueue[articleDate])===JSON.stringify(payload)){
       delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
-      if(articleDate===ARTICLE.date){
-        sentCurrent=true; lastProfile=result.profile||null;
-        saveProgress({feedbackSyncState:'synced'});
-      }
+      if(articleDate===ARTICLE.date) saveProgress({feedbackSyncState:'synced'});
     }
-    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
-      trendText(lastProfile&&lastProfile.trend);
-    else feedbackStatus.textContent='历史待同步记录已补传';
   }
 }
 async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
-  if(!interactive&&!storedAccessKey()){
-    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+  if(!session){
+    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
     return false;
   }
-  if(!cloudOn){
+  if(!cloud){
     feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
     return false;
   }
   if(feedbackSyncPromise)return feedbackSyncPromise;
   feedbackStatus.textContent='正在记录…';
-  feedbackSyncPromise=drainLearningFeedback(interactive);
-  try{ return await feedbackSyncPromise; }
-  catch(e){
-    feedbackStatus.textContent=storedAccessKey()?
-      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+  feedbackSyncPromise=drainLearningFeedback();
+  try{ await feedbackSyncPromise;
+    feedbackStatus.textContent='已记录，将用于调整后续文章';
+    return true;
+  }catch(e){
+    feedbackStatus.textContent='已保存在本机，联网后自动补传';
     return false;
   }finally{
     feedbackSyncPromise=null;
@@ -569,10 +590,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('access-key').onclick=()=>{
-  localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
-};
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
@@ -583,14 +600,16 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!cloudOn){ toast('需云函数支持'); return; }
-  toast('正在加入墨墨…');
+  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
   try{
-    const r=await protectedFetch({op:'maimemo',text});
-    const j=await r.json();
-    if(j.ok){ recordLearningAction(text);
-      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
-    else { toast('加入失败'+(j.error?'：'+j.error:'')); }
+    // 写入待处理队列，每日生成任务会同步到墨墨云词本。
+    const {error}=await cloud.database.from('maimemo_queue').upsert(
+      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+    if(error)throw new Error(error.message||'write failed');
+    recordLearningAction(text);
+    toast('已加入生词本 ✓ 每日同步到墨墨');
   }catch(e){ toast('加入失败，请重试'); } }
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
@@ -705,6 +724,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
+
+/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+restoreAuth();
 
 </script>
 </body>
