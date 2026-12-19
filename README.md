@@ -18,7 +18,7 @@
 - 理解自测完成后显示得分、错题和解析
 - 读完选择「有点简单 / 刚刚好 / 有点吃力」，用于小幅调整后续文章
 
-先打开 `site/2026-06-13.html` 看效果（用 Safari / Chrome）。
+先打开 `docs/2026-06-13.html` 看效果（用 Safari / Chrome）。
 
 ---
 
@@ -29,7 +29,7 @@ english-daily/
 ├─ template.html          网页模板（交互+发音逻辑都在这里）
 ├─ articles/
 │   └─ 2026-06-13.json     一天一篇的文章数据（schema 见此文件）
-├─ site/                   构建产物：每天一个 HTML + index.html
+├─ docs/                   构建产物：每天一个 HTML + index.html（GitHub Pages 从 /docs 部署）
 ├─ get_article.py          生成当日文章 JSON（AI 生成 / 抓取）
 ├─ build.py                把 JSON 渲染成网页
 ├─ push_feishu.py          向飞书 webhook 推交互卡片
@@ -115,7 +115,7 @@ python daily.py --source ai
 想最自然可换「大模型音色」(走 10 万免费额度)。完整列表见腾讯云「语音合成 - 音色列表」文档。
 
 > 部署到 GitHub Actions 时，把 `TENCENT_SECRET_ID`/`TENCENT_SECRET_KEY` 配成 Secrets、
-> `TTS_VOICE` 配成 Variable 即可，workflow 已接好。生成的 mp3 会随 `site/` 一起提交。
+> `TTS_VOICE` 配成 Variable 即可，workflow 已接好。生成的 mp3 会随 `docs/` 一起提交。
 
 当前按需云端能力采用个人访问码保护。SCF 中配置 `APP_ACCESS_KEY` 和精确的
 `ALLOW_ORIGIN`；网页首次使用云端发音或墨墨时输入访问码。公开访客不输入访问码仍可阅读、
@@ -163,7 +163,7 @@ python daily.py --source ai
 ```bash
 # 只构建网页、不推送（用现成的示例文章）
 python build.py articles/2026-06-13.json
-open site/2026-06-13.html      # macOS；其他系统用浏览器打开
+open docs/2026-06-13.html      # macOS；其他系统用浏览器打开
 
 # 用 AI 生成今天的文章（需先 export ANTHROPIC_API_KEY 或 OPENAI_API_KEY）
 python get_article.py --source ai

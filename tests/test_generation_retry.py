@@ -122,19 +122,20 @@ class WordCountGuardTest(unittest.TestCase):
         self.assertEqual(valid["title"], result["title"])
         self.assertTrue(500 <= body_word_count(result["paragraphs"]) <= 580)
 
-    def test_keeps_the_last_article_when_every_attempt_misses_the_range(self):
-        """四轮都超长时收下最后一篇——断更比文章长一点更糟。
+    def test_refuses_to_keep_overlong_article_when_every_attempt_misses(self):
+        """六轮都超长就放弃本次生成，绝不收下超长稿——用户要求强制 500 词左右。
 
-        这是刻意的取舍：宁可用一篇 850 词的文章，也不要当天没有文章。
+        旧行为是「收下最后一篇，断更比文章长一点更糟」，但实测这样会连续
+        推送 800-1058 词的文章。现在字数优先：失败由备用时段重试，不推送超长稿。
         """
         overlong = overlong_article()
 
         with patch.object(get_article, "_call_model",
                           return_value=json.dumps(overlong)) as call_model:
-            result = get_article.gen_ai("2026-07-11")
+            with self.assertRaises(SystemExit):
+                get_article.gen_ai("2026-07-11")
 
-        self.assertEqual(4, call_model.call_count)
-        self.assertGreater(body_word_count(result["paragraphs"]), 580)
+        self.assertEqual(6, call_model.call_count)
 
     def test_counts_words_without_mistaking_html_tags_for_words(self):
         """口径守卫：<span class="kw"> 不能算成 3 个词。

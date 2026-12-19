@@ -84,7 +84,7 @@ PROMPT_TMPL = """请生成一篇适合中国大学英语四级(CET-4)水平的�
 %(avoid)s
 
 要求：
-1. 英文正文必须控制在 %(min_words)s-%(max_words)s 词，绝不能少于 %(min_words)s 词；内容贴近生活/科普/文化，积极正向、信息丰富、有具体事例和数据；
+1. 英文正文必须严格控制在 %(min_words)s-%(max_words)s 词之间：绝不能少于 %(min_words)s 词，也绝不能超过 %(max_words)s 词（超过 %(max_words)s 词整篇作废重写）；内容贴近生活/科普/文化，积极正向、信息丰富、有具体事例和数据；
 2. 拆成 7-9 个自然段；
 3. 重点词总量服从后面的个人阅读难度目标，并尽量均匀分布；用 <span class="kw" data-ipa="美式音标" data-def="中文释义">单词</span> 包裹（音标用美式 IPA）；
 4. 每段配一段地道的中文翻译；
@@ -184,13 +184,12 @@ def gen_ai(date: str) -> dict:
     提示词在循环外只构建一次：重试时沿用同一份题材与历史去重清单。
 
     字数（MIN_WORDS-MAX_WORDS）写进了提示词，但模型偶尔不听话——2026-09-11~17
-    就曾连着一周出 810-1058 词。所以这里真的数一遍，越界就重试；但**最后一轮
-    无论如何都收下**，因为断更比文章长一点更糟。
+    就曾连着一周出 810-1058 词。所以这里真的数一遍，越界就重试；六轮都不合格
+    就放弃本次生成，由备用时段重试——**不再收下超长稿**，字数按用户要求强制。
     """
     prompt = _build_prompt(date)
     last_err = None
-    fallback = None      # 内容合格但字数越界的兜底稿（只会是超长，见下方注释）
-    for attempt in range(4):
+    for attempt in range(6):
         temp = 0.9 if attempt == 0 else 0.5   # 首次多样优先，重试时稳健优先
         try:
             data = _parse_json(_call_model(prompt, temp))
@@ -208,21 +207,19 @@ def gen_ai(date: str) -> dict:
                 raise
             last_err = e
             print(f"⚠️ 第 {attempt + 1} 次模型接口临时失败，重试中：{e}")
-            if attempt < 3:
+            if attempt < 5:
                 time.sleep(2 ** attempt)
             continue
 
-        # prepare_article 已挡掉 500 词以下，所以这里越界只可能是超长。
+        # prepare_article 的 500-1600 是历史文章 rebuild 的兼容边界，
+        # 500-580 的强制在这里做：越界一律重试，不再收下超长稿。
         words = body_word_count(article["paragraphs"])
         if MIN_WORDS <= words <= MAX_WORDS:
             return article
         last_err = f"正文 {words} 词，不在 {MIN_WORDS}-{MAX_WORDS}"
-        fallback = article
         print(f"⚠️ 第 {attempt + 1} 次{last_err}，重试中")
-    if fallback is not None:
-        print(f"⚠️ 四轮都没落进 {MIN_WORDS}-{MAX_WORDS} 词，收下最后一篇（不断更优先）")
-        return fallback
-    raise SystemExit(f"模型多次生成失败，放弃本次生成：{last_err}")
+    raise SystemExit(
+        f"六轮都没生成 {MIN_WORDS}-{MAX_WORDS} 词的文章，放弃本次生成（不推送超长稿）：{last_err}")
 
 
 def gen_scrape(date: str) -> dict:
