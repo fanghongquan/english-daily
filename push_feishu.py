@@ -31,7 +31,7 @@ def card(date, title, title_zh, url):
             {"tag": "div", "text": {"tag": "lark_md",
              "content": f"**{title}**\n{title_zh}"}},
             {"tag": "div", "text": {"tag": "lark_md",
-             "content": "约 500 词 · CET-4 难度 · 段段对照翻译 · 选词/选句可听美式发音"}},
+             "content": "约 500 词 · CET-4 难度 · 段段对照翻译 · 重点词标注音标"}},
             {"tag": "hr"},
             {"tag": "action", "actions": [{
                 "tag": "button",
@@ -40,7 +40,7 @@ def card(date, title, title_zh, url):
                 "url": url,
             }]},
             {"tag": "note", "elements": [{"tag": "plain_text",
-             "content": "建议用 Safari / Chrome 打开，发音效果最佳"}]},
+             "content": "建议使用 Safari / Chrome 打开，阅读体验更佳"}]},
         ],
     }
 

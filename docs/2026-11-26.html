@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Half a Plate of Colour: Small Truths About Eating Well</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-26", "level": "CET-4", "title": "Half a Plate of Colour: Small Truths About Eating Well", "title_zh": "半盘色彩：关于吃得好的几个小真相", "intro_zh": "本文约 519 词，围绕“健康饮食的小常识”展开，从食物颜色、餐盘比例、膳食纤维、含糖饮料、进食速度到隐形盐，给出具体数据与可操作建议，含 6 个 CET-4 核心词，适合四级阅读训练。", "paragraphs": [{"en": "Stand in any supermarket and you will see shelves full of promises: low-fat biscuits, sugar-free sweets, vitamin water. Yet the plainest advice from doctors is also the hardest to follow — eat more plants, less salt, and stop before you feel full. The good news is that a few \u003cspan class=\"kw\" data-ipa=\"ˈsensəbl\" data-def=\"明智的；合理的\"\u003esensible\u003c/span\u003e rules can make a real difference, and they cost almost nothing.", "zh": "站在任何一家超市里，你都会看到货架上满是承诺：低脂饼干、无糖糖果、维生素水。然而医生给出的最朴素的建议，往往也最难做到——多吃植物性食物，少吃盐，在感到饱之前就停下。好消息是，几条明智的小规则就能带来实实在在的改变，而且几乎不花什么钱。"}, {"en": "The first rule is colour. The World Health Organization suggests that adults eat at least 400 grams of fruit and vegetables a day — about five small \u003cspan class=\"kw\" data-ipa=\"ˈpɔːrʃn\" data-def=\"一份；（食物的）份额\"\u003eportions\u003c/span\u003e. Each colour carries its own \u003cspan class=\"kw\" data-ipa=\"ˈnuːtriənt\" data-def=\"营养素\"\u003enutrients\u003c/span\u003e: orange carrots provide vitamin A, red tomatoes provide lycopene, and dark green leaves provide iron and calcium. A plate with three colours is usually a plate with three kinds of protection.", "zh": "第一条规则是颜色。世界卫生组织建议成年人每天至少吃 400 克水果和蔬菜——大约五小份。每种颜色都带着自己的营养素：橙色的胡萝卜提供维生素 A，红色的番茄提供番茄红素，深绿色的叶子菜提供铁和钙。一盘有三种颜色的食物，通常就是三种保护。"}, {"en": "Nutritionists often draw a plate instead of writing a list. Imagine yours cut into four parts: two filled with vegetables or salad, one with rice, bread or noodles, and one with fish, eggs, beans or meat. Nothing is banned; the shape of the meal does the work. People who arrange food this way tend to eat more vegetables without ever feeling that they are on a diet.", "zh": "营养学家常常画一只餐盘，而不是列一张清单。设想把你的盘子分成四份：两份装满蔬菜或沙拉，一份装米饭、面包或面条，一份装鱼、蛋、豆类或肉。没有什么是被禁止的；是这一餐的形状在起作用。这样摆放食物的人往往吃到更多蔬菜，却从不觉得自己在节食。"}, {"en": "The second rule is \u003cspan class=\"kw\" data-ipa=\"ˈfaɪbər\" data-def=\"纤维；膳食纤维\"\u003efiber\u003c/span\u003e. Adults need about 25 to 30 grams a day, yet most of us get barely half that. Fiber slows the release of sugar into the blood and keeps you full for longer. An apple offers about 4 grams; a bowl of beans, about 15. Whole grains, nuts and vegetables are the cheapest sources, and they \u003cspan class=\"kw\" data-ipa=\"ˈsætɪsfaɪ\" data-def=\"使满足；使有饱足感\"\u003esatisfy\u003c/span\u003e hunger far better than a bag of crisps.", "zh": "第二条规则是膳食纤维。成年人每天需要大约 25 到 30 克，而我们大多数人连一半都吃不到。纤维能减缓糖分进入血液的速度，并让你更长时间不饿。一个苹果约含 4 克，一碗豆子约含 15 克。全谷物、坚果和蔬菜是最便宜的来源，而且它们解除饥饿的效果远胜一袋薯片。"}, {"en": "Then read the back of the packet, not the front. A 500-millilitre bottle of fruit juice may hold 50 grams of sugar — ten teaspoons — even though the picture on it shows a sunny orchard. WHO advises keeping free sugars below 10 percent of daily energy, and says 5 percent brings extra benefit. Checking the sugar line on a label takes five seconds and can save you a hundred grams a day.", "zh": "然后请看包装的背面，而不是正面。一瓶 500 毫升的果汁可能含 50 克糖——十茶匙——尽管瓶身上的图片画着一片阳光下的果园。世界卫生组织建议把游离糖控制在每日能量的 10% 以下，并表示降到 5% 会带来额外好处。看一眼标签上的糖那一行只花五秒，却能让你每天少摄入上百克糖。"}, {"en": "Slow down. Your brain needs about twenty minutes to receive the signal that food has arrived. People who finish a meal in eight minutes often reach for a second helping before that message lands. Putting the fork down between bites, or drinking a glass of water first, gives the body time to catch up. Studies of large groups repeatedly link fast eating with higher body weight.", "zh": "慢一点。你的大脑大约需要二十分钟才能接收到“食物到了”的信号。八分钟吃完一餐的人，往往在那条信息到达之前就又添了一份。每吃几口就把叉子放下，或者先喝一杯水，能留给身体追赶的时间。对大规模人群的研究一再把吃得太快与更高的体重联系起来。"}, {"en": "Salt hides where you least expect it: in bread, instant noodles, soy sauce and processed meat. WHO suggests less than 5 grams of salt a day — roughly one level teaspoon — yet many of us eat twice that. Water is the simplest drink, while sweet tea and cola add sugar with no nutrients at all. A useful \u003cspan class=\"kw\" data-ipa=\"swɑːp\" data-def=\"替换；交换\"\u003eswap\u003c/span\u003e: sparkling water with lemon instead of a fizzy drink, or a handful of nuts instead of biscuits at four o'clock.", "zh": "盐藏在你最想不到的地方：面包、方便面、酱油和加工肉制品里。世界卫生组织建议每天吃盐少于 5 克——大约一平茶匙——可我们许多人吃的是这个量的两倍。水是最简单的饮品，而甜茶和可乐只增加糖，毫无营养。一个有用的替换办法：用加柠檬的气泡水代替碳酸饮料，或者在下午四点用一把坚果代替饼干。"}, {"en": "No single food decides your health, and no single meal ruins it. What matters is the pattern you repeat over weeks: a little more colour, a little more fiber, a little less salt and sugar. Start with one change you can keep — a piece of fruit at breakfast, perhaps — and let the rest follow.", "zh": "没有哪一种食物能决定你的健康，也没有哪一顿饭会把它毁掉。真正重要的是你几周以来重复的那个模式：多一点颜色，多一点纤维，少一点盐和糖。从一项你能坚持的改变开始——比如早餐加一个水果——其余的会随之而来。"}], "questions": [{"q": "What is the main purpose of the passage?", "options": ["To explain why supermarkets sell unhealthy products.", "To warn readers that fruit and vegetables can be harmful.", "To offer practical, science-based tips for eating better.", "To compare home cooking with restaurant meals."], "answer": 2, "explain": "全文围绕健康饮食的几条小常识展开：颜色多样、餐盘比例、纤维、看标签、放慢速度、隐形盐和替换饮品，属于“提供实用且基于科学的饮食建议”，故选第三项。第一项只是开头场景，第二项与原文相反，第四项文中未作比较。"}, {"q": "According to the passage, how much fiber do adults need each day?", "options": ["About 4 grams.", "About 15 grams.", "Between 25 and 30 grams.", "At least 50 grams."], "answer": 2, "explain": "第四段明确写道 Adults need about 25 to 30 grams a day。4 克是一个苹果的纤维含量，15 克是一碗豆子的含量，50 克是果汁里可能含的糖量，均为干扰项。"}, {"q": "Why does the author mention that the brain needs about twenty minutes to get the message that food has arrived?", "options": ["To show that preparing a meal takes a long time.", "To explain why people who eat fast tend to eat more.", "To prove that water is better than juice.", "To argue that lunch should last at least an hour."], "answer": 1, "explain": "第六段说明大脑接收饱腹信号需要约二十分钟，吃得太快的人在信号到达前就已添了第二份，因此该细节是为了解释吃饭快的人为何吃得更多，选第二项。文中并未主张午餐要吃一小时。"}, {"q": "The word 'swap' in the seventh paragraph is closest in meaning to ____.", "options": ["exchange", "addition", "recipe", "warning"], "answer": 0, "explain": "该句举例说明用加柠檬的气泡水代替碳酸饮料、用坚果代替饼干，因此 swap 意为“替换、交换”，与 exchange 最接近。addition（增加）、recipe（食谱）、warning（警告）均不符合语境。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

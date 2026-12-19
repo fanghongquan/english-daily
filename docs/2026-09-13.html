@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The 80-Year Answer: Why Friends Are Not Optional</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -268,11 +248,9 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-09-13", "level": "CET-4", "title": "The 80-Year Answer: Why Friends Are Not Optional", "title_zh": "八十年的答案：朋友为何不可或缺", "intro_zh": "本文约920词，围绕友谊对健康与幸福的影响展开，包含哈佛成人发展研究、孤独的危害、蓝区事例以及维护友谊的简单方法。", "paragraphs": [{"en": "For more than eighty years, a study at Harvard University has followed the same group of people, asking them about their lives every two years. The project began in 1938 with 724 men. Some were Harvard students; others were boys from poor neighborhoods in Boston. Researchers checked their health, jobs, and marriages. They asked about their friendships. The study is now run by Robert Waldinger, who often shares one clear finding: good relationships keep us happier and healthier. 'The only thing that really matters in life are your relationships to other people,' said George Vaillant, a former director. This is not a greeting card message. It is a scientific result.", "zh": "八十多年来，哈佛大学的一项研究一直追踪同一组人，每两年询问他们的生活状况。该项目始于1938年，有724名男性参与。有些是哈佛学生，有些是波士顿贫困社区的男孩。研究人员检查他们的健康、工作和婚姻，也询问他们的友谊。这项研究现在由罗伯特·沃尔丁格负责，他经常分享一个明确的发现：良好的人际关系让我们更快乐、更健康。前主任乔治·瓦兰特曾说：‘生活中唯一真正重要的是你与他人的关系。’这不是一张贺卡上的话，而是一个科学结论。"}, {"en": "The data are surprisingly specific. When researchers looked at the men at age 50, they found that satisfaction with relationships was a better predictor of physical health at age 80 than cholesterol levels. In other words, how happy you are with your friends and family may matter more than how much you exercise or what you eat. Another study from Brigham Young University reviewed 148 studies and found that people with strong social ties had a 50 percent higher chance of living longer than those with weak ties. \u003cspan class=\"kw\" data-ipa=\"ˈloʊnlinəs\" data-def=\"孤独\"\u003eLoneliness\u003c/span\u003e, on the other hand, is not just a sad feeling. It is a serious risk factor.", "zh": "数据出人意料地具体。当研究人员观察这些男性50岁时的状况时，他们发现，对人际关系的满意度比胆固醇水平更能预测80岁时的身体健康。换句话说，你对朋友和家人的满意程度，可能比锻炼多少或吃什么更重要。杨百翰大学的另一项研究回顾了148项研究，发现社会关系强的人比关系弱的人长寿几率高50%。另一方面，孤独不仅仅是一种悲伤的感觉，它还是一个严重的风险因素。"}, {"en": "Scientists have compared loneliness to smoking fifteen cigarettes a day. That is a \u003cspan class=\"kw\" data-ipa=\"sɪɡˈnɪfɪkənt\" data-def=\"重要的\"\u003esignificant\u003c/span\u003e claim, but it comes from careful research. Lonely people tend to have higher levels of stress hormones, weaker immune systems, and poorer sleep. Over time, these effects increase the risk of heart disease, memory loss, and even early death. One study found that lonely adults were 26 percent more likely to die during a seven-year period than those who felt connected. The opposite is also true: good friends can help us recover from illness faster and handle stress better. Friendship, it seems, is not a luxury. It is a basic need, like food and water.", "zh": "科学家把孤独比作每天抽十五支烟。这是一个重大的论断，但它来自严谨的研究。孤独的人往往压力激素水平更高、免疫系统更弱、睡眠更差。随着时间推移，这些影响会增加心脏病、记忆丧失甚至早逝的风险。一项研究发现，在七年内，孤独的成年人死亡的可能性比那些感到有联系的人高26%。反过来也一样：好朋友能帮助我们更快康复，更好地应对压力。友谊似乎不是奢侈品，而是像食物和水一样的基本需求。"}, {"en": "But if friendship is so important, why do so many of us let it slide? The answer is that modern life makes friendship feel optional. We move to new cities, change jobs, and get busy with work and family. A 2021 survey in the United States found that 12 percent of adults reported having no close friends at all. That number had tripled since 1990. We also confuse digital connection with real friendship. Liking someone's photo is not the same as sitting across from them and listening. Researchers say that to \u003cspan class=\"kw\" data-ipa=\"meɪnˈteɪn\" data-def=\"维持\"\u003emaintain\u003c/span\u003e a friendship, you need face-to-face time, ideally once a week. A text message is nice, but it does not build the same trust.", "zh": "但如果友谊如此重要，为什么我们许多人却让它慢慢消失？答案是现代生活让友谊显得可有可无。我们搬到新城市，换工作，忙于工作和家庭。2021年美国的一项调查发现，12%的成年人报告说自己根本没有亲密朋友。这个数字自1990年以来增加了两倍。我们还把数字联系与真正的友谊混为一谈。给别人照片点赞，和坐在对面倾听对方，是两回事。研究人员说，要维持一段友谊，你需要面对面相处的时间，最好每周一次。发短信不错，但它建立不起同样的信任。"}, {"en": "Some cultures have understood this for centuries. In Okinawa, Japan, people form groups called moai. A moai is a small circle of friends who meet regularly to talk, share meals, and support each other. Originally, the groups were for financial help, but today they are mostly about \u003cspan class=\"kw\" data-ipa=\"ɪˈmoʊʃənl\" data-def=\"情感的\"\u003eemotional\u003c/span\u003e support. Members often stay together for decades. In Sardinia, Italy, men meet at the local bar every evening, not just to drink but to laugh and argue. These daily rituals create a web of connection. Researchers who study Blue Zones, areas where people live unusually long lives, say that social bonds are one of the key reasons for their longevity.", "zh": "有些文化几个世纪以来就明白这一点。在日本冲绳，人们组成称为“模合”的团体。模合是一个小型朋友圈，定期聚会聊天、分享食物、互相支持。最初这些团体是为了经济互助，但如今主要是情感支持。成员往往在一起几十年。在意大利撒丁岛，男人们每天晚上在本地酒吧聚会，不只是喝酒，更是为了欢笑和争论。这些日常仪式创造了一张联结之网。研究“蓝区”——人们异常长寿的地区——的研究人员说，社会纽带是他们长寿的关键原因之一。"}, {"en": "Building and keeping friends takes effort, but the effort is not complicated. Research suggests three simple habits. First, show up regularly. A weekly walk, a monthly dinner, or a Sunday phone call can keep a friendship alive. Second, be \u003cspan class=\"kw\" data-ipa=\"ˈdʒenjuɪn\" data-def=\"真诚的\"\u003egenuine\u003c/span\u003e. People can sense when you are only pretending to care. Share something real about your own life, including your struggles. Third, do things together. Friendship is built on shared activities, not just shared feelings. Join a book club, play a sport, or volunteer. When you do activities side by side, conversation flows naturally.", "zh": "建立和保持朋友需要努力，但努力并不复杂。研究提出了三个简单习惯。第一，定期出现。每周散步、每月晚餐或周日电话，都能让友谊保持活力。第二，真诚。人们能感觉到你只是假装关心。分享一些你自己生活中的真实事情，包括你的挣扎。第三，一起做事。友谊建立在共同活动上，而不仅仅是共同感受。加入读书俱乐部、运动或做志愿者。当你们并肩做事时，对话会自然流动。"}, {"en": "Consider the story of two women in Chicago, Ruth and Alice. They met at a community garden in 1985. Every Wednesday morning, they have breakfast at the same diner. They have seen each other through jobs, divorces, and illnesses. 'We do not always talk about deep things,' Ruth says. 'Sometimes we just complain about the weather. But I know she is there.' This kind of consistent, low-pressure friendship is powerful. It does not require expensive gifts or long vacations. It requires a decision to keep showing up. That decision, repeated over years, becomes a kind of wealth.", "zh": "看看芝加哥两位女性露丝和爱丽丝的故事。她们1985年在一个社区花园相识。每个周三早上，她们都在同一家小餐馆吃早餐。她们一起经历了工作、离婚和疾病。露丝说：‘我们并不总是谈论深刻的事情，有时只是抱怨天气。但我知道她在那儿。’这种持续、低压力的友谊很有力量。它不需要昂贵的礼物或长假。它需要一个决定：继续出现。这个决定年复一年重复，就变成了一种财富。"}, {"en": "So what should we do with this information? Start small. Think of one friend you have not seen in a while. Send a message today and suggest a walk or a coffee. Do not wait for a special occasion. Friendship is not a fixed thing that you either have or do not have. It is more like a garden. If you water it, it grows. If you ignore it, it slowly dries up. The Harvard study, after eight decades, offers a clear and hopeful message: the time you spend with friends is not wasted. It is one of the best investments you can make in your own \u003cspan class=\"kw\" data-ipa=\"ˌwel ˈbiːɪŋ\" data-def=\"幸福\"\u003ewell-being\u003c/span\u003e.", "zh": "那么我们应该如何利用这些信息？从小事做起。想一个你很久没见的朋友。今天发个信息，建议一起散步或喝咖啡。不要等待特殊场合。友谊不是一件要么有要么没有的固定东西。它更像一座花园。你浇水，它就生长；你忽视它，它就会慢慢干枯。哈佛研究经过八十年，提供了一个清晰而充满希望的信息：你与朋友共度的时间不会浪费。这是你为自己的幸福所能做的最好投资之一。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Friends are less important than family.", "Good friendships have powerful effects on health and happiness.", "The Harvard study only looked at rich people.", "Social media is the best way to keep friends."], "answer": 1, "explain": "文章主旨是良好友谊对健康和幸福有重要影响，并引用哈佛研究、孤独危害等证据支持。其他选项均与原文不符。"}, {"q": "According to the Harvard study, what predicted physical health at age 80 better than cholesterol levels?", "options": ["Diet.", "Exercise.", "Satisfaction with relationships.", "Income."], "answer": 2, "explain": "第二段明确提到，50岁时对人际关系的满意度比胆固醇水平更能预测80岁时的身体健康。因此选C。"}, {"q": "What can be inferred about the moai in Okinawa?", "options": ["They were originally formed for financial support.", "They meet only once a year.", "They are only for older people.", "They replaced family relationships."], "answer": 0, "explain": "第五段指出，模合最初是为了经济互助，如今主要提供情感支持。因此可以推断出A项。其他选项在文中没有依据。"}, {"q": "The word 'genuine' in paragraph 6 is closest in meaning to:", "options": ["polite.", "sincere.", "quiet.", "funny."], "answer": 1, "explain": "genuine意为‘真诚的’，与sincere（真诚的）意思最接近。文章语境也强调不要假装关心，要分享真实的事情。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-09-13", "level": "CET-4", "title": "The 80-Year Answer: Why Friends Are Not Optional", "title_zh": "八十年的答案：朋友为何不可或缺", "intro_zh": "本文约834词，围绕友谊对健康与幸福的影响展开，包含哈佛成人发展研究、孤独的危害、蓝区事例以及维护友谊的简单方法。", "paragraphs": [{"en": "For more than eighty years, a study at Harvard University has followed the same group of people, asking them about their lives every two years. The project began in 1938 with 724 men. Some were Harvard students; others were boys from poor neighborhoods in Boston. Researchers checked their health, jobs, and marriages. They asked about their friendships. The study is now run by Robert Waldinger, who often shares one clear finding: good relationships keep us happier and healthier. 'The only thing that really matters in life are your relationships to other people,' said George Vaillant, a former director. This is not a greeting card message. It is a scientific result.", "zh": "八十多年来，哈佛大学的一项研究一直追踪同一组人，每两年询问他们的生活状况。该项目始于1938年，有724名男性参与。有些是哈佛学生，有些是波士顿贫困社区的男孩。研究人员检查他们的健康、工作和婚姻，也询问他们的友谊。这项研究现在由罗伯特·沃尔丁格负责，他经常分享一个明确的发现：良好的人际关系让我们更快乐、更健康。前主任乔治·瓦兰特曾说：‘生活中唯一真正重要的是你与他人的关系。’这不是一张贺卡上的话，而是一个科学结论。"}, {"en": "The data are surprisingly specific. When researchers looked at the men at age 50, they found that satisfaction with relationships was a better predictor of physical health at age 80 than cholesterol levels. In other words, how happy you are with your friends and family may matter more than how much you exercise or what you eat. Another study from Brigham Young University reviewed 148 studies and found that people with strong social ties had a 50 percent higher chance of living longer than those with weak ties. \u003cspan class=\"kw\" data-ipa=\"ˈloʊnlinəs\" data-def=\"孤独\"\u003eLoneliness\u003c/span\u003e, on the other hand, is not just a sad feeling. It is a serious risk factor.", "zh": "数据出人意料地具体。当研究人员观察这些男性50岁时的状况时，他们发现，对人际关系的满意度比胆固醇水平更能预测80岁时的身体健康。换句话说，你对朋友和家人的满意程度，可能比锻炼多少或吃什么更重要。杨百翰大学的另一项研究回顾了148项研究，发现社会关系强的人比关系弱的人长寿几率高50%。另一方面，孤独不仅仅是一种悲伤的感觉，它还是一个严重的风险因素。"}, {"en": "Scientists have compared loneliness to smoking fifteen cigarettes a day. That is a \u003cspan class=\"kw\" data-ipa=\"sɪɡˈnɪfɪkənt\" data-def=\"重要的\"\u003esignificant\u003c/span\u003e claim, but it comes from careful research. Lonely people tend to have higher levels of stress hormones, weaker immune systems, and poorer sleep. Over time, these effects increase the risk of heart disease, memory loss, and even early death. One study found that lonely adults were 26 percent more likely to die during a seven-year period than those who felt connected. The opposite is also true: good friends can help us recover from illness faster and handle stress better. Friendship, it seems, is not a luxury. It is a basic need, like food and water.", "zh": "科学家把孤独比作每天抽十五支烟。这是一个重大的论断，但它来自严谨的研究。孤独的人往往压力激素水平更高、免疫系统更弱、睡眠更差。随着时间推移，这些影响会增加心脏病、记忆丧失甚至早逝的风险。一项研究发现，在七年内，孤独的成年人死亡的可能性比那些感到有联系的人高26%。反过来也一样：好朋友能帮助我们更快康复，更好地应对压力。友谊似乎不是奢侈品，而是像食物和水一样的基本需求。"}, {"en": "But if friendship is so important, why do so many of us let it slide? The answer is that modern life makes friendship feel optional. We move to new cities, change jobs, and get busy with work and family. A 2021 survey in the United States found that 12 percent of adults reported having no close friends at all. That number had tripled since 1990. We also confuse digital connection with real friendship. Liking someone's photo is not the same as sitting across from them and listening. Researchers say that to \u003cspan class=\"kw\" data-ipa=\"meɪnˈteɪn\" data-def=\"维持\"\u003emaintain\u003c/span\u003e a friendship, you need face-to-face time, ideally once a week. A text message is nice, but it does not build the same trust.", "zh": "但如果友谊如此重要，为什么我们许多人却让它慢慢消失？答案是现代生活让友谊显得可有可无。我们搬到新城市，换工作，忙于工作和家庭。2021年美国的一项调查发现，12%的成年人报告说自己根本没有亲密朋友。这个数字自1990年以来增加了两倍。我们还把数字联系与真正的友谊混为一谈。给别人照片点赞，和坐在对面倾听对方，是两回事。研究人员说，要维持一段友谊，你需要面对面相处的时间，最好每周一次。发短信不错，但它建立不起同样的信任。"}, {"en": "Some cultures have understood this for centuries. In Okinawa, Japan, people form groups called moai. A moai is a small circle of friends who meet regularly to talk, share meals, and support each other. Originally, the groups were for financial help, but today they are mostly about \u003cspan class=\"kw\" data-ipa=\"ɪˈmoʊʃənl\" data-def=\"情感的\"\u003eemotional\u003c/span\u003e support. Members often stay together for decades. In Sardinia, Italy, men meet at the local bar every evening, not just to drink but to laugh and argue. These daily rituals create a web of connection. Researchers who study Blue Zones, areas where people live unusually long lives, say that social bonds are one of the key reasons for their longevity.", "zh": "有些文化几个世纪以来就明白这一点。在日本冲绳，人们组成称为“模合”的团体。模合是一个小型朋友圈，定期聚会聊天、分享食物、互相支持。最初这些团体是为了经济互助，但如今主要是情感支持。成员往往在一起几十年。在意大利撒丁岛，男人们每天晚上在本地酒吧聚会，不只是喝酒，更是为了欢笑和争论。这些日常仪式创造了一张联结之网。研究“蓝区”——人们异常长寿的地区——的研究人员说，社会纽带是他们长寿的关键原因之一。"}, {"en": "Building and keeping friends takes effort, but the effort is not complicated. Research suggests three simple habits. First, show up regularly. A weekly walk, a monthly dinner, or a Sunday phone call can keep a friendship alive. Second, be \u003cspan class=\"kw\" data-ipa=\"ˈdʒenjuɪn\" data-def=\"真诚的\"\u003egenuine\u003c/span\u003e. People can sense when you are only pretending to care. Share something real about your own life, including your struggles. Third, do things together. Friendship is built on shared activities, not just shared feelings. Join a book club, play a sport, or volunteer. When you do activities side by side, conversation flows naturally.", "zh": "建立和保持朋友需要努力，但努力并不复杂。研究提出了三个简单习惯。第一，定期出现。每周散步、每月晚餐或周日电话，都能让友谊保持活力。第二，真诚。人们能感觉到你只是假装关心。分享一些你自己生活中的真实事情，包括你的挣扎。第三，一起做事。友谊建立在共同活动上，而不仅仅是共同感受。加入读书俱乐部、运动或做志愿者。当你们并肩做事时，对话会自然流动。"}, {"en": "Consider the story of two women in Chicago, Ruth and Alice. They met at a community garden in 1985. Every Wednesday morning, they have breakfast at the same diner. They have seen each other through jobs, divorces, and illnesses. 'We do not always talk about deep things,' Ruth says. 'Sometimes we just complain about the weather. But I know she is there.' This kind of consistent, low-pressure friendship is powerful. It does not require expensive gifts or long vacations. It requires a decision to keep showing up. That decision, repeated over years, becomes a kind of wealth.", "zh": "看看芝加哥两位女性露丝和爱丽丝的故事。她们1985年在一个社区花园相识。每个周三早上，她们都在同一家小餐馆吃早餐。她们一起经历了工作、离婚和疾病。露丝说：‘我们并不总是谈论深刻的事情，有时只是抱怨天气。但我知道她在那儿。’这种持续、低压力的友谊很有力量。它不需要昂贵的礼物或长假。它需要一个决定：继续出现。这个决定年复一年重复，就变成了一种财富。"}, {"en": "So what should we do with this information? Start small. Think of one friend you have not seen in a while. Send a message today and suggest a walk or a coffee. Do not wait for a special occasion. Friendship is not a fixed thing that you either have or do not have. It is more like a garden. If you water it, it grows. If you ignore it, it slowly dries up. The Harvard study, after eight decades, offers a clear and hopeful message: the time you spend with friends is not wasted. It is one of the best investments you can make in your own \u003cspan class=\"kw\" data-ipa=\"ˌwel ˈbiːɪŋ\" data-def=\"幸福\"\u003ewell-being\u003c/span\u003e.", "zh": "那么我们应该如何利用这些信息？从小事做起。想一个你很久没见的朋友。今天发个信息，建议一起散步或喝咖啡。不要等待特殊场合。友谊不是一件要么有要么没有的固定东西。它更像一座花园。你浇水，它就生长；你忽视它，它就会慢慢干枯。哈佛研究经过八十年，提供了一个清晰而充满希望的信息：你与朋友共度的时间不会浪费。这是你为自己的幸福所能做的最好投资之一。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Friends are less important than family.", "Good friendships have powerful effects on health and happiness.", "The Harvard study only looked at rich people.", "Social media is the best way to keep friends."], "answer": 1, "explain": "文章主旨是良好友谊对健康和幸福有重要影响，并引用哈佛研究、孤独危害等证据支持。其他选项均与原文不符。"}, {"q": "According to the Harvard study, what predicted physical health at age 80 better than cholesterol levels?", "options": ["Diet.", "Exercise.", "Satisfaction with relationships.", "Income."], "answer": 2, "explain": "第二段明确提到，50岁时对人际关系的满意度比胆固醇水平更能预测80岁时的身体健康。因此选C。"}, {"q": "What can be inferred about the moai in Okinawa?", "options": ["They were originally formed for financial support.", "They meet only once a year.", "They are only for older people.", "They replaced family relationships."], "answer": 0, "explain": "第五段指出，模合最初是为了经济互助，如今主要提供情感支持。因此可以推断出A项。其他选项在文中没有依据。"}, {"q": "The word 'genuine' in paragraph 6 is closest in meaning to:", "options": ["polite.", "sincere.", "quiet.", "funny."], "answer": 1, "explain": "genuine意为‘真诚的’，与sincere（真诚的）意思最接近。文章语境也强调不要假装关心，要分享真实的事情。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

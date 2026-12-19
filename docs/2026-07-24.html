@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Beyond Words: The Hidden Rewards of Learning a Foreign Language</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -157,6 +150,20 @@
   #quiz-summary{display:none;margin:12px 0;padding:14px;border:1px solid var(--accent);
     background:var(--accent-soft);border-radius:12px;align-items:center;gap:8px;flex-wrap:wrap}
   #quiz-summary.show{display:flex} #quiz-result{font-weight:700;flex:1;min-width:180px}
+  .feedback-card{position:relative;overflow:hidden;margin:22px 0 4px;padding:18px 16px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .feedback-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--know),var(--accent),var(--fuzzy))}
+  .feedback-title{font-size:17px;font-weight:700;margin:0 0 3px}
+  .feedback-copy{font-size:12.5px;color:var(--sub);margin:0 0 13px}
+  .difficulty-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .difficulty-scale button{min-height:48px;border:1px solid var(--line);border-radius:10px;
+    background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:600;padding:7px 5px;
+    cursor:pointer;transition:.15s}
+  .difficulty-scale button:hover{border-color:var(--accent)}
+  .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
+    border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
+  #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
   .en .tok{cursor:pointer}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
@@ -172,6 +179,9 @@
     .rvcard{padding:22px 14px}
     .rv-text{font-size:22px}
     .rv-grade button{padding:10px 16px;font-size:14px;min-width:80px}
+    .feedback-card{padding:16px 12px}
+    .difficulty-scale{gap:5px}
+    .difficulty-scale button{font-size:13px;padding:6px 3px}
   }
 </style>
 </head>
@@ -191,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -221,11 +219,21 @@
       <button class="icbtn" id="quiz-reset">重新作答</button></div>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <section id="difficulty-feedback" class="feedback-card" aria-labelledby="feedback-title">
+    <h2 id="feedback-title" class="feedback-title">这篇文章对你来说？</h2>
+    <p class="feedback-copy">凭第一感觉选择即可，之后也可以修改</p>
+    <div class="difficulty-scale" role="group" aria-label="文章阅读难度">
+      <button type="button" data-value="easy" aria-pressed="false">有点简单</button>
+      <button type="button" data-value="balanced" aria-pressed="false">刚刚好</button>
+      <button type="button" data-value="hard" aria-pressed="false">有点吃力</button>
+    </div>
+    <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
+  </section>
+
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -240,18 +248,20 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-07-24", "level": "CET-4", "title": "Beyond Words: The Hidden Rewards of Learning a Foreign Language", "title_zh": "超越言语：学习外语的隐藏回报", "intro_zh": "本文约1050词，探讨学习外语对认知、文化、职业等方面的多重益处，并引用具体研究数据。", "paragraphs": [{"en": "In a world that grows more connected every day, the ability to speak more than one language is more than just a practical skill. It opens doors to new cultures, enhances brain function, and even \u003cspan class=\"kw\" data-ipa=\"/ɪnˈhæns/\" data-def=\"增强；提高\"\u003eenhances\u003c/span\u003e emotional intelligence. While many people learn a foreign language for travel or work, the hidden rewards go far beyond \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːnsɛpt/\" data-def=\"概念；观念\"\u003econcept\u003c/span\u003e of simple communication. Recent studies show that bilingualism can reshape the brain in remarkable ways, offering benefits that last a lifetime.", "zh": "在一个日益互联的世界里，会说一种以上语言的能力不仅仅是一项实用技能。它为接触新文化打开大门，增强大脑功能，甚至提升情商。虽然很多人为了旅行或工作而学习外语，但隐藏的回报远不止简单的交流概念。最近的研究表明，双语能力能以显著方式重塑大脑，带来终身受益。"}, {"en": "One of the most striking findings is that learning a second language can delay the onset of dementia by several years. A \u003cspan class=\"kw\" data-ipa=\"/stʌdi/\" data-def=\"研究；学习\"\u003estudy\u003c/span\u003e from the University of Edinburgh found that bilingual participants showed \u003cspan class=\"kw\" data-ipa=\"/ˈsɪgnɪfɪkənt/\" data-def=\"显著的；重要的\"\u003esignificant\u003c/span\u003e cognitive advantages compared to monolinguals, even when they learned the second language in adulthood. The constant mental exercise of switching between languages strengthens the brain's \u003cspan class=\"kw\" data-ipa=\"/ˈsɪrəbrəl/\" data-def=\"大脑的；脑的\"\u003ecerebral\u003c/span\u003e network, making it more resilient against aging.", "zh": "最引人注目的发现之一是，学习第二语言可以将痴呆症发作延迟数年。爱丁堡大学的一项研究发现，即使是成年后才学习第二语言的双语者，与单语者相比也表现出显著的认知优势。不断在语言之间切换的精神锻炼增强了大脑网络，使其更能抵抗衰老。"}, {"en": "Beyond protection against disease, bilingualism improves executive function—the set of mental skills that help us plan, focus, and multitask. For example, bilingual children often outperform monolinguals in tasks requiring \u003cspan class=\"kw\" data-ipa=\"/əˈtɛnʃən/\" data-def=\"注意力；关注\"\u003eattention\u003c/span\u003e control and \u003cspan class=\"kw\" data-ipa=\"/ɪnˈhɪbɪt/\" data-def=\"抑制；阻止\"\u003einhibit\u003c/span\u003e irrelevant information. Adults, too, benefit from sharper decision-making and problem-solving abilities. This cognitive advantage is not limited to language tasks; it \u003cspan class=\"kw\" data-ipa=\"/dʒɛnəˈraɪz/\" data-def=\"概括；推广\"\u003egeneralize\u003c/span\u003e to other areas of life, such as driving or financial planning.", "zh": "除了预防疾病，双语能力还能改善执行功能——即帮助我们规划、专注和多任务处理的心理技能。例如，双语儿童在需要注意力控制和抑制无关信息的任务中通常优于单语儿童。成年人也受益于更敏锐的决策和解决问题的能力。这种认知优势不仅限于语言任务，还泛化到生活的其他领域，如驾驶或财务规划。"}, {"en": "Learning a foreign language also fosters empathy and cultural understanding. By learning a new \u003cspan class=\"kw\" data-ipa=\"/ˈɡræmər/\" data-def=\"语法；文法\"\u003egrammar\u003c/span\u003e and vocabulary, we step into the shoes of another culture. For instance, when we learn Japanese \u003cspan class=\"kw\" data-ipa=\"/ˈhɒnərɪfɪks/\" data-def=\"敬语；敬称\"\u003ehonorifics\u003c/span\u003e, we \u003cspan class=\"kw\" data-ipa=\"/ˈɪntrɪnsɪk/\" data-def=\"固有的；内在的\"\u003eintrinsic\u003c/span\u003e understand how social hierarchy influences speech. This awareness reduces prejudice and makes us more open-minded in international interactions.", "zh": "学习外语还能培养同理心和文化理解。通过学习新的语法和词汇，我们设身处地地体验另一种文化。例如，学习日语敬语时，我们内在地理解社会等级如何影响言语。这种意识减少了偏见，使我们在国际交往中更加开放。"}, {"en": "Professionally, being bilingual is a strong \u003cspan class=\"kw\" data-ipa=\"/ædˈvɑːntɪdʒ/\" data-def=\"优势；有利条件\"\u003eadvantage\u003c/span\u003e in the global job market. Companies increasingly seek employees who can communicate with clients across borders. A survey by the American Council on the Teaching of Foreign Languages found that nine out of ten U.S. employers rely on employees with language skills other than English. In China, the demand for \u003cspan class=\"kw\" data-ipa=\"/ˈmʌltɪlɪŋɡwəl/\" data-def=\"使用多种语言的\"\u003emultilingual\u003c/span\u003e talent in trade, tourism, and technology is \u003cspan class=\"kw\" data-ipa=\"/ˈstɛdi/\" data-def=\"稳定的；持续的\"\u003esteady\u003c/span\u003e growing, offering higher salaries and faster promotions.", "zh": "在职业上，双语能力是全球就业市场的强大优势。公司越来越需要能跨境与客户沟通的员工。美国外语教学委员会的一项调查发现，十分之九的美国雇主依赖除了英语之外还有语言技能的员工。在中国，贸易、旅游和技术领域对多语人才的需求持续增长，提供更高的薪水和更快的晋升。"}, {"en": "Travel becomes deeply enriched when you speak the local language. Instead of being a tourist, you become a traveler who can \u003cspan class=\"kw\" data-ipa=\"/kəˈnekɪdʒ/\" data-def=\"连接；纽带\"\u003econnect\u003c/span\u003e with locals on a personal level. Ordering food in a market, asking for directions, or sharing a joke—these small \u003cspan class=\"kw\" data-ipa=\"/ɪnˈtɜːrækʃən/\" data-def=\"互动；交流\"\u003einteraction\u003c/span\u003e build genuine bonds. Moreover, understanding the language gives you \u003cspan class=\"kw\" data-ipa=\"/ɪnˈsʌɪt/\" data-def=\"洞察力；深刻见解\"\u003einsight\u003c/span\u003e into local customs and humor, making every trip more memorable.", "zh": "当你会说当地语言时，旅行会变得深刻丰富。你不再是游客，而是能在个人层面与当地人连接的旅行者。在市场上点餐、问路或分享笑话——这些小小的互动建立起真实的纽带。此外，理解语言赋予你洞察当地习俗和幽默的能力，让每一次旅行更加难忘。"}, {"en": "The process of learning itself is a rewarding challenge. It requires \u003cspan class=\"kw\" data-ipa=\"/dɪˈsaɪplɪn/\" data-def=\"纪律；训练\"\u003ediscipline\u003c/span\u003e and perseverance, but each milestone—mastering a new tense, holding a short conversation—brings \u003cspan class=\"kw\" data-ipa=\"/fulˈfɪlmənt/\" data-def=\"满足感；成就感\"\u003efulfillment\u003c/span\u003e. Language learning also improves \u003cspan class=\"kw\" data-ipa=\"/mɛˈtækɔɡnɪʃən/\" data-def=\"元认知；对自己思维过程的认识\"\u003emetacognition\u003c/span\u003e, as learners become more aware of how they learn best. This self-knowledge benefits all future learning endeavors.", "zh": "学习过程本身就是一种有益的挑战。它需要纪律和毅力，但每一个里程碑——掌握一个新的时态、进行简短的对话——都带来满足感。语言学习还能改善元认知，因为学习者更清楚自己如何学得最好。这种自我认识有利于未来所有的学习努力。"}, {"en": "Of course, learning a foreign language is not easy. It requires consistent \u003cspan class=\"kw\" data-ipa=\"/prækˈtɪs/\" data-def=\"练习；实践\"\u003epractice\u003c/span\u003e and a willingness to make mistakes. However, the benefits are \u003cspan class=\"kw\" data-ipa=\"/treˈmen.dəs/\" data-def=\"巨大的；惊人的\"\u003etremendous\u003c/span\u003e. From sharper mental faculties to richer life experiences, the journey is well worth the effort. As the world becomes more integrated, the ability to communicate in multiple languages will be an essential tool for cooperation and understanding.", "zh": "当然，学习外语并不容易。它需要持续的练习和愿意犯错的态度。然而，好处是巨大的。从更敏锐的心智能力到更丰富的生活体验，这段旅程值得付出努力。随着世界更加融合，用多种语言交流的能力将成为合作与理解的重要工具。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Learning a foreign language is only useful for travel.", "Bilingualism offers cognitive, cultural, and professional benefits.", "Children learn languages better than adults.", "English is the most important language to learn."], "answer": 1, "explain": "文章主旨是学习外语带来的多重好处，包括认知、文化和职业方面，因此选项B正确。A过于片面；C未提及；D不是文章重点。"}, {"q": "According to the passage, how does bilingualism affect the brain?", "options": ["It makes the brain smaller.", "It delays the onset of dementia and improves executive function.", "It only helps with language learning.", "It has no effect on the brain after adulthood."], "answer": 1, "explain": "第二段提到双语可以延迟痴呆症发作，第三段提到改善执行功能，因此B正确。A和D与事实相反；C错误，因为认知优势还泛化到其他领域。"}, {"q": "The word 'generalize' in paragraph 3 is closest in meaning to:", "options": ["specialize", "apply broadly", "restrict", "ignore"], "answer": 1, "explain": "根据上下文，'generalize'意为将认知优势扩展到其他生活领域，即广泛适用，因此B正确。A意为专门化，C意为限制，D意为忽视。"}, {"q": "What does the survey mentioned in paragraph 5 indicate?", "options": ["Employers rarely need language skills.", "Most U.S. employers value employees with foreign language abilities.", "Only English is required in the job market.", "Language skills do not affect salary."], "answer": 1, "explain": "第五段说十分之九的美国雇主依赖有语言技能的员工，表明大多数雇主重视外语能力，因此B正确。A与事实相反；C错误；D未提及。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-07-24", "level": "CET-4", "title": "Beyond Words: The Hidden Rewards of Learning a Foreign Language", "title_zh": "超越言语：学习外语的隐藏回报", "intro_zh": "本文约510词，探讨学习外语对认知、文化、职业等方面的多重益处，并引用具体研究数据。", "paragraphs": [{"en": "In a world that grows more connected every day, the ability to speak more than one language is more than just a practical skill. It opens doors to new cultures, enhances brain function, and even \u003cspan class=\"kw\" data-ipa=\"/ɪnˈhæns/\" data-def=\"增强；提高\"\u003eenhances\u003c/span\u003e emotional intelligence. While many people learn a foreign language for travel or work, the hidden rewards go far beyond \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːnsɛpt/\" data-def=\"概念；观念\"\u003econcept\u003c/span\u003e of simple communication. Recent studies show that bilingualism can reshape the brain in remarkable ways, offering benefits that last a lifetime.", "zh": "在一个日益互联的世界里，会说一种以上语言的能力不仅仅是一项实用技能。它为接触新文化打开大门，增强大脑功能，甚至提升情商。虽然很多人为了旅行或工作而学习外语，但隐藏的回报远不止简单的交流概念。最近的研究表明，双语能力能以显著方式重塑大脑，带来终身受益。"}, {"en": "One of the most striking findings is that learning a second language can delay the onset of dementia by several years. A \u003cspan class=\"kw\" data-ipa=\"/stʌdi/\" data-def=\"研究；学习\"\u003estudy\u003c/span\u003e from the University of Edinburgh found that bilingual participants showed \u003cspan class=\"kw\" data-ipa=\"/ˈsɪgnɪfɪkənt/\" data-def=\"显著的；重要的\"\u003esignificant\u003c/span\u003e cognitive advantages compared to monolinguals, even when they learned the second language in adulthood. The constant mental exercise of switching between languages strengthens the brain's \u003cspan class=\"kw\" data-ipa=\"/ˈsɪrəbrəl/\" data-def=\"大脑的；脑的\"\u003ecerebral\u003c/span\u003e network, making it more resilient against aging.", "zh": "最引人注目的发现之一是，学习第二语言可以将痴呆症发作延迟数年。爱丁堡大学的一项研究发现，即使是成年后才学习第二语言的双语者，与单语者相比也表现出显著的认知优势。不断在语言之间切换的精神锻炼增强了大脑网络，使其更能抵抗衰老。"}, {"en": "Beyond protection against disease, bilingualism improves executive function—the set of mental skills that help us plan, focus, and multitask. For example, bilingual children often outperform monolinguals in tasks requiring \u003cspan class=\"kw\" data-ipa=\"/əˈtɛnʃən/\" data-def=\"注意力；关注\"\u003eattention\u003c/span\u003e control and \u003cspan class=\"kw\" data-ipa=\"/ɪnˈhɪbɪt/\" data-def=\"抑制；阻止\"\u003einhibit\u003c/span\u003e irrelevant information. Adults, too, benefit from sharper decision-making and problem-solving abilities. This cognitive advantage is not limited to language tasks; it \u003cspan class=\"kw\" data-ipa=\"/dʒɛnəˈraɪz/\" data-def=\"概括；推广\"\u003egeneralize\u003c/span\u003e to other areas of life, such as driving or financial planning.", "zh": "除了预防疾病，双语能力还能改善执行功能——即帮助我们规划、专注和多任务处理的心理技能。例如，双语儿童在需要注意力控制和抑制无关信息的任务中通常优于单语儿童。成年人也受益于更敏锐的决策和解决问题的能力。这种认知优势不仅限于语言任务，还泛化到生活的其他领域，如驾驶或财务规划。"}, {"en": "Learning a foreign language also fosters empathy and cultural understanding. By learning a new \u003cspan class=\"kw\" data-ipa=\"/ˈɡræmər/\" data-def=\"语法；文法\"\u003egrammar\u003c/span\u003e and vocabulary, we step into the shoes of another culture. For instance, when we learn Japanese \u003cspan class=\"kw\" data-ipa=\"/ˈhɒnərɪfɪks/\" data-def=\"敬语；敬称\"\u003ehonorifics\u003c/span\u003e, we \u003cspan class=\"kw\" data-ipa=\"/ˈɪntrɪnsɪk/\" data-def=\"固有的；内在的\"\u003eintrinsic\u003c/span\u003e understand how social hierarchy influences speech. This awareness reduces prejudice and makes us more open-minded in international interactions.", "zh": "学习外语还能培养同理心和文化理解。通过学习新的语法和词汇，我们设身处地地体验另一种文化。例如，学习日语敬语时，我们内在地理解社会等级如何影响言语。这种意识减少了偏见，使我们在国际交往中更加开放。"}, {"en": "Professionally, being bilingual is a strong \u003cspan class=\"kw\" data-ipa=\"/ædˈvɑːntɪdʒ/\" data-def=\"优势；有利条件\"\u003eadvantage\u003c/span\u003e in the global job market. Companies increasingly seek employees who can communicate with clients across borders. A survey by the American Council on the Teaching of Foreign Languages found that nine out of ten U.S. employers rely on employees with language skills other than English. In China, the demand for \u003cspan class=\"kw\" data-ipa=\"/ˈmʌltɪlɪŋɡwəl/\" data-def=\"使用多种语言的\"\u003emultilingual\u003c/span\u003e talent in trade, tourism, and technology is \u003cspan class=\"kw\" data-ipa=\"/ˈstɛdi/\" data-def=\"稳定的；持续的\"\u003esteady\u003c/span\u003e growing, offering higher salaries and faster promotions.", "zh": "在职业上，双语能力是全球就业市场的强大优势。公司越来越需要能跨境与客户沟通的员工。美国外语教学委员会的一项调查发现，十分之九的美国雇主依赖除了英语之外还有语言技能的员工。在中国，贸易、旅游和技术领域对多语人才的需求持续增长，提供更高的薪水和更快的晋升。"}, {"en": "Travel becomes deeply enriched when you speak the local language. Instead of being a tourist, you become a traveler who can \u003cspan class=\"kw\" data-ipa=\"/kəˈnekɪdʒ/\" data-def=\"连接；纽带\"\u003econnect\u003c/span\u003e with locals on a personal level. Ordering food in a market, asking for directions, or sharing a joke—these small \u003cspan class=\"kw\" data-ipa=\"/ɪnˈtɜːrækʃən/\" data-def=\"互动；交流\"\u003einteraction\u003c/span\u003e build genuine bonds. Moreover, understanding the language gives you \u003cspan class=\"kw\" data-ipa=\"/ɪnˈsʌɪt/\" data-def=\"洞察力；深刻见解\"\u003einsight\u003c/span\u003e into local customs and humor, making every trip more memorable.", "zh": "当你会说当地语言时，旅行会变得深刻丰富。你不再是游客，而是能在个人层面与当地人连接的旅行者。在市场上点餐、问路或分享笑话——这些小小的互动建立起真实的纽带。此外，理解语言赋予你洞察当地习俗和幽默的能力，让每一次旅行更加难忘。"}, {"en": "The process of learning itself is a rewarding challenge. It requires \u003cspan class=\"kw\" data-ipa=\"/dɪˈsaɪplɪn/\" data-def=\"纪律；训练\"\u003ediscipline\u003c/span\u003e and perseverance, but each milestone—mastering a new tense, holding a short conversation—brings \u003cspan class=\"kw\" data-ipa=\"/fulˈfɪlmənt/\" data-def=\"满足感；成就感\"\u003efulfillment\u003c/span\u003e. Language learning also improves \u003cspan class=\"kw\" data-ipa=\"/mɛˈtækɔɡnɪʃən/\" data-def=\"元认知；对自己思维过程的认识\"\u003emetacognition\u003c/span\u003e, as learners become more aware of how they learn best. This self-knowledge benefits all future learning endeavors.", "zh": "学习过程本身就是一种有益的挑战。它需要纪律和毅力，但每一个里程碑——掌握一个新的时态、进行简短的对话——都带来满足感。语言学习还能改善元认知，因为学习者更清楚自己如何学得最好。这种自我认识有利于未来所有的学习努力。"}, {"en": "Of course, learning a foreign language is not easy. It requires consistent \u003cspan class=\"kw\" data-ipa=\"/prækˈtɪs/\" data-def=\"练习；实践\"\u003epractice\u003c/span\u003e and a willingness to make mistakes. However, the benefits are \u003cspan class=\"kw\" data-ipa=\"/treˈmen.dəs/\" data-def=\"巨大的；惊人的\"\u003etremendous\u003c/span\u003e. From sharper mental faculties to richer life experiences, the journey is well worth the effort. As the world becomes more integrated, the ability to communicate in multiple languages will be an essential tool for cooperation and understanding.", "zh": "当然，学习外语并不容易。它需要持续的练习和愿意犯错的态度。然而，好处是巨大的。从更敏锐的心智能力到更丰富的生活体验，这段旅程值得付出努力。随着世界更加融合，用多种语言交流的能力将成为合作与理解的重要工具。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Learning a foreign language is only useful for travel.", "Bilingualism offers cognitive, cultural, and professional benefits.", "Children learn languages better than adults.", "English is the most important language to learn."], "answer": 1, "explain": "文章主旨是学习外语带来的多重好处，包括认知、文化和职业方面，因此选项B正确。A过于片面；C未提及；D不是文章重点。"}, {"q": "According to the passage, how does bilingualism affect the brain?", "options": ["It makes the brain smaller.", "It delays the onset of dementia and improves executive function.", "It only helps with language learning.", "It has no effect on the brain after adulthood."], "answer": 1, "explain": "第二段提到双语可以延迟痴呆症发作，第三段提到改善执行功能，因此B正确。A和D与事实相反；C错误，因为认知优势还泛化到其他领域。"}, {"q": "The word 'generalize' in paragraph 3 is closest in meaning to:", "options": ["specialize", "apply broadly", "restrict", "ignore"], "answer": 1, "explain": "根据上下文，'generalize'意为将认知优势扩展到其他生活领域，即广泛适用，因此B正确。A意为专门化，C意为限制，D意为忽视。"}, {"q": "What does the survey mentioned in paragraph 5 indicate?", "options": ["Employers rarely need language skills.", "Most U.S. employers value employees with foreign language abilities.", "Only English is required in the job market.", "Language skills do not affect salary."], "answer": 1, "explain": "第五段说十分之九的美国雇主依赖有语言技能的员工，表明大多数雇主重视外语能力，因此B正确。A与事实相反；C错误；D未提及。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
     return value&&value.version===1?value:null; }catch(e){ return null; }
 }
-let progressState=loadProgress()||{version:1,ratio:0,lastParagraph:0,completed:false,
-  quizScore:null,quizTotal:0,updatedAt:null};
+const progressDefaults={version:1,ratio:0,lastParagraph:0,completed:false,
+  quizScore:null,quizTotal:0,quizFirstScore:null,wordActionCount:0,
+  phraseActionCount:0,learningActionKeys:[],difficultyFeedback:null,
+  feedbackSyncState:null,updatedAt:null};
+let progressState=Object.assign({},progressDefaults,loadProgress()||{});
+if(!Array.isArray(progressState.learningActionKeys))progressState.learningActionKeys=[];
 function saveProgress(patch){
   progressState=Object.assign({},progressState,patch||{},{version:1,updatedAt:new Date().toISOString()});
   try{ localStorage.setItem(progressKey,JSON.stringify(progressState)); }catch(e){}
@@ -261,14 +271,16 @@ function saveProgress(patch){
 /* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
 const encoder=new TextEncoder();
 function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
 function accessKey(){
-  let key=localStorage.getItem('APP_ACCESS_KEY')||'';
+  let key=storedAccessKey();
   if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
   if(key) localStorage.setItem('APP_ACCESS_KEY',key);
   return key;
 }
-async function protectedFetch(payload){
-  const key=accessKey(); if(!key) throw new Error('未提供访问码');
+async function protectedFetch(payload,options={}){
+  const key=options.allowPrompt===false?storedAccessKey():accessKey();
+  if(!key) throw new Error('未提供访问码');
   const body=JSON.stringify(payload);
   const timestamp=String(Math.floor(Date.now()/1000));
   const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
@@ -277,7 +289,7 @@ async function protectedFetch(payload){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -287,56 +299,132 @@ async function protectedFetch(payload){
   return response;
 }
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
+/* ========== 自适应难度反馈：只上传聚合计数 ========== */
+const feedbackQueueKey='englishDaily:feedback:pending';
+const feedbackStatus=document.getElementById('feedback-status');
+const feedbackButtons=[...document.querySelectorAll('.difficulty-scale button')];
+function readFeedbackQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(feedbackQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
 }
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
+function writeFeedbackQueue(queue){
+  try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
+function learningFeedbackPayload(){
+  return {op:'feedback_put',article_date:ARTICLE.date,
+    difficulty:progressState.difficultyFeedback||null,
+    completed:!!progressState.completed,
+    quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
+    quiz_total:Number.isInteger(progressState.quizFirstScore)?Number(progressState.quizTotal||0):0,
+    word_action_count:Number(progressState.wordActionCount||0),
+    phrase_action_count:Number(progressState.phraseActionCount||0)};
+}
+function hasMeaningfulFeedback(payload){
+  return !!(payload&&(payload.difficulty||payload.completed||
+    Number.isInteger(payload.quiz_first_score)||
+    Number(payload.word_action_count)>0||Number(payload.phrase_action_count)>0));
+}
+function queueLearningFeedback(payload){
+  if(!hasMeaningfulFeedback(payload))return false;
+  const queue=readFeedbackQueue(); queue[payload.article_date]=payload; writeFeedbackQueue(queue);
+  if(payload.article_date===ARTICLE.date)saveProgress({feedbackSyncState:'pending'});
+  return true;
+}
+function queueCurrentLearningFeedback(){
+  return queueLearningFeedback(learningFeedbackPayload());
+}
+function renderDifficultyFeedback(){
+  feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
+    String(button.dataset.value===progressState.difficultyFeedback)));
+}
+function trendText(trend){
+  return trend==='harder'?'后续会稍微提高难度':
+    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
+}
+let feedbackSyncPromise=null;
+async function drainLearningFeedback(interactive){
+  let sentCurrent=false,lastProfile=null;
+  while(true){
+    const queue=readFeedbackQueue();
+    const dates=Object.keys(queue).sort();
+    if(!dates.length)return true;
+    const articleDate=dates[0],payload=queue[articleDate];
+    if(!hasMeaningfulFeedback(payload)){
+      delete queue[articleDate]; writeFeedbackQueue(queue); continue;
+    }
+    const response=await protectedFetch(payload,{allowPrompt:interactive});
+    interactive=false;
+    if(!response.ok)throw new Error('http '+response.status);
+    const result=await response.json();
+    if(!result.ok)throw new Error(result.error||'sync failed');
+    const latestQueue=readFeedbackQueue();
+    const latest=latestQueue[articleDate];
+    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+      delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
+      if(articleDate===ARTICLE.date){
+        sentCurrent=true; lastProfile=result.profile||null;
+        saveProgress({feedbackSyncState:'synced'});
+      }
+    }
+    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
+      trendText(lastProfile&&lastProfile.trend);
+    else feedbackStatus.textContent='历史待同步记录已补传';
+  }
+}
+async function syncLearningFeedback(interactive=false){
+  const queued=readFeedbackQueue();
+  if(!Object.keys(queued).length)return true;
+  if(!interactive&&!storedAccessKey()){
+    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+    return false;
+  }
+  if(!cloudOn){
+    feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
+    return false;
+  }
+  if(feedbackSyncPromise)return feedbackSyncPromise;
+  feedbackStatus.textContent='正在记录…';
+  feedbackSyncPromise=drainLearningFeedback(interactive);
+  try{ return await feedbackSyncPromise; }
+  catch(e){
+    feedbackStatus.textContent=storedAccessKey()?
+      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+    return false;
+  }finally{
+    feedbackSyncPromise=null;
+  }
+}
+let feedbackSyncTimer=0;
+function scheduleLearningFeedbackSync(){
+  clearTimeout(feedbackSyncTimer);
+  feedbackSyncTimer=setTimeout(()=>syncLearningFeedback(false),700);
+}
+function recordLearningAction(text){
+  const normalized=(text||'').trim().toLowerCase().replace(/\s+/g,' ');
+  if(!normalized)return;
+  const type=/\s/.test(normalized)?'phrase':'word';
+  const key=type+':'+normalized;
+  const keys=progressState.learningActionKeys.slice(0,199);
+  if(keys.includes(key))return;
+  keys.push(key);
+  saveProgress({learningActionKeys:keys,
+    wordActionCount:Math.min(100,Number(progressState.wordActionCount||0)+(type==='word'?1:0)),
+    phraseActionCount:Math.min(100,Number(progressState.phraseActionCount||0)+(type==='phrase'?1:0))});
+  queueCurrentLearningFeedback();
+  scheduleLearningFeedbackSync();
+}
+feedbackButtons.forEach(button=>button.onclick=()=>{
+  saveProgress({difficultyFeedback:button.dataset.value,feedbackSyncState:'pending'});
+  queueCurrentLearningFeedback(); renderDifficultyFeedback(); syncLearningFeedback(true);
+});
+renderDifficultyFeedback();
+const initialFeedbackQueue=readFeedbackQueue();
+if(Object.keys(initialFeedbackQueue).length){
+  feedbackStatus.textContent='上次记录正在等待同步';
+  scheduleLearningFeedbackSync();
+}
+addEventListener('online',scheduleLearningFeedbackSync);
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -346,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -357,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -388,7 +469,9 @@ function updateReadingProgress(){
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
   const lastParagraph=nearestParagraph();
+  const justCompleted=!progressState.completed&&ratio>=.92;
   saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
     innerWidth<=640&&toolbar.getBoundingClientRect().bottom<0);
@@ -402,7 +485,7 @@ document.getElementById('resume-reading').onclick=()=>{
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   scrollTo({top:max*progressState.ratio,behavior:'smooth'}); resumeBox.classList.remove('show'); };
 document.getElementById('restart-reading').onclick=()=>{
-  saveProgress({ratio:0,lastParagraph:0,completed:false,quizScore:null,quizTotal:0});
+  saveProgress({ratio:0,lastParagraph:0,completed:false,quizScore:null});
   scrollTo({top:0,behavior:'smooth'}); resumeBox.classList.remove('show'); };
 updateReadingProgress();
 
@@ -421,7 +504,10 @@ function updateQuizSummary(){
   document.getElementById('quiz-result').textContent='得分 '+quizScore+' / '+QS.length+'（'+percent+'%）'+
     (incorrectQuestions.length?' · 错题 Q'+incorrectQuestions.map(i=>i+1).join('、Q'):' · 全部正确');
   quizSummary.classList.add('show');
-  saveProgress({quizScore:quizScore,quizTotal:QS.length,completed:true});
+  const quizFirstScore=progressState.quizFirstScore==null?quizScore:progressState.quizFirstScore;
+  saveProgress({quizScore:quizScore,quizFirstScore,quizTotal:QS.length,completed:true});
+  queueCurrentLearningFeedback();
+  scheduleLearningFeedbackSync();
 }
 if(QS.length){
   QS.forEach((q,qi)=>{
@@ -464,7 +550,7 @@ document.getElementById('quiz-reset').onclick=()=>{
   document.querySelectorAll('.quiz .q').forEach(card=>{card.style.display='';delete card.dataset.done;
     delete card.dataset.incorrect;card.querySelectorAll('.opt').forEach(b=>{b.disabled=false;
       b.classList.remove('correct','wrong');});card.querySelector('.exp')?.classList.remove('show');});
-  quizSummary.classList.remove('show');saveProgress({quizScore:null,quizTotal:0,completed:false}); };
+  quizSummary.classList.remove('show');saveProgress({quizScore:null,quizTotal:QS.length}); };
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
@@ -483,24 +569,14 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()) toast('访问码已保存');
+  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
 };
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;
@@ -512,7 +588,8 @@ async function doAdd(text){ text=(text||'').trim(); if(!text) return;
   try{
     const r=await protectedFetch({op:'maimemo',text});
     const j=await r.json();
-    if(j.ok){ toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
+    if(j.ok){ recordLearningAction(text);
+      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
     else { toast('加入失败'+(j.error?'：'+j.error:'')); }
   }catch(e){ toast('加入失败，请重试'); } }
 

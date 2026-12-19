@@ -11,7 +11,7 @@ class FeedbackQueueRuntimeTest(unittest.TestCase):
         html = (ROOT / "template.html").read_text(encoding="utf-8")
         section = html[
             html.index("const feedbackQueueKey="):
-            html.index("/* ========== 发音引擎")]
+            html.index("/* ========== 渲染文章")]
         prelude = r"""
 const storage = new Map();
 const localStorage = {

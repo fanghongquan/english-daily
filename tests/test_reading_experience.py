@@ -13,13 +13,16 @@ class ReadingExperienceContractTest(unittest.TestCase):
         html = self.template()
         for marker in (
             'id="read-progress"', 'role="progressbar"', 'id="mobile-float"',
-            'id="mobile-play"', 'id="mobile-more"', 'id="mobile-panel"',
+            'id="mobile-more"', 'id="mobile-panel"',
             'env(safe-area-inset-bottom)', '@media (max-width:640px)',
-            ':focus-visible', 'prefers-reduced-motion', 'for="rate"',
-            'for="voice"', "setAttribute('aria-pressed'", "lang='en-US'",
+            ':focus-visible', 'prefers-reduced-motion',
+            "setAttribute('aria-pressed'", "lang='en-US'",
             "lang='zh-CN'",
         ):
             self.assertIn(marker, html)
+        for removed in ('id="mobile-play"', 'for="rate"', 'for="voice"',
+                        'id="play-all"', 'id="stop"'):
+            self.assertNotIn(removed, html)
 
     def test_local_reading_progress_and_resume_contract(self):
         html = self.template()
@@ -30,13 +33,17 @@ class ReadingExperienceContractTest(unittest.TestCase):
         ):
             self.assertIn(marker, html)
 
-    def test_paragraph_narration_contract(self):
+    def test_narration_is_removed(self):
         html = self.template()
-        for marker in (
-            "朗读本段", "data-paragraph", "activeParagraph", "function setSpeakingState",
-            "aria-current", "nearestParagraph()", "startParagraph", "mobile-play",
+        for removed in (
+            "朗读本段", "朗读全文", "function setSpeakingState", "startParagraph",
+            "speechSynthesis", "new Audio(", "fetchClip", "ttsVoice",
+            "const clipCache", "speakFallback",
         ):
-            self.assertIn(marker, html)
+            self.assertNotIn(removed, html)
+        # data-paragraph 仍用于阅读进度定位，保留
+        self.assertIn("data-paragraph", html)
+        self.assertIn("nearestParagraph()", html)
 
     def test_standalone_vocabulary_list_is_removed(self):
         html = self.template()

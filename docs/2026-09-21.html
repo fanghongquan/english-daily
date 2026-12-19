@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A New Shelf in Moscow: A Chinese Textbook Series for Beginners</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -196,7 +189,7 @@
 <div id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="wrap">
   <header>
-    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a><span id="m-source-wrap" hidden> · 改写自 <a id="m-source" rel="noopener noreferrer" target="_blank" style="color:var(--accent)"></a></span></div>
+    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a></div>
     <h1 id="m-title"></h1>
     <p class="h1zh" id="m-titlezh"></p>
     <div class="intro" id="m-intro"></div>
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-21", "level": "CET-4", "title": "A New Shelf in Moscow: A Chinese Textbook Series for Beginners", "title_zh": "莫斯科的新书架：一套面向初学者的汉语教材", "intro_zh": "本文约 516 词，CET-4 难度，讲述一套汉语学习教材系列在莫斯科书展上亮相，并说明面向初学者的语言教材通常怎样设计、书展对教材与教师的意义。文中标注了 6 个核心词，适合练习细节题、推断题与词义题。", "paragraphs": [{"en": "A book fair held in Moscow from September 2 to 6 brought together publishers, teachers and readers. Among the materials displayed there was a new textbook \u003cspan class=\"kw\" data-ipa=\"ˈsɪriːz\" data-def=\"系列；丛书\"\u003eseries\u003c/span\u003e for people who want to study Chinese. Its title, 'Learn Chinese with Ease', states a simple aim: to make the first steps of a difficult language feel possible for a beginner.", "zh": "9月2日至6日，莫斯科举办了一场书展，出版商、教师和读者齐聚一堂。在展出的资料当中，有一套面向想学汉语的人的新教材系列。它的书名《轻松学中文》点明了一个简单的目标：让一门难学的语言的第一步对初学者来说变得可行。"}, {"en": "The set was developed by two partners working together: a Chinese media organization that reaches audiences around the world, and a university press in Beijing that publishes language-teaching materials. Such \u003cspan class=\"kw\" data-ipa=\"koʊˌɑːpəˈreɪʃn\" data-def=\"合作；协作\"\u003ecooperation\u003c/span\u003e brings two different kinds of experience to the same desk. One side knows how to reach the public; the other knows how a language is taught in a classroom.", "zh": "这套教材由两个伙伴共同开发：一个是触达全球受众的中国媒体机构，另一个是位于北京、出版语言教学材料的大学出版社。这样的合作把两类不同的经验放到同一张桌子上：一方懂得如何触达公众，另一方懂得语言在课堂上是怎么教的。"}, {"en": "Chinese is not an easy first foreign language for most European learners. It uses \u003cspan class=\"kw\" data-ipa=\"ˈkærəktərz\" data-def=\"汉字；文字\"\u003echaracters\u003c/span\u003e instead of an alphabet, and every syllable carries a \u003cspan class=\"kw\" data-ipa=\"toʊn\" data-def=\"声调；音调\"\u003etone\u003c/span\u003e. A beginner has to learn to hear and to produce differences that change meaning. Writing is learned one character at a time, and the full set runs into thousands, so the task is measured in years rather than weeks. Many learners stop during the first months, not because they lack interest, but because the early steps feel endless.", "zh": "对大多数欧洲学习者来说，汉语并不是一门容易上手的第一外语。它使用汉字而不是字母，而且每个音节都带有声调。初学者必须学会听辨并发出会改变意义的差别。书写要一个字一个字地学，而全部汉字数以千计，所以这项任务是以年、而不是以周来衡量的。许多学习者在头几个月就停下来了，不是因为缺乏兴趣，而是因为最初的阶段显得没有尽头。"}, {"en": "Materials for beginners usually answer this problem in a similar way. They begin with sounds and simple phrases before heavy reading, they build short dialogues out of daily situations, and they add written characters a few at a time. The \u003cspan class=\"kw\" data-ipa=\"vəˈkæbjəleri\" data-def=\"词汇；词汇量\"\u003evocabulary\u003c/span\u003e stays small at first, so that a student can use almost every word that appears on a page.", "zh": "面向初学者的教材通常用相似的方式应对这个问题。它们先教发音和简单短语，再进入大量阅读；它们用日常生活场景编出简短对话，并一次只加入少量汉字。词汇量起初保持很小，这样学生几乎能用上页面上出现的每一个词。"}, {"en": "A series is also a plan. A single book cannot carry a learner for long, but a set with several levels can follow a student from the first greeting to longer conversations. For teachers, a series makes course planning easier, because the goals of each stage are already written down and can be checked at any time. Learners who study alone often lose their way; a fixed order of lessons gives them a route to follow.", "zh": "一套系列教材本身也是一份计划。单本书无法陪伴学习者太久，而分级的成套教材可以带着学生从第一句问候走到更长的对话。对教师而言，系列教材让课程规划更容易，因为每个阶段的目标都已写明，随时可以核对。独自学习的人常常会迷失方向；固定的课程顺序给了他们一条可以走的路。"}, {"en": "Book fairs are still an important place for this kind of material. Online shops can list thousands of titles, yet buyers of textbooks want to open a book, read a page or two, and judge whether the explanations are clear. At a fair, teachers can compare several options within an hour, and publishers hear directly what learners find difficult.", "zh": "对这类材料来说，书展仍然是重要的场所。网上书店可以列出成千上万种书目，但教材的购买者想翻开一本书，读上一两页，判断讲解是否清楚。在书展上，教师可以在一小时内比较好几种选择，出版商也能直接听到学习者觉得难的地方。"}, {"en": "For any learner, the value of a new textbook is finally personal. A book cannot hand out \u003cspan class=\"kw\" data-ipa=\"ˈkɑːnfɪdəns\" data-def=\"信心；自信\"\u003econfidence\u003c/span\u003e by itself; that grows from steady practice. Yet a clear and well-organized book can remove one common reason for giving up, which is the feeling that no progress is being made. Short units, small word lists and repeated patterns let a student finish something every week.", "zh": "对任何学习者来说，一本新教材的价值最终是个人的。书本身给不了信心，信心来自持续的练习。不过，一本清晰、组织良好的书可以消除一个常见的放弃理由，那就是感觉不到任何进步。短小的单元、简短的词表和反复出现的句型，能让学生每周都完成一点东西。"}, {"en": "The Moscow fair ran for five days, and visitors could look through the new series beside many other titles. Whether these books reach a wide readership will depend on teachers and students in the months ahead. What the launch offers is a starting point: a set of pages that a beginner can open on the first day of study.", "zh": "莫斯科的这场书展持续了五天，参观者可以在众多书目中翻阅这套新系列。这些书能否获得广泛的读者，将取决于未来几个月里的教师和学生。这次发布所提供的只是一个起点：一套初学者在学习的第一天就能翻开的书页。"}], "questions": [{"q": "According to the passage, when was the book fair held?", "options": ["From September 2 to 6.", "From September 6 to 12.", "From August 2 to 6.", "From October 2 to 6."], "answer": 0, "explain": "细节题。第一段明确写出一场书展于9月2日至6日在莫斯科举行，故答案为第一项。其余时间均为干扰项。"}, {"q": "The word 'cooperation' in Paragraph 2 is closest in meaning to ______.", "options": ["competition", "translation", "disagreement", "working together"], "answer": 3, "explain": "词义题。第二段说这套教材由两个伙伴共同开发，一个是媒体机构，一个是大学出版社，因此 cooperation 指“合作、一起工作”，与 working together 最接近。"}, {"q": "What can be inferred from the last paragraph about the new series?", "options": ["It will be sold only in Moscow.", "Its success depends on teachers and students.", "It has already replaced all other textbooks.", "It was written for advanced learners."], "answer": 1, "explain": "推断题。末段指出这些书能否获得广泛读者“将取决于未来几个月里的教师和学生”，由此可推断其推广效果有赖于师生，故选第二项。"}, {"q": "What is the passage mainly about?", "options": ["The history of Chinese teaching in Europe.", "How to learn Chinese in a few weeks.", "A new Chinese textbook series and its presentation at a Moscow book fair.", "The best online shops for cheap textbooks."], "answer": 2, "explain": "主旨题。全文围绕一套汉语学习教材系列在莫斯科书展上亮相展开，并说明初学者教材的一般设计与书展的作用，第三项概括最全面。"}], "source": {"name": "CGTN", "title": "CGTN introduces Chinese-learning textbook series at Moscow book fair", "url": "https://news.cgtn.com/news/2026-09-08/CGTN-introduces-Chinese-learning-textbook-series-at-Moscow-book-fair-1Qgwyu6XhzW/p.html?UTM_Source=cgtn\u0026UTM_Medium=rss\u0026UTM_Campaign=Culture"}};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,22 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-/* 新闻来源署名。标题与来源名是外部不可信输入：只用 textContent / title 属性，
-   绝不拼 HTML；链接 scheme 在前端再挡一次，非法就退化成纯文本不生成链接。 */
-(function(){
-  const src=ARTICLE.source;
-  if(!src||!src.name)return;
-  const link=document.getElementById('m-source');
-  link.textContent=src.name;
-  if(src.title)link.title=src.title;
-  try{
-    const u=new URL(src.url);
-    if(u.protocol==='http:'||u.protocol==='https:')link.href=u.href;
-  }catch(e){}
-  document.getElementById('m-source-wrap').hidden=false;
-})();
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -532,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -663,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -679,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

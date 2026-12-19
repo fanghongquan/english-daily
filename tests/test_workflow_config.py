@@ -54,7 +54,7 @@ class WorkflowConfigTest(unittest.TestCase):
             "轮换",
             "state/",
             "飞书推送失败",
-            "浏览器内置语音",
+            "纯阅读",
         ):
             self.assertIn(marker, docs)
 

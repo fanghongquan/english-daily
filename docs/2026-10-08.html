@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Geysers to Giant Pandas: The Many Meanings of National Parks</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-08", "level": "CET-4", "title": "From Geysers to Giant Pandas: The Many Meanings of National Parks", "title_zh": "从间歇泉到大熊猫：国家公园的多重意义", "intro_zh": "本文约511词，以黄石国家公园和中国国家公园为例，探讨国家公园在生态保护、科研教育、文化传承和可持续发展等方面的多重意义。", "paragraphs": [{"en": "National parks are often described as beautiful places for holidays. But their real value goes far beyond scenery. They are carefully managed areas where nature can live without too much human interference. In these places, animals, plants, and natural landscapes are protected for everyone and for the future. This simple idea has grown into a global movement.", "zh": "国家公园常被描述为美丽的度假胜地。但它们真正的价值远不止风景。它们是精心管理的区域，让自然在不受太多人类干扰的情况下生存。在这些地方，动物、植物和自然景观为所有人、也为未来而受到保护。这个简单的理念已经发展成为一场全球运动。"}, {"en": "The first national park was Yellowstone, established in the United States in 1872. It covers about 9,000 square kilometers, mostly in Wyoming. Yellowstone is famous for its hot springs and geysers. When it was created, some people thought it was a waste of land. Today, however, it welcomes millions of visitors each year and stands as a symbol of nature protection.", "zh": "第一个国家公园是黄石国家公园，于1872年在美国建立。它占地约9000平方公里，大部分位于怀俄明州。黄石以其温泉和间歇泉而闻名。当它被创建时，有些人认为这是浪费土地。然而今天，它每年迎来数百万游客，并成为自然保护的象征。"}, {"en": "The most important role of a national park is to \u003cspan class=\"kw\" data-ipa=\"/prɪˈzɜrv/\" data-def=\"保护\"\u003epreserve\u003c/span\u003e nature. Inside park borders, trees are not cut down, rivers are not dammed, and animals are not hunted. This allows a complete \u003cspan class=\"kw\" data-ipa=\"/ˈiːkoʊsɪstəm/\" data-def=\"生态系统\"\u003eecosystem\u003c/span\u003e to function naturally. For example, in Yellowstone, wolves were brought back in 1995. Their return changed the whole food chain and even helped the rivers recover.", "zh": "国家公园最重要的作用是保护自然。在公园边界内，树木不被砍伐，河流不被筑坝，动物不被猎杀。这使得完整的生态系统能够自然运作。例如，在黄石，狼在1995年被重新引入。它们的回归改变了整个食物链，甚至帮助河流恢复。"}, {"en": "National parks also protect \u003cspan class=\"kw\" data-ipa=\"/ˌbaɪoʊdaɪˈvɜːrsəti/\" data-def=\"生物多样性\"\u003ebiodiversity\u003c/span\u003e. Many rare species find a safe home in these areas. In China's Sanjiangyuan National Park, for instance, the sources of the Yangtze, Yellow, and Lancang rivers are guarded. This park is home to snow leopards, Tibetan antelopes, and many unique plants. Without such protection, these living treasures could disappear forever.", "zh": "国家公园还保护生物多样性。许多稀有物种在这些区域找到安全的家园。例如，在中国的三江源国家公园，长江、黄河和澜沧江的源头受到守护。这个公园是雪豹、藏羚羊和许多独特植物的家园。如果没有这样的保护，这些活着的珍宝可能会永远消失。"}, {"en": "Besides protection, national parks are living laboratories. Scientists study climate change, animal behavior, and plant growth in them. Students visit to learn about nature directly. A park ranger might explain how a forest works or why a wetland matters. Such experiences often create a lifelong love for the environment.", "zh": "除了保护，国家公园还是活的实验室。科学家在其中研究气候变化、动物行为和植物生长。学生们前来直接了解自然。公园管理员可能会解释森林如何运作，或湿地为何重要。这样的经历常常培养出对环境的终身热爱。"}, {"en": "National parks also have \u003cspan class=\"kw\" data-ipa=\"/ˈherɪtɪdʒ/\" data-def=\"遗产\"\u003eheritage\u003c/span\u003e value. They preserve not only nature but also human history. Some parks contain ancient rock paintings, old villages, or paths used by native people. For many visitors, a quiet walk in the \u003cspan class=\"kw\" data-ipa=\"/ˈwɪldərnəs/\" data-def=\"荒野\"\u003ewilderness\u003c/span\u003e brings peace and inspiration. These places remind us that we are part of nature, not separate from it.", "zh": "国家公园还具有遗产价值。它们不仅保护自然，也保护人类历史。一些公园包含古代岩画、古老村庄或原住民使用的小路。对许多游客来说，在荒野中安静地散步带来平静和灵感。这些地方提醒我们，我们是自然的一部分，而不是与自然分离。"}, {"en": "Tourism can bring money to local communities. But national parks must be managed in a \u003cspan class=\"kw\" data-ipa=\"/səˈsteɪnəbl/\" data-def=\"可持续的\"\u003esustainable\u003c/span\u003e way. Too many cars, too much litter, and noisy crowds can harm the environment. So park managers limit visitor numbers, build boardwalks, and encourage people to stay on trails. In this way, people can enjoy nature without destroying it.", "zh": "旅游业可以为当地社区带来收入。但国家公园必须以可持续的方式管理。过多的汽车、过多的垃圾和嘈杂的人群会伤害环境。因此公园管理者限制游客数量、修建木栈道，并鼓励人们留在步道上。这样，人们可以享受自然而不破坏它。"}, {"en": "China started its national park system in 2015 and officially set up the first group in 2021. These include the Giant Panda National Park, the Northeast China Tiger and Leopard National Park, and Hainan Tropical Rainforest National Park. They cover a total area of over 230,000 square kilometers. The goal is to protect the country's most valuable natural areas while allowing careful public use.", "zh": "中国于2015年启动国家公园体制，并在2021年正式设立第一批国家公园。这些包括大熊猫国家公园、东北虎豹国家公园和海南热带雨林国家公园。它们覆盖总面积超过23万平方公里。目标是保护该国最宝贵的自然区域，同时允许谨慎的公众使用。"}, {"en": "National parks face challenges. Climate change, pollution, and growing visitor numbers put pressure on them. But they also offer hope. By protecting large areas of land and water, we keep the planet healthy for future generations. The meaning of a national park, then, is simple and deep: it is a promise to share the Earth's wild beauty wisely and forever.", "zh": "国家公园面临挑战。气候变化、污染和不断增长的游客数量给它们带来压力。但它们也带来希望。通过保护大片土地和水域，我们为后代保持地球健康。那么，国家公园的意义既简单又深刻：它是一个承诺，要明智地、永远地分享地球的野生之美。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["National parks are mainly for tourism and making money.", "National parks protect nature and provide many other benefits.", "National parks should not allow any visitors.", "National parks are only found in the United States and China."], "answer": 1, "explain": "文章从生态保护、科研教育、文化传承、可持续旅游等多方面阐述国家公园的意义，因此B项最全面。A项片面，C项与文意相反，D项与事实不符。"}, {"q": "According to the passage, what happened after wolves were brought back to Yellowstone in 1995?", "options": ["The park became more popular with tourists.", "The rivers dried up.", "The whole food chain changed and rivers recovered.", "The wolves were later removed."], "answer": 2, "explain": "第三段明确提到狼的回归改变了整个食物链，甚至帮助河流恢复。因此C项正确。"}, {"q": "Why does the author mention China's national parks?", "options": ["To show that national parks are a global idea.", "To criticize the United States.", "To suggest that China has more parks than America.", "To explain how to build a national park."], "answer": 0, "explain": "文章先介绍美国黄石，再介绍中国国家公园，目的是说明国家公园理念已推广到全球。A项正确。"}, {"q": "The word 'sustainable' in Paragraph 7 is closest in meaning to ______.", "options": ["able to continue over a long time", "very expensive", "fast and exciting", "strict and limited"], "answer": 0, "explain": "sustainable意为“可持续的”，即能够长期维持下去。文中指以不破坏环境的方式管理，使旅游长期持续。A项正确。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

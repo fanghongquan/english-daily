@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Warm Nose at the Door: The Everyday Magic of Pet Companionship</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -268,11 +248,9 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-08-29", "level": "CET-4", "title": "A Warm Nose at the Door: The Everyday Magic of Pet Companionship", "title_zh": "门口的温暖鼻尖：宠物陪伴的日常魔法", "intro_zh": "本文约900词，含6个核心词，难度适中，适合CET-4水平。", "paragraphs": [{"en": "Every evening when I open the door, my dog Bella is already there, tail wagging, eyes bright. She doesn’t ask about my day or give advice. She simply presses her warm nose into my hand and follows me into the kitchen. In that moment, the stress of work seems to shrink. This feeling is not just in my head. Scientists have found that living with a pet can bring real emotional and physical benefits, and the \u003cspan class=\"kw\" data-ipa=\"/kəmˈpeɪnjənʃɪp/\" data-def=\"陪伴\"\u003ecompanionship\u003c/span\u003e of an animal is more powerful than many of us realize.", "zh": "每天傍晚一打开门，我的狗贝拉已经在那里，摇晃着尾巴，眼睛明亮。她不会问我今天过得怎么样，也不会给建议。她只是把温暖的鼻子贴到我的手上，然后跟着我走进厨房。那一刻，工作的压力似乎缩小了。这种感觉不只是我的想象。科学家发现，与宠物一起生活能带来真实的情感和身体益处，而动物的陪伴比我们许多人意识到的更强大。"}, {"en": "Dogs and cats are surprisingly good at reading human emotions. Research shows that dogs can \u003cspan class=\"kw\" data-ipa=\"/pərˈsiːv/\" data-def=\"感知；察觉\"\u003eperceive\u003c/span\u003e changes in our facial expressions and even our smell when we are happy or stressed. In one study, dogs were shown pictures of happy and angry faces. They responded differently, and their heart rates changed. When we are sad, a pet may lie quietly beside us or lick our hands. This gentle action can \u003cspan class=\"kw\" data-ipa=\"/suːð/\" data-def=\"安慰；抚慰\"\u003esoothe\u003c/span\u003e us in ways that words cannot.", "zh": "狗和猫出乎意料地擅长解读人类情绪。研究表明，当我们开心或紧张时，狗能感知我们面部表情的变化，甚至我们的气味。在一项研究中，狗被展示开心和愤怒的脸的图片。它们反应不同，心率也会改变。当我们难过时，宠物可能会静静地躺在旁边，或舔舔我们的手。这种温柔的动作能以言语无法做到的方式安慰我们。"}, {"en": "The emotional benefits of pets are especially clear for people who live alone. Many people feel a deep sense of \u003cspan class=\"kw\" data-ipa=\"/æŋˈzaɪəti/\" data-def=\"焦虑\"\u003eanxiety\u003c/span\u003e and loneliness in big cities. A pet provides a constant presence. Feeding, walking, and talking to an animal gives structure to the day and reduces the feeling of being disconnected from the world. A 2018 survey in the United States found that 74 percent of pet owners said their mental health improved because of their pets. The simple act of stroking a cat or dog can lower stress hormones and increase feelings of calm.", "zh": "宠物带来的情感益处对于独居者尤其明显。许多人在大城市里感到深深的焦虑和孤独。宠物提供了一个持续的存在。喂养、遛狗和与动物说话给日常生活带来了节奏，减少了与世界脱节的感觉。2018年美国一项调查发现，74%的宠物主人表示他们的心理健康因为宠物而改善。仅仅抚摸猫或狗这种简单的动作就能降低压力荷尔蒙，增加平静感。"}, {"en": "Pets also help us connect with other people. Walking a dog naturally invites conversation. Neighbors stop to ask the dog’s name and age. In parks, dog owners often become friends. This social effect is not limited to dog walkers. People who keep cats or birds often share photos and stories online, building communities. In a world where many young adults feel isolated, pets act as a social bridge. They give us an easy, natural reason to talk to strangers — a small but meaningful step toward friendship.", "zh": "宠物还帮助我们与他人建立联系。遛狗自然而然地引发交谈。邻居们会停下来问狗的名字和年龄。在公园里，狗主人常常成为朋友。这种社交效应不仅限于遛狗者。养猫或养鸟的人经常在网上分享照片和故事，建立社区。在一个许多年轻人感到孤立的世界里，宠物充当了社交桥梁。它们给了我们一个轻松自然地和陌生人交谈的理由——这是走向友谊的小而有意义的一步。"}, {"en": "The physical benefits are just as remarkable. People with pets often have lower blood pressure and a slower resting heart rate. Dogs need daily exercise, which means their owners get more physical activity. A study from the American Heart Association reported that dog owners are 24 percent less likely to die from heart disease compared with non-owners. Even simply keeping a fish tank can reduce stress in a waiting room. These findings suggest that caring for a living being encourages us to take better care of ourselves.", "zh": "身体方面的益处同样显著。养宠物的人通常血压更低，静息心率更慢。狗需要日常运动，这意味着主人能得到更多身体活动。美国心脏协会的一项研究报告称，与不养狗的人相比，养狗者死于心脏病的可能性低24%。甚至只是养一缸鱼也能减少候诊室里的压力。这些发现表明，照顾一个生命会鼓励我们更好地照顾自己。"}, {"en": "One of the most precious gifts pets offer is their \u003cspan class=\"kw\" data-ipa=\"/ˌʌnkənˈdɪʃənl/\" data-def=\"无条件的\"\u003eunconditional\u003c/span\u003e love. They do not care if we fail an exam, lose a job, or feel socially awkward. Their \u003cspan class=\"kw\" data-ipa=\"/əˈfekʃn/\" data-def=\"喜爱；慈爱\"\u003eaffection\u003c/span\u003e does not depend on our success. This kind of acceptance is rare in human relationships. Psychologists say that such consistent, non-judgmental support builds self-esteem and resilience. Knowing that a cat curls up on our lap no matter what happens gives us a safe emotional base. It reminds us that we are worthy of love simply for being ourselves.", "zh": "宠物给我们的最珍贵礼物之一就是它们无条件的爱。它们不在乎我们考试是否失败、是否失业或是否在社交中表现得笨拙。它们的喜爱不取决于我们的成功。这种接纳在人际关系中很少见。心理学家说，这种持续的、不带评判的支持能建立自尊和韧性。知道无论发生什么，一只猫都会蜷缩在我们的膝上，给了我们一个安全的情感基地。它提醒我们，仅仅因为做自己，我们就值得被爱。"}, {"en": "For children, growing up with a pet can be a powerful lesson in responsibility and empathy. When a child helps feed or walk a family dog, they learn that another being depends on them. They begin to recognize the needs and feelings of others. Studies have shown that children with pets tend to have higher emotional intelligence and show more caring behavior toward classmates. A pet can also be a trusted companion during difficult teenage years, providing a non-judgmental ear when friends are not available.", "zh": "对于孩子来说，与宠物一起成长可以成为责任感和同理心的有力一课。当孩子帮忙喂养或遛家里的狗时，他们懂得另一个生命依赖他们。他们开始认识到他人的需求和感受。研究表明，养宠物的孩子往往有更高的情商，并对同学表现出更多的关心行为。在困难的青少年时期，宠物也可以成为值得信赖的伙伴，在没有朋友倾听时提供不带评判的耳朵。"}, {"en": "Older adults often face loneliness after retirement or the loss of a spouse. Pets give them a reason to get up in the morning. A senior with a small dog must go outside several times a day, which encourages light exercise and contact with neighbors. Some care homes have even adopted resident cats, and nurses report that residents are more talkative and less depressed. The companionship of an animal can fill the silence with gentle routine and purpose. It is not a cure for grief, but it is a daily comfort that says: you are still needed.", "zh": "老年人经常在退休或失去配偶后面临孤独。宠物给了他们早起的理由。养一只小狗的老年人必须每天外出几次，这促进了轻度运动和与邻居的接触。一些养老院甚至收养了常驻猫，护士报告说居民更爱说话，抑郁也更少。动物的陪伴能以温和的日常和目的感填补寂静。它不是悲伤的治愈，但它是一份日常安慰，告诉我们：你仍然被需要。"}, {"en": "In the end, the bond between humans and animals is a two-way street. We provide food, shelter, and medical care; they give us loyalty, joy, and meaning. But this gift comes with responsibility. A pet is not a toy — it is a living being that depends on us for life. When we make the choice to welcome an animal into our home, we open our heart to a relationship that can transform ordinary days into something special. The warm nose at the door is not just a greeting. It is a reminder that love, in its simplest form, is always there for us.", "zh": "最终，人与动物之间的纽带是双向的。我们提供食物、住所和医疗；它们给我们忠诚、快乐和意义。但这份礼物伴随着责任。宠物不是玩具——它是一个依赖我们生存的生命。当我们选择欢迎一只动物进入我们的家时，我们敞开心扉，迎接一种能让平凡日子变得特别的关系。门口的温暖鼻尖不仅仅是问候。它提醒我们，爱，以最简单的形式，始终为我们而在。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Pets can help people live longer.", "Pets provide emotional and practical support to humans.", "Dogs are smarter than cats.", "People who own pets are better citizens."], "answer": 1, "explain": "主旨题。文章从多个方面（情感、社交、身体、儿童、老人）阐述了宠物给人类带来的益处，因此B项'宠物为人类提供情感和实际支持'最为全面。A项只是身体益处的一部分，不全面；C项无根据；D项没有提到。"}, {"q": "According to paragraph 3, what percentage of pet owners in the 2018 survey said their mental health improved because of their pets?", "options": ["24%", "50%", "74%", "90%"], "answer": 2, "explain": "细节题。第三段明确提到'74 percent of pet owners said their mental health improved'，因此选C（下标2）。A是心脏病的比例，B和D未提及。"}, {"q": "What can be inferred from paragraph 4 about pets?", "options": ["Pets are helpful for social communication.", "Pet owners are always talkative.", "Online communities are harmful.", "Only dog owners benefit socially."], "answer": 0, "explain": "推断题。第四段指出遛狗促进交谈，养猫养鸟的人也在网上建立社区，因此可推断宠物有助于社交。B项'always'过于绝对；C项与原文相反；D项'Only'过于绝对，原文提到多种宠物。"}, {"q": "In the sentence 'Psychologists say that such consistent, non-judgmental support builds self-esteem and resilience,' the word 'resilience' most likely means?", "options": ["the ability to recover quickly from difficulties", "a feeling of anger", "a type of illness", "a quality of being honest"], "answer": 0, "explain": "词义题。根据语境，'resilience'与自尊心并列，且是'非评判性支持'带来的积极结果，结合常识可推断为'从困难中快速恢复的能力'，故选A。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-08-29", "level": "CET-4", "title": "A Warm Nose at the Door: The Everyday Magic of Pet Companionship", "title_zh": "门口的温暖鼻尖：宠物陪伴的日常魔法", "intro_zh": "本文约805词，含6个核心词，难度适中，适合CET-4水平。", "paragraphs": [{"en": "Every evening when I open the door, my dog Bella is already there, tail wagging, eyes bright. She doesn’t ask about my day or give advice. She simply presses her warm nose into my hand and follows me into the kitchen. In that moment, the stress of work seems to shrink. This feeling is not just in my head. Scientists have found that living with a pet can bring real emotional and physical benefits, and the \u003cspan class=\"kw\" data-ipa=\"/kəmˈpeɪnjənʃɪp/\" data-def=\"陪伴\"\u003ecompanionship\u003c/span\u003e of an animal is more powerful than many of us realize.", "zh": "每天傍晚一打开门，我的狗贝拉已经在那里，摇晃着尾巴，眼睛明亮。她不会问我今天过得怎么样，也不会给建议。她只是把温暖的鼻子贴到我的手上，然后跟着我走进厨房。那一刻，工作的压力似乎缩小了。这种感觉不只是我的想象。科学家发现，与宠物一起生活能带来真实的情感和身体益处，而动物的陪伴比我们许多人意识到的更强大。"}, {"en": "Dogs and cats are surprisingly good at reading human emotions. Research shows that dogs can \u003cspan class=\"kw\" data-ipa=\"/pərˈsiːv/\" data-def=\"感知；察觉\"\u003eperceive\u003c/span\u003e changes in our facial expressions and even our smell when we are happy or stressed. In one study, dogs were shown pictures of happy and angry faces. They responded differently, and their heart rates changed. When we are sad, a pet may lie quietly beside us or lick our hands. This gentle action can \u003cspan class=\"kw\" data-ipa=\"/suːð/\" data-def=\"安慰；抚慰\"\u003esoothe\u003c/span\u003e us in ways that words cannot.", "zh": "狗和猫出乎意料地擅长解读人类情绪。研究表明，当我们开心或紧张时，狗能感知我们面部表情的变化，甚至我们的气味。在一项研究中，狗被展示开心和愤怒的脸的图片。它们反应不同，心率也会改变。当我们难过时，宠物可能会静静地躺在旁边，或舔舔我们的手。这种温柔的动作能以言语无法做到的方式安慰我们。"}, {"en": "The emotional benefits of pets are especially clear for people who live alone. Many people feel a deep sense of \u003cspan class=\"kw\" data-ipa=\"/æŋˈzaɪəti/\" data-def=\"焦虑\"\u003eanxiety\u003c/span\u003e and loneliness in big cities. A pet provides a constant presence. Feeding, walking, and talking to an animal gives structure to the day and reduces the feeling of being disconnected from the world. A 2018 survey in the United States found that 74 percent of pet owners said their mental health improved because of their pets. The simple act of stroking a cat or dog can lower stress hormones and increase feelings of calm.", "zh": "宠物带来的情感益处对于独居者尤其明显。许多人在大城市里感到深深的焦虑和孤独。宠物提供了一个持续的存在。喂养、遛狗和与动物说话给日常生活带来了节奏，减少了与世界脱节的感觉。2018年美国一项调查发现，74%的宠物主人表示他们的心理健康因为宠物而改善。仅仅抚摸猫或狗这种简单的动作就能降低压力荷尔蒙，增加平静感。"}, {"en": "Pets also help us connect with other people. Walking a dog naturally invites conversation. Neighbors stop to ask the dog’s name and age. In parks, dog owners often become friends. This social effect is not limited to dog walkers. People who keep cats or birds often share photos and stories online, building communities. In a world where many young adults feel isolated, pets act as a social bridge. They give us an easy, natural reason to talk to strangers — a small but meaningful step toward friendship.", "zh": "宠物还帮助我们与他人建立联系。遛狗自然而然地引发交谈。邻居们会停下来问狗的名字和年龄。在公园里，狗主人常常成为朋友。这种社交效应不仅限于遛狗者。养猫或养鸟的人经常在网上分享照片和故事，建立社区。在一个许多年轻人感到孤立的世界里，宠物充当了社交桥梁。它们给了我们一个轻松自然地和陌生人交谈的理由——这是走向友谊的小而有意义的一步。"}, {"en": "The physical benefits are just as remarkable. People with pets often have lower blood pressure and a slower resting heart rate. Dogs need daily exercise, which means their owners get more physical activity. A study from the American Heart Association reported that dog owners are 24 percent less likely to die from heart disease compared with non-owners. Even simply keeping a fish tank can reduce stress in a waiting room. These findings suggest that caring for a living being encourages us to take better care of ourselves.", "zh": "身体方面的益处同样显著。养宠物的人通常血压更低，静息心率更慢。狗需要日常运动，这意味着主人能得到更多身体活动。美国心脏协会的一项研究报告称，与不养狗的人相比，养狗者死于心脏病的可能性低24%。甚至只是养一缸鱼也能减少候诊室里的压力。这些发现表明，照顾一个生命会鼓励我们更好地照顾自己。"}, {"en": "One of the most precious gifts pets offer is their \u003cspan class=\"kw\" data-ipa=\"/ˌʌnkənˈdɪʃənl/\" data-def=\"无条件的\"\u003eunconditional\u003c/span\u003e love. They do not care if we fail an exam, lose a job, or feel socially awkward. Their \u003cspan class=\"kw\" data-ipa=\"/əˈfekʃn/\" data-def=\"喜爱；慈爱\"\u003eaffection\u003c/span\u003e does not depend on our success. This kind of acceptance is rare in human relationships. Psychologists say that such consistent, non-judgmental support builds self-esteem and resilience. Knowing that a cat curls up on our lap no matter what happens gives us a safe emotional base. It reminds us that we are worthy of love simply for being ourselves.", "zh": "宠物给我们的最珍贵礼物之一就是它们无条件的爱。它们不在乎我们考试是否失败、是否失业或是否在社交中表现得笨拙。它们的喜爱不取决于我们的成功。这种接纳在人际关系中很少见。心理学家说，这种持续的、不带评判的支持能建立自尊和韧性。知道无论发生什么，一只猫都会蜷缩在我们的膝上，给了我们一个安全的情感基地。它提醒我们，仅仅因为做自己，我们就值得被爱。"}, {"en": "For children, growing up with a pet can be a powerful lesson in responsibility and empathy. When a child helps feed or walk a family dog, they learn that another being depends on them. They begin to recognize the needs and feelings of others. Studies have shown that children with pets tend to have higher emotional intelligence and show more caring behavior toward classmates. A pet can also be a trusted companion during difficult teenage years, providing a non-judgmental ear when friends are not available.", "zh": "对于孩子来说，与宠物一起成长可以成为责任感和同理心的有力一课。当孩子帮忙喂养或遛家里的狗时，他们懂得另一个生命依赖他们。他们开始认识到他人的需求和感受。研究表明，养宠物的孩子往往有更高的情商，并对同学表现出更多的关心行为。在困难的青少年时期，宠物也可以成为值得信赖的伙伴，在没有朋友倾听时提供不带评判的耳朵。"}, {"en": "Older adults often face loneliness after retirement or the loss of a spouse. Pets give them a reason to get up in the morning. A senior with a small dog must go outside several times a day, which encourages light exercise and contact with neighbors. Some care homes have even adopted resident cats, and nurses report that residents are more talkative and less depressed. The companionship of an animal can fill the silence with gentle routine and purpose. It is not a cure for grief, but it is a daily comfort that says: you are still needed.", "zh": "老年人经常在退休或失去配偶后面临孤独。宠物给了他们早起的理由。养一只小狗的老年人必须每天外出几次，这促进了轻度运动和与邻居的接触。一些养老院甚至收养了常驻猫，护士报告说居民更爱说话，抑郁也更少。动物的陪伴能以温和的日常和目的感填补寂静。它不是悲伤的治愈，但它是一份日常安慰，告诉我们：你仍然被需要。"}, {"en": "In the end, the bond between humans and animals is a two-way street. We provide food, shelter, and medical care; they give us loyalty, joy, and meaning. But this gift comes with responsibility. A pet is not a toy — it is a living being that depends on us for life. When we make the choice to welcome an animal into our home, we open our heart to a relationship that can transform ordinary days into something special. The warm nose at the door is not just a greeting. It is a reminder that love, in its simplest form, is always there for us.", "zh": "最终，人与动物之间的纽带是双向的。我们提供食物、住所和医疗；它们给我们忠诚、快乐和意义。但这份礼物伴随着责任。宠物不是玩具——它是一个依赖我们生存的生命。当我们选择欢迎一只动物进入我们的家时，我们敞开心扉，迎接一种能让平凡日子变得特别的关系。门口的温暖鼻尖不仅仅是问候。它提醒我们，爱，以最简单的形式，始终为我们而在。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Pets can help people live longer.", "Pets provide emotional and practical support to humans.", "Dogs are smarter than cats.", "People who own pets are better citizens."], "answer": 1, "explain": "主旨题。文章从多个方面（情感、社交、身体、儿童、老人）阐述了宠物给人类带来的益处，因此B项'宠物为人类提供情感和实际支持'最为全面。A项只是身体益处的一部分，不全面；C项无根据；D项没有提到。"}, {"q": "According to paragraph 3, what percentage of pet owners in the 2018 survey said their mental health improved because of their pets?", "options": ["24%", "50%", "74%", "90%"], "answer": 2, "explain": "细节题。第三段明确提到'74 percent of pet owners said their mental health improved'，因此选C（下标2）。A是心脏病的比例，B和D未提及。"}, {"q": "What can be inferred from paragraph 4 about pets?", "options": ["Pets are helpful for social communication.", "Pet owners are always talkative.", "Online communities are harmful.", "Only dog owners benefit socially."], "answer": 0, "explain": "推断题。第四段指出遛狗促进交谈，养猫养鸟的人也在网上建立社区，因此可推断宠物有助于社交。B项'always'过于绝对；C项与原文相反；D项'Only'过于绝对，原文提到多种宠物。"}, {"q": "In the sentence 'Psychologists say that such consistent, non-judgmental support builds self-esteem and resilience,' the word 'resilience' most likely means?", "options": ["the ability to recover quickly from difficulties", "a feeling of anger", "a type of illness", "a quality of being honest"], "answer": 0, "explain": "词义题。根据语境，'resilience'与自尊心并列，且是'非评判性支持'带来的积极结果，结合常识可推断为'从困难中快速恢复的能力'，故选A。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

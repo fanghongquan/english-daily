@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Hiding in Plain Sight: Two New Stick Insects Found in Australian Gardens and Rainforests</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -196,7 +189,7 @@
 <div id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="wrap">
   <header>
-    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a><span id="m-source-wrap" hidden> · 改写自 <a id="m-source" rel="noopener noreferrer" target="_blank" style="color:var(--accent)"></a></span></div>
+    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a></div>
     <h1 id="m-title"></h1>
     <p class="h1zh" id="m-titlezh"></p>
     <div class="intro" id="m-intro"></div>
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-22", "level": "CET-4", "title": "Hiding in Plain Sight: Two New Stick Insects Found in Australian Gardens and Rainforests", "title_zh": "藏在眼前：澳大利亚的花园与雨林里发现两种大型竹节虫新种", "intro_zh": "本文约 517 词，难度适合 CET-4 水平。文章介绍研究人员在澳大利亚的花园与雨林环境中发现了两种大型竹节虫新种，其中一种的卵带有独特的“盖子”，另有一种过去被合并的竹节虫被重新确认为独立物种。", "paragraphs": [{"en": "Australia is famous for its wildlife, but even its best-known areas can still hold surprises. Scientists working on a group of large stick insects have \u003cspan class=\"kw\" data-ipa=\"dɪˈskʌvər\" data-def=\"发现\"\u003ediscovered\u003c/span\u003e two kinds that were not known before. Some of these insects were not hiding in a faraway desert; they were living close to people, in ordinary gardens and in rainforest places that have been studied for many years.", "zh": "澳大利亚以野生动物闻名，但即便是它最知名的地区，也仍然可能藏着意外。研究一类大型竹节虫的科学家发现了两种此前不为人知的竹节虫。其中一些虫子并不是藏在遥远的沙漠里，而是生活在离人很近的地方——普通的花园，以及已被研究多年的雨林地带。"}, {"en": "Stick insects are experts at looking like plants. Their long, thin bodies copy the shape of twigs, and their brown or green colours blend into the leaves and branches around them. Most of them feed on leaves and move mainly at night, which makes them hard to spot. As a result, a new \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e may live quietly in a place for years before anyone notices it.", "zh": "竹节虫是“伪装成植物”的高手。它们细长的身体模仿树枝的形状，棕色或绿色的体色溶入周围的枝叶之中。它们大多以叶子为食，主要在夜间活动，因此很难被发现。正因如此，一个新物种可能在一个地方安静地生活多年，才终于被人注意到。"}, {"en": "To sort out these insects, researchers at the University of Sydney \u003cspan class=\"kw\" data-ipa=\"rɪˈvaɪz\" data-def=\"修订；重新审查\"\u003erevised\u003c/span\u003e the Australian members of a group called Anchiale. This group had not been studied closely for a long time, and the old records were mixed together. The team compared body shapes, colours and other physical features, and worked to \u003cspan class=\"kw\" data-ipa=\"aɪˈdentɪfaɪ\" data-def=\"辨认；确定\"\u003eidentify\u003c/span\u003e which insects truly belong together.", "zh": "为了理清这些昆虫，悉尼大学的研究人员重新审查了一个名为 Anchiale 的类群在澳大利亚的成员。这个类群长期没有得到细致研究，旧有的记录互相混在一起。团队比较了体型、颜色和其他身体特征，努力确定哪些昆虫确实属于同一类。"}, {"en": "The careful comparison produced two new species. Both are large stick insects, matching the size and build of others in the group. Naming a new species means describing it in detail, so the researchers wrote down clear features that separate these insects from their closest relatives.", "zh": "细致的比较带来了两个新物种。它们都是大型竹节虫，体型和结构与该类群中的其他成员相当。为一个新物种命名意味着要详细描述它，因此研究人员写下了能把这两种昆虫与最近亲区分开来的明确特征。"}, {"en": "One of the two new species has eggs with a \u003cspan class=\"kw\" data-ipa=\"juˈniːk\" data-def=\"独特的；独一无二的\"\u003eunique\u003c/span\u003e shape. Each egg carries a small lid, or cap, on top. When the young insect is ready to come out, it pushes this lid open instead of breaking through the whole shell. This lidded egg is different from the eggs of other members of the group, and it gave the scientists a strong clue.", "zh": "两个新物种中，有一个的卵形状独特。每枚卵的顶部都带有一个小小的盖状结构。当幼虫准备孵化时，它会把这个盖子顶开，而不必撑破整枚卵壳。这种“带盖”的卵与该类群其他成员的卵不同，为科学家提供了重要线索。"}, {"en": "The two new species are large, but size alone does not make an insect easy to find. Stick insects sit still for hours, and their bodies look so much like twigs that a person can pass within a metre without noticing anything. Researchers often need to search at night, when the insects are active, and to look carefully at branch after branch.", "zh": "这两个新物种体型不小，但仅仅是大并不代表容易找到。竹节虫可以一动不动地待上几个小时，身体看起来太像树枝，以至于人从一米之内走过也可能毫无察觉。研究人员常常需要在夜间——也就是昆虫活跃的时候——逐枝逐枝地仔细寻找。"}, {"en": "The team also brought back a third species. This insect had been described in the past, then later treated as the same as another kind. After checking the evidence again, the researchers concluded that it deserves its own place on the list, so it was reinstated.", "zh": "团队还恢复了第三个物种。这种昆虫过去曾被描述过，后来却被当作与另一种相同。在重新核对证据之后，研究人员认为它应当在名录中拥有自己的位置，于是它被重新确认。"}, {"en": "What makes the finding interesting is where the insects came from. Some were found in backyards, and others in rainforest areas that many scientists have already visited. These are not empty, unknown landscapes. They are places that people walk through, garden in and study. Yet a large stick insect \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e can still go unnoticed there for a long time.", "zh": "这一发现的有趣之处在于这些昆虫来自哪里。有些是在后院里找到的，另一些则在许多科学家已经造访过的雨林地带。这些并不是空白的、无人知晓的地带，而是人们会走过、会种花种菜、会做研究的地方。然而一个大型竹节虫物种仍能在那里长期不被注意。"}, {"en": "The work shows that discovery does not always require a trip to a distant place. Looking again at familiar ground, with patience and careful methods, can still \u003cspan class=\"kw\" data-ipa=\"ʌnˈkʌvər\" data-def=\"发现；揭示\"\u003euncover\u003c/span\u003e something new. For the many small creatures that share our gardens and forests, being watched closely may be the first step towards being understood.", "zh": "这项工作表明，发现并不总是需要远行。带着耐心和细致的方法重新审视熟悉的地方，仍可能揭示出新东西。对于与我们共享花园和森林的众多小生物来说，被仔细观察，也许就是它们被了解的第一步。"}], "questions": [{"q": "What did the researchers at the University of Sydney do with the group Anchiale?", "options": ["They moved all of its members to a rainforest far away.", "They revised its Australian members and recognised two new species.", "They proved that all of its members are actually one species.", "They collected eggs from gardens across the whole country."], "answer": 1, "explain": "细节题。文章第三、四段指出，悉尼大学的研究人员重新审查了 Anchiale 类群在澳大利亚的成员，比较身体特征，最后确认了两个新物种。选项 A、C、D 均与原文不符。"}, {"q": "What is unusual about the eggs of one of the new species?", "options": ["They are laid deep under water.", "They change colour with the seasons.", "They have a small lid that the young insect pushes open.", "They are the largest insect eggs ever recorded."], "answer": 2, "explain": "细节题。第五段明确说，这个新物种的卵顶部带有一个小小的盖状结构，幼虫孵化时会把它顶开，而不必撑破整枚卵壳。其余选项文中均未提及。"}, {"q": "Why is the discovery considered surprising?", "options": ["The insects were found in places that scientists have already studied a lot.", "The insects are far too small for people to see at all.", "The insects live only in deserts far from any city.", "The insects had already been named by local gardeners."], "answer": 0, "explain": "推断题。第八段指出，这些昆虫来自后院和科学家早已造访过的雨林地带，并非空白未知的区域，却长期未被注意到，这正是发现令人意外之处。"}, {"q": "The word 'reinstated' in the seventh paragraph is closest in meaning to ____.", "options": ["removed completely", "given a different name", "given back its former position", "hidden from the public list"], "answer": 2, "explain": "词义题。第七段说，这种昆虫过去被描述过，后来被当作与另一种相同，核对证据后研究人员认为它应拥有自己的位置，于是它被“reinstated”，即恢复原有的地位，故与 given back its former position 意思最接近。"}], "source": {"name": "Phys.org", "title": "Two new large stick insect species discovered in Australia's backyards and rainforests", "url": "https://phys.org/news/2026-09-large-insect-species-australia-backyards.html"}};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,22 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-/* 新闻来源署名。标题与来源名是外部不可信输入：只用 textContent / title 属性，
-   绝不拼 HTML；链接 scheme 在前端再挡一次，非法就退化成纯文本不生成链接。 */
-(function(){
-  const src=ARTICLE.source;
-  if(!src||!src.name)return;
-  const link=document.getElementById('m-source');
-  link.textContent=src.name;
-  if(src.title)link.title=src.title;
-  try{
-    const u=new URL(src.url);
-    if(u.protocol==='http:'||u.protocol==='https:')link.href=u.href;
-  }catch(e){}
-  document.getElementById('m-source-wrap').hidden=false;
-})();
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -532,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -663,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -679,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

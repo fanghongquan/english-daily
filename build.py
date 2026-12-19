@@ -75,7 +75,7 @@ ARCHIVE_TMPL = """<!DOCTYPE html>
   <div class="list">
 __ROWS__
   </div>
-  <footer>每天早上 8:40 左右自动更新 · 选词发音 / 划词翻译 / 一键存墨墨</footer>
+  <footer>每天早上 8:40 左右自动更新 · 双语对照 / 系统默认选词翻译 / 一键存墨墨</footer>
 </div>
 <script>
   (function(){var d=document.documentElement.getAttribute('data-theme')==='dark';
@@ -129,12 +129,12 @@ def pick_latest():
 
 def build(json_path: str) -> str:
     data = prepare_article(json.loads(Path(json_path).read_text(encoding="utf-8")))
-    tts_api = os.environ.get("TTS_API_URL", "")     # 腾讯云函数地址(GitHub 变量)
+    api_endpoint = os.environ.get("TTS_API_URL", "")   # 云函数地址(GitHub 变量 TTS_API_URL)
     tpl = TEMPLATE.read_text(encoding="utf-8")
     page = (tpl
             .replace("__ARTICLE_DATA__", _json_for_script(data))
             .replace("__TITLE__", html.escape(data.get("title", "每日英语")))
-            .replace("__TTS_API__", _json_for_script(tts_api)))
+            .replace("__API_ENDPOINT__", _json_for_script(api_endpoint)))
     SITE.mkdir(exist_ok=True)
     out = SITE / f"{data['date']}.html"
     out.write_text(page, encoding="utf-8")

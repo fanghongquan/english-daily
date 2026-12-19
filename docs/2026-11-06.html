@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Library That Rewrites Its Books: How Human Memory Really Works</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-06", "level": "CET-4", "title": "A Library That Rewrites Its Books: How Human Memory Really Works", "title_zh": "一座会改写藏书的图书馆：人类记忆的真实运作方式", "intro_zh": "本文约534词，围绕人类记忆的编码、储存与提取展开，结合睡眠巩固、环境线索、洛夫特斯目击者实验等经典研究，说明记忆是不断重建而非原样录制的，并给出可操作的学习建议。", "paragraphs": [{"en": "Most of us treat memory like a camera. We believe that events are recorded once, stored safely, and played back later without change. Forty years of research has destroyed that picture. Human memory is closer to a library whose books quietly rewrite themselves each time a reader opens them. Every act of remembering is an act of rebuilding.", "zh": "我们大多数人把记忆当成相机：以为事件被录下来一次，妥善保存，之后原样播放。四十年的研究彻底推翻了这幅图景。人类的记忆更像一座图书馆，每当有读者翻开书，书里的字迹就会悄悄改写。每一次回忆，其实都是一次重建。"}, {"en": "Psychologists usually divide memory into three steps: encoding, storage and \u003cspan class=\"kw\" data-ipa=\"/rɪˈtriːv/\" data-def=\"提取；回想起\"\u003eretrieve\u003c/span\u003e. Encoding happens when attention selects something worth keeping. Storage is the physical change left behind in the brain. Retrieval is the moment you pull the information back out, and this last step is the most fragile of the three. A memory you cannot reach is, for practical purposes, a memory that does not exist.", "zh": "心理学家通常把记忆分为三步：编码、储存和提取。编码发生在注意力挑出值得保留的内容时；储存是大脑留下的物理改变；提取则是你把信息重新调出来的那一刻——而最后这一步是三者中最脆弱的。一段你调不出来的记忆，实际上等于不存在。"}, {"en": "In the 1950s, researchers claimed that short-term memory holds about seven items. Modern work suggests the real limit is nearer four chunks. A chunk can be a single digit or a whole phone number, depending on how you group it. This is why an experienced chef remembers a dozen ingredients as three sauces, while a beginner sees twelve separate bottles.", "zh": "20世纪50年代，研究者声称短时记忆大约能装七项。现代研究认为，真实上限更接近四个“组块”。一个组块可以是一个数字，也可以是一整个电话号码，取决于你怎样分组。这就是为什么一位有经验的厨师把十几种配料记成三种酱汁，而新手看到的是十二个分开的瓶子。"}, {"en": "Sleep does far more than rest the body. During deep sleep, the hippocampus replays the day's events to the cortex, which slowly strengthens the connections that matter. Students who study and then sleep learn better than those who study the same number of hours and stay awake. The brain, in effect, files the day while the lights are off.", "zh": "睡眠远不只是让身体休息。在深度睡眠中，海马体会把白天的事件“重播”给皮层，慢慢强化那些重要的连接。先学习再睡觉的学生，比学同样时长却保持清醒的学生学得更好。可以说，灯一关，大脑就开始归档这一天。"}, {"en": "Memories are also tied to the place and mood in which they formed. In a famous 1975 study, divers learned word lists either on a beach or under water. They \u003cspan class=\"kw\" data-ipa=\"/rɪˈkɔːl/\" data-def=\"回忆起；想起\"\u003erecall\u003c/span\u003eed the words best in the same environment where they had learned them. This is why returning to your old classroom, or simply hearing a song from 2015, can suddenly bring back a scene you thought had begun to \u003cspan class=\"kw\" data-ipa=\"/feɪd/\" data-def=\"变淡；逐渐消失\"\u003efade\u003c/span\u003e.", "zh": "记忆还与它形成的地点与心情紧紧绑在一起。在1975年一项著名研究中，潜水员分别在沙滩上或水下学习词表；在同一种环境里回忆时，成绩最好。这就是为什么回到旧教室，或者只是听到一首2015年的歌，就能突然把你以为已经开始淡去的画面带回来。"}, {"en": "Yet the greatest surprise is that memories are not simply stored; they are constantly \u003cspan class=\"kw\" data-ipa=\"/ˌriːkənˈstrʌktɪd/\" data-def=\"被重构；被重新构建\"\u003ereconstructed\u003c/span\u003e. In Elizabeth Loftus's classic experiment, witnesses asked how fast the cars 'smashed' into each other later reported higher speeds than those asked about 'hitting'. Some even 'remembered' broken glass that was never there. Each retelling can add details that feel real but are not.", "zh": "然而最大的惊喜是：记忆并非只是被存起来，它还在被不断重构。在伊丽莎白·洛夫特斯的经典实验中，被问“两车相撞（smashed）时速度多快”的目击者，事后报告的车速比被问“hitting”的人更高；有人甚至“记得”现场有碎玻璃，而其实并没有。每一次复述都可能添上感觉真实、实则不存在的细节。"}, {"en": "Because of this, the brain must \u003cspan class=\"kw\" data-ipa=\"/dɪˈstɪŋɡwɪʃ/\" data-def=\"区分；辨别\"\u003edistinguish\u003c/span\u003e between what actually happened and what we merely imagined or were told. It relies on small clues: how vivid the picture is, how much sensory detail it carries, whether other people agree. These clues work well most of the time, which is why we trust our own past, and why we are now and then wrong.", "zh": "正因如此，大脑必须区分“真正发生过的事”和“我们只是想象过或听别人说过的事”。它依靠一些小线索：画面有多鲜活、带有多少感官细节、别人是否也这么说。多数时候这些线索很好用，所以我们相信自己的过去——也所以我们偶尔会出错。"}, {"en": "Forgetting, too, has a purpose. If every detail stayed sharp, the mind would drown in noise. The ability to \u003cspan class=\"kw\" data-ipa=\"/əˈsoʊʃieɪt/\" data-def=\"联想；把……联系起来\"\u003eassociate\u003c/span\u003e new information with what we already know lets the brain keep the pattern and drop the decoration. What remains is usually the meaning, and meaning is exactly what we need in order to act.", "zh": "遗忘同样有其用处。如果每个细节都保持清晰，心智会被噪音淹没。把新信息与已知内容联系起来的能力，让大脑留下模式、丢掉装饰。留下来的通常是意义，而意义正是我们行动时所需要的。"}, {"en": "The practical lessons follow naturally: test yourself instead of rereading, spread study over several days, sleep after learning, and give your memories good cues. Above all, treat your past with a little humility. It is a careful, useful, and constantly updated version of events, not a recording.", "zh": "实用的结论随之而来：用自我测试代替反复阅读，把学习分散到好几天里，学完就睡，并给自己的记忆设置好的线索。最重要的是，对自己的过去保持一点谦逊：它是一份认真、有用、且不断更新的版本，而不是一份录音。"}], "questions": [{"q": "What does the author mainly want to tell us about human memory?", "options": ["It works like a camera and records events faithfully.", "It stores information in three separate boxes that never change.", "It rebuilds the past each time we remember something.", "It is far weaker than the memory of most animals."], "answer": 2, "explain": "主旨题。首段用相机比喻否定“原样录制”，并提出记忆像一座会改写藏书的图书馆，末段再次强调过去是“不断更新的版本，而不是录音”，故答案为第三项。"}, {"q": "According to the passage, which step of memory is the least reliable?", "options": ["Encoding.", "Storage.", "Retrieval.", "Grouping."], "answer": 2, "explain": "细节题。第二段明确指出三步中“this last step is the most fragile”，即提取（retrieval）最脆弱，调不出的记忆等于不存在。"}, {"q": "The 1975 diving experiment is mentioned to show that ______.", "options": ["people always remember words better under water than on land", "memory is influenced by the surroundings in which it was formed", "professional divers have unusually strong memories", "music can bring back scenes people have long forgotten"], "answer": 1, "explain": "推断题。潜水员在“学习时的同一环境”里回忆成绩最好，说明记忆与形成时的地点、情境紧密相关；A项“总是”过于绝对，C、D均非该实验的目的。"}, {"q": "In Paragraph 8, the phrase 'drop the decoration' most probably means ______.", "options": ["forget details that are not needed", "lose the main meaning of an event", "remove unpleasant memories on purpose", "store new information more slowly"], "answer": 0, "explain": "词义题。该段说大脑“留下模式、丢掉装饰”，留下的通常是意义，可见“装饰”指无关紧要的细节，故为“忘掉不需要的细节”。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

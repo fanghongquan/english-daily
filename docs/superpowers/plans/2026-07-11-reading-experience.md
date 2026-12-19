@@ -1,3 +1,5 @@
+> 历史设计文档：文中描述的朗读/发音功能已于 2026-12-19 移除，项目现为纯阅读。
+
 # Mobile Reading Experience Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.

@@ -32,7 +32,6 @@ def valid_response(**overrides):
         "target_mode": "balanced",
         "ability_score": 54.5,
         "observation_count": 4,
-        "target_words": 1000,
         "target_new_words": 7,
         "sentence_level": 4,
         "target_comprehension": "85%-90%",
@@ -49,7 +48,7 @@ class ProfileClientTest(unittest.TestCase):
                    return_value=FakeResponse(valid_response())) as request:
             profile = profile_client.fetch_profile(
                 "https://profile.test", TOKEN)
-        self.assertEqual(1000, profile["target_words"])
+        self.assertEqual(7, profile["target_new_words"])
         self.assertEqual("harder", profile["trend"])
         req = request.call_args.args[0]
         self.assertEqual(TOKEN, req.headers["X-profile-token"])
@@ -61,8 +60,8 @@ class ProfileClientTest(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True):
             first = profile_client.load_profile_from_env()
             second = profile_client.load_profile_from_env()
-        first["target_words"] = 1100
-        self.assertEqual(500, second["target_words"])
+        first["target_new_words"] = 8
+        self.assertEqual(6, second["target_new_words"])
 
     def test_network_and_format_failures_fall_back_without_raising(self):
         failures = (
@@ -75,9 +74,9 @@ class ProfileClientTest(unittest.TestCase):
                     patch("urllib.request.urlopen", side_effect=failure), \
                     redirect_stderr(warning):
                 self.assertEqual(
-                    500,
+                    6,
                     profile_client.fetch_profile(
-                        "https://profile.test", TOKEN)["target_words"])
+                        "https://profile.test", TOKEN)["target_new_words"])
 
     def test_fallback_warning_is_sanitized(self):
         warning = io.StringIO()
@@ -87,7 +86,7 @@ class ProfileClientTest(unittest.TestCase):
             profile = profile_client.fetch_profile(
                 "https://private-profile.test/path", TOKEN)
         output = warning.getvalue()
-        self.assertEqual(500, profile["target_words"])
+        self.assertEqual(6, profile["target_new_words"])
         self.assertIn("默认平衡档案", output)
         self.assertNotIn(TOKEN, output)
         self.assertNotIn("private-profile.test", output)
@@ -96,7 +95,7 @@ class ProfileClientTest(unittest.TestCase):
         malformed = (
             b"not-json",
             json.dumps({"profile": []}).encode(),
-            valid_response(target_words=2000),
+            valid_response(ability_score=0),
             valid_response(target_new_words=20),
             valid_response(sentence_level=9),
             valid_response(trend="unknown"),
@@ -108,9 +107,9 @@ class ProfileClientTest(unittest.TestCase):
                           return_value=FakeResponse(body)), \
                     redirect_stderr(ignored_warning):
                 self.assertEqual(
-                    500,
+                    6,
                     profile_client.fetch_profile(
-                        "https://profile.test", TOKEN)["target_words"])
+                        "https://profile.test", TOKEN)["target_new_words"])
 
 
 if __name__ == "__main__":

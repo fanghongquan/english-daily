@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Burnt Bamboo to Blue Bursts: The Long History of Festival Fireworks</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-13", "level": "CET-4", "title": "From Burnt Bamboo to Blue Bursts: The Long History of Festival Fireworks", "title_zh": "从烧竹子到蓝色烟花：节日烟花的漫长由来", "intro_zh": "本文约 549 词，共 8 段，围绕“节日烟花的由来”展开：从中国古代烧竹取声、道士炼丹意外发明火药，到李畋装竹筒、宋代纸筒娱乐、丝路西传、19世纪金属盐上色，再到今天的规模与环保改良。含 6 个 CET-4 核心词，句子难度中等，适合 85%-90% 理解目标。", "paragraphs": [{"en": "Every New Year's Eve the sky above Sydney Harbour turns red, gold and green, and crowds on the shore look up and shout. Something similar happens in thousands of smaller places, from a village in Hunan to a town in Brazil. Almost everyone enjoys the show, but few people stop to ask a simple question: where did fireworks actually come from? The story starts in China and runs back about 1,400 years.", "zh": "每到新年前夜，悉尼港上空的天空就被染成红、金、绿三色，岸边的人群抬头欢呼。类似的场景也在成千上万个更小的地方上演，从湖南的一个村庄到巴西的一座小镇。几乎人人都爱看这场表演，但很少有人停下来问一个简单的问题：烟花究竟从哪里来？这个故事始于中国，可以回溯到大约1400年前。"}, {"en": "The earliest version was not pretty at all. Long before paper tubes, people in ancient China threw joints of \u003cspan class=\"kw\" data-ipa=\"/ˌbæmˈbuː/\" data-def=\"n. 竹子\"\u003ebamboo\u003c/span\u003e into campfires. Air trapped inside the hollow stems heated up and burst with a sharp crack, sending sparks into the dark. Sixth-century writers described the noise as loud enough to frighten away evil spirits on New Year's night. Even today the Chinese word for firecracker, baozhu, literally means 'exploding bamboo'.", "zh": "最早的版本一点也不好看。早在纸筒出现之前，中国古人就把一节节的竹子扔进篝火里。空心竹节里困住的空气受热膨胀，随着一声清脆的爆裂声炸开，把火星送进黑暗。六世纪的作家形容，那声音响得足以在除夕之夜吓跑邪祟。直到今天，中国人把鞭炮叫作“爆竹”，字面意思就是“爆炸的竹子”。"}, {"en": "Then came an accident that changed everything. Around 800 AD, Chinese alchemists were searching for a \u003cspan class=\"kw\" data-ipa=\"/ˈkemɪkəl/\" data-def=\"adj. 化学的；n. 化学物质\"\u003echemical\u003c/span\u003e mixture that would let people live forever. They heated saltpeter with sulfur and charcoal, again and again. Instead of a magic drink they got a black powder that burned fast and \u003cspan class=\"kw\" data-ipa=\"/ɪkˈsploʊdɪd/\" data-def=\"v. 爆炸，爆裂（explode 的过去式）\"\u003eexploded\u003c/span\u003e with smoke and a bang. The seekers of immortality had invented gunpowder.", "zh": "接着，一场意外改变了一切。大约公元800年，中国的炼丹术士在寻找一种能让人长生不老的化学混合物。他们一次又一次地把硝石与硫磺、木炭一起加热。他们没有得到灵药，而是得到一种燃烧极快、伴着浓烟和巨响爆炸的黑色粉末。寻求长生的人就这样发明了火药。"}, {"en": "\u003cspan class=\"kw\" data-ipa=\"/ˈledʒənd/\" data-def=\"n. 传说，传奇\"\u003eLegend\u003c/span\u003e gives the credit to a craftsman named Li Tian from Liuyang, Hunan. He is said to have packed gunpowder into a bamboo tube, added a fuse, and lit it. The bang was far louder than burning bamboo could ever make, and the tube could be carried, aimed and stored. Nobody can prove the story, yet Liuyang still calls Li Tian its founding father and has made fireworks ever since. Today the city supplies about 60 percent of the fireworks sold worldwide.", "zh": "传说把功劳归于湖南浏阳一位名叫李畋的匠人。据说他把火药装进竹筒，加上引线，然后点燃。那声响远比烧竹子能发出的声音大得多，而且这种竹筒可以携带、瞄准和储存。没人能证实这个故事，但浏阳至今仍尊李畋为祖师，并且自那时起一直制作烟花。如今，这座城市供应了全球销售烟花的约60%。"}, {"en": "By the Song dynasty, paper had replaced bamboo, and fireworks had become entertainment rather than protection. Palaces staged displays for emperors, and ordinary families bought small crackers for weddings and festivals. Travellers and traders carried the knowledge west along the Silk Road. Arab armies used gunpowder weapons in the thirteenth century, and European kings were soon paying for spectacular shows.", "zh": "到了宋代，纸取代了竹子，烟花也从驱邪之物变成了娱乐。宫廷为皇帝举办烟花表演，普通人家也会在婚礼和节日买些小鞭炮。旅行者和商人把这项知识沿着丝绸之路带向西方。十三世纪，阿拉伯军队已使用火药武器，而欧洲的国王们很快也开始花钱办起场面宏大的表演。"}, {"en": "For centuries, though, the shows were orange and gold only. Color is a much later invention. In the 1830s, Italian chemists found that adding a pinch of a metal salt changed the flame: strontium burned red, barium green, copper blue. Each new \u003cspan class=\"kw\" data-ipa=\"/ɪnˈɡriːdiənt/\" data-def=\"n. 成分，原料\"\u003eingredient\u003c/span\u003e made a different color, and the modern firework was born. Today a single shell may hold dozens of small 'stars', each with its own recipe, timed to burst at a chosen height.", "zh": "不过，几百年来，烟花表演只有橙色和金色。颜色是后来才有的发明。19世纪30年代，意大利的化学家发现，加入一小撮金属盐就能改变火焰的颜色：锶烧出红色，钡烧出绿色，铜烧出蓝色。每一种新成分都带来一种不同的颜色，现代烟花由此诞生。今天，一枚烟花弹里可能装着几十颗小“星”，每一颗都有自己的配方，并按设定在特定高度炸开。"}, {"en": "The scale of modern celebrations is hard to imagine. Sydney's New Year show uses around eight tonnes of fireworks and is watched by more than a million people on the harbor. In India, Diwali fills the sky with light for hours; in the United States, July 4th brings thousands of public displays. The industry is worth billions of dollars, and China remains its biggest producer and exporter.", "zh": "现代庆典的规模难以想象。悉尼的新年表演要用掉约八吨烟花，有超过一百万人在港口边观看。在印度，排灯节让天空亮上好几个小时；在美国，7月4日会带来成千上万场公共烟花表演。这个产业价值数十亿美元，而中国仍是最大的生产国和出口国。"}, {"en": "None of this comes free. Smoke, fine dust and loud bangs trouble cities, pets and wildlife, and some places have banned private fireworks. Communities are changing the \u003cspan class=\"kw\" data-ipa=\"/trəˈdɪʃən/\" data-def=\"n. 传统\"\u003etradition\u003c/span\u003e instead of dropping it: quieter low-smoke products, city-wide laser and drone shows, and stricter safety rules. The bamboo crack that once frightened away bad luck has become a global art form, and it is still being rewritten.", "zh": "这一切都不是没有代价的。烟雾、细微粉尘和巨响困扰着城市、宠物与野生动物，一些地方已经禁止私人燃放。各地社区正在改变这一传统，而不是抛弃它：更安静的低烟产品、全市性的激光与无人机表演，以及更严格的安全规定。那声曾用来吓跑厄运的竹子爆响，如今已成为一门全球性的艺术，而且仍在被不断改写。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How fireworks grew from burning bamboo in China into a worldwide art form.", "Why many cities have decided to ban all public celebrations.", "The safety rules for making gunpowder in modern factories.", "How Italian chemists first invented gunpowder in the 1830s."], "answer": 0, "explain": "主旨题。全文按时间顺序讲烟花的由来与演变：烧竹取声→炼丹意外得火药→竹筒/纸筒烟花→西传→金属盐上色→现代规模与环保改良，故 A 正确。B、C 只是末段或局部细节，D 与第六段“19世纪意大利化学家只是解决颜色问题”相矛盾。"}, {"q": "According to the passage, what did the early immortality seekers actually produce?", "options": ["A drink that could make people live forever.", "A fast-burning black powder that exploded with smoke and a bang.", "A blue flame made from copper salt.", "A strong paper tube for storing chemicals."], "answer": 1, "explain": "细节题。第三段明确说他们没有得到灵药，而是得到一种燃烧很快、伴随浓烟和巨响爆炸的黑色粉末，即火药，故选 B。A 是他们想要却没得到的东西；C 是第六段19世纪的事；D 与题意不符。"}, {"q": "In paragraph 6, the word 'stars' most probably refers to ______.", "options": ["the planets that can be seen in the night sky", "small chemical pellets packed inside a firework shell", "famous performers who take part in the show", "the sparks that fall slowly to the ground"], "answer": 1, "explain": "词义题。第六段说一枚烟花弹里可装几十颗小“stars”，每颗都有自己的配方、被设定在特定高度炸开，可见它指的是弹体内的小型药粒（效果药球），故选 B。A 是字面误解；C、D 与上下文无关。"}, {"q": "What can be inferred from the last paragraph about fireworks traditions?", "options": ["They are disappearing quickly in most countries.", "They are being adapted to cause less pollution and noise.", "They are no longer popular with ordinary Chinese families.", "They can now be bought only by city governments."], "answer": 1, "explain": "推断题。末段提到烟雾、粉尘、噪声带来困扰，一些地方禁止私人燃放，社区于是改用低烟产品、激光和无人机表演并加强安全规定，可推知传统正在被调整以减少污染和噪音，故选 B。A、C、D 在文中均无依据。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

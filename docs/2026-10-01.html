@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Camel Tracks and Silk Rolls: The Trade Stories of the Silk Road</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-01", "level": "CET-4", "title": "Camel Tracks and Silk Rolls: The Trade Stories of the Silk Road", "title_zh": "驼铃与丝绸卷：丝绸之路上的贸易故事", "intro_zh": "本文约 532 词，讲述丝绸之路上的贸易故事：从长安出发的驼队、张骞的见闻、粟特商人的中转生意、罗马人对丝绸的痴迷，以及纸张与思想的西传。文章含 6 个 CET-4 核心词，配有中文翻译与 4 道阅读理解题。", "paragraphs": [{"en": "At dawn, a line of camels loaded with rolls of silk left the gates of Chang'an, the capital of Han China. The goods on their backs were worth more than a small town. This \u003cspan class=\"kw\" data-ipa=\"ˈkærəvæn\" data-def=\"商队；驼队\"\u003ecaravan\u003c/span\u003e was heading west, into deserts, mountains and more than twenty small kingdoms. No one in it knew exactly how far the journey would go.", "zh": "黎明时分，一队驮着丝绸卷的骆驼离开汉朝都城长安的城门。它们背上的货物价值超过一座小镇。这支商队一路向西，穿过沙漠、群山和二十多个小国。商队中没有人确切知道这趟旅程会走多远。"}, {"en": "The story usually begins with an official named Zhang Qian. In 138 BC the emperor sent him west to find allies against a northern enemy. He was captured, held for years, and came home with almost nothing — except detailed news of distant lands. He described cities with grapes, alfalfa and tall horses that sweated blood. That report changed what Chinese rulers wanted to buy.", "zh": "这个故事通常从一位名叫张骞的官员讲起。公元前138年，皇帝派他西行，寻找对抗北方敌人的盟友。他遭到扣留，被囚禁多年，几乎空手而归——却带回了关于遥远国度的详细见闻。他描述了盛产葡萄、苜蓿和汗血高头大马的城市。这份报告改变了中国统治者想要购买的东西。"}, {"en": "Trade grew slowly, then steadily. Silk went west. In return came horses from Central Asia, glass and wool from Persia, gold, silver and spices from India. Silk was so \u003cspan class=\"kw\" data-ipa=\"ˈpreʃəs\" data-def=\"珍贵的；贵重的\"\u003eprecious\u003c/span\u003e that Han soldiers were sometimes paid in it, and one fine roll could buy a horse or cover a family's taxes for a year. Because it was light, easy to fold and hard to fake, silk worked as money as well as cloth.", "zh": "贸易起初发展缓慢，后来逐渐稳定增长。丝绸向西流去；作为回报，中亚的马匹、波斯的玻璃和羊毛、印度的黄金、白银和香料向东而来。丝绸极为珍贵，有时汉朝士兵的军饷就用丝绸支付，一匹上好的丝绸可以买一匹马，或者支付一个家庭一年的赋税。由于丝绸轻便、易折叠又难以仿造，它既是布料，也当货币使用。"}, {"en": "Few traders walked the entire route. Most goods passed from hand to hand, and the real masters of the road were Sogdian \u003cspan class=\"kw\" data-ipa=\"ˈmɜːrtʃənt\" data-def=\"商人\"\u003emerchants\u003c/span\u003e. These Central Asian traders spoke several languages, kept accounts in their own script, and ran family firms from Samarkand to the Chinese border. Their language became the common tongue of trade across the desert. Letters they left at Dunhuang complain about slow sales and unpaid debts.", "zh": "很少有商人走完整条路线。大多数货物都是转手多次，而这条商路真正的主人是粟特商人。这些中亚商人会说多种语言，用自己的文字记账，经营着从撒马尔罕到中国边境的家族商号。他们的语言成为穿越沙漠的通用贸易语言。他们留在敦煌的信件里，抱怨货物滞销和欠款难收。"}, {"en": "Far to the west, Rome fell in love with silk. Nobody there knew how it was made; some writers believed it grew on trees. The \u003cspan class=\"kw\" data-ipa=\"dɪˈmænd\" data-def=\"需求；需求量\"\u003edemand\u003c/span\u003e was huge. In the first century AD, the scholar Pliny the Elder grumbled that Rome was losing a fortune every year to buy a fabric so thin that a woman could hardly be said to be dressed in it. Each Roman paid the profits of a dozen middlemen.", "zh": "在遥远的西方，罗马爱上了丝绸。那里没人知道丝绸是怎么造出来的，有些作家甚至以为它长在树上。需求十分巨大。公元一世纪，学者老普林尼抱怨说，罗马每年为了购买这种薄得几乎算不上衣服的布料而流失大量财富。每个罗马人都为十几个中间商的利润买单。"}, {"en": "Yet silk was never the road's only \u003cspan class=\"kw\" data-ipa=\"ˈlʌkʃəri\" data-def=\"奢侈品\"\u003eluxury\u003c/span\u003e. Ideas travelled with the caravans. Buddhism reached China from India along these paths, and with it came new styles of painting and sculpture in the caves at Dunhuang. Paper, which Chinese craftsmen made from rags and bark, moved west and reached Baghdad by the eighth century. A road that began with cloth ended up carrying knowledge.", "zh": "然而丝绸从来不是这条路上唯一的奢侈品。思想也随商队一起旅行。佛教沿着这些道路从印度传入中国，随之而来的还有敦煌石窟中新的绘画与雕塑风格。中国工匠用破布和树皮制成的纸向西传播，到八世纪时已抵达巴格达。一条始于布料的道路，最终承载了知识。"}, {"en": "Dunhuang, on the edge of the Gobi Desert, shows how mixed that world was. Travellers arriving there had to register at a checkpoint and pay a tax on their goods. Nearby, in a sealed cave, archaeologists later found tens of thousands of documents in Chinese, Tibetan, Sanskrit, Sogdian and other languages. They include contracts, receipts, prayers and letters home — everyday records of a busy, practical people.", "zh": "位于戈壁沙漠边缘的敦煌，展现了那个世界有多么多元。到达那里的旅客必须在关卡登记，并为货物缴税。附近一个被封存的洞窟中，考古学家后来发现了数万份用汉语、藏语、梵语、粟特语等多种语言写成的文书。其中包括契约、收据、祷文和家书——一个忙碌而务实的民族的日常记录。"}, {"en": "By the fifteenth century the overland traffic had almost stopped. Sea routes were cheaper and safer, and the empires along the way had grown unfriendly. But the \u003cspan class=\"kw\" data-ipa=\"ɪksˈtʃeɪndʒ\" data-def=\"交换；交流\"\u003eexchange\u003c/span\u003e never really ended, and it shaped both sides for good. Chinese paper, Indian numbers and Persian designs are still part of daily life in Europe, while the old caravan towns are once again busy with trade.", "zh": "到十五世纪，陆路交通几乎停止。海上路线更便宜也更安全，沿途的帝国也变得不再友善。但交流从未真正结束，而且它永久地塑造了双方。中国的纸、印度的数字和波斯的图案至今仍存在于欧洲人的日常生活中，而那些古老的商队城镇也再次因贸易而繁忙起来。"}], "questions": [{"q": "Which of the following best states the main idea of the passage?", "options": ["The Silk Road was mainly a Chinese plan for selling silk abroad.", "The Silk Road carried goods and ideas between East and West for many centuries.", "Roman writers were wrong about how silk was produced.", "Sea routes were so good that land trade was useless."], "answer": 1, "explain": "全文从驼队出发写起，依次讲货物、商人、罗马的需求、思想的传播和敦煌文书，落脚于交流长期塑造了东西方，因此 B 最全面。A 把丝绸之路窄化为中国卖丝绸；C 只是第五段的一个细节；D 与原文不符，原文只说海路更便宜更安全。"}, {"q": "What did Zhang Qian bring back from his journey?", "options": ["A large number of tall horses.", "Allies against the northern enemy.", "Detailed information about distant lands.", "Rolls of silk and bags of gold."], "answer": 2, "explain": "第二段明确说他 almost nothing — except detailed news of distant lands，即带回了远方国度的详细见闻。他没有带回盟友（任务失败），马匹和葡萄只是他描述的内容，不是他带回来的东西。"}, {"q": "What can be inferred from the letters the Sogdian merchants left at Dunhuang?", "options": ["Trade did not always go smoothly for those who ran it.", "Sogdian merchants wrote only in Chinese.", "Most merchants travelled the whole route alone.", "The desert road was closed for most of the year."], "answer": 0, "explain": "第四段说信件里抱怨 slow sales and unpaid debts（滞销与欠款），可推知经商并非总能顺利获利。B 与原文所列多种语言矛盾；C 与 Few traders walked the entire route 相反；D 文中未提。"}, {"q": "The word \"precious\" in Paragraph 3 is closest in meaning to ______.", "options": ["easy to carry", "worth a lot of money", "difficult to find", "soft and light"], "answer": 1, "explain": "第三段用军饷以丝绸支付、一匹丝绸可买一匹马或抵一年赋税来说明丝绸 precious，可见其义为“值钱的、贵重的”，故选 B。A、D 描述的是轻便易带，属于原因而非词义；C 强调稀少，原文强调的是价值高。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

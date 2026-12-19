@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The 2 A.M. Cleaning Crew Inside Your Head</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-19", "level": "CET-4", "title": "The 2 A.M. Cleaning Crew Inside Your Head", "title_zh": "凌晨两点，你大脑里的清洁队", "intro_zh": "本文约579词，介绍睡眠如何帮助大脑巩固记忆、调节情绪、清除废物并激发创意。", "paragraphs": [{"en": "At one in the morning, Li Wei was still in the library, repeating vocabulary lists for a morning exam. He believed that one more hour of study would raise his score. The next day, however, he stared at the paper and found that many words had slipped away. His tired brain could not hold them. This common scene shows a simple truth: sleep is not empty time. It is when the brain does some of its most important work.", "zh": "凌晨一点，李伟还在图书馆反复背单词，准备早上的考试。他相信多学一小时就能提高分数。可第二天，他盯着试卷，发现很多词已经溜走了。疲惫的大脑抓不住它们。这个常见场景说明一个简单道理：睡眠不是空白时间，而是大脑完成一些最重要工作的时刻。"}, {"en": "Scientists now describe sleep as a shift change, not a shutdown. During the night, the brain sorts the information collected during the day. It moves useful facts from short-term storage into long-term memory, a process called \u003cspan class=\"kw\" data-ipa=\"kənˌsɑːlɪˈdeɪʃn\" data-def=\"巩固；加强\"\u003econsolidation\u003c/span\u003e. Without enough sleep, this filing system works poorly. Names, dates, and new words may seem familiar in the morning but disappear when they are needed. The brain keeps what it has reviewed and lets the rest go.", "zh": "科学家现在把睡眠描述为“换班”，而不是“关机”。夜里，大脑整理白天收集的信息，把有用的事实从短期存储转入长期记忆，这一过程叫巩固。睡眠不足时，这套归档系统就会运转不良。名字、日期和新单词早上似乎熟悉，需要时却消失不见。大脑会保留复习过的内容，让其余部分离开。"}, {"en": "A sleep experiment at a university made the difference clear. Students learned a list of forty word pairs. Half of them slept for eight hours; the other half stayed awake until midnight. The next morning, the sleep group remembered about thirty-five percent more pairs than the awake group. Deep sleep, the slow-wave stage, seemed especially \u003cspan class=\"kw\" data-ipa=\"ɪˈsenʃl\" data-def=\"必要的；至关重要的\"\u003eessential\u003c/span\u003e for holding new facts. The lost hour of study had cost more than it gained.", "zh": "大学里的一项睡眠实验清楚显示了差别。学生先学习四十组词对。一半人睡八小时，另一半熬到午夜。第二天早上，睡眠组记住的词对比清醒组多约35%。深度睡眠——慢波阶段——对保存新事实似乎尤其重要。少睡的那一小时学习，代价大于收获。"}, {"en": "Sleep also works on feelings. When people lose sleep, the brain's emotional center becomes more active, while the area that controls impulses becomes calmer. As a result, small problems can feel huge. In one study, people who slept only five hours a night for a week reported about thirty percent more negative moods. This \u003cspan class=\"kw\" data-ipa=\"dɪˈklaɪn\" data-def=\"下降；衰退\"\u003edecline\u003c/span\u003e in patience helps explain why late-night arguments are so common and why tired drivers make risky choices.", "zh": "睡眠也会作用于情绪。人缺觉时，大脑的情绪中心变得更活跃，而控制冲动的区域变得更平静。结果，小问题可能显得巨大。一项研究中，每晚只睡五小时、持续一周的人报告的负面情绪多了约30%。耐心下降解释了为什么深夜争吵如此常见，也解释了为什么疲劳的司机会做出冒险选择。"}, {"en": "There is another hidden job: cleaning. Deep in the brain, a network called the glymphatic system wakes up during sleep. It pushes cerebrospinal fluid through narrow spaces and washes away waste, including proteins linked to Alzheimer's disease. A 2013 study found that this cleaning process was about sixty percent more \u003cspan class=\"kw\" data-ipa=\"ɪˈfɪʃnt\" data-def=\"高效的\"\u003eefficient\u003c/span\u003e during sleep than when the animals were awake. Researchers still debate the details, but the basic idea is strong: sleep helps \u003cspan class=\"kw\" data-ipa=\"rɪˈstɔːr\" data-def=\"恢复\"\u003erestore\u003c/span\u003e a clean, healthy brain.", "zh": "还有一项隐藏工作：清洁。大脑深处有一个叫胶质淋巴系统的网络会在睡眠中醒来。它推动脑脊液穿过狭窄空间，冲走废物，包括与阿尔茨海默病相关的蛋白质。2013年的一项研究发现，这种清洁过程在睡眠中比动物清醒时高效约60%。研究人员仍在争论细节，但基本观点很有力：睡眠帮助恢复一个干净、健康的大脑。"}, {"en": "Sleep can even support creativity. During the night, the brain compares new information with old memories and looks for patterns. In one experiment, participants solved number puzzles after either sleeping or staying awake. Those who had slept were more likely to notice a hidden shortcut. The rested brain is not simply calmer; it is more able to connect distant ideas. This is why a difficult problem sometimes looks easier after a full night's rest.", "zh": "睡眠甚至能支持创造力。夜里，大脑把新信息和旧记忆进行比较，寻找模式。在一项实验中，参与者在睡觉或保持清醒后解数字谜题。睡过的人更可能发现隐藏的捷径。休息好的大脑不只是更平静，它还更能连接相距遥远的概念。这就是为什么难题有时在一整夜休息后看起来更容易。"}, {"en": "What does this mean for daily life? Most adults need seven to nine hours of sleep, and teenagers need eight to ten. A weekend lie-in cannot fully pay back a week of short nights. A regular wake-up time helps the body clock stay steady, and this can \u003cspan class=\"kw\" data-ipa=\"əˈfekt\" data-def=\"影响\"\u003eaffect\u003c/span\u003e memory, mood, and attention the next day. If you must choose between one more hour of study and one more hour of sleep before an exam, science gives a clear answer.", "zh": "这对日常生活意味着什么？大多数成年人需要七到九小时睡眠，青少年需要八到十小时。周末睡懒觉不能完全偿还一周的短夜。固定的起床时间有助于生物钟保持稳定，而这会影响第二天的记忆、情绪和注意力。如果考试前你必须在多学一小时和多睡一小时之间选择，科学给出了明确答案。"}, {"en": "So the next time you plan to study until two in the morning, remember the quiet crew inside your head. While you sleep, your brain files, repairs, cleans, and connects. Sleep is not a gap in learning; it is part of learning. Giving your brain a full night may be the smartest study plan.", "zh": "所以，下次你打算学到凌晨两点时，记得你脑袋里那支安静的队伍。你睡觉时，大脑在归档、修复、清洁和连接。睡眠不是学习中的空白，而是学习的一部分。给大脑一整夜，也许就是最聪明的学习计划。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Students should study later at night to improve their scores.", "Sleep is an active process that helps the brain remember, clean, and create.", "Deep sleep is only important for teenagers.", "The glymphatic system controls human emotions."], "answer": 1, "explain": "文章从记忆巩固、情绪调节、废物清洁和创意支持等方面说明：睡眠不是空白时间，而是大脑进行重要工作的活跃过程。"}, {"q": "According to the third paragraph, what happened to the students who slept eight hours?", "options": ["They forgot more word pairs than the awake group.", "They remembered about thirty-five percent more pairs than the awake group.", "They studied forty more minutes before the test.", "They reported more negative moods."], "answer": 1, "explain": "第三段明确提到，睡眠组第二天记住的词对约比清醒组多35%，说明睡眠有助于保存新事实。"}, {"q": "Why might a tired driver make risky choices?", "options": ["Because the brain's cleaning system works faster at night.", "Because sleep loss weakens impulse control and increases negative moods.", "Because driving at night is always more dangerous.", "Because the driver has not reviewed road rules."], "answer": 1, "explain": "第四段指出，缺觉会使控制冲动的区域变得不那么活跃，并增加负面情绪，因此人更容易烦躁并做出冒险选择。"}, {"q": "The word 'consolidation' in paragraph 2 is closest in meaning to ______.", "options": ["cleaning", "strengthening", "forgetting", "temporary storage"], "answer": 1, "explain": "consolidation 指“巩固”，文中指把短期记忆转为长期记忆，使记忆更稳固，因此与 strengthening 最接近。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

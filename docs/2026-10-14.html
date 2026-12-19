@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Forty Cars or One Bus: The Everyday Wins of Public Transport</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-14", "level": "CET-4", "title": "Forty Cars or One Bus: The Everyday Wins of Public Transport", "title_zh": "四十辆车还是一辆公交：公共交通的日常好处", "intro_zh": "本文约 548 词，围绕公共交通的好处展开，从空间、环境、费用、健康、时间、公平和城市生活七个角度，说明公交与地铁给城市和个人带来的实际价值。文中含 6 个 CET-4 核心词（commute, congestion, efficient, affordable, reliable, resident），句式中等，理解目标约 85%-90%。", "paragraphs": [{"en": "Every weekday morning, millions of people stand at bus stops and subway platforms, ready to \u003cspan class=\"kw\" data-ipa=\"kəˈmjuːt\" data-def=\"通勤；上下班往返\"\u003ecommute\u003c/span\u003e to work or school. To some drivers stuck in a slow line of cars, that wait looks like wasted time. Yet study after study shows the opposite: moving people together in shared vehicles is one of the smartest choices a city can make.", "zh": "每个工作日的早晨，数百万人站在公交站和地铁站台上，准备通勤去上班或上学。在一些堵在缓慢车流里的司机看来，这样的等待像是在浪费时间。然而一项又一项研究显示的恰恰相反：用共享车辆把人一起运送，是一座城市所能做出的最聪明的选择之一。"}, {"en": "The first benefit is space. A single city bus can hold about sixty passengers, but those same sixty people in private cars would need roughly forty vehicles and a line of road more than half a kilometer long. During rush hour, one full bus removes dozens of cars from the street, which directly eases \u003cspan class=\"kw\" data-ipa=\"kənˈdʒestʃən\" data-def=\"拥堵；交通堵塞\"\u003econgestion\u003c/span\u003e in the busiest parts of town. Surveys in several large cities suggest that a well-used bus lane can carry five times as many people per hour as a lane of cars.", "zh": "第一项好处是空间。一辆城市公交车大约能载六十名乘客，而同样这六十人若开私家车，大约需要四十辆车，以及一条超过半公里长的车流。在高峰时段，一辆满载的公交就能让街上少掉几十辆车，这直接缓解了市中心最繁忙路段的拥堵。几座大城市的调查显示，一条使用率高的公交专用道，每小时运送的人数可以达到一条小汽车车道的五倍。"}, {"en": "Cleaner air is the second gain. A diesel bus produces more smoke than a car, yet it carries many times more people, so it is far more \u003cspan class=\"kw\" data-ipa=\"ɪˈfɪʃnt\" data-def=\"高效的；效率高的\"\u003eefficient\u003c/span\u003e per passenger. In many European cities, electric buses now run quietly along the same routes once filled with noisy engines. When thousands of riders choose the bus instead of driving, the air in the whole neighborhood improves.", "zh": "第二项收获是更干净的空气。一辆柴油公交排出的烟比一辆小汽车多，但它载的人也要多好几倍，因此分摊到每位乘客身上就高效得多。在许多欧洲城市，电动公交如今安静地行驶在昔日充满嘈杂引擎声的同一条线路上。当成千上万的乘客选择坐公交而不是开车时，整个街区的空气都会变好。"}, {"en": "Money matters too. In the United States, a household that gives up one car and uses transit instead can save close to ten thousand dollars a year on fuel, insurance, parking and repairs. A monthly pass usually costs less than a single tank of gas, which makes public transport an \u003cspan class=\"kw\" data-ipa=\"əˈfɔːrdəbl\" data-def=\"负担得起的；价格合理的\"\u003eaffordable\u003c/span\u003e option for students and low-income workers.", "zh": "钱的问题也很重要。在美国，一个放弃一辆汽车、改用公共交通的家庭，一年在油费、保险、停车和维修上可以省下将近一万美元。一张月票通常比一箱油还便宜，这使公共交通成为学生和低收入劳动者负担得起的选择。"}, {"en": "There are health benefits as well. Most trips on public transport begin and end with a short walk, and those small walks add up. Researchers in London found that bus and train users spent an extra ten to fifteen minutes a day walking compared with drivers, and they were less likely to be overweight. Doctors now describe such daily movement as 'invisible exercise' that costs nothing and fits easily into a normal routine.", "zh": "公共交通还带来健康方面的好处。大多数搭乘公共交通的行程都以一小段步行开始、又以一小段步行结束，而这些小小的步行会累积起来。伦敦的研究人员发现，与开车的人相比，乘坐公交和地铁的人每天多走十到十五分钟，而且他们超重的可能性更低。医生如今把这种日常活动称为“看不见的锻炼”——它不花一分钱，还能轻松融入日常生活。"}, {"en": "Time is another reason. When a city gives buses their own lane, the trip becomes \u003cspan class=\"kw\" data-ipa=\"rɪˈlaɪəbl\" data-def=\"可靠的；准时的\"\u003ereliable\u003c/span\u003e: riders know the bus will arrive every few minutes, even in heavy traffic. Cities such as Bogota and Istanbul built fast bus systems at a small part of the cost of a subway, and travel time for millions of people dropped sharply.", "zh": "时间也是一个理由。当一座城市给公交车划出专用车道时，出行就变得可靠：乘客知道车每隔几分钟就会来一趟，即使车流拥堵也是如此。波哥大和伊斯坦布尔等城市以远低于修建地铁的成本建起了快速公交系统，数百万人的出行时间大幅缩短。"}, {"en": "Public transport is also fair. Not every \u003cspan class=\"kw\" data-ipa=\"ˈrezɪdənt\" data-def=\"居民\"\u003eresident\u003c/span\u003e can drive: teenagers, older people, and families who cannot afford a car all depend on the network. A good system connects suburbs to job centers, so a nurse who lives far from the hospital can still reach her night shift on time.", "zh": "公共交通也是公平的。并不是每位居民都能开车：青少年、老年人以及买不起汽车的家庭，都依赖这张交通网络。一个良好的系统把郊区与就业中心连接起来，因此住得离医院很远的护士依然能准时赶上夜班。"}, {"en": "Finally, transit shapes the city itself. Parking lots near stations can be replaced by shops, homes and small parks, and streets become friendlier for walking and cycling. Fewer cars also mean fewer crashes, which saves both lives and public money. In some Dutch and Japanese cities, stations have become the busiest shopping streets in town.", "zh": "最后，公共交通也在塑造城市本身。车站附近的停车场可以改造成商铺、住宅和小公园，街道对步行和骑行也变得更加友好。汽车更少还意味着事故更少，这既挽救了生命，也节省了公共开支。在荷兰和日本的一些城市，车站已经变成全城最热闹的商业街。"}, {"en": "None of this means everyone should sell their car. It simply means that a city which invests in buses, trains and safe stops gets something valuable in return: cleaner air, shorter waits, lower costs and a fairer chance for every resident to move around freely.", "zh": "这一切并不是说人人都该把车卖掉。它只是说明：一座愿意投资公交、地铁和安全站点的城市，会得到珍贵的回报——更干净的空气、更短的等待、更低的成本，以及让每位居民都能自由出行的更公平的机会。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Public transport brings many practical benefits to cities and their people.", "Private cars should be banned in all large cities.", "Electric buses are always cheaper than diesel ones.", "Subway systems are more useful than bus systems."], "answer": 0, "explain": "全文从空间、环境、费用、健康、时间、公平等角度逐一说明公共交通的好处，属于典型的总分结构，故选第一项。B 项“禁车”过于绝对，文中明确说“不是人人都该卖车”；C、D 两项只是文中提到的局部细节，且文中并未说地铁一定优于公交。"}, {"q": "According to paragraph 2, how does one full bus help reduce traffic jams?", "options": ["It travels much faster than cars on the same road.", "It takes dozens of cars off the street at the same time.", "It forces drivers to use other roads instead.", "It makes the road itself shorter and wider."], "answer": 1, "explain": "第二段明确指出：高峰时段一辆满载的公交车能让街上少掉几十辆小汽车，从而直接缓解拥堵。A 项文中未提；C 项文中没有强迫司机改道的内容；D 项属于对“道路长度”的曲解。"}, {"q": "What can be inferred from paragraph 5 about regular users of public transport?", "options": ["They probably get more daily exercise than drivers do.", "They spend less time walking than drivers do.", "They are more likely to be overweight.", "They seldom need to see a doctor."], "answer": 0, "explain": "第五段说乘坐公交和地铁的人每天比开车者多走十到十五分钟，且更不容易超重，由此可推知他们日常运动量更大，故选 A。B、C 与原文相反；D 属于过度推断，文中并未提及就医情况。"}, {"q": "The word 'reliable' in paragraph 6 is closest in meaning to ______.", "options": ["dependable", "expensive", "crowded", "popular"], "answer": 0, "explain": "reliable 意为“可靠的、可信赖的”，与 dependable 同义。该段说乘客知道公交每隔几分钟就会到站，即使堵车也是如此，正说明其“准时可靠”。expensive（昂贵）、crowded（拥挤）、popular（受欢迎）均与语境不符。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

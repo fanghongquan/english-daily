@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Newer Blood Thinners: A Possible Memory Benefit in Alzheimer&#x27;s Care</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -196,7 +189,7 @@
 <div id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="wrap">
   <header>
-    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a><span id="m-source-wrap" hidden> · 改写自 <a id="m-source" rel="noopener noreferrer" target="_blank" style="color:var(--accent)"></a></span></div>
+    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a></div>
     <h1 id="m-title"></h1>
     <p class="h1zh" id="m-titlezh"></p>
     <div class="intro" id="m-intro"></div>
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-20", "level": "CET-4", "title": "Newer Blood Thinners: A Possible Memory Benefit in Alzheimer's Care", "title_zh": "新型血液稀释剂：阿尔茨海默病护理中可能的记忆益处", "intro_zh": "本文约 556 词，适合 CET-4 阅读训练，重点词约 6 个。", "paragraphs": [{"en": "Alzheimer's disease slowly damages memory, thinking, and behavior. Many patients with Alzheimer's also have atrial fibrillation, a heart rhythm problem. This condition can raise the risk of stroke, because blood may form clots in the heart and travel to the brain. To lower that risk, doctors often give patients blood thinners. A recent study suggests that one kind may have another, unexpected effect on the mind.", "zh": "阿尔茨海默病会缓慢损害记忆、思维和行为。许多阿尔茨海默病患者还患有房颤，这是一种心律问题。这种情况会提高中风风险，因为血液可能在心脏中形成凝块并进入大脑。为了降低这种风险，医生常给患者开具血液稀释剂。一项近期研究表明，其中一种药物可能对大脑产生另一种意想不到的影响。"}, {"en": "Blood thinners are drugs that help \u003cspan class=\"kw\" data-ipa=\"prɪˈvent\" data-def=\"防止；阻止\"\u003eprevent\u003c/span\u003e dangerous clots. Warfarin is an older blood thinner that has been used for many years. Newer medicines, often called NOACs, are also prescribed to protect patients from stroke. Both types can save lives and reduce serious harm. Researchers wanted to learn whether the choice between these medicines was linked to changes in memory and thinking among people with Alzheimer's disease.", "zh": "血液稀释剂是帮助防止危险凝块的药物。华法林是一种使用多年的较老血液稀释剂。较新的药物通常被称为 NOACs，也用于保护患者免于中风。两类药物都能挽救生命并减少严重伤害。研究人员想了解，在这些药物之间做选择，是否与阿尔茨海默病患者记忆和思维的变化有关。"}, {"en": "The study focused on patients who had both Alzheimer's disease and atrial fibrillation. It compared three groups. One group took NOACs. Another group took warfarin. A third group did not take blood thinners at all. Over time, the researchers measured the patients' \u003cspan class=\"kw\" data-ipa=\"ˈkɑːɡnətɪv\" data-def=\"认知的\"\u003ecognitive\u003c/span\u003e function. This term means mental abilities such as memory, attention, and simple decisions. The goal was to see how these abilities changed.", "zh": "这项研究聚焦于同时患有阿尔茨海默病和房颤的患者。它比较了三组人。一组服用 NOACs。另一组服用华法林。第三组完全不服用血液稀释剂。随着时间推移，研究人员测量了患者的认知功能。这个术语指的是记忆、注意力以及做简单决定等心理能力。目标是观察这些能力如何变化。"}, {"en": "The result was interesting. Patients who took NOACs showed a slower \u003cspan class=\"kw\" data-ipa=\"dɪˈklaɪn\" data-def=\"下降；衰退\"\u003edecline\u003c/span\u003e in cognitive function than those who took warfarin or no blood thinners. The difference was \u003cspan class=\"kw\" data-ipa=\"ˈmɑːdɪst\" data-def=\"不大的；适度的\"\u003emodest\u003c/span\u003e in each year of the study. It was not a sudden or dramatic change. However, a small yearly gap can grow larger when it continues for many years. For patients and their families, even a modest benefit may become meaningful over time.", "zh": "结果很有意思。服用 NOACs 的患者比服用华法林或不用血液稀释剂的患者表现出更慢的认知功能下降。在研究中的每一年，差异都不大。它不是突然或剧烈的变化。然而，小的年度差距如果持续多年，就会变得更大。对患者及其家人来说，即使是不大的好处，随着时间也可能变得有意义。"}, {"en": "It is important to understand what this finding means. The study found a link between NOACs and slower memory loss. It does not prove that NOACs directly protect the brain. Other factors may also play a role. More research is needed to confirm the pattern and to explain why it appears. For now, the result is a clue, not a final answer.", "zh": "理解这一发现意味着什么很重要。研究发现 NOACs 与更慢的记忆丧失之间存在关联。它并不能证明 NOACs 直接保护大脑。其他因素也可能起作用。还需要更多研究来确认这种模式并解释它为何出现。目前，这一结果是一条线索，而不是最终答案。"}, {"en": "Cognitive decline can affect daily life in many ways. Patients may forget recent events, have trouble finding words, or find it harder to follow a plan. These changes can make simple tasks feel difficult. A slower decline could allow some patients to keep their independence a little longer. Over years, small differences may add up.", "zh": "认知下降会以多种方式影响日常生活。患者可能忘记近期事件，找词困难，或发现遵循计划更难。这些变化会让简单任务变得困难。较慢的下降可能让一些患者多保持一段时间的独立。多年下来，小的差异可能会累积。"}, {"en": "Doctors choose blood thinners based on each patient's health, age, and other medical conditions. People should never change or stop a prescribed medicine on their own. The new finding may support future discussions between doctors and patients, but it does not replace medical advice. The best choice may differ from person to person.", "zh": "医生会根据每位患者的健康、年龄和其他医疗状况来选择血液稀释剂。人们绝不应自行更改或停用处方药。这一新发现可能支持医生与患者未来的讨论，但它不能替代医疗建议。最佳选择可能因人而异。"}, {"en": "In summary, newer blood thinners may offer an unexpected extra \u003cspan class=\"kw\" data-ipa=\"ˈbenɪfɪt\" data-def=\"好处；益处\"\u003ebenefit\u003c/span\u003e for some Alzheimer's patients. These drugs are already used to prevent stroke. If future studies support the memory finding, they could play a wider role in care. The result adds a promising piece to a complex puzzle. Treatments can have effects beyond their main purpose.", "zh": "总之，较新的血液稀释剂可能为一些阿尔茨海默病患者带来意想不到的额外好处。这些药物已经用于预防中风。如果未来研究支持这一记忆方面的发现，它们可能在护理中发挥更广泛的作用。这一结果为一道复杂的难题增添了有希望的一块。治疗也可能产生超出其主要目的的效果。"}, {"en": "For now, patients and families can focus on what is known. Managing heart rhythm problems and stroke risk remains important. Asking a doctor about the latest evidence is a reasonable step. As research continues, the possible link between NOACs and cognitive \u003cspan class=\"kw\" data-ipa=\"ˈfʌŋkʃn\" data-def=\"功能；机能\"\u003efunction\u003c/span\u003e will become clearer. If the benefit is real, it may help many people face Alzheimer's with a little more support.", "zh": "目前，患者和家人可以关注已知的信息。管理心律问题和中风风险仍然重要。向医生询问最新证据是合理的一步。随着研究继续，NOACs 与认知功能之间的可能联系会变得更清楚。如果这种好处是真实的，它可能帮助许多人以多一点支持来面对阿尔茨海默病。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Warfarin is no longer useful for patients with heart problems.", "Newer blood thinners may be linked to slower cognitive decline in some Alzheimer's patients.", "Alzheimer's disease can be cured by taking NOACs every day.", "Atrial fibrillation has no connection with stroke risk."], "answer": 1, "explain": "文章主要介绍：对于同时患有阿尔茨海默病和房颤的患者，服用 NOACs 可能与认知功能下降更慢有关，并非说华法林无用或 NOACs 能治愈阿尔茨海默病。"}, {"q": "In the study, which group showed a slower decline in cognitive function?", "options": ["Patients who took NOACs.", "Patients who took warfarin.", "Patients who took no blood thinners.", "Patients who stopped all heart medicines."], "answer": 0, "explain": "文中明确提到，服用 NOACs 的患者比服用华法林或不用血液稀释剂的患者认知下降更慢。"}, {"q": "What can be inferred about the yearly effect of NOACs?", "options": ["It was very large and obvious.", "It was small but could become important over many years.", "It disappeared after one year.", "It was the same as taking no medicine."], "answer": 1, "explain": "文中说每年差异 modest，但小差距持续多年可能累积，因此推断为不大但长期可能重要。"}, {"q": "The word modest in the passage is closest in meaning to ______.", "options": ["tiny", "not large", "surprising", "painful"], "answer": 1, "explain": "modest 在文中表示“不大的、适度的”，与 not large 最接近。"}], "source": {"name": "ScienceDaily", "title": "These blood thinners may have an unexpected benefit for Alzheimer’s patients", "url": "https://www.sciencedaily.com/releases/2026/09/260917003732.htm"}};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,22 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-/* 新闻来源署名。标题与来源名是外部不可信输入：只用 textContent / title 属性，
-   绝不拼 HTML；链接 scheme 在前端再挡一次，非法就退化成纯文本不生成链接。 */
-(function(){
-  const src=ARTICLE.source;
-  if(!src||!src.name)return;
-  const link=document.getElementById('m-source');
-  link.textContent=src.name;
-  if(src.title)link.title=src.title;
-  try{
-    const u=new URL(src.url);
-    if(u.protocol==='http:'||u.protocol==='https:')link.href=u.href;
-  }catch(e){}
-  document.getElementById('m-source-wrap').hidden=false;
-})();
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -532,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -663,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -679,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

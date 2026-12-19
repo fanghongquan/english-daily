@@ -61,7 +61,7 @@ jobs:
       - name: Generate + build
         env:
           SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
-          TTS_API_URL:   ${{ vars.TTS_API_URL }}      # 腾讯云函数地址，注入网页
+          TTS_API_URL:   ${{ vars.TTS_API_URL }}      # 云函数地址，注入网页（供墨墨/反馈用）
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
           FEISHU_SECRET:  ${{ secrets.FEISHU_SECRET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

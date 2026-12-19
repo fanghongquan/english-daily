@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Hidden Curriculum of Travel: How Journeys Expand Our Minds</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -157,6 +150,20 @@
   #quiz-summary{display:none;margin:12px 0;padding:14px;border:1px solid var(--accent);
     background:var(--accent-soft);border-radius:12px;align-items:center;gap:8px;flex-wrap:wrap}
   #quiz-summary.show{display:flex} #quiz-result{font-weight:700;flex:1;min-width:180px}
+  .feedback-card{position:relative;overflow:hidden;margin:22px 0 4px;padding:18px 16px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .feedback-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--know),var(--accent),var(--fuzzy))}
+  .feedback-title{font-size:17px;font-weight:700;margin:0 0 3px}
+  .feedback-copy{font-size:12.5px;color:var(--sub);margin:0 0 13px}
+  .difficulty-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .difficulty-scale button{min-height:48px;border:1px solid var(--line);border-radius:10px;
+    background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:600;padding:7px 5px;
+    cursor:pointer;transition:.15s}
+  .difficulty-scale button:hover{border-color:var(--accent)}
+  .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
+    border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
+  #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
   .en .tok{cursor:pointer}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
@@ -172,6 +179,9 @@
     .rvcard{padding:22px 14px}
     .rv-text{font-size:22px}
     .rv-grade button{padding:10px 16px;font-size:14px;min-width:80px}
+    .feedback-card{padding:16px 12px}
+    .difficulty-scale{gap:5px}
+    .difficulty-scale button{font-size:13px;padding:6px 3px}
   }
 </style>
 </head>
@@ -191,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -221,11 +219,21 @@
       <button class="icbtn" id="quiz-reset">重新作答</button></div>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <section id="difficulty-feedback" class="feedback-card" aria-labelledby="feedback-title">
+    <h2 id="feedback-title" class="feedback-title">这篇文章对你来说？</h2>
+    <p class="feedback-copy">凭第一感觉选择即可，之后也可以修改</p>
+    <div class="difficulty-scale" role="group" aria-label="文章阅读难度">
+      <button type="button" data-value="easy" aria-pressed="false">有点简单</button>
+      <button type="button" data-value="balanced" aria-pressed="false">刚刚好</button>
+      <button type="button" data-value="hard" aria-pressed="false">有点吃力</button>
+    </div>
+    <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
+  </section>
+
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -240,18 +248,20 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-07-27", "level": "CET-4", "title": "The Hidden Curriculum of Travel: How Journeys Expand Our Minds", "title_zh": "旅行的隐性课程：旅程如何拓展我们的思维", "intro_zh": "本文约1000词，探讨旅行如何通过未知挑战、文化碰撞和反思，开阔我们的视野，重塑对世界的认知。", "paragraphs": [{"en": "When we pack our bags for a trip, we often imagine scenic views and relaxing moments. However, the true value of travel often lies in its \u003cspan class=\"kw\" data-ipa=\"/ˈhɪdən/\" data-def=\"隐藏的\"\u003ehidden\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/ˈkɜːrɪkjʊləm/\" data-def=\"课程\"\u003ecurriculum\u003c/span\u003e. Beyond the brochures, journeys teach us lessons that no classroom can offer. They challenge our assumptions, push us out of comfort zones, and force us to see the world through fresh eyes. This silent education is what truly broadens our minds and reshapes our identity.", "zh": "当我们收拾行囊准备旅行时，常常想到的是风景和放松。然而，旅行的真正价值往往在于其隐性的课程。在宣传册之外，旅途教会我们课堂无法给予的教训。它们挑战我们的假设，把我们推出舒适区，迫使我们用全新的眼光看世界。这种无声的教育才是真正开阔我们思维、重塑我们身份的力量。"}, {"en": "One of the first lessons is dealing with the unexpected. A delayed flight, a wrong turn, or a language barrier – these \u003cspan class=\"kw\" data-ipa=\"/ɪnˈkaʊntər/\" data-def=\"遭遇\"\u003eencounters\u003c/span\u003e with uncertainty test our ability to adapt. For example, a student traveling alone in a foreign city might miss the last bus and have to find an alternate route. At first, it feels stressful, but successfully solving such problems builds confidence and \u003cspan class=\"kw\" data-ipa=\"/rɪˈzaɪliəns/\" data-def=\"韧性；适应力\"\u003eresilience\u003c/span\u003e. Over time, we learn that not all problems have pre-planned solutions, and that’s okay.", "zh": "第一课是应对意外。航班延误、走错路、语言障碍——这些与不确定性的遭遇考验我们的适应能力。例如，一个独自在异国他乡旅行的学生可能错过末班车，不得不另寻路线。起初这令人紧张，但成功解决这些问题会建立自信和韧性。久而久之，我们学会了并非所有问题都有预设的解决方案，而这没关系。"}, {"en": "Another profound lesson comes from interacting with locals. When we step into a foreign culture, we are often struck by different customs, foods, and values. A conversation with a street vendor or a homestay family can \u003cspan class=\"kw\" data-ipa=\"/tʃælɪndʒ/\" data-def=\"挑战\"\u003echallenge\u003c/span\u003e our \u003cspan class=\"kw\" data-ipa=\"/ˌstɛriəˈtaɪps/\" data-def=\"刻板印象\"\u003estereotypes\u003c/span\u003e. For instance, many Chinese students who travel to Thailand are surprised by the relaxed pace of life there. Such experiences teach us that there are multiple valid ways to live, and our own way is just one of many. This \u003cspan class=\"kw\" data-ipa=\"/ɪnˈsaɪt/\" data-def=\"洞察；见解\"\u003einsight\u003c/span\u003e fosters tolerance and open-mindedness.", "zh": "另一个深刻的教训来自与当地人互动。当我们踏入异国文化，常会被不同的习俗、食物和价值观所触动。与街头小贩或寄宿家庭的交谈会挑战我们的刻板印象。例如，许多去泰国旅行的中国学生惊讶于那里悠闲的生活节奏。这种经历告诉我们，存在多种合理的生活方式，而我们自己的方式只是其中之一。这种洞察培养了宽容和开放的心态。"}, {"en": "Travel also teaches us flexibility and problem-solving on the go. When you are in an unfamiliar place, you have to make quick decisions with limited information. Whether it is ordering food in a language you don’t speak or navigating a complex subway system, each small success \u003cspan class=\"kw\" data-ipa=\"/rɪnˈfɔːrsɪz/\" data-def=\"加强\"\u003ereinforces\u003c/span\u003e your \u003cspan class=\"kw\" data-ipa=\"/əˈdæptəbɪləti/\" data-def=\"适应性\"\u003eadaptability\u003c/span\u003e. Over time, these skills transfer to other areas of life: you become more creative at work, more calm during emergencies, and more willing to consider alternative solutions. The world becomes a place of possibilities rather than obstacles.", "zh": "旅行也教会我们灵活应变和当场解决问题。在陌生地方，你必须在有限信息下快速决策。无论是用不懂的语言点餐，还是导航复杂的地铁系统，每次小的成功都加强了你的适应能力。久而久之，这些技能会转移到生活的其他领域：你在工作中更有创造力，在紧急情况下更冷静，更愿意考虑替代方案。世界变成了充满可能性的地方，而非障碍。"}, {"en": "However, travel’s most surprising lesson might be about home. After seeing how people live elsewhere, you often return with a fresh \u003cspan class=\"kw\" data-ipa=\"/pərˈspektɪv/\" data-def=\"视角；观点\"\u003eperspective\u003c/span\u003e on your own culture. What once seemed normal now appears unique – both good and bad. A traveler from Beijing, after visiting a small European town, might notice the fast pace of life at home and begin to question its necessity. This \u003cspan class=\"kw\" data-ipa=\"/riˈflekʃən/\" data-def=\"反思；思考\"\u003ereflection\u003c/span\u003e helps us appreciate what we have while also identifying areas for growth.", "zh": "然而，旅行最令人惊讶的教训可能关乎家乡。看到别人如何生活后，你常带着对自身文化的新视角归来。曾经习以为常的现在显得独特——有好有坏。一位北京旅行者参观了欧洲小镇后，可能会注意到家乡的快节奏生活，并开始质疑其必要性。这种反思帮助我们珍惜所有，同时发现成长空间。"}, {"en": "Moreover, travel can ignite new passions and career directions. The sights, sounds, and smells of a place often spark creativity. A hobbyist photographer might discover a love for landscape after capturing the sunrise over the Himalayas. A student volunteering abroad might realize a calling for education after teaching children in rural areas. These \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspɪriənsɪz/\" data-def=\"经历\"\u003eexperiences\u003c/span\u003e can become lifelong interests or even shape one’s career. The key is that travel \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspəʊzɪz/\" data-def=\"使暴露；使接触\"\u003eexposes\u003c/span\u003e us to possibilities we never knew existed.", "zh": "此外，旅行能点燃新的热情和职业方向。一个地方的景象、声音和气味常能激发创造力。一个摄影爱好者在拍摄喜马拉雅山日出后，可能发现对风景的热爱。一个在国外做志愿者的学生，在教农村孩子时可能意识到对教育的使命感。这些经历可能成为终身爱好，甚至塑造职业生涯。关键在于旅行让我们接触到从未意识到的可能性。"}, {"en": "Scientific research supports these benefits. Studies show that individuals who travel internationally tend to be more creative and open to experience. A 2015 study published in the Journal of Personality and Social Psychology found that students who studied abroad showed increased \u003cspan class=\"kw\" data-ipa=\"/kɒɡˈnɪtɪv/\" data-def=\"认知的\"\u003ecognitive\u003c/span\u003e flexibility and ability to integrate diverse ideas. Another study revealed that living abroad enhances problem-solving skills because it forces the brain to constantly adapt to new \u003cspan class=\"kw\" data-ipa=\"/ˈkɒntɛksts/\" data-def=\"情境；背景\"\u003econtexts\u003c/span\u003e. Clearly, the mind benefits when it steps out of its routine environment.", "zh": "科学研究支持这些好处。研究表明，有国际旅行经历的人往往更有创造力、更愿意体验新事物。2015年发表在《人格与社会心理学杂志》上的一项研究发现，出国留学的学生表现出更强的认知灵活性和整合多元思想的能力。另一项研究揭示，旅居国外能提升解决问题的能力，因为它迫使大脑不断适应新情境。显然，当思维走出常规环境时，就会受益。"}, {"en": "In conclusion, travel is far more than a leisure activity. It is a powerful educational tool that teaches us resilience, tolerance, adaptability, and self-reflection. The hidden curriculum of travel \u003cspan class=\"kw\" data-ipa=\"/trænsˈfɔːrmz/\" data-def=\"转变；改变\"\u003etransforms\u003c/span\u003e us from passive tourists into active learners. Next time you plan a trip, remember: the real destination is not a place on the map, but a broader \u003cspan class=\"kw\" data-ipa=\"/maɪnd/\" data-def=\"思维；心智\"\u003emind\u003c/span\u003e and a more understanding heart.", "zh": "总之，旅行远不止是休闲活动。它是强大的教育工具，教会我们韧性、宽容、适应性和自我反思。旅行的隐性课程将我们被动的游客转变为主动的学习者。下次计划旅行时，记住：真正的目的地不是地图上的某个地方，而是更广阔的思维和更善解人意的心。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Travel is mainly for relaxation and sightseeing.", "Travel provides important life lessons that broaden our minds.", "Travel is only beneficial for students studying abroad.", "Travel should be planned carefully to avoid unexpected problems."], "answer": 1, "explain": "文章主旨是旅行作为一种隐性课程，能够开阔思维、带来重要的生活教训，而非仅休闲观光。选项0错误，选项2过于局限，选项3与主旨相反。"}, {"q": "According to the passage, how does interacting with locals help travelers?", "options": ["It teaches them to speak a new language.", "It challenges their stereotypes and fosters tolerance.", "It helps them find better restaurants.", "It makes them feel more comfortable at home."], "answer": 1, "explain": "第三段明确指出与当地人互动会挑战刻板印象并培养宽容。选项0未提及，选项2太片面，选项4与反思家乡有关但不是直接结果。"}, {"q": "What does the 2015 study mentioned in paragraph 7 suggest about students who studied abroad?", "options": ["They had better grades than others.", "They showed increased cognitive flexibility.", "They preferred traveling alone.", "They were less creative."], "answer": 1, "explain": "第七段说研究发现出国留学生表现出更强的认知灵活性。选项0、2、3未提及或相反。"}, {"q": "The word 'resilience' in paragraph 2 is closest in meaning to ______.", "options": ["happiness", "flexibility", "strength to recover from difficulties", "willingness to travel"], "answer": 2, "explain": "根据上下文，'resilience'指面对困难时的适应与恢复能力，即韧性。选项0快乐、选项1灵活性（不准确）、选项3旅行的意愿皆不符。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-07-27", "level": "CET-4", "title": "The Hidden Curriculum of Travel: How Journeys Expand Our Minds", "title_zh": "旅行的隐性课程：旅程如何拓展我们的思维", "intro_zh": "本文约621词，探讨旅行如何通过未知挑战、文化碰撞和反思，开阔我们的视野，重塑对世界的认知。", "paragraphs": [{"en": "When we pack our bags for a trip, we often imagine scenic views and relaxing moments. However, the true value of travel often lies in its \u003cspan class=\"kw\" data-ipa=\"/ˈhɪdən/\" data-def=\"隐藏的\"\u003ehidden\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/ˈkɜːrɪkjʊləm/\" data-def=\"课程\"\u003ecurriculum\u003c/span\u003e. Beyond the brochures, journeys teach us lessons that no classroom can offer. They challenge our assumptions, push us out of comfort zones, and force us to see the world through fresh eyes. This silent education is what truly broadens our minds and reshapes our identity.", "zh": "当我们收拾行囊准备旅行时，常常想到的是风景和放松。然而，旅行的真正价值往往在于其隐性的课程。在宣传册之外，旅途教会我们课堂无法给予的教训。它们挑战我们的假设，把我们推出舒适区，迫使我们用全新的眼光看世界。这种无声的教育才是真正开阔我们思维、重塑我们身份的力量。"}, {"en": "One of the first lessons is dealing with the unexpected. A delayed flight, a wrong turn, or a language barrier – these \u003cspan class=\"kw\" data-ipa=\"/ɪnˈkaʊntər/\" data-def=\"遭遇\"\u003eencounters\u003c/span\u003e with uncertainty test our ability to adapt. For example, a student traveling alone in a foreign city might miss the last bus and have to find an alternate route. At first, it feels stressful, but successfully solving such problems builds confidence and \u003cspan class=\"kw\" data-ipa=\"/rɪˈzaɪliəns/\" data-def=\"韧性；适应力\"\u003eresilience\u003c/span\u003e. Over time, we learn that not all problems have pre-planned solutions, and that’s okay.", "zh": "第一课是应对意外。航班延误、走错路、语言障碍——这些与不确定性的遭遇考验我们的适应能力。例如，一个独自在异国他乡旅行的学生可能错过末班车，不得不另寻路线。起初这令人紧张，但成功解决这些问题会建立自信和韧性。久而久之，我们学会了并非所有问题都有预设的解决方案，而这没关系。"}, {"en": "Another profound lesson comes from interacting with locals. When we step into a foreign culture, we are often struck by different customs, foods, and values. A conversation with a street vendor or a homestay family can \u003cspan class=\"kw\" data-ipa=\"/tʃælɪndʒ/\" data-def=\"挑战\"\u003echallenge\u003c/span\u003e our \u003cspan class=\"kw\" data-ipa=\"/ˌstɛriəˈtaɪps/\" data-def=\"刻板印象\"\u003estereotypes\u003c/span\u003e. For instance, many Chinese students who travel to Thailand are surprised by the relaxed pace of life there. Such experiences teach us that there are multiple valid ways to live, and our own way is just one of many. This \u003cspan class=\"kw\" data-ipa=\"/ɪnˈsaɪt/\" data-def=\"洞察；见解\"\u003einsight\u003c/span\u003e fosters tolerance and open-mindedness.", "zh": "另一个深刻的教训来自与当地人互动。当我们踏入异国文化，常会被不同的习俗、食物和价值观所触动。与街头小贩或寄宿家庭的交谈会挑战我们的刻板印象。例如，许多去泰国旅行的中国学生惊讶于那里悠闲的生活节奏。这种经历告诉我们，存在多种合理的生活方式，而我们自己的方式只是其中之一。这种洞察培养了宽容和开放的心态。"}, {"en": "Travel also teaches us flexibility and problem-solving on the go. When you are in an unfamiliar place, you have to make quick decisions with limited information. Whether it is ordering food in a language you don’t speak or navigating a complex subway system, each small success \u003cspan class=\"kw\" data-ipa=\"/rɪnˈfɔːrsɪz/\" data-def=\"加强\"\u003ereinforces\u003c/span\u003e your \u003cspan class=\"kw\" data-ipa=\"/əˈdæptəbɪləti/\" data-def=\"适应性\"\u003eadaptability\u003c/span\u003e. Over time, these skills transfer to other areas of life: you become more creative at work, more calm during emergencies, and more willing to consider alternative solutions. The world becomes a place of possibilities rather than obstacles.", "zh": "旅行也教会我们灵活应变和当场解决问题。在陌生地方，你必须在有限信息下快速决策。无论是用不懂的语言点餐，还是导航复杂的地铁系统，每次小的成功都加强了你的适应能力。久而久之，这些技能会转移到生活的其他领域：你在工作中更有创造力，在紧急情况下更冷静，更愿意考虑替代方案。世界变成了充满可能性的地方，而非障碍。"}, {"en": "However, travel’s most surprising lesson might be about home. After seeing how people live elsewhere, you often return with a fresh \u003cspan class=\"kw\" data-ipa=\"/pərˈspektɪv/\" data-def=\"视角；观点\"\u003eperspective\u003c/span\u003e on your own culture. What once seemed normal now appears unique – both good and bad. A traveler from Beijing, after visiting a small European town, might notice the fast pace of life at home and begin to question its necessity. This \u003cspan class=\"kw\" data-ipa=\"/riˈflekʃən/\" data-def=\"反思；思考\"\u003ereflection\u003c/span\u003e helps us appreciate what we have while also identifying areas for growth.", "zh": "然而，旅行最令人惊讶的教训可能关乎家乡。看到别人如何生活后，你常带着对自身文化的新视角归来。曾经习以为常的现在显得独特——有好有坏。一位北京旅行者参观了欧洲小镇后，可能会注意到家乡的快节奏生活，并开始质疑其必要性。这种反思帮助我们珍惜所有，同时发现成长空间。"}, {"en": "Moreover, travel can ignite new passions and career directions. The sights, sounds, and smells of a place often spark creativity. A hobbyist photographer might discover a love for landscape after capturing the sunrise over the Himalayas. A student volunteering abroad might realize a calling for education after teaching children in rural areas. These \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspɪriənsɪz/\" data-def=\"经历\"\u003eexperiences\u003c/span\u003e can become lifelong interests or even shape one’s career. The key is that travel \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspəʊzɪz/\" data-def=\"使暴露；使接触\"\u003eexposes\u003c/span\u003e us to possibilities we never knew existed.", "zh": "此外，旅行能点燃新的热情和职业方向。一个地方的景象、声音和气味常能激发创造力。一个摄影爱好者在拍摄喜马拉雅山日出后，可能发现对风景的热爱。一个在国外做志愿者的学生，在教农村孩子时可能意识到对教育的使命感。这些经历可能成为终身爱好，甚至塑造职业生涯。关键在于旅行让我们接触到从未意识到的可能性。"}, {"en": "Scientific research supports these benefits. Studies show that individuals who travel internationally tend to be more creative and open to experience. A 2015 study published in the Journal of Personality and Social Psychology found that students who studied abroad showed increased \u003cspan class=\"kw\" data-ipa=\"/kɒɡˈnɪtɪv/\" data-def=\"认知的\"\u003ecognitive\u003c/span\u003e flexibility and ability to integrate diverse ideas. Another study revealed that living abroad enhances problem-solving skills because it forces the brain to constantly adapt to new \u003cspan class=\"kw\" data-ipa=\"/ˈkɒntɛksts/\" data-def=\"情境；背景\"\u003econtexts\u003c/span\u003e. Clearly, the mind benefits when it steps out of its routine environment.", "zh": "科学研究支持这些好处。研究表明，有国际旅行经历的人往往更有创造力、更愿意体验新事物。2015年发表在《人格与社会心理学杂志》上的一项研究发现，出国留学的学生表现出更强的认知灵活性和整合多元思想的能力。另一项研究揭示，旅居国外能提升解决问题的能力，因为它迫使大脑不断适应新情境。显然，当思维走出常规环境时，就会受益。"}, {"en": "In conclusion, travel is far more than a leisure activity. It is a powerful educational tool that teaches us resilience, tolerance, adaptability, and self-reflection. The hidden curriculum of travel \u003cspan class=\"kw\" data-ipa=\"/trænsˈfɔːrmz/\" data-def=\"转变；改变\"\u003etransforms\u003c/span\u003e us from passive tourists into active learners. Next time you plan a trip, remember: the real destination is not a place on the map, but a broader \u003cspan class=\"kw\" data-ipa=\"/maɪnd/\" data-def=\"思维；心智\"\u003emind\u003c/span\u003e and a more understanding heart.", "zh": "总之，旅行远不止是休闲活动。它是强大的教育工具，教会我们韧性、宽容、适应性和自我反思。旅行的隐性课程将我们被动的游客转变为主动的学习者。下次计划旅行时，记住：真正的目的地不是地图上的某个地方，而是更广阔的思维和更善解人意的心。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Travel is mainly for relaxation and sightseeing.", "Travel provides important life lessons that broaden our minds.", "Travel is only beneficial for students studying abroad.", "Travel should be planned carefully to avoid unexpected problems."], "answer": 1, "explain": "文章主旨是旅行作为一种隐性课程，能够开阔思维、带来重要的生活教训，而非仅休闲观光。选项0错误，选项2过于局限，选项3与主旨相反。"}, {"q": "According to the passage, how does interacting with locals help travelers?", "options": ["It teaches them to speak a new language.", "It challenges their stereotypes and fosters tolerance.", "It helps them find better restaurants.", "It makes them feel more comfortable at home."], "answer": 1, "explain": "第三段明确指出与当地人互动会挑战刻板印象并培养宽容。选项0未提及，选项2太片面，选项4与反思家乡有关但不是直接结果。"}, {"q": "What does the 2015 study mentioned in paragraph 7 suggest about students who studied abroad?", "options": ["They had better grades than others.", "They showed increased cognitive flexibility.", "They preferred traveling alone.", "They were less creative."], "answer": 1, "explain": "第七段说研究发现出国留学生表现出更强的认知灵活性。选项0、2、3未提及或相反。"}, {"q": "The word 'resilience' in paragraph 2 is closest in meaning to ______.", "options": ["happiness", "flexibility", "strength to recover from difficulties", "willingness to travel"], "answer": 2, "explain": "根据上下文，'resilience'指面对困难时的适应与恢复能力，即韧性。选项0快乐、选项1灵活性（不准确）、选项3旅行的意愿皆不符。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
     return value&&value.version===1?value:null; }catch(e){ return null; }
 }
-let progressState=loadProgress()||{version:1,ratio:0,lastParagraph:0,completed:false,
-  quizScore:null,quizTotal:0,updatedAt:null};
+const progressDefaults={version:1,ratio:0,lastParagraph:0,completed:false,
+  quizScore:null,quizTotal:0,quizFirstScore:null,wordActionCount:0,
+  phraseActionCount:0,learningActionKeys:[],difficultyFeedback:null,
+  feedbackSyncState:null,updatedAt:null};
+let progressState=Object.assign({},progressDefaults,loadProgress()||{});
+if(!Array.isArray(progressState.learningActionKeys))progressState.learningActionKeys=[];
 function saveProgress(patch){
   progressState=Object.assign({},progressState,patch||{},{version:1,updatedAt:new Date().toISOString()});
   try{ localStorage.setItem(progressKey,JSON.stringify(progressState)); }catch(e){}
@@ -261,14 +271,16 @@ function saveProgress(patch){
 /* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
 const encoder=new TextEncoder();
 function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
 function accessKey(){
-  let key=localStorage.getItem('APP_ACCESS_KEY')||'';
+  let key=storedAccessKey();
   if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
   if(key) localStorage.setItem('APP_ACCESS_KEY',key);
   return key;
 }
-async function protectedFetch(payload){
-  const key=accessKey(); if(!key) throw new Error('未提供访问码');
+async function protectedFetch(payload,options={}){
+  const key=options.allowPrompt===false?storedAccessKey():accessKey();
+  if(!key) throw new Error('未提供访问码');
   const body=JSON.stringify(payload);
   const timestamp=String(Math.floor(Date.now()/1000));
   const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
@@ -277,7 +289,7 @@ async function protectedFetch(payload){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -287,56 +299,132 @@ async function protectedFetch(payload){
   return response;
 }
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
+/* ========== 自适应难度反馈：只上传聚合计数 ========== */
+const feedbackQueueKey='englishDaily:feedback:pending';
+const feedbackStatus=document.getElementById('feedback-status');
+const feedbackButtons=[...document.querySelectorAll('.difficulty-scale button')];
+function readFeedbackQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(feedbackQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
 }
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
+function writeFeedbackQueue(queue){
+  try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
+function learningFeedbackPayload(){
+  return {op:'feedback_put',article_date:ARTICLE.date,
+    difficulty:progressState.difficultyFeedback||null,
+    completed:!!progressState.completed,
+    quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
+    quiz_total:Number.isInteger(progressState.quizFirstScore)?Number(progressState.quizTotal||0):0,
+    word_action_count:Number(progressState.wordActionCount||0),
+    phrase_action_count:Number(progressState.phraseActionCount||0)};
+}
+function hasMeaningfulFeedback(payload){
+  return !!(payload&&(payload.difficulty||payload.completed||
+    Number.isInteger(payload.quiz_first_score)||
+    Number(payload.word_action_count)>0||Number(payload.phrase_action_count)>0));
+}
+function queueLearningFeedback(payload){
+  if(!hasMeaningfulFeedback(payload))return false;
+  const queue=readFeedbackQueue(); queue[payload.article_date]=payload; writeFeedbackQueue(queue);
+  if(payload.article_date===ARTICLE.date)saveProgress({feedbackSyncState:'pending'});
+  return true;
+}
+function queueCurrentLearningFeedback(){
+  return queueLearningFeedback(learningFeedbackPayload());
+}
+function renderDifficultyFeedback(){
+  feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
+    String(button.dataset.value===progressState.difficultyFeedback)));
+}
+function trendText(trend){
+  return trend==='harder'?'后续会稍微提高难度':
+    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
+}
+let feedbackSyncPromise=null;
+async function drainLearningFeedback(interactive){
+  let sentCurrent=false,lastProfile=null;
+  while(true){
+    const queue=readFeedbackQueue();
+    const dates=Object.keys(queue).sort();
+    if(!dates.length)return true;
+    const articleDate=dates[0],payload=queue[articleDate];
+    if(!hasMeaningfulFeedback(payload)){
+      delete queue[articleDate]; writeFeedbackQueue(queue); continue;
+    }
+    const response=await protectedFetch(payload,{allowPrompt:interactive});
+    interactive=false;
+    if(!response.ok)throw new Error('http '+response.status);
+    const result=await response.json();
+    if(!result.ok)throw new Error(result.error||'sync failed');
+    const latestQueue=readFeedbackQueue();
+    const latest=latestQueue[articleDate];
+    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+      delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
+      if(articleDate===ARTICLE.date){
+        sentCurrent=true; lastProfile=result.profile||null;
+        saveProgress({feedbackSyncState:'synced'});
+      }
+    }
+    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
+      trendText(lastProfile&&lastProfile.trend);
+    else feedbackStatus.textContent='历史待同步记录已补传';
+  }
+}
+async function syncLearningFeedback(interactive=false){
+  const queued=readFeedbackQueue();
+  if(!Object.keys(queued).length)return true;
+  if(!interactive&&!storedAccessKey()){
+    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+    return false;
+  }
+  if(!cloudOn){
+    feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
+    return false;
+  }
+  if(feedbackSyncPromise)return feedbackSyncPromise;
+  feedbackStatus.textContent='正在记录…';
+  feedbackSyncPromise=drainLearningFeedback(interactive);
+  try{ return await feedbackSyncPromise; }
+  catch(e){
+    feedbackStatus.textContent=storedAccessKey()?
+      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+    return false;
+  }finally{
+    feedbackSyncPromise=null;
+  }
+}
+let feedbackSyncTimer=0;
+function scheduleLearningFeedbackSync(){
+  clearTimeout(feedbackSyncTimer);
+  feedbackSyncTimer=setTimeout(()=>syncLearningFeedback(false),700);
+}
+function recordLearningAction(text){
+  const normalized=(text||'').trim().toLowerCase().replace(/\s+/g,' ');
+  if(!normalized)return;
+  const type=/\s/.test(normalized)?'phrase':'word';
+  const key=type+':'+normalized;
+  const keys=progressState.learningActionKeys.slice(0,199);
+  if(keys.includes(key))return;
+  keys.push(key);
+  saveProgress({learningActionKeys:keys,
+    wordActionCount:Math.min(100,Number(progressState.wordActionCount||0)+(type==='word'?1:0)),
+    phraseActionCount:Math.min(100,Number(progressState.phraseActionCount||0)+(type==='phrase'?1:0))});
+  queueCurrentLearningFeedback();
+  scheduleLearningFeedbackSync();
+}
+feedbackButtons.forEach(button=>button.onclick=()=>{
+  saveProgress({difficultyFeedback:button.dataset.value,feedbackSyncState:'pending'});
+  queueCurrentLearningFeedback(); renderDifficultyFeedback(); syncLearningFeedback(true);
+});
+renderDifficultyFeedback();
+const initialFeedbackQueue=readFeedbackQueue();
+if(Object.keys(initialFeedbackQueue).length){
+  feedbackStatus.textContent='上次记录正在等待同步';
+  scheduleLearningFeedbackSync();
+}
+addEventListener('online',scheduleLearningFeedbackSync);
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -346,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -357,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -388,7 +469,9 @@ function updateReadingProgress(){
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
   const lastParagraph=nearestParagraph();
+  const justCompleted=!progressState.completed&&ratio>=.92;
   saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
     innerWidth<=640&&toolbar.getBoundingClientRect().bottom<0);
@@ -402,7 +485,7 @@ document.getElementById('resume-reading').onclick=()=>{
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   scrollTo({top:max*progressState.ratio,behavior:'smooth'}); resumeBox.classList.remove('show'); };
 document.getElementById('restart-reading').onclick=()=>{
-  saveProgress({ratio:0,lastParagraph:0,completed:false,quizScore:null,quizTotal:0});
+  saveProgress({ratio:0,lastParagraph:0,completed:false,quizScore:null});
   scrollTo({top:0,behavior:'smooth'}); resumeBox.classList.remove('show'); };
 updateReadingProgress();
 
@@ -421,7 +504,10 @@ function updateQuizSummary(){
   document.getElementById('quiz-result').textContent='得分 '+quizScore+' / '+QS.length+'（'+percent+'%）'+
     (incorrectQuestions.length?' · 错题 Q'+incorrectQuestions.map(i=>i+1).join('、Q'):' · 全部正确');
   quizSummary.classList.add('show');
-  saveProgress({quizScore:quizScore,quizTotal:QS.length,completed:true});
+  const quizFirstScore=progressState.quizFirstScore==null?quizScore:progressState.quizFirstScore;
+  saveProgress({quizScore:quizScore,quizFirstScore,quizTotal:QS.length,completed:true});
+  queueCurrentLearningFeedback();
+  scheduleLearningFeedbackSync();
 }
 if(QS.length){
   QS.forEach((q,qi)=>{
@@ -464,7 +550,7 @@ document.getElementById('quiz-reset').onclick=()=>{
   document.querySelectorAll('.quiz .q').forEach(card=>{card.style.display='';delete card.dataset.done;
     delete card.dataset.incorrect;card.querySelectorAll('.opt').forEach(b=>{b.disabled=false;
       b.classList.remove('correct','wrong');});card.querySelector('.exp')?.classList.remove('show');});
-  quizSummary.classList.remove('show');saveProgress({quizScore:null,quizTotal:0,completed:false}); };
+  quizSummary.classList.remove('show');saveProgress({quizScore:null,quizTotal:QS.length}); };
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
@@ -483,24 +569,14 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()) toast('访问码已保存');
+  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
 };
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;
@@ -512,7 +588,8 @@ async function doAdd(text){ text=(text||'').trim(); if(!text) return;
   try{
     const r=await protectedFetch({op:'maimemo',text});
     const j=await r.json();
-    if(j.ok){ toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
+    if(j.ok){ recordLearningAction(text);
+      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
     else { toast('加入失败'+(j.error?'：'+j.error:'')); }
   }catch(e){ toast('加入失败，请重试'); } }
 

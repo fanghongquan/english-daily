@@ -1,19 +1,19 @@
 # -*- coding: utf-8 -*-
-"""腾讯云 SCF 函数：①语音合成(发音) ②遗忘库多设备同步(读写 COS)。
+"""腾讯云 SCF 函数：墨墨生词、学习档案与反馈、遗忘库多设备同步(读写 COS)。
 
 纯标准库实现，无需安装依赖，可直接粘进 SCF 内联编辑器。
 前端用同一个「函数 URL」POST JSON，按 op 路由：
-  {"op":"tts","text":"...","voice":101051}      -> {"audio":"<base64 mp3>"}
+  {"op":"maimemo","text":"..."}                 -> {"ok":true,...}
+  {"op":"feedback_put",...}                     -> {"ok":true,...}
+  {"op":"profile_get"}                          -> {"profile":{...}}
   {"op":"get","key":"<同步码>"}                 -> {"lib":[...]}
   {"op":"put","key":"<同步码>","lib":[...]}     -> {"ok":true}
-  不带 op 默认当作 tts。
 
 凭证(按优先级)：
-  1) SCF 运行角色自动注入的临时密钥(推荐，给函数绑定带 TTS+COS 权限的角色)
+  1) SCF 运行角色自动注入的临时密钥(推荐，给函数绑定带 COS 权限的角色)
      TENCENTCLOUD_SECRETID / TENCENTCLOUD_SECRETKEY / TENCENTCLOUD_SESSIONTOKEN
   2) 环境变量 TENCENT_SECRET_ID / TENCENT_SECRET_KEY
 环境变量：
-  TTS_VOICE     默认音色，默认 101051
   COS_BUCKET    存储桶全名(含 APPID)，如 english-daily-1300942703   ← 同步功能必填
   COS_REGION    存储桶地域，默认 ap-guangzhou
   APP_ACCESS_KEY  浏览器请求签名用的高强度个人访问码(必填)
@@ -25,10 +25,7 @@ import os, json, time, hmac, hashlib, base64, binascii, re, urllib.request, urll
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 
-TTS_HOST = "tts.tencentcloudapi.com"
-DEFAULT_VOICE = int(os.environ.get("TTS_VOICE", "101051"))
 ALLOW_ORIGIN = os.environ.get("ALLOW_ORIGIN", "*")
-CHUNK = 120
 MAX_BODY = 16 * 1024
 RATE_BURST = int(os.environ.get("RATE_BURST", "20"))
 RATE_PER_MINUTE = float(os.environ.get("RATE_PER_MINUTE", "30"))
@@ -40,57 +37,6 @@ def _creds():
     skey = os.environ.get("TENCENTCLOUD_SECRETKEY") or os.environ.get("TENCENT_SECRET_KEY")
     token = os.environ.get("TENCENTCLOUD_SESSIONTOKEN", "")
     return sid, skey, token
-
-
-# ---------------- 语音合成 (TC3-HMAC-SHA256) ----------------
-def _tc3_headers(sid, skey, token, payload):
-    ts = int(time.time()); date = time.strftime("%Y-%m-%d", time.gmtime(ts))
-    ct = "application/json; charset=utf-8"
-    canonical = "\n".join(["POST", "/", "",
-        "content-type:%s\nhost:%s\n" % (ct, TTS_HOST), "content-type;host",
-        hashlib.sha256(payload.encode()).hexdigest()])
-    scope = "%s/tts/tc3_request" % date
-    s2s = "\n".join(["TC3-HMAC-SHA256", str(ts), scope,
-        hashlib.sha256(canonical.encode()).hexdigest()])
-    def hm(k, m): return hmac.new(k, m.encode(), hashlib.sha256).digest()
-    sk = hm(hm(hm(("TC3" + skey).encode(), date), "tts"), "tc3_request")
-    sig = hmac.new(sk, s2s.encode(), hashlib.sha256).hexdigest()
-    h = {"Authorization": "TC3-HMAC-SHA256 Credential=%s/%s, SignedHeaders=content-type;host, Signature=%s" % (sid, scope, sig),
-         "Content-Type": ct, "Host": TTS_HOST, "X-TC-Action": "TextToVoice",
-         "X-TC-Timestamp": str(ts), "X-TC-Version": "2019-08-23", "X-TC-Region": "ap-guangzhou"}
-    if token: h["X-TC-Token"] = token
-    return h
-
-
-def _synth_one(sid, skey, token, text, voice):
-    sess = hashlib.md5(text.encode()).hexdigest()[:16]
-    payload = json.dumps({"Text": text, "SessionId": sess, "VoiceType": voice,
-        "Codec": "mp3", "SampleRate": 16000, "PrimaryLanguage": 2}, ensure_ascii=False)
-    req = urllib.request.Request("https://" + TTS_HOST + "/", data=payload.encode(),
-        headers=_tc3_headers(sid, skey, token, payload), method="POST")
-    with urllib.request.urlopen(req, timeout=20) as r:
-        resp = json.loads(r.read().decode())["Response"]
-    if "Error" in resp: raise RuntimeError(resp["Error"].get("Message", "tts error"))
-    return base64.b64decode(resp["Audio"])
-
-
-def _chunks(text):
-    parts = re.split(r"(?<=[.!?;:])\s+", text.strip()); buf, out = "", []
-    for s in parts:
-        while len(s) > CHUNK:
-            c = s.rfind(" ", 0, CHUNK); c = c if c > 0 else CHUNK
-            out.append(s[:c].strip()); s = s[c:].strip()
-        if len(buf) + len(s) + 1 <= CHUNK: buf = (buf + " " + s).strip()
-        else:
-            if buf: out.append(buf)
-            buf = s
-    if buf: out.append(buf)
-    return out or [text.strip()]
-
-
-def do_tts(sid, skey, token, text, voice):
-    audio = b"".join(_synth_one(sid, skey, token, c, voice) for c in _chunks(text))
-    return {"audio": base64.b64encode(audio).decode("ascii")}
 
 
 # ---------------- 墨墨背单词云词本 ----------------
@@ -152,7 +98,6 @@ def _default_profile():
         "ability_score": 50.0,
         "base_score": 50.0,
         "observation_count": 0,
-        "target_words": 500,
         "target_new_words": 6,
         "sentence_level": 3,
         "target_comprehension": "85%-90%",
@@ -272,8 +217,8 @@ def _clamp(value, low, high):
 
 def _apply_profile_targets(profile):
     score = profile["ability_score"]
-    # 正文长度固定（不随能力分变化）；难度自适应只体现在新词数和句子复杂度上。
-    profile["target_words"] = 500
+    # 正文长度固定 500-580（由生成端强制，不随能力分变化）；
+    # 难度自适应只体现在新词数和句子复杂度上。
     profile["target_new_words"] = int(_clamp(
         round(6 + (score - 50) / 10), 5, 8))
     profile["sentence_level"] = int(_clamp(
@@ -570,7 +515,7 @@ def _load_feedback_events(sid, skey, token):
 def _public_profile(profile):
     allowed = (
         "profile_version", "target_mode", "ability_score",
-        "observation_count", "target_words", "target_new_words",
+        "observation_count", "target_new_words",
         "sentence_level", "target_comprehension", "trend", "updated_at",
     )
     return {key: profile[key] for key in allowed if key in profile}
@@ -722,7 +667,7 @@ def main_handler(event, context):
         parsed = json.loads(body) if body else {}
     except (json.JSONDecodeError, TypeError):
         parsed = None
-    op = parsed.get("op", "tts") if isinstance(parsed, dict) else None
+    op = parsed.get("op") if isinstance(parsed, dict) else None
     auth_error = (
         _authorize_profile(event) if op == "profile_get"
         else _authorize(event, body))
@@ -741,10 +686,6 @@ def main_handler(event, context):
     if not sid or not skey:
         return _resp(500, {"error": "missing credentials"})
     try:
-        if op == "tts":
-            text = (d.get("text") or "").strip()
-            if not text: return _resp(400, {"error": "no text"})
-            return _resp(200, do_tts(sid, skey, token, text[:2000], int(d.get("voice") or DEFAULT_VOICE)))
         if op == "maimemo":
             maimemo_token = os.environ.get("MAIMEMO_TOKEN")
             if not maimemo_token:

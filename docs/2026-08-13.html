@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Bamboo Weaving: An Ancient Craft Weaves a New Future</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -268,11 +248,9 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-08-13", "level": "CET-4", "title": "Bamboo Weaving: An Ancient Craft Weaves a New Future", "title_zh": "竹编：古老手艺编织新未来", "intro_zh": "本文约980词，目标900词，新词6个，理解目标90%。", "paragraphs": [{"en": "In many villages across China, a familiar sound used to echo through the morning air: the soft crackle of bamboo strips being bent and shaped by skilled hands. This was the sound of bamboo weaving, one of the oldest crafts in Chinese culture. For centuries, bamboo baskets, trays, and furniture were essential parts of daily life. Yet today, this ancient handicraft faces a serious challenge. As plastic products became cheap and widely available, the demand for handwoven bamboo items dropped sharply. Many young people left rural areas for city jobs, leaving fewer hands to carry on the tradition. However, a new wave of interest is emerging, driven by a new generation of \u003cspan class=\"kw\" data-ipa=\"ˈɑːrtəzən\" data-def=\"工匠\"\u003eartisans\u003c/span\u003e who are giving bamboo weaving a fresh and exciting future.", "zh": "在中国许多村庄，过去常常有一种熟悉的声音在晨空中回荡：富有技巧的双手弯曲和塑造竹条时发出的轻柔噼啪声。这就是竹编的声音，竹编是中华文化中最古老的手工艺之一。几个世纪以来，竹篮、竹盘和竹家具是日常生活的必需品。然而今天，这门古老的手艺面临严峻挑战。随着塑料产品变得便宜且普及，手编竹制品的需求大幅下降。许多年轻人离开农村到城市工作，留下越来越少的人来延续这一传统。不过，一股新的兴趣浪潮正在兴起，由新一代工匠推动，他们为竹编注入了新鲜而激动人心的未来。"}, {"en": "Bamboo weaving is not just a simple handicraft; it is a perfect combination of nature and human creativity. Bamboo is an amazing material that grows quickly and is both strong and flexible. Artisans choose the right type of bamboo for each product, often soaking and splitting the stalks into thin, even strips. The weaving process demands great patience and skill. Some of the weaving techniques are so \u003cspan class=\"kw\" data-ipa=\"ˈɪntrɪkət\" data-def=\"复杂精细的\"\u003eintricate\u003c/span\u003e that they require years of practice to master. A simple basket may take several hours, while a complex piece of furniture might need weeks of careful work. Many techniques have been passed down from generation to generation, with each region developing its own unique styles and patterns.", "zh": "竹编不仅仅是一项简单的手工活；它是自然与人类创造力的完美结合。竹子是一种神奇的材料，生长迅速，既坚固又有韧性。工匠们为每件产品选择合适的竹子，通常要浸泡并把竹茎劈成细而均匀的条。编织过程需要极大的耐心和技巧。有些编织技法非常复杂精细，需要多年练习才能掌握。一个简单的篮子可能需要几个小时，而一件复杂的家具可能需数周的精心工作。许多技法代代相传，每个地区都发展出独特的风格和图案。"}, {"en": "The craft has deep roots in Chinese culture. Archaeologists have found bamboo items dating back more than 7,000 years, showing how long this material has been part of human life. In ancient times, bamboo was used for everything from writing slips to building materials, and woven objects were valued for their durability and beauty. Traditional bamboo baskets were used to collect tea leaves, carry goods, and store grain. Woven bamboo mats provided cool, comfortable sleeping surfaces in summer. However, the younger generation often sees these products as old-fashioned and cheap, which has made it difficult for the craft to survive in a modern consumer society.", "zh": "这门手艺深深植根于中华文化。考古学家发现了距今超过7000年的竹制品，显示出这种材料在人类生活中存在了多么久远。在古代，竹子被用于从书写简到建筑材料等各种方面，而编织物因其耐用和美观而备受珍视。传统竹篮被用来采茶叶、运货物、存粮食。编织的竹席在夏天提供凉爽舒适的睡眠表面。然而，年轻一代常常认为这些产品过时且廉价，这使得这门手艺在现代消费社会中难以生存。"}, {"en": "One major problem is the lack of new apprentices. In the past, young people often learned the skill from their parents or grandparents. With the rapid development of cities, many prefer to work in factories or offices where they can earn a more stable income. Consequently, the average age of bamboo weavers is rising, and many traditional techniques are now \u003cspan class=\"kw\" data-ipa=\"ɪnˈdeɪndʒərd\" data-def=\"濒危的\"\u003eendangered\u003c/span\u003e as fewer people are learning them. According to a survey from 2019, about one-third of traditional handicrafts in China are at risk of being lost. To address this issue, local governments and cultural organizations have started promoting these crafts. They offer free training classes, provide subsidies to artisans, and organize exhibitions to increase awareness. These measures help, but they are often too small to stop the decline completely.", "zh": "一个主要问题是缺乏新学徒。过去，年轻人经常从父母或祖父母那里学习这门技艺。随着城市的迅速发展，许多人更愿意在工厂或办公室工作，这样可以获得更稳定的收入。因此，竹编匠人的平均年龄在上升，许多传统技法因为学习的人越来越少而濒危。根据2019年的一项调查，中国大约三分之一的传统手工艺面临失传风险。为了解决这个问题，地方政府和文化组织开始推广这些工艺。他们提供免费培训班，向工匠提供补贴，并组织展览以提升意识。这些措施有帮助，但往往规模太小，无法完全阻止衰落。"}, {"en": "Fortunately, a new generation of craftspeople is changing the story. Many young designers and artists have a growing interest in handmade objects and the stories behind them. They see bamboo weaving as a meaningful way to connect with Chinese tradition and to create environmentally friendly products for a worried planet. One such person is Wang Fang, a 28-year-old designer from Anhui province. After studying industrial design in Shanghai, she decided to return to her hometown to learn bamboo weaving from her uncle, who had practiced the craft for over 40 years. At first, Wang found the work extremely difficult and her hands often hurt. But she persisted, believing that she could \u003cspan class=\"kw\" data-ipa=\"əˈdæpt\" data-def=\"适应，改编\"\u003eadapt\u003c/span\u003e the ancient skill for modern life. She began to design new products, such as lampshades and laptop stands, that combine traditional weaving with contemporary needs.", "zh": "幸运的是，新一代的工匠正在改变这个局面。许多年轻设计师和艺术家对手工制品及其背后的故事越来越感兴趣。他们把竹编视为连接中华传统和为地球创造环保产品的有意义方式。其中一位是来自安徽的28岁设计师王芳。在上海学习工业设计后，她决定回到家乡，向有40多年手艺的叔叔学习竹编。起初，王芳觉得这项工作极其困难，她的手经常受伤。但她坚持了下来，相信自己能够使这门古老技艺适应现代生活。她开始设计新产品，如灯罩和笔记本电脑支架，将传统编织与现代需求相结合。"}, {"en": "Wang's initiative is part of a broader movement. Online platforms, especially short-video apps like Douyin, have become powerful tools for promoting traditional crafts. Weavers now film short videos showing their hands creating beautiful patterns, and these videos often receive millions of views. Through these videos, viewers discover the complexity and beauty of bamboo weaving, and some become interested in buying handmade items or even learning the craft themselves. E-commerce has also opened new markets, allowing artisans to sell their products directly to customers across the country and even abroad. A beautifully woven bamboo basket can now be sold online for several hundred yuan, which provides a much better income than selling to local markets.", "zh": "王芳的行动是更广泛运动的一部分。在线平台，尤其是像抖音这样的短视频应用，已经成为推广传统手艺的强大工具。编织者们现在拍摄短视频，展示他们的双手制作精美图案，这些视频常常获得数百万次观看。通过这些视频，观众发现了竹编的复杂性和美感，有些人开始对购买手工艺品甚至亲自学习这门手艺产生兴趣。电子商务还打开了新市场，让工匠可以直接向全国各地乃至国外的客户销售他们的产品。一个编织精美的竹篮现在可以在网上卖到几百元，这比卖给当地市场提供了更好的收入。"}, {"en": "Still, challenges remain. The attention from short videos can be short-lived, and making a living solely from bamboo weaving is not easy for everyone. There is also a risk that mass production might dilute the traditional quality. To ensure the revival lasts, some experts suggest that schools should include traditional crafts in their art courses. This would help more young people understand and appreciate this tradition. In addition, design competitions and cultural events can inspire new ideas. One promising development is the growing interest in eco-friendly products. Because bamboo is a renewable resource and products are biodegradable, bamboo weaving fits perfectly with the global push for sustainability. Bamboo is a \u003cspan class=\"kw\" data-ipa=\"səˈsteɪnəbəl\" data-def=\"可持续的\"\u003esustainable\u003c/span\u003e material, and it naturally fits this trend. This connection could attract more consumers and keep the craft alive for future generations.", "zh": "尽管如此，挑战仍然存在。短视频带来的关注可能是短暂的，而且仅仅靠竹编谋生对每个人都不容易。还有一种风险是，大规模生产可能会削弱传统品质。为了确保持续复兴，一些专家建议学校应在艺术课程中加入传统手工艺的内容。这将帮助更多年轻人理解并欣赏这一传统。此外，设计比赛和文化活动可以激发新想法。一个令人鼓舞的发展是人们对环保产品日益增长的兴趣。由于竹子是可再生资源，产品可生物降解，竹编完美契合了全球对可持续发展的追求。竹子是一种可持续材料，自然契合这一趋势。这种联系可以吸引更多消费者，让这门手艺在未来世代中持续生存。"}, {"en": "In the end, bamboo weaving is more than just a way to make objects. It carries the memory of a civilization, the wisdom of our ancestors, and a deep respect for nature. The revival of this craft is not about turning back the clock; it is about weaving old threads into new patterns. With the efforts of passionate individuals, supportive policies, and modern technology, traditional craftsmanship can find a place in our modern world. As Wang Fang says, 'Every bamboo strip has a story. When we weave, we tell that story — and we also write a new one.' It is this human touch that gives the ancient craft its lasting charm and ensures it will not be forgotten. Indeed, bamboo weaving is a living \u003cspan class=\"kw\" data-ipa=\"ˈhɛrɪtɪdʒ\" data-def=\"遗产\"\u003eheritage\u003c/span\u003e that connects us to our ancestors and enriches our future.", "zh": "最终，竹编不仅仅是制造物品的一种方式。它承载着一个文明的记忆、我们祖先的智慧，以及对自然的深深敬意。这门手艺的复兴不是要逆转时光；而是把旧线编织成新图案。在充满热情的个体、支持性的政策和现代科技的努力下，传统手工艺可以在我们的现代世界中找到一席之地。正如王芳所说，“每一根竹条都有一个故事。当我们编织时，我们在讲述那个故事——同时也在书写一个新的故事。”正是这种人文触感赋予了古老手艺持久的魅力，并确保它不会被遗忘。的确，竹编是一种鲜活的遗产，将我们与祖先相连，并丰富我们的未来。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["The history of bamboo weaving in China.", "The challenges and revival of bamboo weaving.", "How to make bamboo products.", "The environmental benefits of bamboo."], "answer": 1, "explain": "主旨题。文章先讲竹编的衰落，再讲新一代的努力和新机遇，所以主旨是竹编面临的挑战和复兴。"}, {"q": "According to the passage, which of the following is a reason for the decline of bamboo weaving?", "options": ["The high cost of bamboo materials.", "The popularity of plastic products.", "The lack of government support.", "The difficulty of the craft itself."], "answer": 1, "explain": "细节题。文章第一段提到'As plastic products became cheap and widely available, the demand for handwoven bamboo items dropped sharply.' 因此塑料产品的普及是原因。"}, {"q": "What can be inferred about Wang Fang?", "options": ["She learned bamboo weaving from her grandfather.", "She is a traditional weaver without modern education.", "She is trying to combine tradition with modern design.", "She believes bamboo weaving will disappear soon."], "answer": 2, "explain": "推断题。根据她设计新产品如灯罩和电脑支架，可推断她努力将传统与现代结合。"}, {"q": "The word 'dilute' in paragraph 7 is closest in meaning to ______.", "options": ["weaken", "improve", "maintain", "change"], "answer": 0, "explain": "词义题。dilute原意'稀释'，此处'大规模生产可能会削弱传统品质'，所以与weaken同义。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-08-13", "level": "CET-4", "title": "Bamboo Weaving: An Ancient Craft Weaves a New Future", "title_zh": "竹编：古老手艺编织新未来", "intro_zh": "本文约987词，目标987词，新词6个，理解目标90%。", "paragraphs": [{"en": "In many villages across China, a familiar sound used to echo through the morning air: the soft crackle of bamboo strips being bent and shaped by skilled hands. This was the sound of bamboo weaving, one of the oldest crafts in Chinese culture. For centuries, bamboo baskets, trays, and furniture were essential parts of daily life. Yet today, this ancient handicraft faces a serious challenge. As plastic products became cheap and widely available, the demand for handwoven bamboo items dropped sharply. Many young people left rural areas for city jobs, leaving fewer hands to carry on the tradition. However, a new wave of interest is emerging, driven by a new generation of \u003cspan class=\"kw\" data-ipa=\"ˈɑːrtəzən\" data-def=\"工匠\"\u003eartisans\u003c/span\u003e who are giving bamboo weaving a fresh and exciting future.", "zh": "在中国许多村庄，过去常常有一种熟悉的声音在晨空中回荡：富有技巧的双手弯曲和塑造竹条时发出的轻柔噼啪声。这就是竹编的声音，竹编是中华文化中最古老的手工艺之一。几个世纪以来，竹篮、竹盘和竹家具是日常生活的必需品。然而今天，这门古老的手艺面临严峻挑战。随着塑料产品变得便宜且普及，手编竹制品的需求大幅下降。许多年轻人离开农村到城市工作，留下越来越少的人来延续这一传统。不过，一股新的兴趣浪潮正在兴起，由新一代工匠推动，他们为竹编注入了新鲜而激动人心的未来。"}, {"en": "Bamboo weaving is not just a simple handicraft; it is a perfect combination of nature and human creativity. Bamboo is an amazing material that grows quickly and is both strong and flexible. Artisans choose the right type of bamboo for each product, often soaking and splitting the stalks into thin, even strips. The weaving process demands great patience and skill. Some of the weaving techniques are so \u003cspan class=\"kw\" data-ipa=\"ˈɪntrɪkət\" data-def=\"复杂精细的\"\u003eintricate\u003c/span\u003e that they require years of practice to master. A simple basket may take several hours, while a complex piece of furniture might need weeks of careful work. Many techniques have been passed down from generation to generation, with each region developing its own unique styles and patterns.", "zh": "竹编不仅仅是一项简单的手工活；它是自然与人类创造力的完美结合。竹子是一种神奇的材料，生长迅速，既坚固又有韧性。工匠们为每件产品选择合适的竹子，通常要浸泡并把竹茎劈成细而均匀的条。编织过程需要极大的耐心和技巧。有些编织技法非常复杂精细，需要多年练习才能掌握。一个简单的篮子可能需要几个小时，而一件复杂的家具可能需数周的精心工作。许多技法代代相传，每个地区都发展出独特的风格和图案。"}, {"en": "The craft has deep roots in Chinese culture. Archaeologists have found bamboo items dating back more than 7,000 years, showing how long this material has been part of human life. In ancient times, bamboo was used for everything from writing slips to building materials, and woven objects were valued for their durability and beauty. Traditional bamboo baskets were used to collect tea leaves, carry goods, and store grain. Woven bamboo mats provided cool, comfortable sleeping surfaces in summer. However, the younger generation often sees these products as old-fashioned and cheap, which has made it difficult for the craft to survive in a modern consumer society.", "zh": "这门手艺深深植根于中华文化。考古学家发现了距今超过7000年的竹制品，显示出这种材料在人类生活中存在了多么久远。在古代，竹子被用于从书写简到建筑材料等各种方面，而编织物因其耐用和美观而备受珍视。传统竹篮被用来采茶叶、运货物、存粮食。编织的竹席在夏天提供凉爽舒适的睡眠表面。然而，年轻一代常常认为这些产品过时且廉价，这使得这门手艺在现代消费社会中难以生存。"}, {"en": "One major problem is the lack of new apprentices. In the past, young people often learned the skill from their parents or grandparents. With the rapid development of cities, many prefer to work in factories or offices where they can earn a more stable income. Consequently, the average age of bamboo weavers is rising, and many traditional techniques are now \u003cspan class=\"kw\" data-ipa=\"ɪnˈdeɪndʒərd\" data-def=\"濒危的\"\u003eendangered\u003c/span\u003e as fewer people are learning them. According to a survey from 2019, about one-third of traditional handicrafts in China are at risk of being lost. To address this issue, local governments and cultural organizations have started promoting these crafts. They offer free training classes, provide subsidies to artisans, and organize exhibitions to increase awareness. These measures help, but they are often too small to stop the decline completely.", "zh": "一个主要问题是缺乏新学徒。过去，年轻人经常从父母或祖父母那里学习这门技艺。随着城市的迅速发展，许多人更愿意在工厂或办公室工作，这样可以获得更稳定的收入。因此，竹编匠人的平均年龄在上升，许多传统技法因为学习的人越来越少而濒危。根据2019年的一项调查，中国大约三分之一的传统手工艺面临失传风险。为了解决这个问题，地方政府和文化组织开始推广这些工艺。他们提供免费培训班，向工匠提供补贴，并组织展览以提升意识。这些措施有帮助，但往往规模太小，无法完全阻止衰落。"}, {"en": "Fortunately, a new generation of craftspeople is changing the story. Many young designers and artists have a growing interest in handmade objects and the stories behind them. They see bamboo weaving as a meaningful way to connect with Chinese tradition and to create environmentally friendly products for a worried planet. One such person is Wang Fang, a 28-year-old designer from Anhui province. After studying industrial design in Shanghai, she decided to return to her hometown to learn bamboo weaving from her uncle, who had practiced the craft for over 40 years. At first, Wang found the work extremely difficult and her hands often hurt. But she persisted, believing that she could \u003cspan class=\"kw\" data-ipa=\"əˈdæpt\" data-def=\"适应，改编\"\u003eadapt\u003c/span\u003e the ancient skill for modern life. She began to design new products, such as lampshades and laptop stands, that combine traditional weaving with contemporary needs.", "zh": "幸运的是，新一代的工匠正在改变这个局面。许多年轻设计师和艺术家对手工制品及其背后的故事越来越感兴趣。他们把竹编视为连接中华传统和为地球创造环保产品的有意义方式。其中一位是来自安徽的28岁设计师王芳。在上海学习工业设计后，她决定回到家乡，向有40多年手艺的叔叔学习竹编。起初，王芳觉得这项工作极其困难，她的手经常受伤。但她坚持了下来，相信自己能够使这门古老技艺适应现代生活。她开始设计新产品，如灯罩和笔记本电脑支架，将传统编织与现代需求相结合。"}, {"en": "Wang's initiative is part of a broader movement. Online platforms, especially short-video apps like Douyin, have become powerful tools for promoting traditional crafts. Weavers now film short videos showing their hands creating beautiful patterns, and these videos often receive millions of views. Through these videos, viewers discover the complexity and beauty of bamboo weaving, and some become interested in buying handmade items or even learning the craft themselves. E-commerce has also opened new markets, allowing artisans to sell their products directly to customers across the country and even abroad. A beautifully woven bamboo basket can now be sold online for several hundred yuan, which provides a much better income than selling to local markets.", "zh": "王芳的行动是更广泛运动的一部分。在线平台，尤其是像抖音这样的短视频应用，已经成为推广传统手艺的强大工具。编织者们现在拍摄短视频，展示他们的双手制作精美图案，这些视频常常获得数百万次观看。通过这些视频，观众发现了竹编的复杂性和美感，有些人开始对购买手工艺品甚至亲自学习这门手艺产生兴趣。电子商务还打开了新市场，让工匠可以直接向全国各地乃至国外的客户销售他们的产品。一个编织精美的竹篮现在可以在网上卖到几百元，这比卖给当地市场提供了更好的收入。"}, {"en": "Still, challenges remain. The attention from short videos can be short-lived, and making a living solely from bamboo weaving is not easy for everyone. There is also a risk that mass production might dilute the traditional quality. To ensure the revival lasts, some experts suggest that schools should include traditional crafts in their art courses. This would help more young people understand and appreciate this tradition. In addition, design competitions and cultural events can inspire new ideas. One promising development is the growing interest in eco-friendly products. Because bamboo is a renewable resource and products are biodegradable, bamboo weaving fits perfectly with the global push for sustainability. Bamboo is a \u003cspan class=\"kw\" data-ipa=\"səˈsteɪnəbəl\" data-def=\"可持续的\"\u003esustainable\u003c/span\u003e material, and it naturally fits this trend. This connection could attract more consumers and keep the craft alive for future generations.", "zh": "尽管如此，挑战仍然存在。短视频带来的关注可能是短暂的，而且仅仅靠竹编谋生对每个人都不容易。还有一种风险是，大规模生产可能会削弱传统品质。为了确保持续复兴，一些专家建议学校应在艺术课程中加入传统手工艺的内容。这将帮助更多年轻人理解并欣赏这一传统。此外，设计比赛和文化活动可以激发新想法。一个令人鼓舞的发展是人们对环保产品日益增长的兴趣。由于竹子是可再生资源，产品可生物降解，竹编完美契合了全球对可持续发展的追求。竹子是一种可持续材料，自然契合这一趋势。这种联系可以吸引更多消费者，让这门手艺在未来世代中持续生存。"}, {"en": "In the end, bamboo weaving is more than just a way to make objects. It carries the memory of a civilization, the wisdom of our ancestors, and a deep respect for nature. The revival of this craft is not about turning back the clock; it is about weaving old threads into new patterns. With the efforts of passionate individuals, supportive policies, and modern technology, traditional craftsmanship can find a place in our modern world. As Wang Fang says, 'Every bamboo strip has a story. When we weave, we tell that story — and we also write a new one.' It is this human touch that gives the ancient craft its lasting charm and ensures it will not be forgotten. Indeed, bamboo weaving is a living \u003cspan class=\"kw\" data-ipa=\"ˈhɛrɪtɪdʒ\" data-def=\"遗产\"\u003eheritage\u003c/span\u003e that connects us to our ancestors and enriches our future.", "zh": "最终，竹编不仅仅是制造物品的一种方式。它承载着一个文明的记忆、我们祖先的智慧，以及对自然的深深敬意。这门手艺的复兴不是要逆转时光；而是把旧线编织成新图案。在充满热情的个体、支持性的政策和现代科技的努力下，传统手工艺可以在我们的现代世界中找到一席之地。正如王芳所说，“每一根竹条都有一个故事。当我们编织时，我们在讲述那个故事——同时也在书写一个新的故事。”正是这种人文触感赋予了古老手艺持久的魅力，并确保它不会被遗忘。的确，竹编是一种鲜活的遗产，将我们与祖先相连，并丰富我们的未来。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["The history of bamboo weaving in China.", "The challenges and revival of bamboo weaving.", "How to make bamboo products.", "The environmental benefits of bamboo."], "answer": 1, "explain": "主旨题。文章先讲竹编的衰落，再讲新一代的努力和新机遇，所以主旨是竹编面临的挑战和复兴。"}, {"q": "According to the passage, which of the following is a reason for the decline of bamboo weaving?", "options": ["The high cost of bamboo materials.", "The popularity of plastic products.", "The lack of government support.", "The difficulty of the craft itself."], "answer": 1, "explain": "细节题。文章第一段提到'As plastic products became cheap and widely available, the demand for handwoven bamboo items dropped sharply.' 因此塑料产品的普及是原因。"}, {"q": "What can be inferred about Wang Fang?", "options": ["She learned bamboo weaving from her grandfather.", "She is a traditional weaver without modern education.", "She is trying to combine tradition with modern design.", "She believes bamboo weaving will disappear soon."], "answer": 2, "explain": "推断题。根据她设计新产品如灯罩和电脑支架，可推断她努力将传统与现代结合。"}, {"q": "The word 'dilute' in paragraph 7 is closest in meaning to ______.", "options": ["weaken", "improve", "maintain", "change"], "answer": 0, "explain": "词义题。dilute原意'稀释'，此处'大规模生产可能会削弱传统品质'，所以与weaken同义。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

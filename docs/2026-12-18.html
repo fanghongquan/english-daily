@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Glow Below 200 Meters: Life in the Deep Sea</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-18", "level": "CET-4", "title": "The Glow Below 200 Meters: Life in the Deep Sea", "title_zh": "200米以下的微光：深海生命", "intro_zh": "本文约529词，介绍深海生物如何适应黑暗、高压和寒冷的环境，并涉及生物发光、热液喷口和巨型生物等有趣现象。", "paragraphs": [{"en": "The ocean looks calm from a boat, but below the surface it becomes another world. Sunlight fades quickly and disappears around 200 meters. Most of the sea is dark, cold, and under huge \u003cspan class=\"kw\" data-ipa=\"/ˈpreʃər/\" data-def=\"压力\"\u003epressure\u003c/span\u003e. Yet this deep zone is not empty. It is home to strange animals that have learned to live where humans would need a special submarine.", "zh": "从船上望去，海洋平静，但水面之下却是另一个世界。阳光迅速变暗，在约200米处消失。大部分海洋黑暗、寒冷，承受着巨大的压力。然而这片深海并非空无一物。这里生活着奇特的动物，它们已学会在人类需要特殊潜艇才能到达的地方生存。"}, {"en": "\u003cspan class=\"kw\" data-ipa=\"/depθ/\" data-def=\"深度\"\u003eDepth\u003c/span\u003e matters. Every 10 meters of water adds about one atmosphere of pressure. In the deepest trench, the pressure is more than 1,000 times that at the surface. A simple plastic cup sent down can shrink to the size of a thumb. Animals there, however, do not collapse. Their bodies are built to balance the water pressure inside and outside. This is why engineers design strong materials for deep-sea machines.", "zh": "深度很重要。每下潜10米，水压约增加一个大气压。在最深的海沟，压力是海面的1000多倍。一个简单的塑料杯被送到那里会缩小到拇指大小。然而那里的动物并不会被压垮。它们的身体能够平衡内外的水压。这就是工程师为深海机器设计坚固材料的原因。"}, {"en": "Many deep-sea creatures \u003cspan class=\"kw\" data-ipa=\"/əˈdæpt/\" data-def=\"适应\"\u003eadapt\u003c/span\u003e in surprising ways. Some are transparent, so they are nearly invisible in the dim light. Others have soft, jelly-like bodies that do not break under pressure. A few have no bones at all. Instead of fighting the deep, they save energy and let the water support them. This slow lifestyle helps them live for many years.", "zh": "许多深海生物以惊人的方式适应环境。有些是透明的，因此在微弱光线下几乎看不见。另一些有柔软如果冻般的身体，在压力下不会破裂。还有一些完全没有骨头。它们不与深海对抗，而是节省能量，让水支撑自己。这种缓慢的生活方式帮助它们活很多年。"}, {"en": "Light is rare down there, so many animals make their own. This ability is called bioluminescence. A common example is the anglerfish, which carries a glowing lure above its mouth. In the dark, small fish swim toward the light and become dinner. Other animals use light to confuse enemies or to signal partners. Scientists believe that most deep-sea animals can produce some kind of light. The light is produced by chemical reactions in their bodies.", "zh": "那里光线稀少，所以许多动物自己发光。这种能力叫做生物发光。一个常见例子是鮟鱇鱼，它嘴上方带着发光的诱饵。在黑暗中，小鱼游向光亮，成为晚餐。其他动物用光迷惑敌人或向伴侣发信号。科学家认为大多数深海动物都能产生某种光。这种光由它们体内的化学反应产生。"}, {"en": "Transparency is another clever trick. A glass squid, for example, has a clear body, and its eyes can look upward for shadows. Because it is \u003cspan class=\"kw\" data-ipa=\"/trænsˈpærənt/\" data-def=\"透明的\"\u003etransparent\u003c/span\u003e, hungry predators may pass it by. Some deep-sea shrimp are also almost invisible. This does not mean they are weak; it means they have found a quiet way to \u003cspan class=\"kw\" data-ipa=\"/sərˈvaɪv/\" data-def=\"生存\"\u003esurvive\u003c/span\u003e in a place with nowhere to hide.", "zh": "透明是另一个聪明的把戏。例如玻璃鱿鱼有透明的身体，它的眼睛可以向上寻找影子。因为它是透明的，饥饿的捕食者可能从它身边游过。一些深海虾也几乎看不见。这并不意味着它们弱小；这意味着它们找到了一种安静的方式，在一个无处可藏的地方生存。"}, {"en": "The strangest deep-sea world may be around hydrothermal vents. These are cracks in the ocean floor where hot water shoots out, sometimes at 400°C. The water carries chemicals that support bacteria. Tiny animals, such as tube worms, live around the vents and feed on these bacteria. Tube worms have no mouth or stomach; they depend on the bacteria inside their bodies. This shows that life does not always need sunlight to begin. This ecosystem does not need sunlight at all.", "zh": "最奇特的深海世界可能在热液喷口附近。这些是海底的裂缝，热水从中喷出，温度有时达400°C。水携带支持细菌的化学物质。小动物，如管虫，生活在喷口周围，以这些细菌为食。管虫没有嘴或胃；它们依赖体内的细菌。这表明生命并不总是需要阳光才能开始。这个生态系统完全不需要阳光。"}, {"en": "Deep water also produces giants. A giant isopod can grow as long as a cat, and a giant squid may have eyes as large as dinner plates. Why do some animals become larger in the deep? Cold water and slow growth may be part of the answer. Every new \u003cspan class=\"kw\" data-ipa=\"/ˈɔːrɡənɪzəm/\" data-def=\"生物体\"\u003eorganism\u003c/span\u003e found there reminds us how little we know about the ocean.", "zh": "深水也产生巨兽。巨型等足虫可以长到猫那么长，大王乌贼的眼睛可能像餐盘那么大。为什么有些动物在深海变得更大？冷水和缓慢生长可能是部分答案。在那里发现的每一个新生物都提醒我们，我们对海洋知之甚少。"}, {"en": "Exploring the deep sea is difficult and expensive. Scientists use special cameras, robots, and submarines to study animals without harming them. Each trip brings new pictures and new questions. The deep sea is not a dead desert; it is a living, glowing world. The more we look, the more we wonder. Protecting it may be one of the most important tasks of our time.", "zh": "探索深海既困难又昂贵。科学家使用特殊相机、机器人和潜艇来研究动物而不伤害它们。每次航行都带来新图片和新问题。深海不是死亡沙漠；它是一个有生命、会发光的世界。我们看得越多，就越好奇。保护它可能是我们这个时代最重要的任务之一。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Deep-sea animals have developed unusual ways to live in a dark, high-pressure world.", "Deep-sea exploration is too expensive to be useful.", "Plastic cups can be used to measure ocean pressure.", "Sunlight is the only source of energy for ocean life."], "answer": 0, "explain": "文章主要介绍深海生物在黑暗、高压环境中的奇特适应方式，如透明身体、生物发光和依赖细菌生存等。"}, {"q": "What happens to a plastic cup sent to the deepest trench?", "options": ["It becomes larger.", "It shrinks to the size of a thumb.", "It turns transparent.", "It produces light."], "answer": 1, "explain": "第二段明确提到，一个简单的塑料杯被送到最深处会缩小到拇指大小。"}, {"q": "Why can tube worms live without a mouth or stomach?", "options": ["They eat small fish near the vents.", "They get food from bacteria inside their bodies.", "They use sunlight to make food.", "They absorb water through their skin."], "answer": 1, "explain": "第六段说明管虫没有嘴或胃，它们依赖体内的细菌，而细菌以热液喷口附近的化学物质为生。"}, {"q": "The word 'transparent' in paragraph 5 is closest in meaning to ______.", "options": ["clear", "heavy", "slow", "hungry"], "answer": 0, "explain": "transparent意为透明的，与clear意思最接近。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

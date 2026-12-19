@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Silk to Glass: The Caravan Exchange That Shaped the World</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -268,11 +248,9 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-08-15", "level": "CET-4", "title": "From Silk to Glass: The Caravan Exchange That Shaped the World", "title_zh": "从丝绸到玻璃：重塑世界的商队贸易", "intro_zh": "本文约900词，适合CET-4水平，核心词汇约6个，句子难度适中。", "paragraphs": [{"en": "When people think of the ancient Silk Road, they often picture \u003cspan class=\"kw\" data-ipa=\"ˈkærəvæn\" data-def=\"商队\"\u003ecaravans\u003c/span\u003e loaded with valuable Chinese silk. But this legendary trade network carried far more than glossy cloth. It was a bridge between East and West, moving goods, ideas, and even diseases. For more than a thousand years, it connected the great empires of Han China, Parthia, and Rome. The two desires for silk and glass led to a lively \u003cspan class=\"kw\" data-ipa=\"ɪksˈtʃeɪndʒ\" data-def=\"交换；交流\"\u003eexchange\u003c/span\u003e of \u003cspan class=\"kw\" data-ipa=\"ˈlʌkʃəri\" data-def=\"奢侈品；奢侈的\"\u003eluxury\u003c/span\u003e goods. These products shaped economies and connected distant cultures. The Silk Road, in fact, was not a single road but a web of routes stretching over 7,000 kilometers from China to the Mediterranean Sea.", "zh": "当人们想到古代丝绸之路时，脑海中常会浮现满载贵重中国丝绸的商队。但这条传奇的贸易网络运输的远不止华丽布料。它是一座连接东西方的桥梁，不仅运输商品，还传播思想和疾病。一千多年来，它连接了汉帝国、帕提亚和罗马等伟大帝国。对丝绸和玻璃的追求引发了活跃的奢侈品交流。这些商品塑造了经济，联结了遥远的文化。事实上，丝绸之路并非一条单一道路，而是一个从中国延伸到地中海、总长超过7000公里的路线网。"}, {"en": "Silk was the engine that started it all. For centuries, China kept the secret of sericulture, the art of raising silkworms and weaving their cocoons into fine thread. In the imperial workshops, thousands of women worked to produce the finest bolts. A single bolt of silk could buy a man's freedom or a general's loyalty. Its value was so high that in ancient Rome, silk was weighed against gold. Because of this demand, silk became the primary \u003cspan class=\"kw\" data-ipa=\"kəˈmɑːdəti\" data-def=\"商品\"\u003ecommodity\u003c/span\u003e of the Silk Road, and the trade route itself was named after it. But silk alone did not make the route truly global. The road also carried wool, jade, horses, and spices from Central Asia, as well as precious metals. For example, the Chinese prized the famous 'heavenly horses' of Fergana.", "zh": "丝绸是启动这一切的引擎。几个世纪以来，中国一直保守着养蚕术的秘密，即饲养蚕虫并将其茧抽成细丝的艺术。在皇家工坊中，成千上万的妇女劳动，生产出最精美的绸缎。一匹丝绸可以买下一个人的自由，或赢得一位将军的忠诚。它的价值如此之高，在古罗马，丝绸被放在天平上与黄金对等。由于这种需求，丝绸成为丝绸之路的主要商品，整个贸易路线也因此得名。但丝绸本身并没有让这条路真正全球化。商路还运送来自中亚的羊毛、玉石、马匹和香料，以及贵金属。例如，中国人珍爱大宛的名马\"天马\"。"}, {"en": "The opening of the Silk Road is often credited to a Chinese envoy named Zhang Qian. Around 138 BCE, the Han emperor sent him westward to form alliances, and though he failed in his diplomatic mission, he returned with detailed reports of strange lands and riches. His journeys revealed that trade with Central Asia could be profitable and secure. Over time, Chinese rulers encouraged merchants to follow his path. Eventually, private traders, not governments, brought the route to life. They organized large caravans that could include hundreds of camels, each loaded with silk, bronze mirrors, or lacquerware to the West. In return, they brought back horses, grapes, alfalfa, and even new musical instruments. These caravans were the lifeline of the Silk Road, and they operated on a schedule that could take a year or more for a one-way trip.", "zh": "丝绸之路的开辟通常归功于中国使节张骞。公元前138年左右，汉朝皇帝派他西行结盟。虽然他的外交使命失败了，但他带回了关于异域和财富的详细报告。他的经历表明，与中亚的贸易既有利可图又安全。随着时间的推移，中国统治者鼓励商人沿他的足迹前行。最终，不是政府，而是私人商人使这条路线活跃起来。他们组织起庞大的商队，有时包括数百头骆驼，满载丝绸、铜镜和漆器运往西方。作为回报，他们带回马匹、葡萄、苜蓿，甚至新的乐器。这些商队是丝绸之路的生命线，它们的行程往往单向就需要一年或更长时间。"}, {"en": "Life on the road was harsh. Caravans had to cross deserts that were scorching by day and freezing at night. Water was scarce, and sandstorms could swallow a whole line of beasts. Merchants also faced the constant threat of bandits. Yet they pressed on, because the potential profit was enormous. To survive, they traveled in groups, moved at night, and used landmarks to navigate. The most famous route ran from Chang'an through the Hexi Corridor, crossed the Taklamakan Desert, and then split into northern and southern paths before meeting again at Kashgar. The landscape was often \u003cspan class=\"kw\" data-ipa=\"ˈdɛsələt\" data-def=\"荒凉的；无人烟的\"\u003edesolate\u003c/span\u003e, with no villages for days. Caravan leaders had to calculate exactly how much food and water each animal needed, and a single mistake could mean disaster.", "zh": "旅途生活十分艰苦。商队必须穿越白天灼热、夜晚严寒的沙漠。水十分稀缺，沙暴可以吞噬一整队牲畜。商人还经常面临盗贼的威胁。然而他们继续前行，因为潜在利润巨大。为了生存，他们结伴而行，在夜间赶路，利用地标导航。最著名的路线从长安出发，经河西走廊，穿越塔克拉玛干沙漠，然后分成南北两条支线，最后在喀什汇合。沿途景观往往荒凉，数日不见村庄。商队首领必须精确计算每头牲畜所需的食物和水，一个失误就可能导致灾难。"}, {"en": "While silk flowed west, glass traveled east. The Roman Empire was famous for its glassmaking, producing transparent bowls and colored jewelry that astonished the Chinese. In fact, Chinese records from the 1st century CE mention 'sea-mud glass' from distant lands. Because the secret of making clear glass was unknown in China for a long time, imported glass was considered more precious than gold or gems. After seeing these exquisite objects, Chinese artisans began to experiment and eventually learned to \u003cspan class=\"kw\" data-ipa=\"ˈɪmɪteɪt\" data-def=\"模仿；仿造\"\u003eimitate\u003c/span\u003e Roman techniques. But they did not copy them exactly. Instead, they developed new styles, such as the famous 'glazed pottery' that later influenced ceramics across Asia. This is a perfect example of how the Silk Road did more than move objects – it transferred skills and inspired innovation.", "zh": "当丝绸流向西方时，玻璃则向东传播。罗马帝国以玻璃制造闻名，生产出令中国人惊叹的透明碗和彩色珠宝。事实上，公元1世纪的中国文献提到了来自遥远国度的\"海泥玻璃\"。由于中国长时间不清楚制造透明玻璃的方法，进口玻璃被视为比黄金和宝石更珍贵。看到这些精美器物后，中国工匠开始尝试，最终学会了模仿罗马技术。但他们并非完全照搬，而是发展出新的风格，例如后来影响亚洲陶瓷业的著名\"釉陶\"。这完美地说明了丝绸之路不仅仅是运送物品，还传播了技艺，激发了创新。"}, {"en": "Beyond silk and glass, the most valuable shipment moving along the Silk Road may have been knowledge. Paper, invented in China, reached the Arab world and then Europe, changing how people recorded and shared information. Along the way, merchants carried mathematical ideas, astronomical knowledge, and medical treatments. The spread of Buddhism from India to China via these routes is another powerful example. The famous Dunhuang caves contain murals and manuscripts that tell of traders and pilgrims meeting in oasis towns. One vivid story tells of a Sogdian merchant named Miwnay, whose letters from the 4th century CE describe a network of contacts stretching from Central Asia to China. These letters are among the earliest personal records of trade on the route. They also show that even small-scale merchants could survive by adapting to many different cultures.", "zh": "除了丝绸和玻璃，丝绸之路沿途最珍贵的货物也许是知识。中国发明的纸张传到阿拉伯世界，再传入欧洲，改变了人们记录和分享信息的方式。一路上，商人传播数学思想、天文知识和医疗方法。佛教通过这条路从印度传到中国，又是一个有力的例子。著名敦煌石窟中的壁画和手稿讲述了商人和朝圣者在绿洲城镇相遇的故事。其中一个生动的故事讲述了一位名为米奈的粟特商人，他4世纪的书信描述了从中亚延伸到中国的庞大联系网络。这些信件是丝绸之路上最早的私人贸易记录之一。它们还表明，即使是小商贩也能通过适应多种文化而生存。"}, {"en": "The cities on the Silk Road were where all these exchanges came together. Samarkand, Bukhara, and Dunhuang became melting pots of culture and commerce. A typical bazaar in Samarkand might sell Chinese silk, Roman glass, Indian spices, and local melons side by side. The merchants themselves were often multilingual, moving easily between markets. They relied on trust and shared customs. One fifteenth-century caravan leader is said to have kept a ledger of dozens of transactions, recording prices for pepper, textiles, and jade. Such records show that trade was not just about luxury; it also included everyday goods. The constant flow of people made these cities tremendously wealthy and open to new ideas. For instance, Samarkand grew to be one of the largest cities in Central Asia, with a population of over a hundred thousand at its peak.", "zh": "丝绸之路上的城市是所有这些交流交汇的地方。撒马尔罕、布哈拉和敦煌成为文化和商业的大熔炉。在撒马尔罕的典型市集上，中国丝绸、罗马玻璃、印度香料和当地甜瓜可能并排出售。商人本身通常通晓多种语言，在不同市场间自如穿梭。他们依靠信任和共享的习俗。据说，一位15世纪的商队首领保存着一本账本，记录了数十笔交易，包括胡椒、纺织品和玉石的价格。这些记录表明，贸易不仅涉及奢侈品，还包括日常商品。不断流动的人口使这些城市极其富庶，并且乐于接受新思想。例如，撒马尔罕在鼎盛时期成为中亚最大的城市之一，人口超过十万。"}, {"en": "The Silk Road declined after the rise of sea routes, but its legacy never disappeared. Today, the spirit of the Silk Road continues in modern agreements like the Belt and Road Initiative. New trains now run from China to Europe, carrying electronic goods and clothing. Yet the ancient story still reminds us that trade is not merely a transaction; it is a conversation between cultures. The caravan is gone, but the exchange of ideas is stronger than ever. As one scholar put it, 'The Silk Road was the first international internet.' Indeed, the journeys of merchants and the goods they traded woven a web of connections that would shape the world for thousands of years. Even today, we see the marks of this ancient web in the world's shared tastes, technologies, and religions.", "zh": "丝绸之路在海路兴起后逐渐衰落，但其遗产从未消失。今天，丝绸之路的精神延续到\"一带一路\"倡议等现代合作中。如今，新列车从中国开往欧洲，运送电子产品和服装。然而，这个古老的故事仍提醒我们，贸易不仅仅是交易，更是文化间的对话。商队已经消失，但思想交流比以往任何时候都更加强烈。正如一位学者所说：\"丝绸之路是第一个国际互联网。\"的确，商人的旅程和他们交易的货物织成了一张联系之网，塑造了世界数千年。即使在今天，我们仍能在全球共同的品味、技术和宗教中看到这张古老网络的印记。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["The Silk Road was mainly a route for trading silk.", "The Silk Road exchanged not only goods but also ideas and skills between East and West.", "Roman glass was more valuable than Chinese silk on the Silk Road.", "The Silk Road declined after sea routes became popular."], "answer": 1, "explain": "文章主要讲述丝绸之路如何成为东西方商品、技术、思想交流的通道，而不仅仅是丝绸贸易。选项B正确；A过于片面，C错误（文中未比较两者价值），D只是末尾提到的内容。"}, {"q": "According to the passage, why was silk highly valued in ancient Rome?", "options": ["Because it was difficult to weave.", "Because it was used as currency.", "Because it was weighed against gold.", "Because it was rare and expensive."], "answer": 2, "explain": "文中明确提到“silk was weighed against gold”，说明其价值与黄金相当，因此选C。A未提及，B未说作为货币，D虽是事实但不如C直接。"}, {"q": "What can be inferred about Chinese artisans before they saw Roman glass?", "options": ["They already knew how to make clear glass.", "They were unable to make clear glass.", "They had no interest in glass.", "They learned glassmaking from Rome earlier."], "answer": 1, "explain": "文中说“the secret of making clear glass was unknown in China”，说明中国工匠当时不会制造透明玻璃，因此推断B正确。"}, {"q": "The word 'desolate' in paragraph 4 is closest in meaning to:", "options": ["empty and without people", "dangerous and wild", "hot and dry", "poor and dirty"], "answer": 0, "explain": "'desolate'意为“荒凉的”，由后文“with no villages for days”可知，选择A“空无一人的”。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-08-15", "level": "CET-4", "title": "From Silk to Glass: The Caravan Exchange That Shaped the World", "title_zh": "从丝绸到玻璃：重塑世界的商队贸易", "intro_zh": "本文约1029词，适合CET-4水平，核心词汇约6个，句子难度适中。", "paragraphs": [{"en": "When people think of the ancient Silk Road, they often picture \u003cspan class=\"kw\" data-ipa=\"ˈkærəvæn\" data-def=\"商队\"\u003ecaravans\u003c/span\u003e loaded with valuable Chinese silk. But this legendary trade network carried far more than glossy cloth. It was a bridge between East and West, moving goods, ideas, and even diseases. For more than a thousand years, it connected the great empires of Han China, Parthia, and Rome. The two desires for silk and glass led to a lively \u003cspan class=\"kw\" data-ipa=\"ɪksˈtʃeɪndʒ\" data-def=\"交换；交流\"\u003eexchange\u003c/span\u003e of \u003cspan class=\"kw\" data-ipa=\"ˈlʌkʃəri\" data-def=\"奢侈品；奢侈的\"\u003eluxury\u003c/span\u003e goods. These products shaped economies and connected distant cultures. The Silk Road, in fact, was not a single road but a web of routes stretching over 7,000 kilometers from China to the Mediterranean Sea.", "zh": "当人们想到古代丝绸之路时，脑海中常会浮现满载贵重中国丝绸的商队。但这条传奇的贸易网络运输的远不止华丽布料。它是一座连接东西方的桥梁，不仅运输商品，还传播思想和疾病。一千多年来，它连接了汉帝国、帕提亚和罗马等伟大帝国。对丝绸和玻璃的追求引发了活跃的奢侈品交流。这些商品塑造了经济，联结了遥远的文化。事实上，丝绸之路并非一条单一道路，而是一个从中国延伸到地中海、总长超过7000公里的路线网。"}, {"en": "Silk was the engine that started it all. For centuries, China kept the secret of sericulture, the art of raising silkworms and weaving their cocoons into fine thread. In the imperial workshops, thousands of women worked to produce the finest bolts. A single bolt of silk could buy a man's freedom or a general's loyalty. Its value was so high that in ancient Rome, silk was weighed against gold. Because of this demand, silk became the primary \u003cspan class=\"kw\" data-ipa=\"kəˈmɑːdəti\" data-def=\"商品\"\u003ecommodity\u003c/span\u003e of the Silk Road, and the trade route itself was named after it. But silk alone did not make the route truly global. The road also carried wool, jade, horses, and spices from Central Asia, as well as precious metals. For example, the Chinese prized the famous 'heavenly horses' of Fergana.", "zh": "丝绸是启动这一切的引擎。几个世纪以来，中国一直保守着养蚕术的秘密，即饲养蚕虫并将其茧抽成细丝的艺术。在皇家工坊中，成千上万的妇女劳动，生产出最精美的绸缎。一匹丝绸可以买下一个人的自由，或赢得一位将军的忠诚。它的价值如此之高，在古罗马，丝绸被放在天平上与黄金对等。由于这种需求，丝绸成为丝绸之路的主要商品，整个贸易路线也因此得名。但丝绸本身并没有让这条路真正全球化。商路还运送来自中亚的羊毛、玉石、马匹和香料，以及贵金属。例如，中国人珍爱大宛的名马\"天马\"。"}, {"en": "The opening of the Silk Road is often credited to a Chinese envoy named Zhang Qian. Around 138 BCE, the Han emperor sent him westward to form alliances, and though he failed in his diplomatic mission, he returned with detailed reports of strange lands and riches. His journeys revealed that trade with Central Asia could be profitable and secure. Over time, Chinese rulers encouraged merchants to follow his path. Eventually, private traders, not governments, brought the route to life. They organized large caravans that could include hundreds of camels, each loaded with silk, bronze mirrors, or lacquerware to the West. In return, they brought back horses, grapes, alfalfa, and even new musical instruments. These caravans were the lifeline of the Silk Road, and they operated on a schedule that could take a year or more for a one-way trip.", "zh": "丝绸之路的开辟通常归功于中国使节张骞。公元前138年左右，汉朝皇帝派他西行结盟。虽然他的外交使命失败了，但他带回了关于异域和财富的详细报告。他的经历表明，与中亚的贸易既有利可图又安全。随着时间的推移，中国统治者鼓励商人沿他的足迹前行。最终，不是政府，而是私人商人使这条路线活跃起来。他们组织起庞大的商队，有时包括数百头骆驼，满载丝绸、铜镜和漆器运往西方。作为回报，他们带回马匹、葡萄、苜蓿，甚至新的乐器。这些商队是丝绸之路的生命线，它们的行程往往单向就需要一年或更长时间。"}, {"en": "Life on the road was harsh. Caravans had to cross deserts that were scorching by day and freezing at night. Water was scarce, and sandstorms could swallow a whole line of beasts. Merchants also faced the constant threat of bandits. Yet they pressed on, because the potential profit was enormous. To survive, they traveled in groups, moved at night, and used landmarks to navigate. The most famous route ran from Chang'an through the Hexi Corridor, crossed the Taklamakan Desert, and then split into northern and southern paths before meeting again at Kashgar. The landscape was often \u003cspan class=\"kw\" data-ipa=\"ˈdɛsələt\" data-def=\"荒凉的；无人烟的\"\u003edesolate\u003c/span\u003e, with no villages for days. Caravan leaders had to calculate exactly how much food and water each animal needed, and a single mistake could mean disaster.", "zh": "旅途生活十分艰苦。商队必须穿越白天灼热、夜晚严寒的沙漠。水十分稀缺，沙暴可以吞噬一整队牲畜。商人还经常面临盗贼的威胁。然而他们继续前行，因为潜在利润巨大。为了生存，他们结伴而行，在夜间赶路，利用地标导航。最著名的路线从长安出发，经河西走廊，穿越塔克拉玛干沙漠，然后分成南北两条支线，最后在喀什汇合。沿途景观往往荒凉，数日不见村庄。商队首领必须精确计算每头牲畜所需的食物和水，一个失误就可能导致灾难。"}, {"en": "While silk flowed west, glass traveled east. The Roman Empire was famous for its glassmaking, producing transparent bowls and colored jewelry that astonished the Chinese. In fact, Chinese records from the 1st century CE mention 'sea-mud glass' from distant lands. Because the secret of making clear glass was unknown in China for a long time, imported glass was considered more precious than gold or gems. After seeing these exquisite objects, Chinese artisans began to experiment and eventually learned to \u003cspan class=\"kw\" data-ipa=\"ˈɪmɪteɪt\" data-def=\"模仿；仿造\"\u003eimitate\u003c/span\u003e Roman techniques. But they did not copy them exactly. Instead, they developed new styles, such as the famous 'glazed pottery' that later influenced ceramics across Asia. This is a perfect example of how the Silk Road did more than move objects – it transferred skills and inspired innovation.", "zh": "当丝绸流向西方时，玻璃则向东传播。罗马帝国以玻璃制造闻名，生产出令中国人惊叹的透明碗和彩色珠宝。事实上，公元1世纪的中国文献提到了来自遥远国度的\"海泥玻璃\"。由于中国长时间不清楚制造透明玻璃的方法，进口玻璃被视为比黄金和宝石更珍贵。看到这些精美器物后，中国工匠开始尝试，最终学会了模仿罗马技术。但他们并非完全照搬，而是发展出新的风格，例如后来影响亚洲陶瓷业的著名\"釉陶\"。这完美地说明了丝绸之路不仅仅是运送物品，还传播了技艺，激发了创新。"}, {"en": "Beyond silk and glass, the most valuable shipment moving along the Silk Road may have been knowledge. Paper, invented in China, reached the Arab world and then Europe, changing how people recorded and shared information. Along the way, merchants carried mathematical ideas, astronomical knowledge, and medical treatments. The spread of Buddhism from India to China via these routes is another powerful example. The famous Dunhuang caves contain murals and manuscripts that tell of traders and pilgrims meeting in oasis towns. One vivid story tells of a Sogdian merchant named Miwnay, whose letters from the 4th century CE describe a network of contacts stretching from Central Asia to China. These letters are among the earliest personal records of trade on the route. They also show that even small-scale merchants could survive by adapting to many different cultures.", "zh": "除了丝绸和玻璃，丝绸之路沿途最珍贵的货物也许是知识。中国发明的纸张传到阿拉伯世界，再传入欧洲，改变了人们记录和分享信息的方式。一路上，商人传播数学思想、天文知识和医疗方法。佛教通过这条路从印度传到中国，又是一个有力的例子。著名敦煌石窟中的壁画和手稿讲述了商人和朝圣者在绿洲城镇相遇的故事。其中一个生动的故事讲述了一位名为米奈的粟特商人，他4世纪的书信描述了从中亚延伸到中国的庞大联系网络。这些信件是丝绸之路上最早的私人贸易记录之一。它们还表明，即使是小商贩也能通过适应多种文化而生存。"}, {"en": "The cities on the Silk Road were where all these exchanges came together. Samarkand, Bukhara, and Dunhuang became melting pots of culture and commerce. A typical bazaar in Samarkand might sell Chinese silk, Roman glass, Indian spices, and local melons side by side. The merchants themselves were often multilingual, moving easily between markets. They relied on trust and shared customs. One fifteenth-century caravan leader is said to have kept a ledger of dozens of transactions, recording prices for pepper, textiles, and jade. Such records show that trade was not just about luxury; it also included everyday goods. The constant flow of people made these cities tremendously wealthy and open to new ideas. For instance, Samarkand grew to be one of the largest cities in Central Asia, with a population of over a hundred thousand at its peak.", "zh": "丝绸之路上的城市是所有这些交流交汇的地方。撒马尔罕、布哈拉和敦煌成为文化和商业的大熔炉。在撒马尔罕的典型市集上，中国丝绸、罗马玻璃、印度香料和当地甜瓜可能并排出售。商人本身通常通晓多种语言，在不同市场间自如穿梭。他们依靠信任和共享的习俗。据说，一位15世纪的商队首领保存着一本账本，记录了数十笔交易，包括胡椒、纺织品和玉石的价格。这些记录表明，贸易不仅涉及奢侈品，还包括日常商品。不断流动的人口使这些城市极其富庶，并且乐于接受新思想。例如，撒马尔罕在鼎盛时期成为中亚最大的城市之一，人口超过十万。"}, {"en": "The Silk Road declined after the rise of sea routes, but its legacy never disappeared. Today, the spirit of the Silk Road continues in modern agreements like the Belt and Road Initiative. New trains now run from China to Europe, carrying electronic goods and clothing. Yet the ancient story still reminds us that trade is not merely a transaction; it is a conversation between cultures. The caravan is gone, but the exchange of ideas is stronger than ever. As one scholar put it, 'The Silk Road was the first international internet.' Indeed, the journeys of merchants and the goods they traded woven a web of connections that would shape the world for thousands of years. Even today, we see the marks of this ancient web in the world's shared tastes, technologies, and religions.", "zh": "丝绸之路在海路兴起后逐渐衰落，但其遗产从未消失。今天，丝绸之路的精神延续到\"一带一路\"倡议等现代合作中。如今，新列车从中国开往欧洲，运送电子产品和服装。然而，这个古老的故事仍提醒我们，贸易不仅仅是交易，更是文化间的对话。商队已经消失，但思想交流比以往任何时候都更加强烈。正如一位学者所说：\"丝绸之路是第一个国际互联网。\"的确，商人的旅程和他们交易的货物织成了一张联系之网，塑造了世界数千年。即使在今天，我们仍能在全球共同的品味、技术和宗教中看到这张古老网络的印记。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["The Silk Road was mainly a route for trading silk.", "The Silk Road exchanged not only goods but also ideas and skills between East and West.", "Roman glass was more valuable than Chinese silk on the Silk Road.", "The Silk Road declined after sea routes became popular."], "answer": 1, "explain": "文章主要讲述丝绸之路如何成为东西方商品、技术、思想交流的通道，而不仅仅是丝绸贸易。选项B正确；A过于片面，C错误（文中未比较两者价值），D只是末尾提到的内容。"}, {"q": "According to the passage, why was silk highly valued in ancient Rome?", "options": ["Because it was difficult to weave.", "Because it was used as currency.", "Because it was weighed against gold.", "Because it was rare and expensive."], "answer": 2, "explain": "文中明确提到“silk was weighed against gold”，说明其价值与黄金相当，因此选C。A未提及，B未说作为货币，D虽是事实但不如C直接。"}, {"q": "What can be inferred about Chinese artisans before they saw Roman glass?", "options": ["They already knew how to make clear glass.", "They were unable to make clear glass.", "They had no interest in glass.", "They learned glassmaking from Rome earlier."], "answer": 1, "explain": "文中说“the secret of making clear glass was unknown in China”，说明中国工匠当时不会制造透明玻璃，因此推断B正确。"}, {"q": "The word 'desolate' in paragraph 4 is closest in meaning to:", "options": ["empty and without people", "dangerous and wild", "hot and dry", "poor and dirty"], "answer": 0, "explain": "'desolate'意为“荒凉的”，由后文“with no villages for days”可知，选择A“空无一人的”。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

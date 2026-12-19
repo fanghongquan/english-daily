@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Day Bread Stopped Being Bread: What a Second Language Really Changes</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-10-26", "level": "CET-4", "title": "The Day Bread Stopped Being Bread: What a Second Language Really Changes", "title_zh": "面包不再是面包的那一天：第二语言真正改变了什么", "intro_zh": "本文约571词，共8段。文章从留学生在柏林厨房里的一个小发现出发，谈到学外语对思维方式、注意力、老年记忆、倾听习惯和实际机会的几层好处，配有6个CET-4核心词的音标与释义，文末有4道阅读理解题。", "paragraphs": [{"en": "In a small kitchen in Berlin, a Chinese student named Lin picked up a packet of flour and read the word on the label: Brot. She had known the English word bread for ten years. But standing there, she suddenly understood what no teacher had told her. Brot is not bread. It is darker, heavier, sliced thick for a cold breakfast. One small word had quietly carried a whole way of eating.", "zh": "在柏林的一间小厨房里，一位姓林的中国留学生拿起一袋面粉，读着包装上的那个词：Brot。她认识英语单词 bread 已经十年了。但站在那里的时候，她忽然明白了一件没有老师告诉过她的事。Brot 并不等于 bread。它颜色更深、分量更重、切得更厚，是配寒冷早餐吃的。一个小小的词，悄悄承载了一整套饮食方式。"}, {"en": "This is the first gift a new language gives you: words do not line up neatly, one for one. English manages with a single verb, know, whether you mean a person or a fact. Chinese needs two. Once you have translated between them a few times, you slowly \u003cspan class=\"kw\" data-ipa=\"/əbˈzɔːrb/\" data-def=\"吸收；逐渐理解掌握\"\u003eabsorb\u003c/span\u003e a simple truth: your own language is not a transparent window on the world. It is a lens, with a shape of its own.", "zh": "这是新语言给你的第一份礼物：词语并不是一词对一词、整整齐齐地排好的。英语只用一个动词 know，不管你说的是认识一个人还是知道一件事；汉语则需要两个。当你在两种语言之间翻译过几次之后，你会慢慢领会一个简单的道理：你自己的语言并不是一扇透明的窗户，它是一块有自己形状的镜片。"}, {"en": "The second gift is quieter and slower to arrive. In a study at the University of Edinburgh, researchers followed more than 800 people into their seventies. Those who had learned a second language, even after the age of eighteen, scored better on tests of attention and \u003cspan class=\"kw\" data-ipa=\"/ˈfleksəbl/\" data-def=\"灵活的；可变通的\"\u003eflexible\u003c/span\u003e thinking — the ability to switch focus without losing the thread. The advantage was not dramatic, but it was steady.", "zh": "第二份礼物更安静，来得也更慢。在爱丁堡大学的一项研究中，研究者追踪了八百多人一直到他们七十多岁。那些学过第二语言的人——哪怕是在十八岁之后才学的——在注意力和灵活思维的测试中得分更高；所谓灵活思维，就是能够转换注意力又不丢掉思路的能力。这种优势并不惊人，但很稳定。"}, {"en": "Other research looks at what happens much later in life. The psychologist Ellen Bialystok studied 648 patients with a serious memory illness. The \u003cspan class=\"kw\" data-ipa=\"/baɪˈlɪŋɡwəl/\" data-def=\"双语的；会说两种语言的\"\u003ebilingual\u003c/span\u003e patients, who used two languages every day, showed the first \u003cspan class=\"kw\" data-ipa=\"/ˈsɪmptəm/\" data-def=\"症状\"\u003esymptoms\u003c/span\u003e about four years later than patients who spoke only one. Bialystok is careful with her words: a second language does not prevent the illness. It seems to build a reserve that hides the damage for longer.", "zh": "另一些研究关注的是人生更晚阶段的状况。心理学家埃伦·比亚韦斯托克研究了648位患有严重记忆疾病的病人。那些每天使用两种语言的双语病人，初次出现症状的时间比只说一种语言的病人晚大约四年。比亚韦斯托克措辞很谨慎：第二语言并不能预防这种疾病，它似乎只是积累起一种储备，让损伤被隐藏得更久一些。"}, {"en": "Why should talking help the brain? Because using two languages is a daily exercise in stopping yourself. Every time a bilingual person opens their mouth, both languages wake up at once, and the mind must hold one down while the other speaks. That happens hundreds of times a day, in ordinary conversation, with no special training. It is less like lifting weights and more like a traffic officer guiding two busy lanes into one.", "zh": "为什么说话会对大脑有帮助？因为使用两种语言本身就是一种天天进行的自我克制练习。双语者每次开口，两套语言会同时被唤醒，大脑必须压住其中一套，让另一套说话。这在普通日常对话中每天要发生几百次，而且不需要任何专门训练。它不太像在健身房举重，更像是交警把两条繁忙的车道并成一条。"}, {"en": "There is a social benefit too, and it is easy to overlook. Learning a language makes people better listeners. When you are unsure of a word, you ask again; you watch faces and hands; you accept being slow. A Chinese engineer on a joint project said the sentence he used most was: 'Sorry, could you say that again, more slowly?' He expected to lose face. Instead his foreign colleagues trusted him more, because he never pretended to understand.", "zh": "还有一层社交上的好处，很容易被忽略。学一门外语会让人更会倾听。当你拿不准某个词时，你会再问一遍；你会去看对方的表情和手势；你能接受自己慢一点。一位参加联合项目的中国工程师说，他用得最多的一句话是：\"抱歉，你能再说一遍吗，慢一点？\"他本以为会丢面子，结果外国同事反而更信任他，因为他从不假装听懂了。"}, {"en": "Then there are the practical rewards. A second language widens the shelf of books, films and news you can reach without a translator. In Europe, more than half of adults say they can hold a conversation in a language other than their mother tongue, and many jobs quietly expect it. The skill rarely appears on a list of requirements; it simply makes doors open a little more easily.", "zh": "接着是实际的好处。第二语言会拓宽你的书架：书、电影、新闻，你不必借助翻译就能直接接触。在欧洲，超过一半的成年人说自己能用母语之外的语言交谈，而许多工作岗位会悄悄地对这一点有所期待。这项能力很少出现在招聘要求的清单上，它只是让门打开得稍微容易一些。"}, {"en": "None of this arrives quickly. The gains are \u003cspan class=\"kw\" data-ipa=\"/ˈɡrædʒuəl/\" data-def=\"逐渐的；逐步的\"\u003egradual\u003c/span\u003e, and the first months can feel like walking uphill in sand. But fifteen honest minutes a day, kept up for a year, will change how you hear the world. The reward is not perfect grammar. It is a second pair of eyes, and a small permanent doubt about the idea that your first language is the only one that describes things correctly.", "zh": "这一切都不会来得很快。收获是渐进的，头几个月感觉像在沙子里上坡。但每天实实在在的十五分钟，坚持一年，就会改变你听世界的方式。回报并不是完美的语法，而是第二双眼睛，以及一种小小的、长久的怀疑：怀疑\"你的母语是唯一能正确描述事物的语言\"这个想法。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How to memorize foreign words in a short time", "The wider benefits that learning a second language brings", "The differences between European and Chinese eating habits", "Why adults usually fail to learn a new language"], "answer": 1, "explain": "主旨题。全文从柏林厨房的小故事入手，依次讲外语带来的认知、防老、社交、实际机会等层面的好处，因此B正确。A、D文中未讨论，C只是开头的引子。"}, {"q": "According to the study at the University of Edinburgh, people who learned a second language in adulthood", "options": ["gradually forgot their first language", "did better on tests of attention and flexible thinking", "were more likely to travel and live abroad", "could pick up new words faster than children"], "answer": 1, "explain": "细节题。第三段明确说明，十八岁以后学第二语言的人在注意力和灵活思维测试中得分更高，并且这种优势稳定，故选B。其余三项在文中均无依据。"}, {"q": "What can be inferred from Bialystok's findings?", "options": ["Bilingual people never develop memory illness.", "A second language may delay the visible signs of a brain illness rather than prevent it.", "Patients with memory problems should stop learning languages.", "Only languages learned in childhood protect the brain."], "answer": 1, "explain": "推断题。第四段强调她措辞谨慎：第二语言并不预防疾病，而是积累一种储备，使损伤被隐藏得更久，即推迟症状出现，故选B。A、C、D都与原文相反或无依据。"}, {"q": "The word 'reserve' in paragraph 4 is closest in meaning to", "options": ["a supply kept for later use", "a strict official rule", "a booking for a seat or room", "a carefully written plan"], "answer": 0, "explain": "词义题。此处 reserve 指大脑中逐渐积累起来的一种\"储备\"，让损伤更晚显现，与A\"留待日后使用的储备\"最接近。B、C、D分别是该词的其他常见义项，不符合语境。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

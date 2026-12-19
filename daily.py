@@ -73,7 +73,6 @@ def main():
     ap.add_argument("--use-latest", action="store_true",
                     help="不生成新文章，直接用 articles/ 里最新一篇（内容引擎没接好时用）")
     ap.add_argument("--no-push", action="store_true")
-    ap.add_argument("--no-audio", action="store_true", help="跳过云端语音预生成")
     ap.add_argument("--force", action="store_true",
                     help="强制重新生成今天的文章并推送（即使已存在），用于手动重做当天内容")
     a = ap.parse_args()

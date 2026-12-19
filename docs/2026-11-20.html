@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Wall That Took 2,000 Years: How the Great Wall Was Really Built</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-20", "level": "CET-4", "title": "A Wall That Took 2,000 Years: How the Great Wall Was Really Built", "title_zh": "一道修了两千年的墙：长城究竟是怎么建成的", "intro_zh": "本文约516词，讲述长城并非一道墙，而是不同诸侯国与王朝在两千多年里陆续修建的一系列防线：从战国的夯土墙，到秦始皇的连接与北扩，再到因地制宜的建筑材料、修墙人的组成、烽火传讯系统，以及明代砖石长城与今天的保护修复，信息密度较高的文化科普短篇。", "paragraphs": [{"en": "Most visitors think the Great Wall is a single wall. It is not. It is a family of walls, built by different kingdoms and \u003cspan class=\"kw\" data-ipa=\"/ˈdaɪnəsti/\" data-def=\"朝代；王朝\"\u003edynasties\u003c/span\u003e over more than two thousand years. The stone sections near Beijing that appear on every postcard are only the youngest and most famous part of a much longer story.", "zh": "大多数游客以为长城只是一道墙。其实不是。它是一系列城墙，由不同的诸侯国与王朝在两千多年间陆续修建。今天出现在每张明信片上的北京附近石砌段落，只是这个漫长故事中年代最近、也最为人熟知的一部分。"}, {"en": "The story starts around the 7th century BC, when small states in northern China began to \u003cspan class=\"kw\" data-ipa=\"/kənˈstrʌkt/\" data-def=\"建造；构造\"\u003econstruct\u003c/span\u003e walls of packed earth and stone to keep out horsemen from the steppe. These early walls were short and rough, sometimes only two or three metres high. Packed earth was cheap, and local people could repair it after each rainy season. Later the states of Qin, Zhao and Yan pushed their walls further north as they opened new farmland.", "zh": "故事始于大约公元前7世纪，当时中国北方的小国开始用夯土和石块建造城墙，以阻挡来自草原的骑手。这些早期的墙又短又粗糙，有时只有两三米高。夯土便宜，当地人每个雨季过后都能自行修补。后来，秦、赵、燕三国向北开垦农田，也把城墙继续向北推。"}, {"en": "In 221 BC the First Emperor of Qin united China. He ordered his generals to join the old walls into one long line and to push it north. Old records say some 300,000 soldiers and workers took part. The Qin wall ran for thousands of kilometres, mostly of pressed earth, and demanded an enormous amount of human \u003cspan class=\"kw\" data-ipa=\"/ˈleɪbər/\" data-def=\"劳动；劳工\"\u003elabor\u003c/span\u003e. Guard posts stood at the main passes, and roads were built so that soldiers could move quickly.", "zh": "公元前221年，秦始皇统一中国。他命令将领们把旧城墙连接成一条长线，并向北延伸。古书记载，大约三十万士兵和劳役参与其中。秦长城绵延数千公里，多为夯土筑成，耗费了巨量的人力。主要关隘设有哨所驻守，还修筑道路，以便士兵迅速调动。"}, {"en": "Builders never used a single design. In the yellow-earth country of the middle reaches they pressed soil between wooden frames until it was hard as stone. In the western desert they laid reeds and gravel, layer upon layer, to resist the wind. In the mountains they cut local stone. Ming builders used bricks and a mortar made with sticky rice, and they carried nothing far if it could be found nearby.", "zh": "建造者从不只用一种设计。在黄河中游的黄土地区，人们把土夹在木框之间夯实，直到硬如石头。在西部沙漠，他们一层层铺上芦苇和砾石来抵御风沙。在山区，他们开凿当地的石头。明代的工匠用砖，以及用糯米调制的灰浆；凡在附近能找到的材料，绝不从远处搬运。"}, {"en": "Who built it? Soldiers in peacetime, farmers between harvests, and convicts sent north as punishment. Work was seasonal and often brutal. Many died, though the famous story of Lady Meng Jiang, whose tears are said to have brought a wall down, is legend rather than history. It still shows how heavy the memory of this work remains.", "zh": "是谁修建的？和平时期的士兵、收割间隙的农民，以及被发配北方的刑徒。工程按季节进行，往往极其艰苦。许多人死在这里；至于孟姜女哭倒长城的故事，属于传说而非史实。但它仍说明，这段劳役的记忆有多么沉重。"}, {"en": "The wall was never a simple \u003cspan class=\"kw\" data-ipa=\"/ˈbæriər/\" data-def=\"屏障；障碍\"\u003ebarrier\u003c/span\u003e. A rider could not cross a well-guarded pass, but the real system was the \u003cspan class=\"kw\" data-ipa=\"/ˈsɪɡnəl/\" data-def=\"信号\"\u003esignal\u003c/span\u003e towers: smoke by day, fire by night, so that a warning could travel hundreds of kilometres in hours. Behind the wall lay forts, supply towns and markets, and a single tower might hold a dozen men with food and arrows for a month. Goods and people still passed through the gates, with papers.", "zh": "长城从来不是一道简单的屏障。骑手无法越过守卫严密的关隘，但真正的系统是烽火台：白天放烟，夜里举火，警报能在数小时内传递数百公里。城墙之后是堡垒、补给城镇和集市；一座烽火台可容纳十余人，备有够吃一个月的粮食和箭矢。货物与人员依旧凭文书从关口通行。"}, {"en": "The wall we see today is mostly Ming work, from the 14th to the 17th century. Ming rulers faced strong nomad power to the north, so they rebuilt in brick and stone and added thousands of towers. A 2009 official survey measured every wall ever built at 21,196 kilometres, of which about 8,850 belong to the Ming.", "zh": "今天我们看到的长城主要是明代工程，建于14至17世纪。明廷面对北方强大的游牧势力，因此用砖石重建，并增建了数千座敌楼。2009年的一项官方调查测得历代长城总长为21196公里，其中约8850公里属于明长城。"}, {"en": "Today perhaps a third of the Ming wall has gone, worn away by wind and rain or lost to people taking bricks. Since 2006 a national law has protected it, and teams now \u003cspan class=\"kw\" data-ipa=\"/rɪˈstɔːr/\" data-def=\"修复；恢复\"\u003erestore\u003c/span\u003e damaged sections with traditional methods. At dawn, walkers still climb quiet ridges where the wall \u003cspan class=\"kw\" data-ipa=\"/stretʃ/\" data-def=\"延伸；伸展\"\u003estretches\u003c/span\u003e like a stone river into the mountains.", "zh": "如今明长城或许已有三分之一消失，被风雨侵蚀，或因人们取走砖石而损毁。自2006年起，一部国家法律对它加以保护，专业队伍也用传统方法修复受损段落。黎明时分，徒步者仍会爬上那些安静的山脊，看长城像一条石河，蜿蜒流入群山。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How the Great Wall was built and used over two thousand years.", "Why foreign visitors are so attracted to the Great Wall.", "How bricks and mortar were made in the Ming dynasty.", "How the story of Lady Meng Jiang became famous."], "answer": 0, "explain": "全文按时间顺序讲长城的修建：战国夯土墙、秦始皇连接北扩、因地制宜的材料、修墙者、烽火传讯系统、明代砖石长城与今日修复，因此主旨是长城两千多年间的建造与使用。B、C、D都只是文中一笔带过的细节或传说，不足以概括全文。"}, {"q": "According to the passage, what did the First Emperor of Qin do?", "options": ["He was the first ruler to build walls in northern China.", "He ordered the old walls to be joined into one line and extended north.", "He moved his capital to the yellow-earth country.", "He gave papers to merchants so they could pass the gates."], "answer": 1, "explain": "第三段明确指出：秦始皇下令把旧城墙连接成一条长线，并向北延伸，还设有哨所与道路。A错，因为第二段说明公元前7世纪的小国早已开始筑墙；C、D在文中没有依据。"}, {"q": "Why did the builders use different materials in different places?", "options": ["Because the government required a different style for each province.", "Because they used whatever could be found near the building site.", "Because stone was cheaper than earth everywhere in the north.", "Because bricks were not invented until modern times."], "answer": 1, "explain": "第四段列举三种做法：黄土区夯土、沙漠铺芦苇与砾石、山区凿石，并说凡附近能找到的材料绝不从远处搬运，可推断材料差异来自就地取材。A、C在文中没有依据，D与明代用砖的事实矛盾。"}, {"q": "In the last paragraph, the words 'has gone' most probably mean ______.", "options": ["has disappeared or been destroyed", "has been carefully repaired", "has become longer than before", "has been sold to other countries"], "answer": 0, "explain": "该句后紧跟“被风雨侵蚀，或因人们取砖而损毁”，可见has gone指“已经消失、损毁”，故选A。B、C与后文的修复和保护语境相反或无关，D在文中毫无依据。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Two Streets, Two Degrees: How Cities Are Finding Room to Grow Green</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-11-22", "level": "CET-4", "title": "Two Streets, Two Degrees: How Cities Are Finding Room to Grow Green", "title_zh": "两条街，两度温差：城市如何在缝隙里种出绿色", "intro_zh": "本文约 545 词，语言难度接近四级阅读真题，含 6 个四级核心词汇（concrete、shade、absorb、narrow、benefit、maintain）。文章以麦德林、首尔、新加坡、米兰的具体做法和数据为例，说明城市绿色空间的作用、落地方式与维护成本，适合练习细节定位与推理判断。", "paragraphs": [{"en": "On a hot afternoon in Medellín, Colombia, two streets can feel like two different cities. One is bare \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːnkriːt/\" data-def=\"混凝土；混凝土制的\"\u003econcrete\u003c/span\u003e, bright with heat. The other, only thirty metres away, is lined with trees, bamboo and flowering bushes. In 2019 the city planted thousands of plants along its roads and slopes. Local planners call the lines of green 'corridors', and researchers later found that some streets had become about two degrees cooler.", "zh": "在哥伦比亚的麦德林，一个炎热的下午，两条街能让人感觉像两座不同的城市。一条是裸露的混凝土，被晒得发亮。另一条相距不过三十米，两旁种着树木、竹子和开花的灌木。2019 年，这座城市在道路和坡地上种下了成千上万株植物。当地规划者把这些绿色带状区域称为“廊道”，研究者后来发现，一些街道的温度下降了约两度。"}, {"en": "A city is mostly made of hard surfaces. Concrete, asphalt and glass soak up sunlight all day and give it back slowly at night, which is why a city centre can be five degrees warmer than the countryside around it. Green space works against this. Leaves use sunlight to make food instead of turning it into heat, and they hold water that cools the air as it evaporates. On a street with old trees, the pavement beneath them can be ten degrees cooler than the open road, and that \u003cspan class=\"kw\" data-ipa=\"/ʃeɪd/\" data-def=\"阴凉处；树荫；背阴\"\u003eshade\u003c/span\u003e changes how people use the street.", "zh": "城市主要由坚硬的地面构成。混凝土、沥青和玻璃整天吸收阳光，夜里再慢慢释放出来，这就是市中心会比周边乡村高出五度的原因。绿色空间正好与之相抗。树叶用阳光制造养分，而不是把它变成热；叶片还储存水分，水蒸发时让空气变凉。在有大树的街上，树下的人行道可能比没有遮拦的路面低十度，而这片阴凉改变了人们使用街道的方式。"}, {"en": "Plants also deal with rain. When a storm hits a city that is covered in concrete, water has nowhere to go. It rushes into drains, and the drains overflow. Parks, gardens and even \u003cspan class=\"kw\" data-ipa=\"/ˈnæroʊ/\" data-def=\"狭窄的；窄小的\"\u003enarrow\u003c/span\u003e strips of grass beside a road \u003cspan class=\"kw\" data-ipa=\"/əbˈzɔːrb/\" data-def=\"吸收；吸进（液体、热量等）\"\u003eabsorb\u003c/span\u003e water like a sponge, holding it until it can sink slowly into the ground. Several older cities are now pulling up concrete and putting in small gardens for exactly this reason.", "zh": "植物还要应对雨水。当暴雨袭击一座被混凝土覆盖的城市时，水无处可去，只能冲进下水道，而下水道会溢出。公园、花园，甚至路边窄窄的草带，都能像海绵一样吸水，把水留住，让水慢慢渗入地下。如今有几座老城正因此撬开混凝土，改建成小花园。"}, {"en": "Then comes the question of room. Land in a city is expensive, and many neighbourhoods have no empty space at all. So some cities look up. Singapore requires new buildings to give back the garden they cover, by placing plants on roofs and walls. Milan's Bosco Verticale carries around 900 trees on two tower blocks, and the building stays cooler in summer because of them.", "zh": "接下来是空间问题。城市土地昂贵，许多街区根本没有空地。于是有些城市开始向上看。新加坡要求新建筑把占掉的花园还回来，办法是在屋顶和墙面上种植物。米兰的“垂直森林”在两栋高楼上种了约九百棵树，因为这些树，大楼在夏天更凉快。"}, {"en": "Others look at what is already there. Seoul removed a highway in 2003 and restored the stream that ran beneath it. The Cheonggyecheon is now a 5.8-kilometre park in the middle of the city, visited by tens of thousands of people every day, and the air around it is cooler than in neighbouring districts.", "zh": "另一些城市则着眼于已有之物。首尔在 2003 年拆掉了一条高架路，修复了它下面的河道。清溪川如今是市中心一座长 5.8 公里的公园，每天有数万人到访，周边的空气也比相邻城区凉爽。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"/ˈbenɪfɪt/\" data-def=\"益处；好处；受益\"\u003ebenefit\u003c/span\u003e is not only about temperature. Doctors in several countries now write 'park prescriptions': a walk among trees lowers stress and helps people sleep. Children who can reach a park without crossing a busy road play outside far more often. Shop owners on green streets often notice that more people stop, walk and spend. A well-used park is a public service, not just decoration.", "zh": "好处不只在温度上。好几个国家的医生现在会开“公园处方”：在树林中散步能减压、助眠。不必横穿车流就能到达公园的孩子，在户外玩耍的次数明显更多。绿树成荫的街道上，店主常会发现更多人停下来、走一走、花点钱。一个被充分使用的公园是一项公共服务，不只是装饰。"}, {"en": "None of this happens by itself. A park needs water, workers and money to \u003cspan class=\"kw\" data-ipa=\"/meɪnˈteɪn/\" data-def=\"维护；保养；维持\"\u003emaintain\u003c/span\u003e. A young tree may need watering for two summers before its roots reach deep, cool soil. Cities that set aside a small budget for care every year do far better than those that open a beautiful park once and then forget it. Care is the quiet half of the work.", "zh": "这一切都不会自动发生。一座公园需要水、人力和资金来维护。一棵小树可能要浇上两个夏天的水，根才能扎进深层凉爽的土壤里。每年留出一笔小小的养护预算的城市，远比那些风风光光建好一座漂亮公园、随后就不管了的城市做得好。养护是这项工作中安静的那一半。"}, {"en": "Perhaps the most useful lesson is that green space does not have to be a large park. A row of trees, a narrow strip of grass, a garden on a roof — each does a little. Spread them across a city, and the effect adds up. The green city is not built in one project; it is built street by street.", "zh": "也许最有用的启示是：绿色空间不必是一座大公园。一排树、一条窄草带、屋顶上的一块花园——每一个都起一点作用。把它们散布到整座城市，效果就会叠加。绿色城市不是靠一个工程建成的，而是一条街一条街地建成的。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Trees in cities are grown mainly to make streets look pretty.", "Cities are finding creative ways to add green space, and that space brings real benefits.", "Rooftop gardens are always cheaper than traditional parks.", "Drivers should give up their cars in city centres."], "answer": 1, "explain": "全文以麦德林、首尔、新加坡、米兰为例，说明城市如何在有限空间里增加绿地（道路绿化、屋顶墙面、修复河道），并指出绿地在降温、蓄水、健康和经济方面的实际好处，因此 B 概括最全面。A、C 过于片面，D 文中未提。"}, {"q": "According to the passage, what did Medellín do in 2019?", "options": ["It removed a highway and restored a stream.", "It required new buildings to put plants on roofs and walls.", "It planted thousands of plants along its roads and slopes.", "It built a 5.8-kilometre park in the city centre."], "answer": 2, "explain": "第一段明确写道 In 2019 the city planted thousands of plants along its roads and slopes，故答案为 C。A 和 D 是首尔清溪川的做法，B 是新加坡的规定，属于典型的细节张冠李戴。"}, {"q": "What can be inferred from the last two paragraphs?", "options": ["A park is finished once it is built and opened to the public.", "Long-term care costs as much attention as the first construction.", "Only very large parks can make a city cooler.", "Young trees need no water after they are planted."], "answer": 1, "explain": "倒数第二段说每年留出养护预算的城市远好于建完就忘的城市，最后一段又强调绿地不必很大、关键是“一条街一条街”地积累，可推知后期养护与最初建设同等重要，故选 B。A、D 与原文相反，C 与最后一段“不必是大公园”矛盾。"}, {"q": "The word 'corridors' in Paragraph 1 is closest in meaning to ______.", "options": ["tunnels built under the ground", "narrow strips that link one place to another", "rooms inside tall buildings", "groups of workers who plant trees"], "answer": 1, "explain": "此处 corridors 指麦德林沿道路和坡地种出的“绿色带状区域”，把不同地点连接起来，与 B“连接两地的狭长地带”最接近。原文说 these lines of green，说明是可看见的带状绿化，而不是地下隧道、室内房间或工人群体。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

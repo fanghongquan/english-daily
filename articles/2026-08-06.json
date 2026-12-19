@@ -3,7 +3,7 @@
   "level": "CET-4",
   "title": "Junk in Orbit: How Space Debris Threatens Our Satellite Age",
   "title_zh": "轨道上的垃圾：太空碎片如何威胁我们的卫星时代",
-  "intro_zh": "本文约900词，聚焦太空垃圾问题的成因、风险与清理方案，用具体数据说明其紧迫性。",
+  "intro_zh": "本文约577词，聚焦太空垃圾问题的成因、风险与清理方案，用具体数据说明其紧迫性。",
   "paragraphs": [
     {
       "en": "Since the launch of Sputnik in 1957, humanity has sent thousands of objects into space. Satellites have transformed communication, weather forecasting, and navigation. Yet every launch leaves behind more than a working satellite. It also leaves <span class=\"kw\" data-ipa=\"ˈdebriː\" data-def=\"碎片，残骸\">debris</span>: spent rocket stages, broken parts, and even tiny paint chips. These pieces now circle Earth at incredible speeds, posing a growing danger to active spacecraft.",

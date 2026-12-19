@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Building Your Financial Foundation: A Young Adult&#x27;s Guide to Saving and Investing</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -157,6 +150,20 @@
   #quiz-summary{display:none;margin:12px 0;padding:14px;border:1px solid var(--accent);
     background:var(--accent-soft);border-radius:12px;align-items:center;gap:8px;flex-wrap:wrap}
   #quiz-summary.show{display:flex} #quiz-result{font-weight:700;flex:1;min-width:180px}
+  .feedback-card{position:relative;overflow:hidden;margin:22px 0 4px;padding:18px 16px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .feedback-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--know),var(--accent),var(--fuzzy))}
+  .feedback-title{font-size:17px;font-weight:700;margin:0 0 3px}
+  .feedback-copy{font-size:12.5px;color:var(--sub);margin:0 0 13px}
+  .difficulty-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .difficulty-scale button{min-height:48px;border:1px solid var(--line);border-radius:10px;
+    background:var(--bg);color:var(--ink);font-size:13.5px;font-weight:600;padding:7px 5px;
+    cursor:pointer;transition:.15s}
+  .difficulty-scale button:hover{border-color:var(--accent)}
+  .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
+    border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
+  #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
   .en .tok{cursor:pointer}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
@@ -172,6 +179,9 @@
     .rvcard{padding:22px 14px}
     .rv-text{font-size:22px}
     .rv-grade button{padding:10px 16px;font-size:14px;min-width:80px}
+    .feedback-card{padding:16px 12px}
+    .difficulty-scale{gap:5px}
+    .difficulty-scale button{font-size:13px;padding:6px 3px}
   }
 </style>
 </head>
@@ -191,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -221,11 +219,21 @@
       <button class="icbtn" id="quiz-reset">重新作答</button></div>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <section id="difficulty-feedback" class="feedback-card" aria-labelledby="feedback-title">
+    <h2 id="feedback-title" class="feedback-title">这篇文章对你来说？</h2>
+    <p class="feedback-copy">凭第一感觉选择即可，之后也可以修改</p>
+    <div class="difficulty-scale" role="group" aria-label="文章阅读难度">
+      <button type="button" data-value="easy" aria-pressed="false">有点简单</button>
+      <button type="button" data-value="balanced" aria-pressed="false">刚刚好</button>
+      <button type="button" data-value="hard" aria-pressed="false">有点吃力</button>
+    </div>
+    <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
+  </section>
+
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -240,18 +248,20 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-07-11", "level": "CET-4", "title": "Building Your Financial Foundation: A Young Adult's Guide to Saving and Investing", "title_zh": "打下财务基础：年轻人储蓄与投资指南", "intro_zh": "本文约1000词，介绍年轻人如何开始理财，包括预算、储蓄和基础投资概念。", "paragraphs": [{"en": "Many young adults view \u003cspan class=\"kw\" data-ipa=\"ˈmʌni\" data-def=\"钱，货币\"\u003emoney\u003c/span\u003e management as a distant concern, something to worry about after landing a 'real job' or buying a house. However, the truth is that the habits you form in your early twenties can have an enormous impact on your future \u003cspan class=\"kw\" data-ipa=\"ˈfɪnænʃl\" data-def=\"财政的，金融的\"\u003efinancial\u003c/span\u003e freedom. Think of your finances like a \u003cspan class=\"kw\" data-ipa=\"ˈɡɑrdn\" data-def=\"花园\"\u003egarden\u003c/span\u003e: the seeds you plant today determine what you can harvest years later. The earlier you start, the more time your money has to grow through the power of compounding.", "zh": "许多年轻人认为理财是遥远的事，要等到找到“真正的工作”或买房后才需要担心。然而，事实是你在二十岁出头养成的习惯对未来财务自由的影响巨大。把你的财务想象成一个花园：你今天播下的种子决定了多年后你能收获什么。你开始得越早，你的钱就有越多时间通过复利的力量增长。"}, {"en": "The first step toward financial health is understanding where your money goes. A simple way is to keep a \u003cspan class=\"kw\" data-ipa=\"ˈbʌdʒɪt\" data-def=\"预算\"\u003ebudget\u003c/span\u003e for one month — write down every coffee, snack, and subscription. You might be surprised to find that small, regular \u003cspan class=\"kw\" data-ipa=\"ɪksˈpɛnsɪz\" data-def=\"费用，开支\"\u003eexpenses\u003c/span\u003e like a daily latte can add up to hundreds of dollars each month. Once you see the pattern, you can decide what truly matters to you and cut back on the rest. This doesn't mean giving up all fun — it means being \u003cspan class=\"kw\" data-ipa=\"maɪndfl\" data-def=\"留心的，注意的\"\u003emindful\u003c/span\u003e about your spending choices.", "zh": "迈向财务健康的第一步是了解你的钱去了哪里。一个简单的方法是做一个月的预算——记下每一杯咖啡、零食和订阅。你可能会惊讶地发现，像每天一杯拿铁这样的小额定期开支每月能累计到几百美元。一旦你看到模式，就可以决定什么对你真正重要，并削减其他开支。这并不意味着放弃所有乐趣——而是对你的消费选择保持留意。"}, {"en": "After tracking your spending, create a realistic budget using the popular 50/30/20 rule. According to this \u003cspan class=\"kw\" data-ipa=\"ˈgaɪdlaɪn\" data-def=\"指导方针\"\u003eguideline\u003c/span\u003e, 50% of your after-tax income goes to needs (rent, food, transport), 30% to wants (entertainment, dining out), and 20% to savings and debt repayment. Even if you cannot save the full 20% at first, saving anything — even 5% — is a good start. The key is to make saving a \u003cspan class=\"kw\" data-ipa=\"ˈreɡjələr\" data-def=\"有规律的，定期的\"\u003eregular\u003c/span\u003e habit, like paying a bill to your future self.", "zh": "在追踪支出后，使用流行的50/30/20规则创建一个现实的预算。根据这一指导方针，税后收入的50%用于需求（房租、食物、交通），30%用于想要的东西（娱乐、外出就餐），20%用于储蓄和偿还债务。即使一开始无法存够20%，存任何比例——哪怕5%——也是一个好的开始。关键是把储蓄变成一个定期习惯，就像给未来的自己付账单一样。"}, {"en": "Once you have some savings, consider opening a separate \u003cspan class=\"kw\" data-ipa=\"ˈsɪŋɪŋz əˈkaʊnt\" data-def=\"储蓄账户\"\u003esavings account\u003c/span\u003e for your emergency fund. This account should cover three to six months of living expenses for unexpected events like car repairs or medical bills. Having this safety net gives you peace of mind and prevents you from going into debt when life throws a \u003cspan class=\"kw\" data-ipa=\"ˈkɜrvbɔl\" data-def=\"曲线球，意外\"\u003ecurveball\u003c/span\u003e. Financial experts often stress that an emergency fund is the foundation of any solid financial plan.", "zh": "当你有了储蓄后，考虑开一个单独的储蓄账户作为应急基金。这个账户应覆盖三到六个月的生活开支，用于应对修车或医疗账单等意外事件。拥有这个安全网能让你安心，并防止在生活出现意外时负债。财务专家常常强调，应急基金是任何坚实财务计划的基础。"}, {"en": "Beyond saving, investing is the engine that builds long-term wealth. Many young people mistakenly believe investing requires a lot of money or expert knowledge. In fact, you can start with as little as $50 using \u003cspan class=\"kw\" data-ipa=\"ˈrɒbɑts\" data-def=\"机器人\"\u003erobots\u003c/span\u003e called robo-advisors, which create a \u003cspan class=\"kw\" data-ipa=\"daɪvərsəˌfaɪd\" data-def=\"多样化的\"\u003ediversified\u003c/span\u003e portfolio based on your goals and risk tolerance. The stock market has historically returned about 7-10% per year on average over the long run, far outpacing the interest from a typical savings account. Time is your greatest asset when investing.", "zh": "除了储蓄，投资是积累长期财富的引擎。许多年轻人错误地认为投资需要很多钱或专业知识。事实上，你可以用低至50美元通过名为智能投顾的机器人开始，它们会根据你的目标和风险承受能力创建一个多样化的投资组合。从长期来看，股市历史平均年回报率约为7-10%，远超普通储蓄账户的利息。投资时，时间是你最大的资产。"}, {"en": "If the idea of investing feels overwhelming, start with an \u003cspan class=\"kw\" data-ipa=\"ɪnˈdɛks fʌnd\" data-def=\"指数基金\"\u003eindex fund\u003c/span\u003e that tracks the entire stock market, like one that follows the S\u0026amp;P 500. This approach gives you instant diversification across hundreds of companies without needing to pick individual stocks. It's a low-cost, passive strategy that has consistently outperformed most active fund managers over time. Remember, investing is a marathon, not a sprint — stay \u003cspan class=\"kw\" data-ipa=\"ˈpeɪʃnt\" data-def=\"耐心的\"\u003epatient\u003c/span\u003e and avoid making emotional decisions based on short-term market ups and downs.", "zh": "如果投资想法令人不知所措，可以开始投资一只追踪整个股市的指数基金，比如追踪标普500指数的基金。这种方法让你立即分散投资于数百家公司，而无需挑选个股。这是一种低成本、被动的策略，长期来看其表现一直优于大多数主动型基金经理。记住，投资是一场马拉松，而不是短跑——保持耐心，避免基于短期市场波动做出情绪化决策。"}, {"en": "Another powerful concept is compound interest, which Albert Einstein supposedly called the 'eighth wonder of the world.' Compound interest means you earn interest not only on your original money but also on the interest you've already earned. For example, if you invest $1,000 at an 8% annual return, after 40 years it grows to over $21,700 — without adding a single extra dollar. This \u003cspan class=\"kw\" data-ipa=\"ˈmædʒɪk\" data-def=\"魔法，魔力\"\u003emagic\u003c/span\u003e only works if you give it enough time, which is exactly why starting early is so crucial.", "zh": "另一个强大的概念是复利，据说爱因斯坦称其为“世界第八大奇迹”。复利意味着你不仅从原始本金上赚取利息，还能从已赚取的利息上获得利息。例如，如果你投资1000美元，年回报率为8%，40年后它将增长到超过21700美元——而且没有额外投入一分钱。这种魔力只有在你给予足够时间时才有效，这正是尽早开始如此关键的原因。"}, {"en": "Finally, educate yourself continuously. Read books like 'The Simple Path to Wealth' or follow reputable personal finance blogs. Be cautious of get-rich-quick schemes — if something sounds too good to be true, it probably is. Building financial \u003cspan class=\"kw\" data-ipa=\"ˈseɪfɡɑrd\" data-def=\"保护，预防措施\"\u003esafeguard\u003c/span\u003e takes time and discipline, but every small step you take today moves you closer to a future where you have the \u003cspan class=\"kw\" data-ipa=\"friːdəm\" data-def=\"自由\"\u003efreedom\u003c/span\u003e to choose what you want to do with your life.", "zh": "最后，持续自我教育。阅读《通往财富的简单路径》等书籍，或关注信誉良好的个人理财博客。对快速致富的计划保持谨慎——如果某件事听起来好得令人难以置信，它很可能就是假的。建立财务保障需要时间和纪律，但你今天迈出的每一小步都会让你更接近一个未来，一个你可以自由选择如何度过一生的未来。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Young people should invest in stocks to become rich quickly.", "It is important for young adults to start managing money early through budgeting, saving, and investing.", "Saving 20% of income is the only way to achieve financial freedom.", "Young people should avoid all expenses to save money."], "answer": 1, "explain": "主旨题。文章主要介绍年轻人应尽早开始理财，包括预算、储蓄和投资。选项A（快速致富）过于片面且不准确；选项C（唯一方法）太绝对；选项D（避免所有支出）不符合原文'保持留意'的建议。因此B正确。"}, {"q": "According to the 50/30/20 budget rule, what percentage of after-tax income should go to savings and debt repayment?", "options": ["50%", "30%", "20%", "10%"], "answer": 2, "explain": "细节题。第三段明确说明'20% to savings and debt repayment'，因此答案是20%，对应选项C。"}, {"q": "What does the author imply about investing in an index fund?", "options": ["It requires picking individual stocks.", "It is a high-risk, active strategy.", "It provides diversification at low cost.", "It guarantees high returns in the short term."], "answer": 2, "explain": "推断题。第六段提到指数基金'gives you instant diversification'且是'low-cost, passive strategy'，因此选项C正确。A与原文'without needing to pick individual stocks'相反；B说'high-risk'未提及；D说'guarantees high returns'过于绝对，原文强调长期表现。"}, {"q": "The word 'diversified' in paragraph 5 most nearly means:", "options": ["concentrated", "varied", "risky", "simple"], "answer": 1, "explain": "词义题。'diversified portfolio'指投资于多种资产以分散风险，因此'varied'（多样的）符合。'concentrated'（集中的）是反义；'risky'（有风险的）和'simple'（简单的）不匹配。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-07-11", "level": "CET-4", "title": "Building Your Financial Foundation: A Young Adult's Guide to Saving and Investing", "title_zh": "打下财务基础：年轻人储蓄与投资指南", "intro_zh": "本文约615词，介绍年轻人如何开始理财，包括预算、储蓄和基础投资概念。", "paragraphs": [{"en": "Many young adults view \u003cspan class=\"kw\" data-ipa=\"ˈmʌni\" data-def=\"钱，货币\"\u003emoney\u003c/span\u003e management as a distant concern, something to worry about after landing a 'real job' or buying a house. However, the truth is that the habits you form in your early twenties can have an enormous impact on your future \u003cspan class=\"kw\" data-ipa=\"ˈfɪnænʃl\" data-def=\"财政的，金融的\"\u003efinancial\u003c/span\u003e freedom. Think of your finances like a \u003cspan class=\"kw\" data-ipa=\"ˈɡɑrdn\" data-def=\"花园\"\u003egarden\u003c/span\u003e: the seeds you plant today determine what you can harvest years later. The earlier you start, the more time your money has to grow through the power of compounding.", "zh": "许多年轻人认为理财是遥远的事，要等到找到“真正的工作”或买房后才需要担心。然而，事实是你在二十岁出头养成的习惯对未来财务自由的影响巨大。把你的财务想象成一个花园：你今天播下的种子决定了多年后你能收获什么。你开始得越早，你的钱就有越多时间通过复利的力量增长。"}, {"en": "The first step toward financial health is understanding where your money goes. A simple way is to keep a \u003cspan class=\"kw\" data-ipa=\"ˈbʌdʒɪt\" data-def=\"预算\"\u003ebudget\u003c/span\u003e for one month — write down every coffee, snack, and subscription. You might be surprised to find that small, regular \u003cspan class=\"kw\" data-ipa=\"ɪksˈpɛnsɪz\" data-def=\"费用，开支\"\u003eexpenses\u003c/span\u003e like a daily latte can add up to hundreds of dollars each month. Once you see the pattern, you can decide what truly matters to you and cut back on the rest. This doesn't mean giving up all fun — it means being \u003cspan class=\"kw\" data-ipa=\"maɪndfl\" data-def=\"留心的，注意的\"\u003emindful\u003c/span\u003e about your spending choices.", "zh": "迈向财务健康的第一步是了解你的钱去了哪里。一个简单的方法是做一个月的预算——记下每一杯咖啡、零食和订阅。你可能会惊讶地发现，像每天一杯拿铁这样的小额定期开支每月能累计到几百美元。一旦你看到模式，就可以决定什么对你真正重要，并削减其他开支。这并不意味着放弃所有乐趣——而是对你的消费选择保持留意。"}, {"en": "After tracking your spending, create a realistic budget using the popular 50/30/20 rule. According to this \u003cspan class=\"kw\" data-ipa=\"ˈgaɪdlaɪn\" data-def=\"指导方针\"\u003eguideline\u003c/span\u003e, 50% of your after-tax income goes to needs (rent, food, transport), 30% to wants (entertainment, dining out), and 20% to savings and debt repayment. Even if you cannot save the full 20% at first, saving anything — even 5% — is a good start. The key is to make saving a \u003cspan class=\"kw\" data-ipa=\"ˈreɡjələr\" data-def=\"有规律的，定期的\"\u003eregular\u003c/span\u003e habit, like paying a bill to your future self.", "zh": "在追踪支出后，使用流行的50/30/20规则创建一个现实的预算。根据这一指导方针，税后收入的50%用于需求（房租、食物、交通），30%用于想要的东西（娱乐、外出就餐），20%用于储蓄和偿还债务。即使一开始无法存够20%，存任何比例——哪怕5%——也是一个好的开始。关键是把储蓄变成一个定期习惯，就像给未来的自己付账单一样。"}, {"en": "Once you have some savings, consider opening a separate \u003cspan class=\"kw\" data-ipa=\"ˈsɪŋɪŋz əˈkaʊnt\" data-def=\"储蓄账户\"\u003esavings account\u003c/span\u003e for your emergency fund. This account should cover three to six months of living expenses for unexpected events like car repairs or medical bills. Having this safety net gives you peace of mind and prevents you from going into debt when life throws a \u003cspan class=\"kw\" data-ipa=\"ˈkɜrvbɔl\" data-def=\"曲线球，意外\"\u003ecurveball\u003c/span\u003e. Financial experts often stress that an emergency fund is the foundation of any solid financial plan.", "zh": "当你有了储蓄后，考虑开一个单独的储蓄账户作为应急基金。这个账户应覆盖三到六个月的生活开支，用于应对修车或医疗账单等意外事件。拥有这个安全网能让你安心，并防止在生活出现意外时负债。财务专家常常强调，应急基金是任何坚实财务计划的基础。"}, {"en": "Beyond saving, investing is the engine that builds long-term wealth. Many young people mistakenly believe investing requires a lot of money or expert knowledge. In fact, you can start with as little as $50 using \u003cspan class=\"kw\" data-ipa=\"ˈrɒbɑts\" data-def=\"机器人\"\u003erobots\u003c/span\u003e called robo-advisors, which create a \u003cspan class=\"kw\" data-ipa=\"daɪvərsəˌfaɪd\" data-def=\"多样化的\"\u003ediversified\u003c/span\u003e portfolio based on your goals and risk tolerance. The stock market has historically returned about 7-10% per year on average over the long run, far outpacing the interest from a typical savings account. Time is your greatest asset when investing.", "zh": "除了储蓄，投资是积累长期财富的引擎。许多年轻人错误地认为投资需要很多钱或专业知识。事实上，你可以用低至50美元通过名为智能投顾的机器人开始，它们会根据你的目标和风险承受能力创建一个多样化的投资组合。从长期来看，股市历史平均年回报率约为7-10%，远超普通储蓄账户的利息。投资时，时间是你最大的资产。"}, {"en": "If the idea of investing feels overwhelming, start with an \u003cspan class=\"kw\" data-ipa=\"ɪnˈdɛks fʌnd\" data-def=\"指数基金\"\u003eindex fund\u003c/span\u003e that tracks the entire stock market, like one that follows the S\u0026amp;P 500. This approach gives you instant diversification across hundreds of companies without needing to pick individual stocks. It's a low-cost, passive strategy that has consistently outperformed most active fund managers over time. Remember, investing is a marathon, not a sprint — stay \u003cspan class=\"kw\" data-ipa=\"ˈpeɪʃnt\" data-def=\"耐心的\"\u003epatient\u003c/span\u003e and avoid making emotional decisions based on short-term market ups and downs.", "zh": "如果投资想法令人不知所措，可以开始投资一只追踪整个股市的指数基金，比如追踪标普500指数的基金。这种方法让你立即分散投资于数百家公司，而无需挑选个股。这是一种低成本、被动的策略，长期来看其表现一直优于大多数主动型基金经理。记住，投资是一场马拉松，而不是短跑——保持耐心，避免基于短期市场波动做出情绪化决策。"}, {"en": "Another powerful concept is compound interest, which Albert Einstein supposedly called the 'eighth wonder of the world.' Compound interest means you earn interest not only on your original money but also on the interest you've already earned. For example, if you invest $1,000 at an 8% annual return, after 40 years it grows to over $21,700 — without adding a single extra dollar. This \u003cspan class=\"kw\" data-ipa=\"ˈmædʒɪk\" data-def=\"魔法，魔力\"\u003emagic\u003c/span\u003e only works if you give it enough time, which is exactly why starting early is so crucial.", "zh": "另一个强大的概念是复利，据说爱因斯坦称其为“世界第八大奇迹”。复利意味着你不仅从原始本金上赚取利息，还能从已赚取的利息上获得利息。例如，如果你投资1000美元，年回报率为8%，40年后它将增长到超过21700美元——而且没有额外投入一分钱。这种魔力只有在你给予足够时间时才有效，这正是尽早开始如此关键的原因。"}, {"en": "Finally, educate yourself continuously. Read books like 'The Simple Path to Wealth' or follow reputable personal finance blogs. Be cautious of get-rich-quick schemes — if something sounds too good to be true, it probably is. Building financial \u003cspan class=\"kw\" data-ipa=\"ˈseɪfɡɑrd\" data-def=\"保护，预防措施\"\u003esafeguard\u003c/span\u003e takes time and discipline, but every small step you take today moves you closer to a future where you have the \u003cspan class=\"kw\" data-ipa=\"friːdəm\" data-def=\"自由\"\u003efreedom\u003c/span\u003e to choose what you want to do with your life.", "zh": "最后，持续自我教育。阅读《通往财富的简单路径》等书籍，或关注信誉良好的个人理财博客。对快速致富的计划保持谨慎——如果某件事听起来好得令人难以置信，它很可能就是假的。建立财务保障需要时间和纪律，但你今天迈出的每一小步都会让你更接近一个未来，一个你可以自由选择如何度过一生的未来。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Young people should invest in stocks to become rich quickly.", "It is important for young adults to start managing money early through budgeting, saving, and investing.", "Saving 20% of income is the only way to achieve financial freedom.", "Young people should avoid all expenses to save money."], "answer": 1, "explain": "主旨题。文章主要介绍年轻人应尽早开始理财，包括预算、储蓄和投资。选项A（快速致富）过于片面且不准确；选项C（唯一方法）太绝对；选项D（避免所有支出）不符合原文'保持留意'的建议。因此B正确。"}, {"q": "According to the 50/30/20 budget rule, what percentage of after-tax income should go to savings and debt repayment?", "options": ["50%", "30%", "20%", "10%"], "answer": 2, "explain": "细节题。第三段明确说明'20% to savings and debt repayment'，因此答案是20%，对应选项C。"}, {"q": "What does the author imply about investing in an index fund?", "options": ["It requires picking individual stocks.", "It is a high-risk, active strategy.", "It provides diversification at low cost.", "It guarantees high returns in the short term."], "answer": 2, "explain": "推断题。第六段提到指数基金'gives you instant diversification'且是'low-cost, passive strategy'，因此选项C正确。A与原文'without needing to pick individual stocks'相反；B说'high-risk'未提及；D说'guarantees high returns'过于绝对，原文强调长期表现。"}, {"q": "The word 'diversified' in paragraph 5 most nearly means:", "options": ["concentrated", "varied", "risky", "simple"], "answer": 1, "explain": "词义题。'diversified portfolio'指投资于多种资产以分散风险，因此'varied'（多样的）符合。'concentrated'（集中的）是反义；'risky'（有风险的）和'simple'（简单的）不匹配。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
     return value&&value.version===1?value:null; }catch(e){ return null; }
 }
-let progressState=loadProgress()||{version:1,ratio:0,lastParagraph:0,completed:false,
-  quizScore:null,quizTotal:0,updatedAt:null};
+const progressDefaults={version:1,ratio:0,lastParagraph:0,completed:false,
+  quizScore:null,quizTotal:0,quizFirstScore:null,wordActionCount:0,
+  phraseActionCount:0,learningActionKeys:[],difficultyFeedback:null,
+  feedbackSyncState:null,updatedAt:null};
+let progressState=Object.assign({},progressDefaults,loadProgress()||{});
+if(!Array.isArray(progressState.learningActionKeys))progressState.learningActionKeys=[];
 function saveProgress(patch){
   progressState=Object.assign({},progressState,patch||{},{version:1,updatedAt:new Date().toISOString()});
   try{ localStorage.setItem(progressKey,JSON.stringify(progressState)); }catch(e){}
@@ -261,14 +271,16 @@ function saveProgress(patch){
 /* ========== 受保护云函数请求：个人访问码 + HMAC-SHA256 ========== */
 const encoder=new TextEncoder();
 function hex(bytes){ return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+function storedAccessKey(){ return localStorage.getItem('APP_ACCESS_KEY')||''; }
 function accessKey(){
-  let key=localStorage.getItem('APP_ACCESS_KEY')||'';
+  let key=storedAccessKey();
   if(!key) key=(prompt('请输入个人访问码（仅保存在本机）')||'').trim();
   if(key) localStorage.setItem('APP_ACCESS_KEY',key);
   return key;
 }
-async function protectedFetch(payload){
-  const key=accessKey(); if(!key) throw new Error('未提供访问码');
+async function protectedFetch(payload,options={}){
+  const key=options.allowPrompt===false?storedAccessKey():accessKey();
+  if(!key) throw new Error('未提供访问码');
   const body=JSON.stringify(payload);
   const timestamp=String(Math.floor(Date.now()/1000));
   const nonce=hex(crypto.getRandomValues(new Uint8Array(18)));
@@ -277,7 +289,7 @@ async function protectedFetch(payload){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -287,56 +299,132 @@ async function protectedFetch(payload){
   return response;
 }
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
+/* ========== 自适应难度反馈：只上传聚合计数 ========== */
+const feedbackQueueKey='englishDaily:feedback:pending';
+const feedbackStatus=document.getElementById('feedback-status');
+const feedbackButtons=[...document.querySelectorAll('.difficulty-scale button')];
+function readFeedbackQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(feedbackQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
 }
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
+function writeFeedbackQueue(queue){
+  try{ localStorage.setItem(feedbackQueueKey,JSON.stringify(queue)); }catch(e){}
 }
+function learningFeedbackPayload(){
+  return {op:'feedback_put',article_date:ARTICLE.date,
+    difficulty:progressState.difficultyFeedback||null,
+    completed:!!progressState.completed,
+    quiz_first_score:Number.isInteger(progressState.quizFirstScore)?progressState.quizFirstScore:null,
+    quiz_total:Number.isInteger(progressState.quizFirstScore)?Number(progressState.quizTotal||0):0,
+    word_action_count:Number(progressState.wordActionCount||0),
+    phrase_action_count:Number(progressState.phraseActionCount||0)};
+}
+function hasMeaningfulFeedback(payload){
+  return !!(payload&&(payload.difficulty||payload.completed||
+    Number.isInteger(payload.quiz_first_score)||
+    Number(payload.word_action_count)>0||Number(payload.phrase_action_count)>0));
+}
+function queueLearningFeedback(payload){
+  if(!hasMeaningfulFeedback(payload))return false;
+  const queue=readFeedbackQueue(); queue[payload.article_date]=payload; writeFeedbackQueue(queue);
+  if(payload.article_date===ARTICLE.date)saveProgress({feedbackSyncState:'pending'});
+  return true;
+}
+function queueCurrentLearningFeedback(){
+  return queueLearningFeedback(learningFeedbackPayload());
+}
+function renderDifficultyFeedback(){
+  feedbackButtons.forEach(button=>button.setAttribute('aria-pressed',
+    String(button.dataset.value===progressState.difficultyFeedback)));
+}
+function trendText(trend){
+  return trend==='harder'?'后续会稍微提高难度':
+    trend==='easier'?'后续会稍微降低难度':'最近难度较合适，继续保持';
+}
+let feedbackSyncPromise=null;
+async function drainLearningFeedback(interactive){
+  let sentCurrent=false,lastProfile=null;
+  while(true){
+    const queue=readFeedbackQueue();
+    const dates=Object.keys(queue).sort();
+    if(!dates.length)return true;
+    const articleDate=dates[0],payload=queue[articleDate];
+    if(!hasMeaningfulFeedback(payload)){
+      delete queue[articleDate]; writeFeedbackQueue(queue); continue;
+    }
+    const response=await protectedFetch(payload,{allowPrompt:interactive});
+    interactive=false;
+    if(!response.ok)throw new Error('http '+response.status);
+    const result=await response.json();
+    if(!result.ok)throw new Error(result.error||'sync failed');
+    const latestQueue=readFeedbackQueue();
+    const latest=latestQueue[articleDate];
+    if(latest&&JSON.stringify(latest)===JSON.stringify(payload)){
+      delete latestQueue[articleDate]; writeFeedbackQueue(latestQueue);
+      if(articleDate===ARTICLE.date){
+        sentCurrent=true; lastProfile=result.profile||null;
+        saveProgress({feedbackSyncState:'synced'});
+      }
+    }
+    if(sentCurrent)feedbackStatus.textContent='已记录，将用于调整后续文章 · '+
+      trendText(lastProfile&&lastProfile.trend);
+    else feedbackStatus.textContent='历史待同步记录已补传';
+  }
+}
+async function syncLearningFeedback(interactive=false){
+  const queued=readFeedbackQueue();
+  if(!Object.keys(queued).length)return true;
+  if(!interactive&&!storedAccessKey()){
+    feedbackStatus.textContent='已保存在本机，设置访问码后自动同步';
+    return false;
+  }
+  if(!cloudOn){
+    feedbackStatus.textContent='已保存在本机，云同步恢复后自动补传';
+    return false;
+  }
+  if(feedbackSyncPromise)return feedbackSyncPromise;
+  feedbackStatus.textContent='正在记录…';
+  feedbackSyncPromise=drainLearningFeedback(interactive);
+  try{ return await feedbackSyncPromise; }
+  catch(e){
+    feedbackStatus.textContent=storedAccessKey()?
+      '已保存在本机，联网后自动同步':'已保存在本机，请重新设置访问码';
+    return false;
+  }finally{
+    feedbackSyncPromise=null;
+  }
+}
+let feedbackSyncTimer=0;
+function scheduleLearningFeedbackSync(){
+  clearTimeout(feedbackSyncTimer);
+  feedbackSyncTimer=setTimeout(()=>syncLearningFeedback(false),700);
+}
+function recordLearningAction(text){
+  const normalized=(text||'').trim().toLowerCase().replace(/\s+/g,' ');
+  if(!normalized)return;
+  const type=/\s/.test(normalized)?'phrase':'word';
+  const key=type+':'+normalized;
+  const keys=progressState.learningActionKeys.slice(0,199);
+  if(keys.includes(key))return;
+  keys.push(key);
+  saveProgress({learningActionKeys:keys,
+    wordActionCount:Math.min(100,Number(progressState.wordActionCount||0)+(type==='word'?1:0)),
+    phraseActionCount:Math.min(100,Number(progressState.phraseActionCount||0)+(type==='phrase'?1:0))});
+  queueCurrentLearningFeedback();
+  scheduleLearningFeedbackSync();
+}
+feedbackButtons.forEach(button=>button.onclick=()=>{
+  saveProgress({difficultyFeedback:button.dataset.value,feedbackSyncState:'pending'});
+  queueCurrentLearningFeedback(); renderDifficultyFeedback(); syncLearningFeedback(true);
+});
+renderDifficultyFeedback();
+const initialFeedbackQueue=readFeedbackQueue();
+if(Object.keys(initialFeedbackQueue).length){
+  feedbackStatus.textContent='上次记录正在等待同步';
+  scheduleLearningFeedbackSync();
+}
+addEventListener('online',scheduleLearningFeedbackSync);
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -346,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -357,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -388,7 +469,9 @@ function updateReadingProgress(){
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
   const lastParagraph=nearestParagraph();
+  const justCompleted=!progressState.completed&&ratio>=.92;
   saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
     innerWidth<=640&&toolbar.getBoundingClientRect().bottom<0);
@@ -402,7 +485,7 @@ document.getElementById('resume-reading').onclick=()=>{
   const max=Math.max(0,document.documentElement.scrollHeight-innerHeight);
   scrollTo({top:max*progressState.ratio,behavior:'smooth'}); resumeBox.classList.remove('show'); };
 document.getElementById('restart-reading').onclick=()=>{
-  saveProgress({ratio:0,lastParagraph:0,completed:false,quizScore:null,quizTotal:0});
+  saveProgress({ratio:0,lastParagraph:0,completed:false,quizScore:null});
   scrollTo({top:0,behavior:'smooth'}); resumeBox.classList.remove('show'); };
 updateReadingProgress();
 
@@ -421,7 +504,10 @@ function updateQuizSummary(){
   document.getElementById('quiz-result').textContent='得分 '+quizScore+' / '+QS.length+'（'+percent+'%）'+
     (incorrectQuestions.length?' · 错题 Q'+incorrectQuestions.map(i=>i+1).join('、Q'):' · 全部正确');
   quizSummary.classList.add('show');
-  saveProgress({quizScore:quizScore,quizTotal:QS.length,completed:true});
+  const quizFirstScore=progressState.quizFirstScore==null?quizScore:progressState.quizFirstScore;
+  saveProgress({quizScore:quizScore,quizFirstScore,quizTotal:QS.length,completed:true});
+  queueCurrentLearningFeedback();
+  scheduleLearningFeedbackSync();
 }
 if(QS.length){
   QS.forEach((q,qi)=>{
@@ -464,7 +550,7 @@ document.getElementById('quiz-reset').onclick=()=>{
   document.querySelectorAll('.quiz .q').forEach(card=>{card.style.display='';delete card.dataset.done;
     delete card.dataset.incorrect;card.querySelectorAll('.opt').forEach(b=>{b.disabled=false;
       b.classList.remove('correct','wrong');});card.querySelector('.exp')?.classList.remove('show');});
-  quizSummary.classList.remove('show');saveProgress({quizScore:null,quizTotal:0,completed:false}); };
+  quizSummary.classList.remove('show');saveProgress({quizScore:null,quizTotal:QS.length}); };
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
@@ -483,24 +569,14 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
-  if(accessKey()) toast('访问码已保存');
+  if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
 };
 function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;
@@ -512,7 +588,8 @@ async function doAdd(text){ text=(text||'').trim(); if(!text) return;
   try{
     const r=await protectedFetch({op:'maimemo',text});
     const j=await r.json();
-    if(j.ok){ toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
+    if(j.ok){ recordLearningAction(text);
+      toast(j.dup?'已经在墨墨里了':('已加入墨墨 ✓ 共 '+(j.total||'?')+' 词')); }
     else { toast('加入失败'+(j.error?'：'+j.error:'')); }
   }catch(e){ toast('加入失败，请重试'); } }
 

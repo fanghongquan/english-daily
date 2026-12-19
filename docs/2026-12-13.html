@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Novel at 9:30: How Reading Switches Off Stress and Switches On Joy</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-12-13", "level": "CET-4", "title": "A Novel at 9:30: How Reading Switches Off Stress and Switches On Joy", "title_zh": "九点半的一本小说：阅读怎样关掉压力、打开愉悦", "intro_zh": "本文约 575 词，从压力、好奇心、心流、想象力与陪伴感五个角度说明阅读为什么让人觉得快乐，含 6 个 CET-4 核心词和 4 道阅读理解题。", "paragraphs": [{"en": "At 9:30, Lin Wei closed his laptop and picked up a novel from the living-room table. Within ten minutes his shoulders had dropped and his breathing had slowed a little. He had not tried to relax — he simply wanted to know what would happen in the story. But the change came anyway. Scientists say there are real mechanisms behind that shift, and this is why a good book sometimes feels like a warm blanket that wraps you up at the end of a long day.", "zh": "九点半，林伟合上笔记本电脑，从客厅的桌上拿起一本小说。十分钟之内，他的肩膀就松了下来，呼吸也稍稍慢了一点。他并不是有意要放松——他只是想知道故事接下来会怎样。可变化还是发生了。科学家说，这种转变背后有真实的机制，而这个机制正是为什么一本好书有时让人觉得像一条温暖的毯子，在漫长的一天结束时把你裹住。"}, {"en": "The numbers on reading are direct. In 2009, researchers at the University of Sussex found that just six minutes of quiet reading lowered stress levels by up to 68% — more effectively than listening to music or going for a walk. Later surveys point the same way: adults who spend half an hour with a book each day report less anxiety than those who give the same time to their phones and short videos. Reading offers a cheap way to \u003cspan class=\"kw\" data-ipa=\"rɪˈliːv\" data-def=\"缓解；减轻\"\u003erelieve\u003c/span\u003e stress, and slowing down is half of the reason.", "zh": "关于阅读，数据是很直接的。2009年，萨塞克斯大学的研究者发现，仅仅安静地读六分钟书，就能让压力水平下降最多68%——比听音乐或出去散步更有效。后来的调查也指向同一个结论：每天花半小时读书的成年人，报告的焦虑水平低于那些把同样时间交给手机和短视频的人。阅读提供了一种廉价的缓解压力的方式，而慢下来正是其中一半的原因。"}, {"en": "\u003cspan class=\"kw\" data-ipa=\"ˌkjʊriˈɑːsəti\" data-def=\"好奇心\"\u003eCuriosity\u003c/span\u003e is the key. A good story raises a question it does not answer — what happens next? — and then leaves it hanging. The brain hates open questions, so we keep turning pages. Waiting pulls your attention tight; when the answer finally arrives, the brain gives itself a small reward. This loop is why readers sometimes stay up far past bedtime; it is also where the satisfaction of a last page comes from.", "zh": "好奇心是关键。一个好故事会抛出一个它并不回答的问题——接下来会怎样？——然后把它悬在那里。大脑讨厌没有答案的问题，于是我们一页接一页地翻。等待把注意力绷得紧紧的；当答案终于出现，大脑会给自己一个小小的奖赏。这个循环正是读者有时会读到远远超过睡觉时间的原因，也正是翻过最后一页时那种满足感的来源。"}, {"en": "Then comes immersion. When we truly \u003cspan class=\"kw\" data-ipa=\"ɪˈmɜːrs\" data-def=\"使沉浸；使专注\"\u003eimmerse\u003c/span\u003e ourselves in a good book, we stop hearing the street and forget the phone. Psychologists call this state flow: attention is so fully taken that time disappears. Worries have nowhere to stay — the \u003cspan class=\"kw\" data-ipa=\"ˈtenʃn\" data-def=\"紧张；张力\"\u003etension\u003c/span\u003e of work, the tasks of tomorrow, all gently pushed aside. Reading itself becomes rest.", "zh": "接着是沉浸。当我们真正沉浸在一本好书中，就听不见街道的声音，也忘了手机。心理学家把这种状态称为“心流”：注意力被完全占据，时间也随之消失。烦心事无处可留——工作的紧张、明天的任务，都被轻轻推到一边。阅读本身变成了休息。"}, {"en": "Reading also exercises the \u003cspan class=\"kw\" data-ipa=\"ɪˌmædʒɪˈneɪʃn\" data-def=\"想象力\"\u003eimagination\u003c/span\u003e. In a novel we feel and think along with a character, and we often guess what they will do before they do it. Studies suggest that people who read stories often are better at understanding other people's emotions. That is why reading can make us less lonely in a way phones cannot — and perhaps a little kinder to strangers.", "zh": "阅读也在锻炼想象力。读小说时，我们会跟着人物一起感受和思考，而且常常在他们开口之前就猜到下一步会做什么。研究显示，经常读故事的人在理解他人情绪方面更出色。这就是为什么阅读能以刷手机做不到的方式让我们不那么孤独——也许还会让我们对陌生人友善一点点。"}, {"en": "A book can be a \u003cspan class=\"kw\" data-ipa=\"kəmˈpæniən\" data-def=\"同伴；陪伴者\"\u003ecompanion\u003c/span\u003e, too. People who read alone in the evening rarely feel bored. Characters become acquaintances, and the sound of pages turns into a familiar room. Many readers speak of the emptiness they feel when a book ends — not because the ending was sad, but because a companionship was over. Children who beg for 'one more chapter' are really asking for that company.", "zh": "书也可以是一位陪伴者。晚上独自读书的人很少感到无聊。人物成了熟人，书页的声音变成了一间熟悉的房间。许多读者会说起一本书结束时的那种空落感——不是因为结局悲伤，而是因为一段陪伴结束了。缠着大人要“再读一章”的孩子，真正想要的就是这种陪伴。"}, {"en": "The choice of text matters, though. Reading news and feeds does not give the same feeling. A light paper book often works better than a screen, which glows and keeps calling you with notifications. The pleasure of reading comes from choice rather than pressure, so pick a story you want and give it twenty quiet minutes. Close the door and leave the phone in another room. Some readers like to read at the same time every day, on the bus or just before sleep, because a fixed hour turns into something to look forward to.", "zh": "不过，读什么很重要。读新闻和刷信息流并不会带来同样的感觉。一本轻松的纸质书往往比屏幕更有效，因为屏幕会发光，还会不停地用通知来召唤你。阅读的快乐来自选择而不是压力，所以挑一个你真正想读的故事，给它二十分钟安静的时间。关上门，把手机放到另一个房间。有些读者喜欢每天在同一时间阅读，比如在公交车上或睡前，因为固定的时段会变成一件值得期待的事。"}, {"en": "Reading does not have to be a task. It is a small pleasure you can repeat a few times a week: it calms you down, feeds your curiosity, and leaves you a little less alone. Twenty minutes a day, plus a comfortable chair, is enough. The book will do the rest.", "zh": "阅读不必是一项任务。它是一种可以一周重复几次的小快乐：它让你平静下来，满足你的好奇心，让你稍微少一点孤单。每天二十分钟，加上一把舒服的椅子就够了。剩下的，书会替你做。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why reading gives people pleasure, and what lies behind that process", "How to double your reading speed within one year", "The long history of paper books and electronic screens", "Why reading news has become a habit among adults"], "answer": 0, "explain": "全文从降压、好奇心、心流、想象力与陪伴感几个角度解释阅读为何让人快乐，属于主旨题，选第一个。"}, {"q": "What did the 2009 study at the University of Sussex show?", "options": ["Most adults read for less than six minutes a day.", "Just six minutes of quiet reading can lower stress clearly.", "Listening to music works better than going for a walk.", "Short stories help readers get higher exam scores."], "answer": 1, "explain": "第二段明确说六分钟安静阅读可让压力水平下降最多68%，比听音乐或散步更有效，故答案为第二个选项。"}, {"q": "According to paragraph 5, what are frequent story readers better at?", "options": ["Remembering exactly what they have read", "Falling asleep faster at night", "Understanding the feelings of other people", "Writing longer and more complex sentences"], "answer": 2, "explain": "第五段指出经常读故事的人更善于理解他人的情绪（better at understanding other people's emotions），因此选第三个。"}, {"q": "What can we reasonably infer the writer would agree with from the last two paragraphs?", "options": ["Short news on a bright screen is the best way to relax.", "Leaving the phone in another room helps you read calmly.", "Everyone should finish at least one book every day.", "Screen reading is completely useless for all people."], "answer": 1, "explain": "倒数第二段建议“关上门，把手机放到另一个房间”以获得安静的二十分钟，可推知作者认同这一做法；其余选项或过于绝对，或无中生有。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

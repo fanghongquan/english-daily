@@ -76,7 +76,7 @@ class ScfSecurityTest(unittest.TestCase):
         self.assertEqual(403, scf.main_handler(event, None)["statusCode"])
 
     def test_oversized_body_is_rejected(self):
-        event = signed_event({"op": "tts", "text": "x" * 17000})
+        event = signed_event({"op": "maimemo", "text": "x" * 17000})
         self.assertEqual(413, scf.main_handler(event, None)["statusCode"])
 
     def test_preflight_requires_allowed_origin_but_not_signature(self):
@@ -125,7 +125,7 @@ class ScfSecurityTest(unittest.TestCase):
             "requestContext": {"sourceIp": "198.51.100.8"},
         }
         with patch.object(scf, "do_profile_get",
-                          return_value={"profile": {"target_words": 900}}) as operation:
+                          return_value={"profile": {"target_new_words": 7}}) as operation:
             response = scf.main_handler(event, None)
         self.assertEqual(200, response["statusCode"])
         operation.assert_called_once()

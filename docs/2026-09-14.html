@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Twenty-Four Hours, One Question: Who Really Decides Your Day?</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -268,11 +248,9 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-09-14", "level": "CET-4", "title": "Twenty-Four Hours, One Question: Who Really Decides Your Day?", "title_zh": "二十四小时，一个问题：到底是谁在决定你的一天？", "intro_zh": "本文约 940 词，CET-4 难度，共 9 个自然段，重点词 6 个。文章从时间使用调查、计划偏差、精力节律、任务中断等角度，说明“高效安排一天”背后的证据与可操作方法，难度适中，适合四级阅读训练。", "paragraphs": [{"en": "It is nine o'clock on a Tuesday evening. You meant to finish a report, answer two emails and go for a run. Instead you watched three cooking videos, replied to a group chat, and looked up to find the whole evening gone. 'Where did the day go?' you ask. The question feels like a mystery, but researchers who study how people use time say it is not. The day did not vanish; it was simply never noticed. When people keep a written record of one ordinary day, most are surprised by what they find — not by how little they did, but by how little they remember doing.", "zh": "周二晚上九点。你本来打算完成一份报告、回两封邮件、再出去跑个步。结果你看了三个做饭视频，回复了群聊，再抬头时整个晚上已经没了。“时间都去哪儿了？”你问。这个问题听起来像个谜，但研究人们如何使用时间的研究者说，它并不是。时间并没有消失，只是从未被注意过。当人们为普通的一天做书面记录时，多数人都会对看到的结果感到惊讶——不是惊讶于自己做得太少，而是惊讶于自己几乎不记得做过什么。"}, {"en": "Memory is a poor accountant, and our plans suffer for it. Ask people to \u003cspan class=\"kw\" data-ipa=\"ˈestɪmeɪt\" data-def=\"估计，估算\"\u003eestimate\u003c/span\u003e how long a familiar task takes — cooking dinner, clearing an inbox — and they are usually wrong, and almost always too hopeful. In one well-known study, students at a British university were asked when they would finish their final papers. Nearly all believed they would be done weeks early. In fact, about half finished in the last week, and some handed the work in late. We plan for the day we wish we had, not the day we actually have.", "zh": "记忆是个糟糕的会计，我们的计划因此遭殃。让人们估计一件熟悉的事情要花多久——做晚饭、清空收件箱——他们通常会估错，而且几乎总是过于乐观。在一项著名的研究中，英国一所大学的学生被问到什么时候能写完期末论文。几乎所有人都相信自己会提前几周完成。事实上，大约一半人在最后一周才写完，还有些人迟交。我们是在为“希望拥有的那一天”做计划，而不是为“实际拥有的这一天”。"}, {"en": "Begin with the arithmetic. Everybody gets the same twenty-four hours. Eight normally go to sleep and eight to work or school, which leaves about eight — and meals, travel and housework quietly take a share of those. What remains is the part you control, and it is bigger than most people assume. Time-use surveys in the United States show that the average adult spends roughly two and a half hours a day watching television, and less than twenty minutes on exercise. These are not moral judgments; they are measurements. You cannot decide what to do with your free hours until you know what is already happening to them.", "zh": "先从算术开始。每个人都同样拥有二十四小时。八小时通常用于睡觉，八小时用于工作或上学，剩下大约八小时——而吃饭、通勤和家务又会悄悄占掉其中一部分。剩下的那部分才是你能掌控的，而且比多数人以为的要多。美国的“时间使用调查”显示，普通成年人每天大约花两个半小时看电视，而锻炼时间不到二十分钟。这些不是道德评判，而是测量数据。在弄清你空余时间已经在发生什么之前，你无法决定要用它做什么。"}, {"en": "Not all hours are equal. The body follows a daily \u003cspan class=\"kw\" data-ipa=\"ˈrɪðəm\" data-def=\"节律，节奏\"\u003erhythm\u003c/span\u003e, and people differ by as much as four hours in when they feel sharpest. A difficult task placed at your personal \u003cspan class=\"kw\" data-ipa=\"piːk\" data-def=\"高峰，顶点；高峰的\"\u003epeak\u003c/span\u003e may take forty minutes; the same task at four in the afternoon may swallow two hours and still be done badly. Nurses and pilots have understood this for decades, which is why hospital work is arranged in shifts rather than wishes. The practical rule is to stop asking, 'When do I have time?' and start asking, 'When do I have a brain?'", "zh": "并非所有的小时都等价。身体遵循某种每日节律，而人们在“何时最清醒”这一点上相差可达四小时。把困难任务放在你个人的高峰时段，可能四十分钟就能做完；同一件事放到下午四点，可能吞掉两个小时还做得不好。护士和飞行员几十年前就懂这一点，这也是医院按轮班而不是按心愿来安排工作的原因。实用的规则是：别再问“我什么时候有时间？”，而要开始问“我什么时候有脑子？”。"}, {"en": "Unfinished business also eats time. In the 1920s a Russian psychologist, Bluma Zeigarnik, noticed that waiters remembered orders that had not yet been paid for, and forgot the rest. The pattern still holds: an unfinished task stays in the mind, taking up space even while you are doing something else. That is why a small job you \u003cspan class=\"kw\" data-ipa=\"poʊˈspoʊn\" data-def=\"推迟，延期\"\u003epostpone\u003c/span\u003e for a week can feel heavier than a large job you complete. The cure is not more willpower but writing things down. Once a task has a time and a place on paper, the mind is willing to let it go.", "zh": "未完成的事也在耗时间。20世纪20年代，俄罗斯心理学家布卢玛·蔡格尼克注意到，服务员会记住尚未结账的点单，而忘记其余的。这个规律如今依然成立：未完成的任务会留在脑中，即使你在做别的事，它也占着空间。这就是为什么一件被你推迟一周的小事，可能比一件你已经完成的大事还让你觉得沉重。解药不是更多意志力，而是把事情写下来。一旦一项任务在纸上有了时间和位置，大脑就愿意放手。"}, {"en": "Then come interruptions. Gloria Mark, a researcher at the University of California, Irvine, followed office workers and found that they were \u003cspan class=\"kw\" data-ipa=\"ˌɪntəˈrʌptɪd\" data-def=\"被打断，被中断\"\u003einterrupted\u003c/span\u003e roughly every few minutes, and that after each interruption it took about twenty-three minutes to return fully to the original task. The cost is invisible, which is exactly why we ignore it. One 'quick question' at ten in the morning can quietly ruin a whole morning. The fix is modest: leave your phone in another room during one focused block, and tell people when you will be free. Nobody needs to be unreachable — only reachable later.", "zh": "接着是打扰。加州大学欧文分校的研究者格洛丽亚·马克跟踪了办公室职员，发现他们每隔几分钟就会被打断一次，而每次被打断后，大约需要二十三分钟才能完全回到原来的任务上。这种代价是看不见的，而这正是我们忽视它的原因。上午十点的一句“问个小问题”，能悄悄毁掉整个上午。解决办法很朴素：在一段专注时段把手机放到另一个房间，并告诉同事你什么时候有空。没有人需要“随时可联系”，只需要“稍后可联系”。"}, {"en": "Some hours, however, cannot be defended. They sit in small pockets between other things: the queue at the bank, twenty minutes on a bus, the wait before a meeting begins. Most of us fill these pockets with scrolling, which feels like rest but rarely is. \u003cspan class=\"kw\" data-ipa=\"rɪˈzɜːrv\" data-def=\"保留，留出；储备\"\u003eReserve\u003c/span\u003e a few of them for something you genuinely want — a podcast in a foreign language, one chapter of a book, a short walk outside. Ten minutes a day, five days a week, adds up to more than forty hours a year. That is a full working week, handed back to you.", "zh": "不过，有些小时是守不住的。它们藏在事情之间的小缝隙里：银行排队的几分钟、公交上的二十分钟、开会前的等待。我们大多数人用刷手机填满这些缝隙，那感觉像休息，其实很少是。把其中几个缝隙留给你真正想做的事——一集外语播客、书的一章、到外面走一小段。每天十分钟、每周五天，一年下来超过四十小时。那等于一整周的工作时间，被还给了你。"}, {"en": "None of this requires a colour-coded calendar. Over-planned days usually collapse within a week, because they leave no room for real life. It is more useful to hold three simple anchors. First, protect one block at your best hour for the hardest task. Second, set a fixed stopping time in the evening, so that the day ends on purpose rather than by exhaustion. Third, spend five minutes before bed looking back: what actually happened, and what single thing should move to tomorrow. An experiment like this costs nothing and can be tested in a week.", "zh": "这一切都不需要一张配色齐全的日历。安排过满的日子通常一周之内就会崩塌，因为它没给真实生活留余地。更有用的是守住三个简单的锚点。第一，在你状态最好的时段保护出一段完整时间，用来做最难的任务。第二，在晚上设一个固定的停止时间，让一天是“有意结束”而不是“累到结束”。第三，睡前花五分钟回顾：实际发生了什么，以及哪一件事该挪到明天。这样的实验不花一分钱，一周就能验证。"}, {"en": "The tired question, 'Where did the day go?', assumes that time is something we lose, like keys. A quieter and more useful question is: who decided? Twenty-four hours arrive every morning whether we are ready or not. Time is not found; it is chosen, five minutes at a time. So track one ordinary day — tomorrow, perhaps. Most people discover the same two things: they have more hours than they thought, and fewer decisions than they would like.", "zh": "那句疲惫的追问“时间都去哪儿了？”，预设了时间像钥匙一样是被我们弄丢的东西。一个更安静也更有用的问题是：是谁做的决定？每天早上二十四小时都会到来，不管我们有没有准备好。时间不是被找回来的，它是由一次次五分钟的选择决定的。所以，请记录一个普通的日子——也许就从明天开始。多数人会发现同样两件事：他们的时间比想象中更多，而需要做的决定比想象中更少。"}], "questions": [{"q": "According to the passage, why does a day often seem to disappear?", "options": ["Because people today simply work far more hours than before.", "Because people do not notice or remember how they actually spend their time.", "Because sleep takes up more of the day than most people realize.", "Because time seems to pass faster as people get older."], "answer": 1, "explain": "第一段指出，研究者认为一天并没有消失，只是“从未被注意过”；做书面记录的人会惊讶于自己几乎不记得做过什么。故答案为 B（人们没有留意或记不住时间的真实去向）。A、C、D 文中均未提及。"}, {"q": "What did the study of British university students show about their final papers?", "options": ["Most of them finished weeks earlier than they had predicted.", "None of them managed to meet the deadline at all.", "Many of them finished much later than they had expected.", "Students who made detailed plans always finished on time."], "answer": 2, "explain": "第二段提到，学生几乎都以为会提前几周完成，实际上约一半人最后一周才写完，还有人迟交。这说明实际完成时间远晚于预期，故选 C。A 与事实相反；B 过于绝对；D 文中没有依据。"}, {"q": "What does the author suggest about planning a day?", "options": ["A strict minute-by-minute timetable is the most reliable method.", "It is more important to match hard work to your best hours than to find extra time.", "Interruptions cannot be reduced, so they should simply be accepted.", "Watching television is the main reason people lose control of their day."], "answer": 1, "explain": "第四段强调“并非所有小时都等价”，难任务应放在个人高峰时段，并把问题从“我什么时候有时间”改为“我什么时候有脑子”，故 B 正确。第八段明确反对排得过满的日程，排除 A；第六段提出减少干扰的具体办法，排除 C；第三段仅把看电视作为测量数据，并未称其为失去时间的主因，排除 D。"}, {"q": "The word 'anchors' in Paragraph 8 most probably means ___.", "options": ["heavy metal objects that keep a boat in one place", "fixed points that give a day stability", "chores that slow a person down", "rewards that people give themselves"], "answer": 1, "explain": "第八段先反对排得过满的日历，随后提出三个“anchors”，即保护高峰时段、设定固定停止时间、睡前五分钟回顾——这些都是给一天提供稳定结构的固定支点，故选 B（字面义为锚，此处为比喻义）。A 是字面义，不符语境；C、D 与文意不符。"}]};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const ARTICLE = {"date": "2026-09-14", "level": "CET-4", "title": "Twenty-Four Hours, One Question: Who Really Decides Your Day?", "title_zh": "二十四小时，一个问题：到底是谁在决定你的一天？", "intro_zh": "本文约 869 词，CET-4 难度，共 9 个自然段，重点词 6 个。文章从时间使用调查、计划偏差、精力节律、任务中断等角度，说明“高效安排一天”背后的证据与可操作方法，难度适中，适合四级阅读训练。", "paragraphs": [{"en": "It is nine o'clock on a Tuesday evening. You meant to finish a report, answer two emails and go for a run. Instead you watched three cooking videos, replied to a group chat, and looked up to find the whole evening gone. 'Where did the day go?' you ask. The question feels like a mystery, but researchers who study how people use time say it is not. The day did not vanish; it was simply never noticed. When people keep a written record of one ordinary day, most are surprised by what they find — not by how little they did, but by how little they remember doing.", "zh": "周二晚上九点。你本来打算完成一份报告、回两封邮件、再出去跑个步。结果你看了三个做饭视频，回复了群聊，再抬头时整个晚上已经没了。“时间都去哪儿了？”你问。这个问题听起来像个谜，但研究人们如何使用时间的研究者说，它并不是。时间并没有消失，只是从未被注意过。当人们为普通的一天做书面记录时，多数人都会对看到的结果感到惊讶——不是惊讶于自己做得太少，而是惊讶于自己几乎不记得做过什么。"}, {"en": "Memory is a poor accountant, and our plans suffer for it. Ask people to \u003cspan class=\"kw\" data-ipa=\"ˈestɪmeɪt\" data-def=\"估计，估算\"\u003eestimate\u003c/span\u003e how long a familiar task takes — cooking dinner, clearing an inbox — and they are usually wrong, and almost always too hopeful. In one well-known study, students at a British university were asked when they would finish their final papers. Nearly all believed they would be done weeks early. In fact, about half finished in the last week, and some handed the work in late. We plan for the day we wish we had, not the day we actually have.", "zh": "记忆是个糟糕的会计，我们的计划因此遭殃。让人们估计一件熟悉的事情要花多久——做晚饭、清空收件箱——他们通常会估错，而且几乎总是过于乐观。在一项著名的研究中，英国一所大学的学生被问到什么时候能写完期末论文。几乎所有人都相信自己会提前几周完成。事实上，大约一半人在最后一周才写完，还有些人迟交。我们是在为“希望拥有的那一天”做计划，而不是为“实际拥有的这一天”。"}, {"en": "Begin with the arithmetic. Everybody gets the same twenty-four hours. Eight normally go to sleep and eight to work or school, which leaves about eight — and meals, travel and housework quietly take a share of those. What remains is the part you control, and it is bigger than most people assume. Time-use surveys in the United States show that the average adult spends roughly two and a half hours a day watching television, and less than twenty minutes on exercise. These are not moral judgments; they are measurements. You cannot decide what to do with your free hours until you know what is already happening to them.", "zh": "先从算术开始。每个人都同样拥有二十四小时。八小时通常用于睡觉，八小时用于工作或上学，剩下大约八小时——而吃饭、通勤和家务又会悄悄占掉其中一部分。剩下的那部分才是你能掌控的，而且比多数人以为的要多。美国的“时间使用调查”显示，普通成年人每天大约花两个半小时看电视，而锻炼时间不到二十分钟。这些不是道德评判，而是测量数据。在弄清你空余时间已经在发生什么之前，你无法决定要用它做什么。"}, {"en": "Not all hours are equal. The body follows a daily \u003cspan class=\"kw\" data-ipa=\"ˈrɪðəm\" data-def=\"节律，节奏\"\u003erhythm\u003c/span\u003e, and people differ by as much as four hours in when they feel sharpest. A difficult task placed at your personal \u003cspan class=\"kw\" data-ipa=\"piːk\" data-def=\"高峰，顶点；高峰的\"\u003epeak\u003c/span\u003e may take forty minutes; the same task at four in the afternoon may swallow two hours and still be done badly. Nurses and pilots have understood this for decades, which is why hospital work is arranged in shifts rather than wishes. The practical rule is to stop asking, 'When do I have time?' and start asking, 'When do I have a brain?'", "zh": "并非所有的小时都等价。身体遵循某种每日节律，而人们在“何时最清醒”这一点上相差可达四小时。把困难任务放在你个人的高峰时段，可能四十分钟就能做完；同一件事放到下午四点，可能吞掉两个小时还做得不好。护士和飞行员几十年前就懂这一点，这也是医院按轮班而不是按心愿来安排工作的原因。实用的规则是：别再问“我什么时候有时间？”，而要开始问“我什么时候有脑子？”。"}, {"en": "Unfinished business also eats time. In the 1920s a Russian psychologist, Bluma Zeigarnik, noticed that waiters remembered orders that had not yet been paid for, and forgot the rest. The pattern still holds: an unfinished task stays in the mind, taking up space even while you are doing something else. That is why a small job you \u003cspan class=\"kw\" data-ipa=\"poʊˈspoʊn\" data-def=\"推迟，延期\"\u003epostpone\u003c/span\u003e for a week can feel heavier than a large job you complete. The cure is not more willpower but writing things down. Once a task has a time and a place on paper, the mind is willing to let it go.", "zh": "未完成的事也在耗时间。20世纪20年代，俄罗斯心理学家布卢玛·蔡格尼克注意到，服务员会记住尚未结账的点单，而忘记其余的。这个规律如今依然成立：未完成的任务会留在脑中，即使你在做别的事，它也占着空间。这就是为什么一件被你推迟一周的小事，可能比一件你已经完成的大事还让你觉得沉重。解药不是更多意志力，而是把事情写下来。一旦一项任务在纸上有了时间和位置，大脑就愿意放手。"}, {"en": "Then come interruptions. Gloria Mark, a researcher at the University of California, Irvine, followed office workers and found that they were \u003cspan class=\"kw\" data-ipa=\"ˌɪntəˈrʌptɪd\" data-def=\"被打断，被中断\"\u003einterrupted\u003c/span\u003e roughly every few minutes, and that after each interruption it took about twenty-three minutes to return fully to the original task. The cost is invisible, which is exactly why we ignore it. One 'quick question' at ten in the morning can quietly ruin a whole morning. The fix is modest: leave your phone in another room during one focused block, and tell people when you will be free. Nobody needs to be unreachable — only reachable later.", "zh": "接着是打扰。加州大学欧文分校的研究者格洛丽亚·马克跟踪了办公室职员，发现他们每隔几分钟就会被打断一次，而每次被打断后，大约需要二十三分钟才能完全回到原来的任务上。这种代价是看不见的，而这正是我们忽视它的原因。上午十点的一句“问个小问题”，能悄悄毁掉整个上午。解决办法很朴素：在一段专注时段把手机放到另一个房间，并告诉同事你什么时候有空。没有人需要“随时可联系”，只需要“稍后可联系”。"}, {"en": "Some hours, however, cannot be defended. They sit in small pockets between other things: the queue at the bank, twenty minutes on a bus, the wait before a meeting begins. Most of us fill these pockets with scrolling, which feels like rest but rarely is. \u003cspan class=\"kw\" data-ipa=\"rɪˈzɜːrv\" data-def=\"保留，留出；储备\"\u003eReserve\u003c/span\u003e a few of them for something you genuinely want — a podcast in a foreign language, one chapter of a book, a short walk outside. Ten minutes a day, five days a week, adds up to more than forty hours a year. That is a full working week, handed back to you.", "zh": "不过，有些小时是守不住的。它们藏在事情之间的小缝隙里：银行排队的几分钟、公交上的二十分钟、开会前的等待。我们大多数人用刷手机填满这些缝隙，那感觉像休息，其实很少是。把其中几个缝隙留给你真正想做的事——一集外语播客、书的一章、到外面走一小段。每天十分钟、每周五天，一年下来超过四十小时。那等于一整周的工作时间，被还给了你。"}, {"en": "None of this requires a colour-coded calendar. Over-planned days usually collapse within a week, because they leave no room for real life. It is more useful to hold three simple anchors. First, protect one block at your best hour for the hardest task. Second, set a fixed stopping time in the evening, so that the day ends on purpose rather than by exhaustion. Third, spend five minutes before bed looking back: what actually happened, and what single thing should move to tomorrow. An experiment like this costs nothing and can be tested in a week.", "zh": "这一切都不需要一张配色齐全的日历。安排过满的日子通常一周之内就会崩塌，因为它没给真实生活留余地。更有用的是守住三个简单的锚点。第一，在你状态最好的时段保护出一段完整时间，用来做最难的任务。第二，在晚上设一个固定的停止时间，让一天是“有意结束”而不是“累到结束”。第三，睡前花五分钟回顾：实际发生了什么，以及哪一件事该挪到明天。这样的实验不花一分钱，一周就能验证。"}, {"en": "The tired question, 'Where did the day go?', assumes that time is something we lose, like keys. A quieter and more useful question is: who decided? Twenty-four hours arrive every morning whether we are ready or not. Time is not found; it is chosen, five minutes at a time. So track one ordinary day — tomorrow, perhaps. Most people discover the same two things: they have more hours than they thought, and fewer decisions than they would like.", "zh": "那句疲惫的追问“时间都去哪儿了？”，预设了时间像钥匙一样是被我们弄丢的东西。一个更安静也更有用的问题是：是谁做的决定？每天早上二十四小时都会到来，不管我们有没有准备好。时间不是被找回来的，它是由一次次五分钟的选择决定的。所以，请记录一个普通的日子——也许就从明天开始。多数人会发现同样两件事：他们的时间比想象中更多，而需要做的决定比想象中更少。"}], "questions": [{"q": "According to the passage, why does a day often seem to disappear?", "options": ["Because people today simply work far more hours than before.", "Because people do not notice or remember how they actually spend their time.", "Because sleep takes up more of the day than most people realize.", "Because time seems to pass faster as people get older."], "answer": 1, "explain": "第一段指出，研究者认为一天并没有消失，只是“从未被注意过”；做书面记录的人会惊讶于自己几乎不记得做过什么。故答案为 B（人们没有留意或记不住时间的真实去向）。A、C、D 文中均未提及。"}, {"q": "What did the study of British university students show about their final papers?", "options": ["Most of them finished weeks earlier than they had predicted.", "None of them managed to meet the deadline at all.", "Many of them finished much later than they had expected.", "Students who made detailed plans always finished on time."], "answer": 2, "explain": "第二段提到，学生几乎都以为会提前几周完成，实际上约一半人最后一周才写完，还有人迟交。这说明实际完成时间远晚于预期，故选 C。A 与事实相反；B 过于绝对；D 文中没有依据。"}, {"q": "What does the author suggest about planning a day?", "options": ["A strict minute-by-minute timetable is the most reliable method.", "It is more important to match hard work to your best hours than to find extra time.", "Interruptions cannot be reduced, so they should simply be accepted.", "Watching television is the main reason people lose control of their day."], "answer": 1, "explain": "第四段强调“并非所有小时都等价”，难任务应放在个人高峰时段，并把问题从“我什么时候有时间”改为“我什么时候有脑子”，故 B 正确。第八段明确反对排得过满的日程，排除 A；第六段提出减少干扰的具体办法，排除 C；第三段仅把看电视作为测量数据，并未称其为失去时间的主因，排除 D。"}, {"q": "The word 'anchors' in Paragraph 8 most probably means ___.", "options": ["heavy metal objects that keep a boat in one place", "fixed points that give a day stability", "chores that slow a person down", "rewards that people give themselves"], "answer": 1, "explain": "第八段先反对排得过满的日历，随后提出三个“anchors”，即保护高峰时段、设定固定停止时间、睡前五分钟回顾——这些都是给一天提供稳定结构的固定支点，故选 B（字面义为锚，此处为比喻义）。A 是字面义，不符语境；C、D 与文意不符。"}]};
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,8 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -518,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -649,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -665,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;

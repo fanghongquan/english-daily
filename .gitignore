@@ -12,3 +12,6 @@ scf/zibSzbxm
 
 # Claude Code 本地文件（提醒、配置等），不属于项目
 .claude/
+
+# WorkBuddy 项目记忆，不属于项目源码
+.workbuddy/

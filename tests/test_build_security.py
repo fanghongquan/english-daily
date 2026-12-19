@@ -30,7 +30,7 @@ class BuildSecurityTest(unittest.TestCase):
         self.assertIn(r"\u003c/script\u003e", page)
         self.assertNotIn('<img src=x onerror=', page)
         self.assertNotIn(r'\u003cimg src=x onerror', page.split('"zh":', 1)[0])
-        self.assertIn('const TTS_API = "https://example.test/a\\\"b";', page)
+        self.assertIn('const API_ENDPOINT = "https://example.test/a\\\"b";', page)
         self.assertIn("Content-Security-Policy", page)
 
     def test_template_uses_text_content_for_chinese_translation(self):

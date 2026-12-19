@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; media-src 'self' data: blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Venus Has No Moon: The Slow Spin That May Have Swallowed One</title>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
@@ -18,7 +18,7 @@
     --line:#e5e6eb; --accent:#3370ff; --accent-soft:#eaf0ff; --accent-soft2:#dce7ff;
     --kw:#1456f0; --zh:#8a5a00; --zhbg:#fff8ec;
     --know:#2ea043; --fuzzy:#d29302; --forget:#e5484d;
-    --selbg:#cfe0ff; --speakbg:#fff3cd; --shadow:rgba(0,0,0,.18);
+    --selbg:#cfe0ff; --shadow:rgba(0,0,0,.18);
     --ok-bg:#eaf7ee; --no-bg:#fdecec;
   }
   html[data-theme="dark"]{
@@ -26,7 +26,7 @@
     --line:#343a42; --accent:#6b97ff; --accent-soft:#22304d; --accent-soft2:#2c3f63;
     --kw:#86a9ff; --zh:#e3b877; --zhbg:#2a2620;
     --know:#3fb950; --fuzzy:#e3a72f; --forget:#f06b70;
-    --selbg:#33507e; --speakbg:#4a431f; --shadow:rgba(0,0,0,.5);
+    --selbg:#33507e; --shadow:rgba(0,0,0,.5);
     --ok-bg:#1f3a28; --no-bg:#3a2222;
   }
   *{box-sizing:border-box}
@@ -46,9 +46,6 @@
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer;transition:.15s}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .speed{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:6px}
-  .vsel{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 6px;
-    background:var(--card);color:var(--ink)}
   .para{background:var(--card);border:1px solid var(--line);border-radius:12px;
     padding:14px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.02)}
   .en{font-size:17px;line-height:1.85}
@@ -72,9 +69,6 @@
   .rv-type{font-size:12px;color:var(--sub);margin-bottom:10px}
   .rv-text{font-size:24px;font-weight:600;line-height:1.5;margin:6px 0 16px;word-break:break-word}
   .rv-text.sent{font-size:19px;font-weight:500}
-  .rv-play{border:1px solid var(--line);background:var(--card);color:var(--accent);
-    border-radius:20px;padding:7px 18px;font-size:14px;cursor:pointer;margin-bottom:20px}
-  .rv-play:hover{border-color:var(--accent)}
   .rv-grade{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .rv-grade button{border:none;border-radius:10px;padding:11px 22px;font-size:15px;
     font-weight:600;color:#fff;cursor:pointer;transition:.15s;min-width:92px}
@@ -114,7 +108,6 @@
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer{text-align:center;color:var(--sub);font-size:12px;margin-top:36px}
   .tip{font-size:12px;color:var(--sub);margin:2px 0 0}
-  .speaking{background:var(--speakbg) !important;border-radius:3px}
   #read-progress{position:fixed;z-index:90;top:0;left:0;width:0;height:3px;
     background:var(--accent);transition:width .12s linear}
   #continue-reading{display:none;align-items:center;gap:8px;margin:10px 0;padding:9px 11px;
@@ -196,7 +189,7 @@
 <div id="read-progress" role="progressbar" aria-label="阅读进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
 <div class="wrap">
   <header>
-    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a><span id="m-source-wrap" hidden> · 改写自 <a id="m-source" rel="noopener noreferrer" target="_blank" style="color:var(--accent)"></a></span></div>
+    <div class="meta">每日英语 · <span id="m-level"></span> · <span id="m-date"></span> · <a href="./" style="color:var(--accent);text-decoration:none">📚 目录</a></div>
     <h1 id="m-title"></h1>
     <p class="h1zh" id="m-titlezh"></p>
     <div class="intro" id="m-intro"></div>
@@ -208,25 +201,13 @@
   <div class="toolbar">
     <button class="btn on" id="tg-zh" aria-pressed="true">隐藏中文</button>
     <button class="btn on" id="tg-ipa" aria-pressed="true">隐藏音标</button>
-    <button class="btn" id="play-all">▶ 朗读全文</button>
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="stop">⏹ 停止</button>
     <button class="btn" id="access-key">🔑 访问码</button>
-    <span class="speed"><label for="rate">语速</label>
-      <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.95">
-      <span id="rateval">0.95×</span>
-    </span>
-    <span class="speed"><label for="voice">嗓音</label>
-      <select id="voice" class="vsel">
-        <option value="101051">英文女声 WeRose</option>
-        <option value="101050">英文男声 WeJack</option>
-      </select>
-    </span>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="engine-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。</p>
 
   <main id="article"></main>
 
@@ -249,11 +230,10 @@
     <p id="feedback-status" aria-live="polite">完成阅读或答题后，系统也会参考客观数据</p>
   </section>
 
-  <footer>美式发音 · 双击加生词 · 系统默认选词/翻译</footer>
+  <footer>双击加生词 · 系统默认选词/翻译</footer>
 </div>
 
 <div id="mobile-float" aria-label="移动阅读工具">
-  <button id="mobile-play" aria-pressed="false">▶ 朗读</button>
   <button id="mobile-more" aria-expanded="false">•••</button>
 </div>
 
@@ -269,10 +249,8 @@
 
 <script>
 const ARTICLE = {"date": "2026-09-19", "level": "CET-4", "title": "Venus Has No Moon: The Slow Spin That May Have Swallowed One", "title_zh": "金星没有卫星：缓慢的自转或许让它吞下了自己的月亮", "intro_zh": "本文约 525 词，围绕一项新研究展开：金星极慢的自转可能让原本属于它的卫星螺旋式向内坠落，最终撞上行星本身。文章按科普说明的顺序展开，含 6 个 CET-4 核心词，适合四级阅读训练。", "paragraphs": [{"en": "Venus is easy to find. On many evenings it shines brightly in the western sky, and it is the planet next door to Earth. People sometimes call it our twin, because the two worlds are alike in size. Yet it has no moon at all. New research suggests that this empty sky is not simply a matter of luck. Venus may once have had a moon, and later destroyed it.", "zh": "金星很容易被找到。在许多傍晚，它明亮地闪耀在西方天空，是地球的邻星。人们有时称它为我们的“孪生兄弟”，因为这两个世界大小相近。然而它根本没有卫星。一项新研究显示，这片空荡的天空并非只是运气问题。金星也许曾经拥有过一颗卫星，后来把它毁掉了。"}, {"en": "Earth's moon behaves very differently. Over a very long period, it \u003cspan class=\"kw\" data-ipa=\"ˈɡrædʒuəli\" data-def=\"逐渐地\"\u003egradually\u003c/span\u003e moves a little farther away from us every year. The change is far too slow for anyone to notice in a lifetime, but the direction is always outward. Computer models show that a moon around Venus would have taken the opposite path. Instead of drifting away, it would have moved closer and closer, step by step, until there was no space left between them.", "zh": "地球的月亮表现完全不同。在极其漫长的时间里，它每年都逐渐离我们远一点点。这种变化慢得人在一生中都察觉不到，但方向始终朝外。计算机模型显示，围绕金星的卫星会走上相反的道路：它不是逐渐漂离，而是一步步越来越近，直到彼此之间再无空隙。"}, {"en": "The reason lies in \u003cspan class=\"kw\" data-ipa=\"roʊˈteɪʃən\" data-def=\"旋转；自转\"\u003erotation\u003c/span\u003e. Venus turns on its axis extremely slowly, much more slowly than Earth. A planet's spin decides how its gravity pulls on a moon. When the spin is fast, as it is on Earth, the moon is pushed gently outwards. When the spin is slow, that push weakens and then reverses, so the moon begins to lose energy rather than gain it. Energy lost means height lost, and the path around the planet grows smaller.", "zh": "原因在于自转。金星绕轴自转极其缓慢，比地球慢得多。行星的自转速度决定了它的引力如何拉扯卫星。自转快时（如地球），卫星被轻轻往外推；自转慢时，这种推力会减弱甚至反向，于是卫星开始损失能量而非获得能量。失去能量就意味着降低高度，环绕行星的路径也就越来越小。"}, {"en": "Researchers built computer \u003cspan class=\"kw\" data-ipa=\"ˌsɪmjəˈleɪʃənz\" data-def=\"模拟（simulation 的复数）\"\u003esimulations\u003c/span\u003e of a young Venus with a moon circling it. In the models, the moon refused to stay put. It began to \u003cspan class=\"kw\" data-ipa=\"ˈspaɪrəl\" data-def=\"螺旋式移动；盘旋\"\u003espiral\u003c/span\u003e inward, losing height with every circle it completed. In the end, the path finished with a \u003cspan class=\"kw\" data-ipa=\"kræʃ\" data-def=\"撞击；坠毁\"\u003ecrash\u003c/span\u003e: the moon struck the planet that it had once traveled around.", "zh": "研究人员构建了年轻金星带着一颗卫星绕转的计算机模拟。在模型中，这颗卫星没有安分地待着，而是开始向内螺旋式下降，每绕完一圈就降低一些高度。最终，这条路径以一次撞击结束：卫星撞上了它曾经环绕的行星。"}, {"en": "The models also produced a result that may surprise people. Size mattered, but not in the way one might expect. A larger moon fell faster. A bigger body feels a stronger pull, and so its inward movement speeds up. Smaller moons lasted longer, yet they too were unlikely to avoid the same violent end. The difference was not small, and it appeared again and again whenever the starting conditions were changed.", "zh": "模型还得出了一个可能令人意外的结果。大小确实重要，但方式与人们的预想不同：较大的卫星下落得更快。天体越大，受到的拉扯越强，向内的运动也就越快。较小的卫星撑得更久，但它们同样难以避免同样的剧烈结局。这种差别并不小，而且每当改变初始条件时，它都会反复出现。"}, {"en": "Today Venus is a world of thick clouds and extreme heat, and its sky holds no moon. The slow turning of the planet may be part of the reason why. If the idea is correct, the moon did not simply leave. It came down. Venus, in a sense, swallowed its own moon, and no large piece of it stayed in the sky afterwards.", "zh": "如今的金星是一个被厚厚云层和极端高温包裹的世界，它的天空中没有任何卫星。行星缓慢的自转也许正是原因之一。如果这一想法正确，那颗卫星并不是简单地离去了——它是掉了下来。某种意义上，金星吞掉了自己的卫星，此后天上再没有留下它的大块残骸。"}, {"en": "This idea is a model, not a proven fact. Nobody can send a machine to watch something that may have happened billions of years ago. What the study offers is a careful description of how a moon could lose its \u003cspan class=\"kw\" data-ipa=\"ˈɔːrbɪt\" data-def=\"轨道\"\u003eorbit\u003c/span\u003e and disappear, one that fits the way Venus turns today. It gives scientists a clear question to test.", "zh": "这个想法是一种模型，而不是已被证实的事实。没有人能派一台机器去观察数十亿年前可能发生的事。这项研究提供的，是对一颗卫星如何失去轨道并消失的细致描述，而且与金星今天的自转方式相符。它给科学家留下了一个清晰的、可供检验的问题。"}, {"en": "Why should anyone care? Venus and Earth are neighbors of similar size, yet one is full of life and the other is not. Comparing them helps us understand which conditions matter. A missing moon is one more small piece in a much larger puzzle about our own planet and its long, quiet history.", "zh": "为什么这值得关心？金星和地球是大小相近的邻居，但一个充满生命，另一个却没有。比较它们有助于我们理解哪些条件至关重要。少了一颗卫星，只是关于我们自身行星及其漫长而安静历史这幅更大拼图中的又一小块。"}], "questions": [{"q": "What does the new research suggest about a moon that once circled Venus?", "options": ["It would have drifted slowly away from Venus.", "It would have moved closer to Venus and finally hit it.", "It would have broken into many small pieces.", "It would have stopped moving and stayed in place."], "answer": 1, "explain": "文章第二、四段指出，围绕金星的卫星不会像地球的月亮那样逐渐远离，而是不断向内接近，最终撞上行星。A 项与原文相反；C、D 两项文中并未提及。"}, {"q": "According to the passage, how did larger moons behave in the computer models?", "options": ["They fell faster than smaller moons.", "They moved away more quickly.", "They lasted much longer.", "They were pushed gently outwards."], "answer": 0, "explain": "第五段明确说明：较大的卫星下落得更快，因为天体越大受到的拉扯越强，向内运动也越快。B、C、D 均与原文不符。"}, {"q": "Why is Venus's slow spin important in the explanation?", "options": ["It makes the planet much hotter than Earth.", "It prevents any moon from forming near the planet.", "It weakens and then reverses the outward push on a moon.", "It makes the planet's gravity disappear over time."], "answer": 2, "explain": "第三段指出，自转快时卫星被轻轻往外推；自转慢时这种推力减弱并反向，卫星因此损失能量而降低高度。A 虽属常识，但文中并未用它来解释卫星消失；B、D 属错误推断。"}, {"q": "What does the phrase 'spiral inward' most probably mean in the passage?", "options": ["to spin faster and faster", "to move slowly away", "to break apart suddenly", "to move in a curved path that gets closer and closer"], "answer": 3, "explain": "'spiral inward' 指螺旋式向内运动，即沿弯曲路径一圈圈靠近行星，与第四段“每绕完一圈就降低一些高度”的描述一致。"}], "source": {"name": "ScienceDaily", "title": "Venus may have swallowed its own moon", "url": "https://www.sciencedaily.com/releases/2026/09/260915232122.htm"}};
-const TTS_API = "https://1300942703-hhwd575mtt.ap-guangzhou.tencentscf.com";
-let rate = 0.95;
-let voice = parseInt(localStorage.getItem('ttsVoice') || '101051', 10);
-const cloudOn = TTS_API && TTS_API.indexOf('__') !== 0;
+const API_ENDPOINT = "";
+const cloudOn = API_ENDPOINT && API_ENDPOINT.indexOf('__') !== 0;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
   try{ const value=JSON.parse(localStorage.getItem(progressKey)||'null');
@@ -311,7 +289,7 @@ async function protectedFetch(payload,options={}){
     {name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',cryptoKey,
     encoder.encode(timestamp+'\n'+nonce+'\n'+digest)));
-  const response=await fetch(TTS_API,{method:'POST',headers:{
+  const response=await fetch(API_ENDPOINT,{method:'POST',headers:{
     'Content-Type':'application/json','X-App-Timestamp':timestamp,
     'X-App-Nonce':nonce,'X-App-Signature':signature},body});
   if(response.status===401||response.status===403){
@@ -448,57 +426,6 @@ if(Object.keys(initialFeedbackQueue).length){
 }
 addEventListener('online',scheduleLearningFeedbackSync);
 
-/* ========== 发音引擎(腾讯云按需 + 浏览器回退) ========== */
-let usVoice=null;
-function pickFallback(){ const vs=speechSynthesis.getVoices();
-  usVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Google|Natural|Neural|Enhanced|Siri|Premium/i.test(v.name))
-        ||vs.find(v=>v.lang==='en-US')||vs.find(v=>/^en/i.test(v.lang))||null; }
-pickFallback(); speechSynthesis.onvoiceschanged=pickFallback;
-function speakFallback(text){ return new Promise(resolve=>{ speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate;
-  if(usVoice)u.voice=usVoice; u.onend=resolve; u.onerror=resolve; speechSynthesis.speak(u); }); }
-
-const clipCache=new Map(); let curAudio=null, token=0, activeParagraph=-1;
-function setSpeakingState(index){
-  activeParagraph=typeof index==='number'?index:-1;
-  document.querySelectorAll('.para').forEach((p,i)=>{
-    p.classList.toggle('speaking',i===activeParagraph);
-    if(i===activeParagraph)p.setAttribute('aria-current','true'); else p.removeAttribute('aria-current'); });
-  const mobile=document.getElementById('mobile-play');
-  mobile.textContent=activeParagraph>=0?'⏹ 停止':'▶ 朗读';
-  mobile.setAttribute('aria-pressed',String(activeParagraph>=0));
-}
-function stopAll(){ token++; if(curAudio){curAudio.pause();curAudio=null;} speechSynthesis.cancel();
-  setSpeakingState(-1); }
-function splitClient(text){ const parts=text.trim().split(/(?<=[.!?;:])\s+/); const out=[]; let buf='';
-  for(let s of parts){ while(s.length>180){ let c=s.lastIndexOf(' ',180); if(c<=0)c=180;
-    out.push(s.slice(0,c)); s=s.slice(c).trim(); }
-    if((buf+' '+s).trim().length<=180) buf=(buf+' '+s).trim();
-    else { if(buf)out.push(buf); buf=s; } }
-  if(buf)out.push(buf); return out.length?out:[text.trim()]; }
-async function fetchClip(text){ const key=voice+'|'+text;
-  if(clipCache.has(key))return clipCache.get(key);
-  const r=await protectedFetch({text,voice});
-  if(!r.ok)throw new Error('http'+r.status); const j=await r.json();
-  if(!j.audio)throw new Error(j.error||'no audio');
-  const url='data:audio/mp3;base64,'+j.audio; clipCache.set(key,url); return url; }
-function playClip(url){ return new Promise((res,rej)=>{ const a=new Audio(url);
-  a.playbackRate=rate; curAudio=a; a.onended=res; a.onerror=()=>rej(new Error('audio'));
-  a.play().catch(rej); }); }
-async function play(text, hiEl, paragraphIndex){
-  if(!text) return; stopAll(); const my=token;
-  if(typeof paragraphIndex==='number')setSpeakingState(paragraphIndex);
-  else if(hiEl)hiEl.classList.add('speaking');
-  try{
-    if(!cloudOn){ await speakFallback(text); return; }
-    const parts=splitClient(text);
-    for(let i=0;i<parts.length;i++){ if(my!==token)return;
-      const cur=fetchClip(parts[i]); if(i+1<parts.length)fetchClip(parts[i+1]).catch(()=>{});
-      let url; try{ url=await cur; }catch(e){ await speakFallback(parts.slice(i).join(' ')); return; }
-      if(my!==token)return; await playClip(url); }
-  } finally { if(my===token){ if(hiEl)hiEl.classList.remove('speaking'); setSpeakingState(-1); } }
-}
-
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
 /* ========== 渲染文章 ========== */
@@ -507,22 +434,6 @@ document.getElementById('m-date').textContent=ARTICLE.date||'';
 document.getElementById('m-title').textContent=ARTICLE.title||'';
 document.getElementById('m-titlezh').textContent=ARTICLE.title_zh||'';
 document.getElementById('m-intro').textContent=ARTICLE.intro_zh||'';
-/* 新闻来源署名。标题与来源名是外部不可信输入：只用 textContent / title 属性，
-   绝不拼 HTML；链接 scheme 在前端再挡一次，非法就退化成纯文本不生成链接。 */
-(function(){
-  const src=ARTICLE.source;
-  if(!src||!src.name)return;
-  const link=document.getElementById('m-source');
-  link.textContent=src.name;
-  if(src.title)link.title=src.title;
-  try{
-    const u=new URL(src.url);
-    if(u.protocol==='http:'||u.protocol==='https:')link.href=u.href;
-  }catch(e){}
-  document.getElementById('m-source-wrap').hidden=false;
-})();
-document.getElementById('engine-note').textContent=
-  cloudOn?'（腾讯云自然发音）':'（当前用浏览器语音）';
 
 const art=document.getElementById('article');
 ARTICLE.paragraphs.forEach((p,i)=>{
@@ -532,16 +443,11 @@ ARTICLE.paragraphs.forEach((p,i)=>{
   const tools=document.createElement('div'); tools.className='ptools';
   const toggle=document.createElement('button'); toggle.className='icbtn tz';
   toggle.textContent='中/英'; tools.appendChild(toggle);
-  const speak=document.createElement('button'); speak.className='icbtn para-play';
-  speak.textContent='🔊 朗读本段'; speak.setAttribute('aria-label','朗读第 '+(i+1)+' 段');
-  speak.onclick=()=>startParagraph(i); tools.appendChild(speak);
   const zh=document.createElement('div'); zh.className='zh'; zh.lang='zh-CN'; zh.textContent = p.zh;
   div.append(en,tools,zh);
   art.appendChild(div);
   div.querySelector('.tz').onclick=()=>div.classList.toggle('show-zh');
 });
-function paragraphText(index){ return document.querySelectorAll('.para')[index]?.querySelector('.en')?.textContent||''; }
-function startParagraph(index){ play(paragraphText(index),document.querySelectorAll('.para')[index],index); }
 function applyIpa(show){ document.querySelectorAll('.en .kw').forEach(k=>{
   let b=k.querySelector('.ipa');
   if(show){ if(!b){ b=document.createElement('span'); b.className='ipa'; b.textContent=k.dataset.ipa||''; k.appendChild(b);} b.style.display=''; }
@@ -663,14 +569,6 @@ syncThemeBtn();
 tgTheme.onclick=()=>{ const dark=document.documentElement.getAttribute('data-theme')==='dark';
   const next=dark?'light':'dark'; document.documentElement.setAttribute('data-theme',next);
   try{ localStorage.setItem('theme',next); }catch(e){} syncThemeBtn(); };
-document.getElementById('play-all').onclick=()=>{ const full=ARTICLE.paragraphs.map(p=>{
-  const t=document.createElement('div'); t.innerHTML=p.en; return t.textContent; }).join(' ');
-  play(full,null,null); };
-document.getElementById('stop').onclick=stopAll;
-const rEl=document.getElementById('rate'),rv=document.getElementById('rateval');
-rEl.oninput=()=>{ rate=parseFloat(rEl.value); rv.textContent=rate.toFixed(2)+'×'; if(curAudio)curAudio.playbackRate=rate; };
-const vEl=document.getElementById('voice'); vEl.value=String(voice);
-vEl.onchange=()=>{ voice=parseInt(vEl.value,10); localStorage.setItem('ttsVoice',vEl.value); };
 document.getElementById('access-key').onclick=()=>{
   localStorage.removeItem('APP_ACCESS_KEY');
   if(accessKey()){ toast('访问码已保存'); scheduleLearningFeedbackSync(); }
@@ -679,8 +577,6 @@ function toggleMore(){ const open=mobilePanel.classList.toggle('open');
   document.getElementById('mobile-more').setAttribute('aria-expanded',String(open)); }
 document.getElementById('toolbar-more').onclick=toggleMore;
 document.getElementById('mobile-more').onclick=toggleMore;
-document.getElementById('mobile-play').onclick=()=>{
-  if(activeParagraph>=0)stopAll(); else startParagraph(nearestParagraph()); };
 
 /* ========== toast ========== */
 let toastT=null;
