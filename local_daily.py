@@ -139,10 +139,22 @@ def _rewrite_hosts(text: str, ip: str) -> str:
     return "\n".join(kept).rstrip("\n") + f"\n{HOSTS_MARKER}\n{ip} github.com\n"
 
 
-def _switch_hosts_ip() -> str:
+def _current_hosts_ip() -> str:
+    try:
+        lines = HOSTS_PATH.read_text(encoding="utf-8", errors="ignore").splitlines()
+    except OSError:
+        return ""
+    for line in lines:
+        parts = line.split("#", 1)[0].split()
+        if len(parts) >= 2 and parts[1].lower() == "github.com":
+            return parts[0]
+    return ""
+
+
+def _switch_hosts_ip(exclude: str = "") -> str:
     """探测候选 IP，把第一个可达的写进 hosts；失败返回空串（不改 hosts）。"""
     for ip in GITHUB_IPS:
-        if not _probe_github(ip):
+        if ip == exclude or not _probe_github(ip):
             continue
         try:
             text = HOSTS_PATH.read_text(encoding="utf-8", errors="ignore") if HOSTS_PATH.exists() else ""
@@ -156,15 +168,14 @@ def _switch_hosts_ip() -> str:
     return ""
 
 
-def _ensure_github_reachable() -> None:
+def git_push_with_retry(tries=5):
+    """push 偶尔被网络重置/解析到不可达 IP，unattended 场景重试并自动换 IP。
+
+    实测「TLS 探测通过」不等于 git 的 TCP 连接就能成（该 IP 会瞬时抖动），
+    所以每次失败后都换一个没试过的可达候选 IP，而不是只在探测失败时才换。
+    """
     if not _probe_github("github.com"):
-        log("github.com 当前不可达，尝试切换 hosts IP")
         _switch_hosts_ip()
-
-
-def git_push_with_retry(tries=3):
-    """push 偶尔被网络重置/解析到不可达 IP，unattended 场景重试几次并自动换 IP。"""
-    _ensure_github_reachable()
     for i in range(1, tries + 1):
         r = git("push", "origin", "main", check=False)
         if r.returncode == 0:
@@ -173,7 +184,7 @@ def git_push_with_retry(tries=3):
         log(f"git push 第 {i}/{tries} 次失败")
         if i < tries:
             time.sleep(5)
-            _ensure_github_reachable()
+            _switch_hosts_ip(exclude=_current_hosts_ip())
     raise SystemExit("git push 连续失败，终止")
 
 
