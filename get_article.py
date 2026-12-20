@@ -74,7 +74,8 @@ SYS = "你是一名资深大学英语四级(CET-4)命题老师和翻译。"
 # 曾经踩过的坑：服务端档案另给了一个 target_words(700-1100)，提示词同时收到
 # 「约 1000 词」和「500-580 词」两条矛盾指令，模型就往中间飘，连着一周出 810-1058 词。
 # 字数是用户自己定的，任何第二处定义都会重新引入这个问题。
-MIN_WORDS, MAX_WORDS = 500, 580
+# 2026-12-20：用户把目标从 500 改到 350（区间按同一比例收紧为 350-410）。
+MIN_WORDS, MAX_WORDS = 350, 410
 
 PROMPT_TMPL = """请生成一篇适合中国大学英语四级(CET-4)水平的英语阅读文章，并按 JSON 返回。
 
@@ -211,8 +212,8 @@ def gen_ai(date: str) -> dict:
                 time.sleep(2 ** attempt)
             continue
 
-        # prepare_article 的 500-1600 是历史文章 rebuild 的兼容边界，
-        # 500-580 的强制在这里做：越界一律重试，不再收下超长稿。
+        # prepare_article 的 300-1600 是历史文章 rebuild 的兼容边界，
+        # 350-410 的强制在这里做：越界一律重试，不再收下超长稿。
         words = body_word_count(article["paragraphs"])
         if MIN_WORDS <= words <= MAX_WORDS:
             return article

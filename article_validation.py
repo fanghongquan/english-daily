@@ -124,9 +124,9 @@ def prepare_article(data: dict, expected_date: str | None = None) -> dict:
         paragraph["en"] = _sanitize_fragment(paragraph["en"])
 
     word_count = body_word_count(paragraphs)
-    if not 500 <= word_count <= 1600:
+    if not 300 <= word_count <= 1600:
         raise ArticleValidationError(
-            f"article word count must be between 500 and 1600; got {word_count}"
+            f"article word count must be between 300 and 1600; got {word_count}"
         )
     result["intro_zh"] = _correct_word_claim(result["intro_zh"], word_count)
 

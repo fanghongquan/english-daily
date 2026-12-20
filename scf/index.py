@@ -217,7 +217,7 @@ def _clamp(value, low, high):
 
 def _apply_profile_targets(profile):
     score = profile["ability_score"]
-    # 正文长度固定 500-580（由生成端强制，不随能力分变化）；
+    # 正文长度固定 350-410（由生成端强制，不随能力分变化）；
     # 难度自适应只体现在新词数和句子复杂度上。
     profile["target_new_words"] = int(_clamp(
         round(6 + (score - 50) / 10), 5, 8))

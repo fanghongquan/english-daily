@@ -57,7 +57,7 @@ english-daily/
 
 1. `state/` 去重，当天已推送则跳过。
 2. 从云数据库读学习档案快照 → `state/profile.json`。
-3. `python local_daily.py --stage prepare`：生成约 500 词文章、构建纯阅读版 HTML、提交 GitHub。
+3. `python local_daily.py --stage prepare`：生成约 350 词文章、构建纯阅读版 HTML、提交 GitHub。
 4. 重算学习档案（复用 `cloud_sync.py`）、处理墨墨待加词队列。
 5. 用 sites 工具发布 `docs/` 到 WorkBuddy 站点。
 6. `python local_daily.py --stage notify`：飞书私聊推送 + 标记已推送。
@@ -99,13 +99,13 @@ english-daily/
 ### 自适应阅读难度
 
 每篇文章末尾有三级反馈。系统综合你的选择、首次答题得分、阅读完成情况和本篇单词/短语
-操作数量，派生下一篇的新词数和句子复杂度目标（正文长度固定约 500 词，不随能力变化）。
+操作数量，派生下一篇的新词数和句子复杂度目标（正文长度固定约 350 词，不随能力变化）。
 目标是大约理解 85%–90%，同时每篇遇到 5–8 个值得学习的新词。
 
 - 客户端**不上传具体单词或短语**，只上传不重复的操作数量。
 - 加生词先写入 `maimemo_queue`，由每日任务经 `cloud_sync.py` 调墨墨 API 真正写入。
 - 学习档案不可用时自动使用**默认平衡档案**，不会阻断每天发布。
-- 正文长度由生成端强制 500–580 词，不随档案变化。
+- 正文长度由生成端强制 350–410 词，不随档案变化。
 
 旧的 `SCF_DEPLOY.md` 是历史部署文档，仅作存档，当前不再使用。
 
@@ -117,7 +117,7 @@ english-daily/
 
 - `--source ai`（**默认，每日推送用这个**）：用大模型按四级难度现写一篇，配好翻译、
   重点词、音标，内容版权归你，零风险。配 `ANTHROPIC_API_KEY` 或任意 OpenAI 兼容
-  key（DeepSeek、通义、Kimi 等都行）即可。正文固定 500-580 词，题材从内置的
+  key（DeepSeek、通义、Kimi 等都行）即可。正文固定 350-410 词，题材从内置的
   多领域题材库（`get_article.py` 顶部的 `TOPICS`）按日期轮换。
 - `--source scrape`：抓取外刊/真题。**⚠️ 版权提醒**：四级真题、The Economist、
   China Daily 等多受版权保护，整篇抓取后转发推送可能侵权。合规做法二选一：

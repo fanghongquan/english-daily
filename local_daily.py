@@ -144,7 +144,7 @@ def feishu_notify(date, title, title_zh, url, open_id, lark):
     md = (f"## 📖 今日英语 · {date}\n\n"
           f"**{title}**\n\n"
           f"{title_zh}\n\n"
-          f"约 500 词 · CET-4 难度 · 段段对照翻译 · 重点词标注音标\n\n"
+          f"约 350 词 · CET-4 难度 · 段段对照翻译 · 重点词标注音标\n\n"
           f"[▶ 开始今天的阅读]({url})")
     run([*lark_argv(lark), "im", "+messages-send",
          "--user-id", open_id, "--as", "user",

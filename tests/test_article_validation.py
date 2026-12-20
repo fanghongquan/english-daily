@@ -6,7 +6,7 @@ from article_validation import ArticleValidationError, prepare_article
 def valid_article():
     paragraphs = []
     for i in range(7):
-        words = " ".join(["useful"] * 80)
+        words = " ".join(["useful"] * 48)
         paragraphs.append({
             "en": f'Paragraph {i} {words} <span class="kw" data-ipa="test" data-def="测试">word</span>.',
             "zh": f"第{i + 1}段翻译",
@@ -54,11 +54,11 @@ class ArticleValidationTest(unittest.TestCase):
             prepare_article(data, expected_date=data["date"])
 
     def test_prepare_article_corrects_word_count_claim_in_intro(self):
-        # valid_article() 的正文固定是 574 词，模型写的 900 应被改成真实值
+        # valid_article() 的正文固定是 350 词，模型写的 900 应被改成真实值
         data = valid_article()
         data["intro_zh"] = "本文约 900 词，用于测试。"
         clean = prepare_article(data, expected_date=data["date"])
-        self.assertEqual("本文约 574 词，用于测试。", clean["intro_zh"])
+        self.assertEqual("本文约 350 词，用于测试。", clean["intro_zh"])
 
     def test_prepare_article_leaves_other_word_mentions_alone(self):
         for intro in (
