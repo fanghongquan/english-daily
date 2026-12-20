@@ -32,7 +32,10 @@
 import argparse
 import datetime
 import hashlib
+import json
 import os
+import socket
+import ssl
 import subprocess
 import sys
 import time
@@ -102,8 +105,66 @@ def git(*args, check=True):
     return run(["git", *args], check=check)
 
 
+# GitHub 的 DNS 有时被污染到不可达的 IP（2026-12-20 实测解析到 20.6.7.17 全超时）。
+# push 失败时按候选 IP 逐个做 TLS 握手探测，选一个可达的写进 hosts 再试。
+# 同一批 IP 会轮换被封，所以留多个候选、每次现测现选。
+GITHUB_IPS = (
+    "20.27.177.113", "20.200.245.247", "20.207.73.82", "20.29.134.23",
+    "20.205.243.166",
+)
+HOSTS_MARKER = "# english-daily-github-ip"
+HOSTS_PATH = Path(os.environ.get("SystemRoot", r"C:\Windows")) / "System32/drivers/etc/hosts"
+
+
+def _probe_github(host: str, timeout: float = 5) -> bool:
+    """能完成 github.com 的 TLS 握手才算通（按 github.com 校验证书，防劫持）。"""
+    try:
+        ctx = ssl.create_default_context()
+        with socket.create_connection((host, 443), timeout=timeout) as sock:
+            with ctx.wrap_socket(sock, server_hostname="github.com"):
+                return True
+    except OSError:
+        return False
+
+
+def _is_github_mapping(line: str) -> bool:
+    parts = line.split("#", 1)[0].split()
+    return len(parts) >= 2 and parts[1].lower() == "github.com"
+
+
+def _rewrite_hosts(text: str, ip: str) -> str:
+    """去掉旧的 github.com 映射与我们的标记再追加新块，其余 hosts 内容原样保留。"""
+    kept = [line for line in text.splitlines()
+            if line.strip() != HOSTS_MARKER and not _is_github_mapping(line)]
+    return "\n".join(kept).rstrip("\n") + f"\n{HOSTS_MARKER}\n{ip} github.com\n"
+
+
+def _switch_hosts_ip() -> str:
+    """探测候选 IP，把第一个可达的写进 hosts；失败返回空串（不改 hosts）。"""
+    for ip in GITHUB_IPS:
+        if not _probe_github(ip):
+            continue
+        try:
+            text = HOSTS_PATH.read_text(encoding="utf-8", errors="ignore") if HOSTS_PATH.exists() else ""
+            HOSTS_PATH.write_text(_rewrite_hosts(text, ip), encoding="utf-8")
+        except OSError as e:
+            log(f"写 hosts 失败（{e}），保持原解析")
+            return ""
+        log(f"hosts 已把 github.com 指向可达 IP {ip}")
+        return ip
+    log("候选 GitHub IP 全部不可达")
+    return ""
+
+
+def _ensure_github_reachable() -> None:
+    if not _probe_github("github.com"):
+        log("github.com 当前不可达，尝试切换 hosts IP")
+        _switch_hosts_ip()
+
+
 def git_push_with_retry(tries=3):
-    """push 偶尔被网络重置，unattended 场景重试几次。"""
+    """push 偶尔被网络重置/解析到不可达 IP，unattended 场景重试几次并自动换 IP。"""
+    _ensure_github_reachable()
     for i in range(1, tries + 1):
         r = git("push", "origin", "main", check=False)
         if r.returncode == 0:
@@ -112,6 +173,7 @@ def git_push_with_retry(tries=3):
         log(f"git push 第 {i}/{tries} 次失败")
         if i < tries:
             time.sleep(5)
+            _ensure_github_reachable()
     raise SystemExit("git push 连续失败，终止")
 
 
@@ -140,7 +202,15 @@ def wait_published(url: str, expected: str, *, tries=18, delay=10) -> bool:
     return False
 
 
-def feishu_notify(date, title, title_zh, url, open_id, lark):
+def _article_fingerprint(art_path) -> str:
+    """按文章内容出指纹做飞书幂等键后缀：同内容重试不重发，重写文章后可再发。"""
+    data = json.loads(Path(art_path).read_text(encoding="utf-8"))
+    raw = json.dumps([data.get("title"), data.get("paragraphs")],
+                     ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:8]
+
+
+def feishu_notify(date, title, title_zh, url, open_id, lark, idem_key):
     md = (f"## 📖 今日英语 · {date}\n\n"
           f"**{title}**\n\n"
           f"{title_zh}\n\n"
@@ -149,7 +219,7 @@ def feishu_notify(date, title, title_zh, url, open_id, lark):
     run([*lark_argv(lark), "im", "+messages-send",
          "--user-id", open_id, "--as", "user",
          "--markdown", md,
-         "--idempotency-key", f"english-daily-{date}"],
+         "--idempotency-key", idem_key],
         clean_node_env=True)
     log("飞书私聊已发送")
 
@@ -225,7 +295,8 @@ def main():
         raise SystemExit(f"文章不存在（先跑 --stage prepare）：{art}")
     data = json_load(art)
     feishu_notify(date, data.get("title", ""), data.get("title_zh", ""),
-                  url, open_id, lark)
+                  url, open_id, lark,
+                  f"english-daily-{date}-{_article_fingerprint(art)}")
 
     mark_pushed(ROOT / "state", date, date, url)
     git("add", "state")
