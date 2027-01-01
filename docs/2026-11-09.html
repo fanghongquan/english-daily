@@ -216,6 +216,7 @@
     <button class="btn" id="login-btn">输入口令解锁</button>
     <input class="btn" id="login-pass" type="password" inputmode="numeric" autocomplete="off"
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
+    <button class="btn on" id="login-ok" hidden>解锁</button>
     </div>
   </div>
   <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
@@ -324,11 +325,13 @@ async function restoreAuth(){
 function renderLogin(){
   const btn=document.getElementById('login-btn');
   const pass=document.getElementById('login-pass');
+  const ok=document.getElementById('login-ok');
   if(!btn) return;
   if(session){
     btn.textContent='✓ 已解锁';
     btn.disabled=true;
     if(pass) pass.hidden=true;
+    if(ok) ok.hidden=true;
     loginNote('生词和反馈会自动同步');
   }else{
     btn.textContent='输入口令解锁';
@@ -340,8 +343,13 @@ function loginNote(msg){ const el=document.getElementById('login-note'); if(el) 
 function askUnlock(){
   if(session) return;
   const pass=document.getElementById('login-pass');
+  const ok=document.getElementById('login-ok');
   if(!pass) return;
-  if(pass.hidden){ pass.hidden=false; pass.value=''; pass.focus(); return; }
+  if(pass.hidden){
+    pass.hidden=false;
+    if(ok) ok.hidden=false;
+    pass.value=''; pass.focus(); return;
+  }
   submitUnlock();
 }
 async function submitUnlock(){
@@ -364,6 +372,7 @@ async function submitUnlock(){
     }
     session=data;
     if(pass){ pass.value=''; pass.hidden=true; }
+    const ok=document.getElementById('login-ok'); if(ok) ok.hidden=true;
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
@@ -373,9 +382,13 @@ async function submitUnlock(){
   finally{ authBusy=false; }
 }
 document.getElementById('login-btn').onclick=askUnlock;
+document.getElementById('login-ok').onclick=submitUnlock;
 document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
-  else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
+  else if(e.key==='Escape'){
+    e.target.value=''; e.target.hidden=true;
+    const ok=document.getElementById('login-ok'); if(ok) ok.hidden=true;
+  }
 });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */

@@ -14,6 +14,7 @@ class FrontendAuthContractTest(unittest.TestCase):
             'id="login-btn"',
             "输入口令解锁",
             'id="login-pass"',
+            'id="login-ok"',
             "signInWithPassword",
             "UNLOCK_ACCOUNT",
             "cloud.auth.getSession",
