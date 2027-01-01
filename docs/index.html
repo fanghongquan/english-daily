@@ -7,10 +7,12 @@
 <title>每日英语 · 历史目录</title>
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址直接跳到官方阅读站 */
-(function(){var O='english-daily-38353.app.workbuddy.host',h=location.hostname;
+(function(){var O='english-daily-38353.app.workbuddy.host',SC='DNK5EAWV66',h=location.hostname;
 if(h===O||!/\.github\.io$/i.test(h))return;
 var p=location.pathname.replace(/^\/english-daily(\/|$)/,'/');
-location.replace('https://'+O+p+location.search+location.hash);})();
+if(p==='')p='/';
+var q=new URLSearchParams(location.search);if(SC&&!q.get('sharecode'))q.set('sharecode',SC);
+var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);})();
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <script>

@@ -254,12 +254,15 @@
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
 (function(){
-  var OFFICIAL='english-daily-38353.app.workbuddy.host';
+  var OFFICIAL='english-daily-38353.app.workbuddy.host', SHARE='__SHARE_CODE__';
   var h=location.hostname;
   if(h===OFFICIAL||!/\.github\.io$/i.test(h))return;
   var p=location.pathname.replace(/^\/english-daily(\/|$)/,'/');
   if(p===''||p==='/english-daily')p='/';
-  location.replace('https://'+OFFICIAL+p+location.search+location.hash);
+  var q=new URLSearchParams(location.search);
+  if(SHARE&&!q.get('sharecode'))q.set('sharecode',SHARE);
+  var s=q.toString();
+  location.replace('https://'+OFFICIAL+p+(s?'?'+s:'')+location.hash);
 })();
 const ARTICLE = __ARTICLE_DATA__;
 const CLOUD_CONFIG = __CLOUD_CONFIG__;

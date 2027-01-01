@@ -34,10 +34,12 @@ ARCHIVE_TMPL = """<!DOCTYPE html>
 <title>每日英语 · 历史目录</title>
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址直接跳到官方阅读站 */
-(function(){var O='english-daily-38353.app.workbuddy.host',h=location.hostname;
+(function(){var O='english-daily-38353.app.workbuddy.host',SC='__SHARE_CODE__',h=location.hostname;
 if(h===O||!/\\.github\\.io$/i.test(h))return;
 var p=location.pathname.replace(/^\\/english-daily(\\/|$)/,'/');
-location.replace('https://'+O+p+location.search+location.hash);})();
+if(p==='')p='/';
+var q=new URLSearchParams(location.search);if(SC&&!q.get('sharecode'))q.set('sharecode',SC);
+var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);})();
 </script>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <script>
@@ -100,6 +102,11 @@ __ROWS__
 </html>"""
 
 
+def _share_code():
+    """官方阅读站（WorkBuddy 托管）强制要求 sharecode，旧站跳转时自动带上。"""
+    return os.environ.get("SITE_SHARECODE", "DNK5EAWV66")
+
+
 def _write_archive():
     """扫描 articles/ 下全部文章，生成历史目录 index.html（按日期倒序）。"""
     files = sorted(glob.glob(str(ROOT / "articles" / "*.json")), reverse=True)
@@ -126,7 +133,8 @@ def _write_archive():
             f'<span class="zh">{title_zh}</span></span></a>')
     page = (ARCHIVE_TMPL
             .replace("__ROWS__", "\n".join(rows) or '    <p style="color:var(--sub)">还没有文章</p>')
-            .replace("__COUNT__", str(len(rows))))
+            .replace("__COUNT__", str(len(rows)))
+            .replace("__SHARE_CODE__", _share_code()))
     (SITE / "index.html").write_text(page, encoding="utf-8")
 
 
@@ -150,7 +158,8 @@ def build(json_path: str) -> str:
     page = (tpl
             .replace("__ARTICLE_DATA__", _json_for_script(data))
             .replace("__TITLE__", html.escape(data.get("title", "每日英语")))
-            .replace("__CLOUD_CONFIG__", _json_for_script(cloud_cfg)))
+            .replace("__CLOUD_CONFIG__", _json_for_script(cloud_cfg))
+            .replace("__SHARE_CODE__", _share_code()))
     SITE.mkdir(exist_ok=True)
     out = SITE / f"{data['date']}.html"
     out.write_text(page, encoding="utf-8")
