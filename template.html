@@ -252,6 +252,15 @@
 <div id="toast"></div>
 
 <script>
+/* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
+(function(){
+  var OFFICIAL='english-daily-38353.app.workbuddy.host';
+  var h=location.hostname;
+  if(h===OFFICIAL||!/\.github\.io$/i.test(h))return;
+  var p=location.pathname.replace(/^\/english-daily(\/|$)/,'/');
+  if(p===''||p==='/english-daily')p='/';
+  location.replace('https://'+OFFICIAL+p+location.search+location.hash);
+})();
 const ARTICLE = __ARTICLE_DATA__;
 const CLOUD_CONFIG = __CLOUD_CONFIG__;
 const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
@@ -325,7 +334,14 @@ async function submitUnlock(){
   authBusy=true;
   try{
     const {data,error}=await cloud.auth.signInWithPassword({email:UNLOCK_ACCOUNT,password:code});
-    if(error||!data){ toast('口令不对'); if(pass){ pass.value=''; pass.focus(); } return; }
+    if(error||!data){
+      let msg='口令不对';
+      if(error&&error.kind==='network') msg='连不上云服务，请检查网络或改用官方阅读地址';
+      else if(error&&error.code&&!/USERNAME_OR_PASSWORD/i.test(error.code)) msg='解锁失败：'+(error.message||error.code);
+      toast(msg);
+      if(pass){ pass.value=''; pass.focus(); }
+      return;
+    }
     session=data;
     if(pass){ pass.value=''; pass.hidden=true; }
     renderLogin();

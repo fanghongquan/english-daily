@@ -51,6 +51,20 @@ class FrontendAuthContractTest(unittest.TestCase):
         ):
             self.assertNotIn(marker, template)
 
+    def test_legacy_github_pages_redirects_to_official_host(self):
+        """GitHub Pages 旧地址无法调云接口（CORS 只放行官方域名），要跳回官方站。"""
+        template = (ROOT / "template.html").read_text(encoding="utf-8")
+        build = (ROOT / "build.py").read_text(encoding="utf-8")
+        for text in (template, build):
+            self.assertIn("english-daily-38353.app.workbuddy.host", text)
+            self.assertIn("github", text)
+            self.assertIn("location.replace(", text)
+
+    def test_unlock_error_distinguishes_network_from_wrong_code(self):
+        template = (ROOT / "template.html").read_text(encoding="utf-8")
+        self.assertIn("口令不对", template)
+        self.assertIn("连不上云服务", template)
+
     def test_offline_feedback_sync_waits_for_unlock(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
         handler = template[

@@ -32,6 +32,13 @@ ARCHIVE_TMPL = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>每日英语 · 历史目录</title>
+<script>
+/* 云接口只放行官方域名（CORS），GitHub Pages 旧地址直接跳到官方阅读站 */
+(function(){var O='english-daily-38353.app.workbuddy.host',h=location.hostname;
+if(h===O||!/\\.github\\.io$/i.test(h))return;
+var p=location.pathname.replace(/^\\/english-daily(\\/|$)/,'/');
+location.replace('https://'+O+p+location.search+location.hash);})();
+</script>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <script>
 (function(){try{var t=localStorage.getItem('theme');
