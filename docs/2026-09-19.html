@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Venus Has No Moon: The Slow Spin That May Have Swallowed One</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 525 词，围绕一项新研究展开：金星极慢的自转可能让原本属于它的卫星螺旋式向内坠落，最终撞上行星本身。文章按科普说明的顺序展开，含 6 个 CET-4 核心词，适合四级阅读训练。">
+<meta property="og:title" content="Venus Has No Moon: The Slow Spin That May Have Swallowed One">
+<meta property="og:description" content="本文约 525 词，围绕一项新研究展开：金星极慢的自转可能让原本属于它的卫星螺旋式向内坠落，最终撞上行星本身。文章按科普说明的顺序展开，含 6 个 CET-4 核心词，适合四级阅读训练。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-09-19", "level": "CET-4", "title": "Venus Has No Moon: The Slow Spin That May Have Swallowed One", "title_zh": "金星没有卫星：缓慢的自转或许让它吞下了自己的月亮", "intro_zh": "本文约 525 词，围绕一项新研究展开：金星极慢的自转可能让原本属于它的卫星螺旋式向内坠落，最终撞上行星本身。文章按科普说明的顺序展开，含 6 个 CET-4 核心词，适合四级阅读训练。", "paragraphs": [{"en": "Venus is easy to find. On many evenings it shines brightly in the western sky, and it is the planet next door to Earth. People sometimes call it our twin, because the two worlds are alike in size. Yet it has no moon at all. New research suggests that this empty sky is not simply a matter of luck. Venus may once have had a moon, and later destroyed it.", "zh": "金星很容易被找到。在许多傍晚，它明亮地闪耀在西方天空，是地球的邻星。人们有时称它为我们的“孪生兄弟”，因为这两个世界大小相近。然而它根本没有卫星。一项新研究显示，这片空荡的天空并非只是运气问题。金星也许曾经拥有过一颗卫星，后来把它毁掉了。"}, {"en": "Earth's moon behaves very differently. Over a very long period, it \u003cspan class=\"kw\" data-ipa=\"ˈɡrædʒuəli\" data-def=\"逐渐地\"\u003egradually\u003c/span\u003e moves a little farther away from us every year. The change is far too slow for anyone to notice in a lifetime, but the direction is always outward. Computer models show that a moon around Venus would have taken the opposite path. Instead of drifting away, it would have moved closer and closer, step by step, until there was no space left between them.", "zh": "地球的月亮表现完全不同。在极其漫长的时间里，它每年都逐渐离我们远一点点。这种变化慢得人在一生中都察觉不到，但方向始终朝外。计算机模型显示，围绕金星的卫星会走上相反的道路：它不是逐渐漂离，而是一步步越来越近，直到彼此之间再无空隙。"}, {"en": "The reason lies in \u003cspan class=\"kw\" data-ipa=\"roʊˈteɪʃən\" data-def=\"旋转；自转\"\u003erotation\u003c/span\u003e. Venus turns on its axis extremely slowly, much more slowly than Earth. A planet's spin decides how its gravity pulls on a moon. When the spin is fast, as it is on Earth, the moon is pushed gently outwards. When the spin is slow, that push weakens and then reverses, so the moon begins to lose energy rather than gain it. Energy lost means height lost, and the path around the planet grows smaller.", "zh": "原因在于自转。金星绕轴自转极其缓慢，比地球慢得多。行星的自转速度决定了它的引力如何拉扯卫星。自转快时（如地球），卫星被轻轻往外推；自转慢时，这种推力会减弱甚至反向，于是卫星开始损失能量而非获得能量。失去能量就意味着降低高度，环绕行星的路径也就越来越小。"}, {"en": "Researchers built computer \u003cspan class=\"kw\" data-ipa=\"ˌsɪmjəˈleɪʃənz\" data-def=\"模拟（simulation 的复数）\"\u003esimulations\u003c/span\u003e of a young Venus with a moon circling it. In the models, the moon refused to stay put. It began to \u003cspan class=\"kw\" data-ipa=\"ˈspaɪrəl\" data-def=\"螺旋式移动；盘旋\"\u003espiral\u003c/span\u003e inward, losing height with every circle it completed. In the end, the path finished with a \u003cspan class=\"kw\" data-ipa=\"kræʃ\" data-def=\"撞击；坠毁\"\u003ecrash\u003c/span\u003e: the moon struck the planet that it had once traveled around.", "zh": "研究人员构建了年轻金星带着一颗卫星绕转的计算机模拟。在模型中，这颗卫星没有安分地待着，而是开始向内螺旋式下降，每绕完一圈就降低一些高度。最终，这条路径以一次撞击结束：卫星撞上了它曾经环绕的行星。"}, {"en": "The models also produced a result that may surprise people. Size mattered, but not in the way one might expect. A larger moon fell faster. A bigger body feels a stronger pull, and so its inward movement speeds up. Smaller moons lasted longer, yet they too were unlikely to avoid the same violent end. The difference was not small, and it appeared again and again whenever the starting conditions were changed.", "zh": "模型还得出了一个可能令人意外的结果。大小确实重要，但方式与人们的预想不同：较大的卫星下落得更快。天体越大，受到的拉扯越强，向内的运动也就越快。较小的卫星撑得更久，但它们同样难以避免同样的剧烈结局。这种差别并不小，而且每当改变初始条件时，它都会反复出现。"}, {"en": "Today Venus is a world of thick clouds and extreme heat, and its sky holds no moon. The slow turning of the planet may be part of the reason why. If the idea is correct, the moon did not simply leave. It came down. Venus, in a sense, swallowed its own moon, and no large piece of it stayed in the sky afterwards.", "zh": "如今的金星是一个被厚厚云层和极端高温包裹的世界，它的天空中没有任何卫星。行星缓慢的自转也许正是原因之一。如果这一想法正确，那颗卫星并不是简单地离去了——它是掉了下来。某种意义上，金星吞掉了自己的卫星，此后天上再没有留下它的大块残骸。"}, {"en": "This idea is a model, not a proven fact. Nobody can send a machine to watch something that may have happened billions of years ago. What the study offers is a careful description of how a moon could lose its \u003cspan class=\"kw\" data-ipa=\"ˈɔːrbɪt\" data-def=\"轨道\"\u003eorbit\u003c/span\u003e and disappear, one that fits the way Venus turns today. It gives scientists a clear question to test.", "zh": "这个想法是一种模型，而不是已被证实的事实。没有人能派一台机器去观察数十亿年前可能发生的事。这项研究提供的，是对一颗卫星如何失去轨道并消失的细致描述，而且与金星今天的自转方式相符。它给科学家留下了一个清晰的、可供检验的问题。"}, {"en": "Why should anyone care? Venus and Earth are neighbors of similar size, yet one is full of life and the other is not. Comparing them helps us understand which conditions matter. A missing moon is one more small piece in a much larger puzzle about our own planet and its long, quiet history.", "zh": "为什么这值得关心？金星和地球是大小相近的邻居，但一个充满生命，另一个却没有。比较它们有助于我们理解哪些条件至关重要。少了一颗卫星，只是关于我们自身行星及其漫长而安静历史这幅更大拼图中的又一小块。"}], "questions": [{"q": "What does the new research suggest about a moon that once circled Venus?", "options": ["It would have drifted slowly away from Venus.", "It would have moved closer to Venus and finally hit it.", "It would have broken into many small pieces.", "It would have stopped moving and stayed in place."], "answer": 1, "explain": "文章第二、四段指出，围绕金星的卫星不会像地球的月亮那样逐渐远离，而是不断向内接近，最终撞上行星。A 项与原文相反；C、D 两项文中并未提及。"}, {"q": "According to the passage, how did larger moons behave in the computer models?", "options": ["They fell faster than smaller moons.", "They moved away more quickly.", "They lasted much longer.", "They were pushed gently outwards."], "answer": 0, "explain": "第五段明确说明：较大的卫星下落得更快，因为天体越大受到的拉扯越强，向内运动也越快。B、C、D 均与原文不符。"}, {"q": "Why is Venus's slow spin important in the explanation?", "options": ["It makes the planet much hotter than Earth.", "It prevents any moon from forming near the planet.", "It weakens and then reverses the outward push on a moon.", "It makes the planet's gravity disappear over time."], "answer": 2, "explain": "第三段指出，自转快时卫星被轻轻往外推；自转慢时这种推力减弱并反向，卫星因此损失能量而降低高度。A 虽属常识，但文中并未用它来解释卫星消失；B、D 属错误推断。"}, {"q": "What does the phrase 'spiral inward' most probably mean in the passage?", "options": ["to spin faster and faster", "to move slowly away", "to break apart suddenly", "to move in a curved path that gets closer and closer"], "answer": 3, "explain": "'spiral inward' 指螺旋式向内运动，即沿弯曲路径一圈圈靠近行星，与第四段“每绕完一圈就降低一些高度”的描述一致。"}], "source": {"name": "ScienceDaily", "title": "Venus may have swallowed its own moon", "url": "https://www.sciencedaily.com/releases/2026/09/260915232122.htm"}};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

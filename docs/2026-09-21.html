@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A New Shelf in Moscow: A Chinese Textbook Series for Beginners</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 516 词，CET-4 难度，讲述一套汉语学习教材系列在莫斯科书展上亮相，并说明面向初学者的语言教材通常怎样设计、书展对教材与教师的意义。文中标注了 6 个核心词，适合练习细节题、推断题与词义题。">
+<meta property="og:title" content="A New Shelf in Moscow: A Chinese Textbook Series for Beginners">
+<meta property="og:description" content="本文约 516 词，CET-4 难度，讲述一套汉语学习教材系列在莫斯科书展上亮相，并说明面向初学者的语言教材通常怎样设计、书展对教材与教师的意义。文中标注了 6 个核心词，适合练习细节题、推断题与词义题。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-09-21", "level": "CET-4", "title": "A New Shelf in Moscow: A Chinese Textbook Series for Beginners", "title_zh": "莫斯科的新书架：一套面向初学者的汉语教材", "intro_zh": "本文约 516 词，CET-4 难度，讲述一套汉语学习教材系列在莫斯科书展上亮相，并说明面向初学者的语言教材通常怎样设计、书展对教材与教师的意义。文中标注了 6 个核心词，适合练习细节题、推断题与词义题。", "paragraphs": [{"en": "A book fair held in Moscow from September 2 to 6 brought together publishers, teachers and readers. Among the materials displayed there was a new textbook \u003cspan class=\"kw\" data-ipa=\"ˈsɪriːz\" data-def=\"系列；丛书\"\u003eseries\u003c/span\u003e for people who want to study Chinese. Its title, 'Learn Chinese with Ease', states a simple aim: to make the first steps of a difficult language feel possible for a beginner.", "zh": "9月2日至6日，莫斯科举办了一场书展，出版商、教师和读者齐聚一堂。在展出的资料当中，有一套面向想学汉语的人的新教材系列。它的书名《轻松学中文》点明了一个简单的目标：让一门难学的语言的第一步对初学者来说变得可行。"}, {"en": "The set was developed by two partners working together: a Chinese media organization that reaches audiences around the world, and a university press in Beijing that publishes language-teaching materials. Such \u003cspan class=\"kw\" data-ipa=\"koʊˌɑːpəˈreɪʃn\" data-def=\"合作；协作\"\u003ecooperation\u003c/span\u003e brings two different kinds of experience to the same desk. One side knows how to reach the public; the other knows how a language is taught in a classroom.", "zh": "这套教材由两个伙伴共同开发：一个是触达全球受众的中国媒体机构，另一个是位于北京、出版语言教学材料的大学出版社。这样的合作把两类不同的经验放到同一张桌子上：一方懂得如何触达公众，另一方懂得语言在课堂上是怎么教的。"}, {"en": "Chinese is not an easy first foreign language for most European learners. It uses \u003cspan class=\"kw\" data-ipa=\"ˈkærəktərz\" data-def=\"汉字；文字\"\u003echaracters\u003c/span\u003e instead of an alphabet, and every syllable carries a \u003cspan class=\"kw\" data-ipa=\"toʊn\" data-def=\"声调；音调\"\u003etone\u003c/span\u003e. A beginner has to learn to hear and to produce differences that change meaning. Writing is learned one character at a time, and the full set runs into thousands, so the task is measured in years rather than weeks. Many learners stop during the first months, not because they lack interest, but because the early steps feel endless.", "zh": "对大多数欧洲学习者来说，汉语并不是一门容易上手的第一外语。它使用汉字而不是字母，而且每个音节都带有声调。初学者必须学会听辨并发出会改变意义的差别。书写要一个字一个字地学，而全部汉字数以千计，所以这项任务是以年、而不是以周来衡量的。许多学习者在头几个月就停下来了，不是因为缺乏兴趣，而是因为最初的阶段显得没有尽头。"}, {"en": "Materials for beginners usually answer this problem in a similar way. They begin with sounds and simple phrases before heavy reading, they build short dialogues out of daily situations, and they add written characters a few at a time. The \u003cspan class=\"kw\" data-ipa=\"vəˈkæbjəleri\" data-def=\"词汇；词汇量\"\u003evocabulary\u003c/span\u003e stays small at first, so that a student can use almost every word that appears on a page.", "zh": "面向初学者的教材通常用相似的方式应对这个问题。它们先教发音和简单短语，再进入大量阅读；它们用日常生活场景编出简短对话，并一次只加入少量汉字。词汇量起初保持很小，这样学生几乎能用上页面上出现的每一个词。"}, {"en": "A series is also a plan. A single book cannot carry a learner for long, but a set with several levels can follow a student from the first greeting to longer conversations. For teachers, a series makes course planning easier, because the goals of each stage are already written down and can be checked at any time. Learners who study alone often lose their way; a fixed order of lessons gives them a route to follow.", "zh": "一套系列教材本身也是一份计划。单本书无法陪伴学习者太久，而分级的成套教材可以带着学生从第一句问候走到更长的对话。对教师而言，系列教材让课程规划更容易，因为每个阶段的目标都已写明，随时可以核对。独自学习的人常常会迷失方向；固定的课程顺序给了他们一条可以走的路。"}, {"en": "Book fairs are still an important place for this kind of material. Online shops can list thousands of titles, yet buyers of textbooks want to open a book, read a page or two, and judge whether the explanations are clear. At a fair, teachers can compare several options within an hour, and publishers hear directly what learners find difficult.", "zh": "对这类材料来说，书展仍然是重要的场所。网上书店可以列出成千上万种书目，但教材的购买者想翻开一本书，读上一两页，判断讲解是否清楚。在书展上，教师可以在一小时内比较好几种选择，出版商也能直接听到学习者觉得难的地方。"}, {"en": "For any learner, the value of a new textbook is finally personal. A book cannot hand out \u003cspan class=\"kw\" data-ipa=\"ˈkɑːnfɪdəns\" data-def=\"信心；自信\"\u003econfidence\u003c/span\u003e by itself; that grows from steady practice. Yet a clear and well-organized book can remove one common reason for giving up, which is the feeling that no progress is being made. Short units, small word lists and repeated patterns let a student finish something every week.", "zh": "对任何学习者来说，一本新教材的价值最终是个人的。书本身给不了信心，信心来自持续的练习。不过，一本清晰、组织良好的书可以消除一个常见的放弃理由，那就是感觉不到任何进步。短小的单元、简短的词表和反复出现的句型，能让学生每周都完成一点东西。"}, {"en": "The Moscow fair ran for five days, and visitors could look through the new series beside many other titles. Whether these books reach a wide readership will depend on teachers and students in the months ahead. What the launch offers is a starting point: a set of pages that a beginner can open on the first day of study.", "zh": "莫斯科的这场书展持续了五天，参观者可以在众多书目中翻阅这套新系列。这些书能否获得广泛的读者，将取决于未来几个月里的教师和学生。这次发布所提供的只是一个起点：一套初学者在学习的第一天就能翻开的书页。"}], "questions": [{"q": "According to the passage, when was the book fair held?", "options": ["From September 2 to 6.", "From September 6 to 12.", "From August 2 to 6.", "From October 2 to 6."], "answer": 0, "explain": "细节题。第一段明确写出一场书展于9月2日至6日在莫斯科举行，故答案为第一项。其余时间均为干扰项。"}, {"q": "The word 'cooperation' in Paragraph 2 is closest in meaning to ______.", "options": ["competition", "translation", "disagreement", "working together"], "answer": 3, "explain": "词义题。第二段说这套教材由两个伙伴共同开发，一个是媒体机构，一个是大学出版社，因此 cooperation 指“合作、一起工作”，与 working together 最接近。"}, {"q": "What can be inferred from the last paragraph about the new series?", "options": ["It will be sold only in Moscow.", "Its success depends on teachers and students.", "It has already replaced all other textbooks.", "It was written for advanced learners."], "answer": 1, "explain": "推断题。末段指出这些书能否获得广泛读者“将取决于未来几个月里的教师和学生”，由此可推断其推广效果有赖于师生，故选第二项。"}, {"q": "What is the passage mainly about?", "options": ["The history of Chinese teaching in Europe.", "How to learn Chinese in a few weeks.", "A new Chinese textbook series and its presentation at a Moscow book fair.", "The best online shops for cheap textbooks."], "answer": 2, "explain": "主旨题。全文围绕一套汉语学习教材系列在莫斯科书展上亮相展开，并说明初学者教材的一般设计与书展的作用，第三项概括最全面。"}], "source": {"name": "CGTN", "title": "CGTN introduces Chinese-learning textbook series at Moscow book fair", "url": "https://news.cgtn.com/news/2026-09-08/CGTN-introduces-Chinese-learning-textbook-series-at-Moscow-book-fair-1Qgwyu6XhzW/p.html?UTM_Source=cgtn\u0026UTM_Medium=rss\u0026UTM_Campaign=Culture"}};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

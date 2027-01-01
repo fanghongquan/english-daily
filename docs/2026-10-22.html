@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Empty Pool at 5 A.M.: The Unseen Work Behind an Athlete&#x27;s Medal</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 571 词，包含约 6 个 CET-4 核心词，句子难度适中，适合四级阅读训练。">
+<meta property="og:title" content="The Empty Pool at 5 A.M.: The Unseen Work Behind an Athlete&#x27;s Medal">
+<meta property="og:description" content="本文约 571 词，包含约 6 个 CET-4 核心词，句子难度适中，适合四级阅读训练。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-10-22", "level": "CET-4", "title": "The Empty Pool at 5 A.M.: The Unseen Work Behind an Athlete's Medal", "title_zh": "清晨五点的空泳池：运动员奖牌背后看不见的付出", "intro_zh": "本文约 571 词，包含约 6 个 CET-4 核心词，句子难度适中，适合四级阅读训练。", "paragraphs": [{"en": "At 4:50 a.m., most city streets are still dark. Inside a swimming center, however, the lights are already on. A young swimmer stands at the edge of the pool, adjusting her goggles. By 5:00, she is in the water, moving through lane after lane while the stands remain empty. The race that made her famous on television lasted just 58 seconds. The work behind it has lasted years.", "zh": "清晨4点50分，大多数城市街道仍然漆黑。然而在一座游泳中心里，灯已经亮了。一名年轻游泳运动员站在池边，调整着泳镜。到5点时，她已入水，在一条又一条泳道中穿行，而看台依然空无一人。那场让她在电视上成名的比赛只持续了58秒。而它背后的付出已持续多年。"}, {"en": "Fans see the final moment: the touch of the wall, the scoreboard, the smile. What they do not see is the \u003cspan class=\"kw\" data-ipa=\"rɪˈpɪtɪʃən\" data-def=\"重复\"\u003erepetition\u003c/span\u003e. An elite swimmer may train 20 to 25 hours a week, about 1,000 hours a year. During that time, one turn at the wall can be practiced thousands of times. Coaches use video to check a wrist angle or a breath. A tiny change may save only 0.05 seconds, but at the top level, that is the difference between first and fourth place.", "zh": "观众看到的是最后一刻：触壁、记分牌、微笑。他们看不到的是重复。一名精英游泳运动员每周可能训练20到25小时，一年约1000小时。那段时间里，一个转身动作可能被练习数千次。教练用视频检查手腕角度或呼吸。一个微小的改变也许只能节省0.05秒，但在顶级水平，这就是第一名和第四名之间的差别。"}, {"en": "This kind of \u003cspan class=\"kw\" data-ipa=\"pərˈsɪstəns\" data-def=\"坚持\"\u003epersistence\u003c/span\u003e is not romantic. It is often boring. A basketball player may stay after team practice to shoot 200 free throws. A gymnast may repeat the same landing until her legs feel like wood. The body learns through \u003cspan class=\"kw\" data-ipa=\"tekˈniːk\" data-def=\"技术；技巧\"\u003etechnique\u003c/span\u003e, not luck. Each small correction is stored in muscle memory, ready for the moment when the crowd is loud and the hands are shaking.", "zh": "这种坚持并不浪漫，往往很枯燥。一名篮球运动员可能在全队训练结束后留下来投200个罚球。一名体操运动员可能重复同一个落地动作，直到双腿像木头一样。身体靠技术学习，而不是靠运气。每一个小小的纠正都存入肌肉记忆，为观众喧闹、双手发抖的那一刻做好准备。"}, {"en": "Rest is part of the job, too. Many athletes aim for nine to ten hours of sleep, plus short naps. They ice sore knees, stretch tight shoulders, and follow meal plans that can feel strict. \u003cspan class=\"kw\" data-ipa=\"rɪˈkʌvəri\" data-def=\"恢复\"\u003eRecovery\u003c/span\u003e is not a sign of weakness. It is how the body repairs itself and gets ready for the next session. A missed night of sleep can slow reaction time and raise the risk of injury. Going to bed on time becomes a serious choice, not a lazy one.", "zh": "休息也是工作的一部分。许多运动员以每晚九到十小时睡眠为目标，外加短暂午睡。他们冰敷酸痛的膝盖，拉伸紧绷的肩膀，遵循可能很严格的饮食计划。恢复不是软弱的表现。它是身体自我修复、为下一次训练做好准备的方式。少睡一夜会减慢反应时间，增加受伤风险。因此，按时上床睡觉成了一个严肃的选择，而不是懒惰的选择。"}, {"en": "There are darker days, too. Injuries can take months away from the sport. One runner I read about broke a bone in her foot and had to learn to walk again before she could run. She kept a notebook of small goals: stand for ten minutes, walk to the door, jog for one minute. Progress was slow and uneven. Her \u003cspan class=\"kw\" data-ipa=\"ˈendərəns\" data-def=\"耐力；忍耐力\"\u003eendurance\u003c/span\u003e grew not only in her legs but also in her mind.", "zh": "也有更灰暗的日子。伤病可能让人离开运动数月。我读到过一名跑步运动员脚部骨折，在能跑之前不得不重新学走路。她用一个笔记本记下小目标：站立十分钟、走到门口、慢跑一分钟。进展缓慢且不均衡。她的耐力不仅长在腿上，也长在心里。"}, {"en": "Behind every athlete is a team: coaches, doctors, family, and friends. They drive to early practices, cook meals, and offer comfort after a bad day. Yet on the starting line, the athlete stands alone. That is why the quiet work matters. The crowd can cheer, but it cannot take the final step for you. The athlete must decide, again and again, to show up when no one is watching.", "zh": "每个运动员背后都有一支团队：教练、医生、家人和朋友。他们开车送运动员去清晨训练，做饭，在糟糕的一天后给予安慰。然而站在起跑线上时，运动员是独自一人。这就是为什么那些安静的付出很重要。观众可以欢呼，却不能替你迈出最后一步。运动员必须一次又一次地决定，在无人注视时也到场。"}, {"en": "The word \u003cspan class=\"kw\" data-ipa=\"ˈsækrɪfaɪs\" data-def=\"牺牲；舍弃\"\u003esacrifice\u003c/span\u003e is often used in sports. It can mean missing a party, giving up a holiday, or saying no to late-night games. But athletes rarely describe it that way. They talk about love for the sport, about small improvements, and about teammates who depend on them. The sacrifice is real, but it is also mixed with joy.", "zh": "“牺牲”这个词在体育中常被使用。它可以指错过聚会、放弃假期，或拒绝深夜娱乐。但运动员很少这样描述。他们谈的是对这项运动的热爱、小小的进步，以及依赖他们的队友。牺牲是真实的，但也与快乐交织在一起。"}, {"en": "So the next time you watch a medal ceremony, look beyond the shining metal. Remember the empty pool at 5 a.m., ice packs, the notebook of small goals, and the thousand silent choices. Success on the field may look like a sudden flash. In truth, it is built slowly, one unseen morning at a time. And that is the quiet lesson athletes teach us: the crowd sees the result, but the athlete lives the work.", "zh": "所以下次你观看颁奖仪式时，请看向闪亮金属之外。记住清晨五点的空泳池、冰袋、记着小目标的笔记本，以及上千个无声的选择。赛场上的成功看起来像突然的闪光。事实上，它是缓慢建立的，一个又一个无人看见的清晨。这就是运动员教给我们的安静一课：观众看到结果，而运动员活在付出之中。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Athletes become famous mainly because of television.", "The success of athletes depends on long, unseen effort and recovery.", "Swimming is the hardest sport in the world.", "Coaches and families are more important than athletes."], "answer": 1, "explain": "文章主旨是运动员的成功来自长期看不见的重复训练、恢复和心理坚持，而不是电视或单项运动。"}, {"q": "According to the passage, why can a tiny technical change matter?", "options": ["It helps athletes sleep better.", "It can decide the difference between first and fourth place.", "It makes the crowd cheer louder.", "It reduces the cost of training."], "answer": 1, "explain": "第二段指出，0.05秒的微小改进在顶级比赛中可能决定第一名和第四名的差别。"}, {"q": "What can be inferred about the runner who broke her foot?", "options": ["She gave up running for good.", "She found recovery boring but useless.", "She rebuilt her ability step by step with small goals.", "She depended only on her coach to recover."], "answer": 2, "explain": "第五段说她用笔记本记录小目标，从站立、走路到慢跑，说明她靠逐步积累恢复能力。"}, {"q": "The word 'sacrifice' in paragraph 7 is closest in meaning to ______.", "options": ["something given up for a goal", "a sudden injury", "a public celebration", "a daily meal plan"], "answer": 0, "explain": "第七段中sacrifice指为了运动目标而放弃聚会、假期等，因此最接近“为目标而舍弃的东西”。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Duck Curve: When Too Much Sunshine Becomes a Headache</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 528 词，围绕加州太阳能发电出现的“鸭子曲线”现象，讲述可再生能源在时间分配上的现实难题与解决思路，含 6 个 CET-4 核心词汇，难度适中。">
+<meta property="og:title" content="The Duck Curve: When Too Much Sunshine Becomes a Headache">
+<meta property="og:description" content="本文约 528 词，围绕加州太阳能发电出现的“鸭子曲线”现象，讲述可再生能源在时间分配上的现实难题与解决思路，含 6 个 CET-4 核心词汇，难度适中。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-11-07", "level": "CET-4", "title": "The Duck Curve: When Too Much Sunshine Becomes a Headache", "title_zh": "鸭子曲线：当阳光太多也成了烦恼", "intro_zh": "本文约 528 词，围绕加州太阳能发电出现的“鸭子曲线”现象，讲述可再生能源在时间分配上的现实难题与解决思路，含 6 个 CET-4 核心词汇，难度适中。", "paragraphs": [{"en": "On a bright spring afternoon in California, something strange happens on the electricity market. For a few hours, wholesale prices \u003cspan class=\"kw\" data-ipa=\"/plʌndʒ/\" data-def=\"骤降，猛跌\"\u003eplunge\u003c/span\u003e below zero. Power companies sometimes pay neighbouring states to take their extra electricity. This is not a sign that solar energy is failing. It is a sign that it is working better than the system was built to handle. Visitors find the idea hard to believe: sunshine, once a simple gift, now has to be managed.", "zh": "在加州一个阳光明媚的春日午后，电力市场上会发生一件怪事。有几个小时，批发价格会跌到零以下。电力公司有时甚至付钱给邻州，请他们把自己的多余电力拿走。这并不说明太阳能失败了，反而说明它运转得比这套系统当初设计的承受能力还要好。外来者觉得这想法难以置信：阳光，曾经是一份简单的礼物，如今却需要被管理。"}, {"en": "Engineers have a name for the shape this creates. If you draw the state's demand for power over 24 hours, then subtract everything solar panels supply, the remaining line looks like a bird. It has a deep belly at midday, when sunshine is strongest, and a long neck that climbs steeply at sunset. They call it the duck curve.", "zh": "工程师给由此形成的形状起了个名字。如果你把全州一天二十四小时的用电需求画出来，再减去太阳能板所提供的全部电力，剩下的那条线看上去就像一只鸟。它在正午阳光最强时有一个深深的肚子，而到了日落时分，一条长脖子又陡然攀升。他们称之为“鸭子曲线”。"}, {"en": "The duck's belly is the \u003cspan class=\"kw\" data-ipa=\"/ˈsɜːrpləs/\" data-def=\"过剩，盈余\"\u003esurplus\u003c/span\u003e. California now has more than 30 gigawatts of solar \u003cspan class=\"kw\" data-ipa=\"/kəˈpæsəti/\" data-def=\"容量，产能\"\u003ecapacity\u003c/span\u003e, on rooftops and in desert farms, and on some afternoons renewable sources meet almost all of the state's demand. Traditional power stations, which cannot switch on and off quickly, find themselves squeezed out of the market.", "zh": "鸭子的肚子就是那份过剩。加州如今的太阳能装机容量已超过三千兆瓦的三万倍——也就是三十千兆瓦，分布在屋顶和沙漠电站里；有些下午，可再生能源几乎满足了全州的全部用电需求。而那些无法快速启停的传统电站，则发现自己被挤出了市场。"}, {"en": "Then the sun drops. Between five and eight in the evening, solar output fades just as families come home, switch on lights and cook dinner. Demand climbs while supply falls. In less than three hours the \u003cspan class=\"kw\" data-ipa=\"/ɡrɪd/\" data-def=\"电网\"\u003egrid\u003c/span\u003e may need to replace the output of a dozen large power plants — an operator's nightmare.", "zh": "接着太阳落山了。傍晚五点到八点之间，太阳能输出逐渐减弱，而这时家庭正陆续回家、开灯、做晚饭。需求上升，供给却在下降。不到三个小时里，电网可能需要补上十几座大型发电厂的发电量——这是调度员的噩梦。"}, {"en": "This is why storage has become the fastest-growing part of the industry. Giant batteries, most of them lithium-ion, charge up at midday when power is cheap and empty themselves into the evening rush. California has gone from almost no battery storage a decade ago to roughly ten gigawatts, enough to keep millions of homes lit for a few hours.", "zh": "这就是为什么储能成了这个行业增长最快的部分。巨型电池（其中大多数是锂离子电池）在电价便宜的正午充电，到傍晚用电高峰时再把电放出来。加州从十年前几乎没有电池储能，发展到今天大约十千兆瓦，足以让数百万家庭亮上几个小时。"}, {"en": "Batteries are not the only answer. Pumped hydro stations lift water uphill when power is plentiful and let it fall back through turbines when it is needed. Factories can shift heavy work to sunny hours. Electric cars, plugged in at the office, can \u003cspan class=\"kw\" data-ipa=\"/əbˈzɔːrb/\" data-def=\"吸收\"\u003eabsorb\u003c/span\u003e cheap midday electrons instead of charging at night.", "zh": "电池并不是唯一的答案。抽水蓄能电站会在电力充裕时把水抽到高处，需要时再让水流经水轮机落下来。工厂可以把耗电大的工序挪到日照充足的时段。停在办公室插上电的电动车，可以在正午吸收便宜的电，而不必等到夜里才充。"}, {"en": "Still, some sunshine is simply wasted. On the sunniest days operators switch off solar farms to protect equipment — a practice called curtailment. In recent years California has thrown away record amounts of solar power. It sounds shocking, but the electricity is worth so little at noon that throwing it away can be cheaper than building wires for a peak that lasts two hours.", "zh": "不过，有些阳光还是被白白浪费了。在最晴朗的日子里，运营者会关掉太阳能电站以保护设备——这种做法叫作“弃光”。近年来，加州弃掉的太阳能电量创下了纪录。听起来令人震惊，但正午的电实在太不值钱，把它丢掉可能比为了两个小时的高峰去建输电线路更便宜。"}, {"en": "The deeper lesson is that sunshine is \u003cspan class=\"kw\" data-ipa=\"/ˌɪntərˈmɪtənt/\" data-def=\"间歇的，断断续续的\"\u003eintermittent\u003c/span\u003e by nature. It arrives in generous bursts and then vanishes. A power system designed for steady coal plants must learn to bend. Countries from Spain to Chile to Australia are meeting the same duck, and each is finding its own way to store, share and shift energy.", "zh": "更深的启示在于：阳光本质上是间歇性的。它慷慨地一阵阵涌来，然后又消失不见。一个为稳定燃煤电厂设计的电力系统必须学会弯一弯腰。从西班牙到智利再到澳大利亚，各国都在遇见同一只“鸭子”，而每个国家都在寻找自己的方式来储存、共享和转移电力。"}, {"en": "None of this means renewable energy has failed. The duck curve is a picture of success: clean power arriving faster than the old rules expected. The next chapter is less about making electricity and more about moving it through time — and that, engineers say, is a solvable problem. In the end, it is a plumbing problem more than a physics one.", "zh": "这一切都不意味着可再生能源失败了。“鸭子曲线”其实是一幅成功的图景：清洁电力到来的速度超出了旧规则的预期。接下来的篇章，与其说是关于如何发电，不如说是关于如何让电在时间上流动——而工程师们说，这是可以解决的问题。归根到底，这更像是一个管道问题，而不是物理问题。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why solar panels are becoming cheaper in California.", "How the success of solar power creates a timing problem for the electricity system.", "Why coal power stations should be closed down immediately.", "How to encourage families to use less electricity in the evening."], "answer": 1, "explain": "全文围绕“鸭子曲线”展开：太阳能发电量太大导致正午电力过剩、傍晚又供应不足，核心是发电与用电在时间上的错配，故选 B。A、C、D 文中均非主旨。"}, {"q": "According to the passage, why do wholesale electricity prices sometimes fall below zero in California?", "options": ["Because the government fixes the price of electricity.", "Because power plants refuse to sell their electricity.", "Because solar output at midday is greater than what the state can use.", "Because neighbouring states no longer buy Californian power."], "answer": 2, "explain": "细节题。第一、三段指出，正午阳光最强时太阳能供应几乎满足全部需求，出现过剩（surplus），价格因而跌破零，甚至付钱请邻州接收，故选 C。"}, {"q": "What can be inferred about battery storage from the passage?", "options": ["It helps move cheap midday solar power to the evening peak.", "It has replaced all traditional power stations in California.", "It is too expensive for California to develop further.", "It works best when the weather is cloudy."], "answer": 0, "explain": "推断题。第五段说电池在正午电价低时充电、傍晚高峰时放电，说明它的作用是把白天的太阳能“搬”到晚上用，故选 A。B、C、D 均与原文不符。"}, {"q": "The word 'plunge' in the first paragraph is closest in meaning to ______.", "options": ["rise slowly", "fall sharply", "stay the same", "change suddenly"], "answer": 1, "explain": "词义题。文中说正午批发价格跌到零以下，plunge 意为“骤降、猛跌”，与 fall sharply 最接近，故选 B。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

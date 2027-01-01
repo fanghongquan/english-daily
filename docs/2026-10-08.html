@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Geysers to Giant Pandas: The Many Meanings of National Parks</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约511词，以黄石国家公园和中国国家公园为例，探讨国家公园在生态保护、科研教育、文化传承和可持续发展等方面的多重意义。">
+<meta property="og:title" content="From Geysers to Giant Pandas: The Many Meanings of National Parks">
+<meta property="og:description" content="本文约511词，以黄石国家公园和中国国家公园为例，探讨国家公园在生态保护、科研教育、文化传承和可持续发展等方面的多重意义。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-10-08", "level": "CET-4", "title": "From Geysers to Giant Pandas: The Many Meanings of National Parks", "title_zh": "从间歇泉到大熊猫：国家公园的多重意义", "intro_zh": "本文约511词，以黄石国家公园和中国国家公园为例，探讨国家公园在生态保护、科研教育、文化传承和可持续发展等方面的多重意义。", "paragraphs": [{"en": "National parks are often described as beautiful places for holidays. But their real value goes far beyond scenery. They are carefully managed areas where nature can live without too much human interference. In these places, animals, plants, and natural landscapes are protected for everyone and for the future. This simple idea has grown into a global movement.", "zh": "国家公园常被描述为美丽的度假胜地。但它们真正的价值远不止风景。它们是精心管理的区域，让自然在不受太多人类干扰的情况下生存。在这些地方，动物、植物和自然景观为所有人、也为未来而受到保护。这个简单的理念已经发展成为一场全球运动。"}, {"en": "The first national park was Yellowstone, established in the United States in 1872. It covers about 9,000 square kilometers, mostly in Wyoming. Yellowstone is famous for its hot springs and geysers. When it was created, some people thought it was a waste of land. Today, however, it welcomes millions of visitors each year and stands as a symbol of nature protection.", "zh": "第一个国家公园是黄石国家公园，于1872年在美国建立。它占地约9000平方公里，大部分位于怀俄明州。黄石以其温泉和间歇泉而闻名。当它被创建时，有些人认为这是浪费土地。然而今天，它每年迎来数百万游客，并成为自然保护的象征。"}, {"en": "The most important role of a national park is to \u003cspan class=\"kw\" data-ipa=\"/prɪˈzɜrv/\" data-def=\"保护\"\u003epreserve\u003c/span\u003e nature. Inside park borders, trees are not cut down, rivers are not dammed, and animals are not hunted. This allows a complete \u003cspan class=\"kw\" data-ipa=\"/ˈiːkoʊsɪstəm/\" data-def=\"生态系统\"\u003eecosystem\u003c/span\u003e to function naturally. For example, in Yellowstone, wolves were brought back in 1995. Their return changed the whole food chain and even helped the rivers recover.", "zh": "国家公园最重要的作用是保护自然。在公园边界内，树木不被砍伐，河流不被筑坝，动物不被猎杀。这使得完整的生态系统能够自然运作。例如，在黄石，狼在1995年被重新引入。它们的回归改变了整个食物链，甚至帮助河流恢复。"}, {"en": "National parks also protect \u003cspan class=\"kw\" data-ipa=\"/ˌbaɪoʊdaɪˈvɜːrsəti/\" data-def=\"生物多样性\"\u003ebiodiversity\u003c/span\u003e. Many rare species find a safe home in these areas. In China's Sanjiangyuan National Park, for instance, the sources of the Yangtze, Yellow, and Lancang rivers are guarded. This park is home to snow leopards, Tibetan antelopes, and many unique plants. Without such protection, these living treasures could disappear forever.", "zh": "国家公园还保护生物多样性。许多稀有物种在这些区域找到安全的家园。例如，在中国的三江源国家公园，长江、黄河和澜沧江的源头受到守护。这个公园是雪豹、藏羚羊和许多独特植物的家园。如果没有这样的保护，这些活着的珍宝可能会永远消失。"}, {"en": "Besides protection, national parks are living laboratories. Scientists study climate change, animal behavior, and plant growth in them. Students visit to learn about nature directly. A park ranger might explain how a forest works or why a wetland matters. Such experiences often create a lifelong love for the environment.", "zh": "除了保护，国家公园还是活的实验室。科学家在其中研究气候变化、动物行为和植物生长。学生们前来直接了解自然。公园管理员可能会解释森林如何运作，或湿地为何重要。这样的经历常常培养出对环境的终身热爱。"}, {"en": "National parks also have \u003cspan class=\"kw\" data-ipa=\"/ˈherɪtɪdʒ/\" data-def=\"遗产\"\u003eheritage\u003c/span\u003e value. They preserve not only nature but also human history. Some parks contain ancient rock paintings, old villages, or paths used by native people. For many visitors, a quiet walk in the \u003cspan class=\"kw\" data-ipa=\"/ˈwɪldərnəs/\" data-def=\"荒野\"\u003ewilderness\u003c/span\u003e brings peace and inspiration. These places remind us that we are part of nature, not separate from it.", "zh": "国家公园还具有遗产价值。它们不仅保护自然，也保护人类历史。一些公园包含古代岩画、古老村庄或原住民使用的小路。对许多游客来说，在荒野中安静地散步带来平静和灵感。这些地方提醒我们，我们是自然的一部分，而不是与自然分离。"}, {"en": "Tourism can bring money to local communities. But national parks must be managed in a \u003cspan class=\"kw\" data-ipa=\"/səˈsteɪnəbl/\" data-def=\"可持续的\"\u003esustainable\u003c/span\u003e way. Too many cars, too much litter, and noisy crowds can harm the environment. So park managers limit visitor numbers, build boardwalks, and encourage people to stay on trails. In this way, people can enjoy nature without destroying it.", "zh": "旅游业可以为当地社区带来收入。但国家公园必须以可持续的方式管理。过多的汽车、过多的垃圾和嘈杂的人群会伤害环境。因此公园管理者限制游客数量、修建木栈道，并鼓励人们留在步道上。这样，人们可以享受自然而不破坏它。"}, {"en": "China started its national park system in 2015 and officially set up the first group in 2021. These include the Giant Panda National Park, the Northeast China Tiger and Leopard National Park, and Hainan Tropical Rainforest National Park. They cover a total area of over 230,000 square kilometers. The goal is to protect the country's most valuable natural areas while allowing careful public use.", "zh": "中国于2015年启动国家公园体制，并在2021年正式设立第一批国家公园。这些包括大熊猫国家公园、东北虎豹国家公园和海南热带雨林国家公园。它们覆盖总面积超过23万平方公里。目标是保护该国最宝贵的自然区域，同时允许谨慎的公众使用。"}, {"en": "National parks face challenges. Climate change, pollution, and growing visitor numbers put pressure on them. But they also offer hope. By protecting large areas of land and water, we keep the planet healthy for future generations. The meaning of a national park, then, is simple and deep: it is a promise to share the Earth's wild beauty wisely and forever.", "zh": "国家公园面临挑战。气候变化、污染和不断增长的游客数量给它们带来压力。但它们也带来希望。通过保护大片土地和水域，我们为后代保持地球健康。那么，国家公园的意义既简单又深刻：它是一个承诺，要明智地、永远地分享地球的野生之美。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["National parks are mainly for tourism and making money.", "National parks protect nature and provide many other benefits.", "National parks should not allow any visitors.", "National parks are only found in the United States and China."], "answer": 1, "explain": "文章从生态保护、科研教育、文化传承、可持续旅游等多方面阐述国家公园的意义，因此B项最全面。A项片面，C项与文意相反，D项与事实不符。"}, {"q": "According to the passage, what happened after wolves were brought back to Yellowstone in 1995?", "options": ["The park became more popular with tourists.", "The rivers dried up.", "The whole food chain changed and rivers recovered.", "The wolves were later removed."], "answer": 2, "explain": "第三段明确提到狼的回归改变了整个食物链，甚至帮助河流恢复。因此C项正确。"}, {"q": "Why does the author mention China's national parks?", "options": ["To show that national parks are a global idea.", "To criticize the United States.", "To suggest that China has more parks than America.", "To explain how to build a national park."], "answer": 0, "explain": "文章先介绍美国黄石，再介绍中国国家公园，目的是说明国家公园理念已推广到全球。A项正确。"}, {"q": "The word 'sustainable' in Paragraph 7 is closest in meaning to ______.", "options": ["able to continue over a long time", "very expensive", "fast and exciting", "strict and limited"], "answer": 0, "explain": "sustainable意为“可持续的”，即能够长期维持下去。文中指以不破坏环境的方式管理，使旅游长期持续。A项正确。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

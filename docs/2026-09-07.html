@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Skyscrapers and Sunrises: What City and Country Living Really Do to Us</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约909词，是一篇适合CET-4水平的对比说明文，探讨城市与乡村生活的利弊与平衡。">
+<meta property="og:title" content="Skyscrapers and Sunrises: What City and Country Living Really Do to Us">
+<meta property="og:description" content="本文约909词，是一篇适合CET-4水平的对比说明文，探讨城市与乡村生活的利弊与平衡。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-09-07", "level": "CET-4", "title": "Skyscrapers and Sunrises: What City and Country Living Really Do to Us", "title_zh": "摩天大楼与日出：城市与乡村生活究竟带给我们什么", "intro_zh": "本文约909词，是一篇适合CET-4水平的对比说明文，探讨城市与乡村生活的利弊与平衡。", "paragraphs": [{"en": "The choice between city life and country life is not simply a matter of location. It reflects our values, needs, and dreams. In a city, skyscrapers pierce the sky, and the streets are never empty. In the countryside, open fields stretch as far as the eye can see, and the only sounds at night may be the wind and the crickets. Both worlds have their strong supporters. Some people say they could not live without the energy of a city, while others claim that true peace is only found in nature. Which one is really better? Let us look at the facts and stories behind both lifestyles.", "zh": "城市生活与乡村生活之间的选择，不仅仅是一个地理位置的问题。它反映了我们的价值观、需求和梦想。在城市中，摩天大楼直插云霄，街道永远不会空荡。在乡村，开阔的田野一望无际，夜晚唯一的声音可能只是风声和蟋蟀鸣叫。这两种世界都有坚定的支持者。有人说他们离不开城市的活力，也有人声称真正的宁静只有在自然中才能找到。究竟哪一种更好？让我们看看这两种生活方式背后的事实与故事。"}, {"en": "For many, city life is attractive because of its sheer convenience. Everything you need is within reach: restaurants, shopping malls, hospitals, and cultural \u003cspan class=\"kw\" data-ipa=\"əˈmenətiz\" data-def=\"便利设施\"\u003eamenities\u003c/span\u003e. A well-developed public transport system means that you can go from one end of a city to another without owning a car. Young professionals also benefit from abundant job opportunities, as businesses and industries usually gather in urban centers. However, this convenience comes with hidden costs. Dense populations create heavy traffic, high housing prices, and high levels of noise. The very things that make cities exciting, like the crowds and constant movement, can also lead to stress and exhaustion.", "zh": "对许多人来说，城市生活的吸引力在于其极其便利。你所需的一切都在附近：餐馆、购物中心、医院和文化设施。发达的公共交通系统意味着没有车也能从城市的一端到另一端。年轻的专业人士也能得益于大量的工作机会，因为企业和产业通常集中在市中心。然而，这种便利伴随着隐性成本。密集的人口带来严重的交通拥堵、高昂的房价和高分贝的噪音。那些让城市令人兴奋的东西——人群和不断的流动——也可能导致压力和疲惫。"}, {"en": "The countryside offers a completely different experience. The air is fresher, the landscape is greener, and the pace of life is slower. Many rural communities still have a strong sense of togetherness, where neighbors know each other by name and often help one another in times of need. For children, growing up in the countryside can mean more space to play and a closer connection to animals and plants. But rural life is not perfect. Lack of quality schools, medical services, and shopping options often forces young people to move to cities. Moreover, the quiet of the countryside can turn into isolation if you have no transportation and few chances to meet people. Even so, the \u003cspan class=\"kw\" data-ipa=\"səˈrɛnəti\" data-def=\"宁静\"\u003eserenity\u003c/span\u003e of rural life remains a powerful draw for those who are tired of urban noise.", "zh": "乡村则带来完全不同的体验。空气更清新，景色更翠绿，生活节奏更慢。许多农村社区仍有很强的集体感，邻居之间彼此知道姓名，常常在需要时互相帮助。对孩子来说，在乡下长大可能意味着有更多玩耍的空间，能与动植物更亲近。但乡村生活并不完美。缺乏优质学校、医疗服务和购物选择常常迫使年轻人流向城市。而且，如果交通不便、人际交往机会少，乡村的安静也可能变成与世隔绝。即便如此，乡村生活的宁静仍然对那些厌倦城市噪音的人有巨大吸引力。"}, {"en": "Science has begun to explain why nature has a calming effect. Studies in environmental psychology show that contact with natural settings can reduce stress and improve attention. One famous experiment asked participants to take a walk in either a city area or a green park. After the walk, the park walkers displayed better moods and lower mental \u003cspan class=\"kw\" data-ipa=\"fəˈtiːɡ\" data-def=\"疲劳\"\u003efatigue\u003c/span\u003e. In contrast, the city walkers experienced no improvement. These findings suggest that our brains need restful environments. Urban environments, full of signs, traffic lights, and people, require constant attention, which can be mentally draining. Therefore, even a short break in a garden or park can help city dwellers restore their mental energy.", "zh": "科学已经开始解释为什么大自然有镇静作用。环境心理学研究发现，接触自然环境可以减轻压力、提高注意力。一个著名的实验让参与者要么在城市街道散步，要么在绿色公园散步。散步后，公园散步者情绪更好，心理疲劳也更低。相比之下，城市散步者没有改善。这些发现表明，我们的大脑需要能让人休息的环境。充满招牌、红绿灯和人群的城市环境，要求我们持续注意，这会消耗精神。因此，即使只在花园或公园里短暂休息，也能帮助城市居民恢复精神能量。"}, {"en": "Another key factor is how we use our time. Surveys show that people in large cities spend an average of one hour or more every day on the \u003cspan class=\"kw\" data-ipa=\"kəˈmjuːt\" data-def=\"通勤\"\u003ecommute\u003c/span\u003e to and from work. This long commute eats into personal and family time, and may increase anxiety. In rural areas, the majority of people work close to home or on farms, so they save that time for leisure or hobbies. However, rural residents sometimes need to travel far for specialized services, especially health care. In this sense, the 'slow' life in the countryside may still involve long-distance travel, but usually only on certain days. When we think about city versus country, it is essential to compare not just the scenery, but also the real daily schedules.", "zh": "另一个关键因素是时间的使用方式。调查显示，大城市居民每天平均花费一小时或更长时间在上下班的通勤上。漫长的通勤挤占了个人和家庭时间，可能加剧焦虑。在乡村，多数人在家附近工作或从事农业，省下的时间用于休闲或爱好。然而，乡村居民有时需要走很远才能获得专业服务，尤其是医疗。从这个意义上说，乡村的‘慢’生活也许依然包含长距离出行，但通常只是固定的日子。当我们思考城市与乡村时，不能只看风景，还要比较真实的日常安排。"}, {"en": "Fortunately, we do not have to make an all-or-nothing choice. Many modern cities are trying to bring nature back. They build rooftop gardens, add more parks, and protect green corridors. At the same time, rural areas benefit from better roads and digital networks, which attract people who can work remotely. This creates a new possibility, the \u003cspan class=\"kw\" data-ipa=\"ˌɪntɪˈɡreɪʃn\" data-def=\"融合\"\u003eintegration\u003c/span\u003e of city opportunities and rural peace. For example, a graphic designer living in a village can serve clients in a big city online. He or she enjoys fresh air in the morning and still has access to a vibrant job market in the afternoon.", "zh": "幸运的是，我们不必做出二选一的决定。许多现代城市正努力把自然带回人们身边。他们建造屋顶花园，增设公园，保护绿色走廊。同时，乡村地区也因更好的道路和网络基础设施而受益，这吸引了那些可以远程工作的人。这创造了一种新的可能——城市机遇与乡村宁静的融合。例如，住在村庄的平面设计师可以线上服务大城市的客户。他或她早上享受新鲜空气，下午依然能接触到充满活力的就业市场。"}, {"en": "Take the case of Li Ming, who grew up in Beijing but moved to a small town in Yunnan two years ago. He had been tired of crowded subways and endless meetings. Now he works as a freelance writer from his small house near a lake. Li Ming walks in the forest every day and says that his creative thinking has improved greatly. Of course, he sometimes misses the late-night cafes and museum exhibitions. Yet he can also visit Beijing twice a year, and his internet connection is surprisingly fast. Li Ming has found a balance that makes sense for him. His story shows that geographical location is no longer a fixed fate; it has become a personal decision.", "zh": "以李明为例，他在北京长大，两年前搬到了云南的一个小镇。他早就厌倦了拥挤的地铁和无休止的会议。现在他是一名自由撰稿人，住在湖边的小房子里。李明每天在森林里散步，他说自己的创造性思维得到了很大提升。当然，他有时会想念深夜咖啡馆和博物馆展览。但他每年仍可进京两次，而且他的网络速度快得惊人。李明找到了适合自己的平衡。他的故事表明，地理位置不再是固定的命运，而是一个个人决定。"}, {"en": "In the end, the real question is not whether the city or the country is better. It is about what we want from life. Some people crave the energy and stimulation of a city; others value the quiet and \u003cspan class=\"kw\" data-ipa=\"ˈsɑːlɪtuːd\" data-def=\"独处\"\u003esolitude\u003c/span\u003e of the countryside. Both choices have strengths and weaknesses. Understanding your own personality and priorities is the key. Perhaps the wisest view is to see the two not as enemies but as two sides of the same coin—different tools for different seasons of our lives. No matter where you live, you can create your own rhythm, and you can always visit the other world to explore what it has to offer.", "zh": "归根结底，真正的问题不是城市还是乡村更好，而是我们想要从生活中获得什么。有些人渴望城市的能量和刺激；另一些人珍视乡间的宁静和独处。两种选择都有其长处和短处。了解自己的个性和优先级是关键。或许最智慧的看法是把这两者看成硬币的两面而非对手——适合我们生命不同阶段的不同工具。无论你住在哪里，你都可以创建自己的节奏，也随时可以去另一个世界体验那里能提供的东西。"}], "questions": [{"q": "What is the main purpose of the passage?", "options": ["A. To persuade people to move from cities to rural areas.", "B. To discuss the relative advantages and disadvantages of urban and rural life.", "C. To argue that city life is more convenient than rural life.", "D. To describe the latest trends in remote working."], "answer": 1, "explain": "主旨题。文章没有劝说任何一方，而是客观比较两者的优缺点，并指出选择取决于个人需求，因此B正确。"}, {"q": "According to the experiment in paragraph 4, what happened after the walks?", "options": ["A. City walkers became more stressed.", "B. Park walkers felt happier and less tired mentally.", "C. Park walkers had no significant change.", "D. City walkers showed lower level of fatigue."], "answer": 1, "explain": "细节题。第四段明确提到“park walkers displayed better moods and lower mental fatigue”，即公园散步者情绪更好、心理疲劳更低，所以选B。"}, {"q": "The example of Li Ming is mentioned to show that ______.", "options": ["A. internet in rural areas is faster than in cities", "B. remote work makes it possible to combine the benefits of city and countryside", "C. moving to the countryside is popular among freelancers", "D. people should leave big cities to improve creativity"], "answer": 1, "explain": "推断题。李明的例子说明由于网络技术，他可以在乡村生活的同时继续从事面向城市的工作，体现了城市与乡村优势的结合，所以B正确。"}, {"q": "The word \"solitude\" in the last paragraph is closest in meaning to ______.", "options": ["A. being alone", "B. loneliness", "C. silence", "D. sadness"], "answer": 0, "explain": "词义题。solitude 意为“独处”，强调一种中性甚至正面的独自状态，而 loneliness 通常带有孤独、难过的负面色彩，因此A最接近。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

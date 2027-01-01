@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Thumbs-Up, a Nod, a Bowl of Soup: The Fun Side of Getting Culture Wrong</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约538词，围绕“跨文化交流的乐趣”展开，用厨房、课堂、小组作业等生活化场景说明：文化误解不只是障碍，也常常是笑声与友谊的开头。全文含6个CET-4核心词，句子难度中等，理解目标约85%-90%。">
+<meta property="og:title" content="A Thumbs-Up, a Nod, a Bowl of Soup: The Fun Side of Getting Culture Wrong">
+<meta property="og:description" content="本文约538词，围绕“跨文化交流的乐趣”展开，用厨房、课堂、小组作业等生活化场景说明：文化误解不只是障碍，也常常是笑声与友谊的开头。全文含6个CET-4核心词，句子难度中等，理解目标约85%-90%。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-10-25", "level": "CET-4", "title": "A Thumbs-Up, a Nod, a Bowl of Soup: The Fun Side of Getting Culture Wrong", "title_zh": "一个竖大拇指、一次点头、一碗汤：把文化弄错时的乐趣", "intro_zh": "本文约538词，围绕“跨文化交流的乐趣”展开，用厨房、课堂、小组作业等生活化场景说明：文化误解不只是障碍，也常常是笑声与友谊的开头。全文含6个CET-4核心词，句子难度中等，理解目标约85%-90%。", "paragraphs": [{"en": "Last winter, in a crowded student kitchen in Manchester, Lin from Shanghai watched her Italian roommate drop red chili sauce into the tomato soup. 'Just a little,' Marco said, making a small pinch with his fingers. Lin nodded and smiled. Ten minutes later she took one spoonful and reached for a full glass of water. Both of them laughed for a long time. That small \u003cspan class=\"kw\" data-ipa=\"/ˈdʒestʃər/\" data-def=\"手势；姿态\"\u003egesture\u003c/span\u003e became the first joke of their year together.", "zh": "去年冬天，在曼彻斯特一间拥挤的学生厨房里，来自上海的林看着她的意大利室友往番茄汤里倒红辣椒酱。“就一点点，”马可说，用手指比了一个小小的捏取动作。林点点头，笑了笑。十分钟后，她舀了一勺，然后伸手去拿一整杯水。两个人大笑了很久。那个小小的手势，成了他们共同一年里的第一个笑话。"}, {"en": "Such moments are the everyday entertainment of cross-cultural life. A 2021 survey of more than 2,000 exchange students in Europe found that 78 percent could remember a funny \u003cspan class=\"kw\" data-ipa=\"/ɪnˈkaʊntər/\" data-def=\"相遇；遇到；邂逅\"\u003eencounter\u003c/span\u003e within their first month abroad, and 61 percent said those moments helped them make their closest local friends. Misunderstandings, it seems, are not only obstacles. They are doors that open when someone is brave enough to laugh at herself.", "zh": "这样的时刻正是跨文化生活里日常的乐趣来源。一项2021年针对欧洲两千多名交换生的调查发现，78%的人能记得出国第一个月里一次好笑的相遇，61%的人表示，正是那些时刻帮他们交到了最亲近的当地朋友。看来，误解不只是障碍，它们也是一扇扇门——只要有人敢于自嘲，门就会打开。"}, {"en": "Body language is a rich source of surprise. In most of Europe a thumbs-up means 'good job', but in parts of the Middle East it is an insult. A nod of the head signals agreement in Beijing and Berlin, yet in Bulgaria it can mean the opposite. When Lin's Turkish classmate shook his head to say 'yes, please', she poured him no tea at all. The \u003cspan class=\"kw\" data-ipa=\"/ˈɔːkwərd/\" data-def=\"尴尬的；别扭的\"\u003eawkward\u003c/span\u003e silence lasted three seconds, and then the whole table was laughing.", "zh": "肢体语言是“惊喜”的富矿。在欧洲大部分地区，竖起大拇指表示“干得好”，但在中东一些地方却是侮辱。点头在北京和柏林都表示同意，可在保加利亚，它可能表示相反的意思。当林的土耳其同学摇头表示“好的，请来一点”时，她一滴茶也没给他倒。尴尬的沉默持续了三秒，然后整桌人都笑了。"}, {"en": "Words play similar tricks. In many Asian settings, a polite 'yes' may mean 'I hear you', not 'I agree'. British speakers often use 'interesting' to mean 'I am not sure about that'. A visitor who takes every word literally is soon confused, and sometimes slightly hurt. \u003cspan class=\"kw\" data-ipa=\"/ˌkjʊriˈɑːsəti/\" data-def=\"好奇心\"\u003eCuriosity\u003c/span\u003e is the better tool: asking 'What does that mean here?' costs nothing and usually earns a warm explanation.", "zh": "词语也会玩类似的把戏。在许多亚洲场合，礼貌的“是”可能只表示“我听到了”，而不是“我同意”。英国人常用“interesting”表示“我不太确定”。一个把每句话都照字面理解的访客，很快就会困惑，有时还会有点受伤。好奇心是更好的工具：问一句“在这里那是什么意思？”不花什么代价，通常还能换来一番热情的解释。"}, {"en": "The pleasure is not one-sided. Most people love explaining their own customs to a friendly outsider. When Lin asked why her German flatmate always knocked on the table instead of clapping after a seminar, the answer turned into a twenty-minute talk about university traditions. She learned something; he enjoyed the attention; the kitchen grew louder and warmer.", "zh": "这种乐趣并不是单方面的。大多数人都乐于向友善的外来者解释自己的习俗。当林问她的德国室友，为什么研讨课结束后总是敲桌子而不是鼓掌时，这个答案变成了一场二十分钟的大学传统漫谈。她学到了东西，他享受了被关注的感觉，厨房也变得更热闹、更温暖。"}, {"en": "Not every difference is funny at first. Silence, directness, or a firm handshake can feel cold to someone raised differently. The trick is to \u003cspan class=\"kw\" data-ipa=\"/əˈdæpt/\" data-def=\"适应；调整\"\u003eadapt\u003c/span\u003e slowly and to check your \u003cspan class=\"kw\" data-ipa=\"/əˈsʌmpʃn/\" data-def=\"假设；想当然的看法\"\u003eassumptions\u003c/span\u003e. When a project group of five nationalities first met in Lin's course, they spent two meetings arguing about deadlines before realizing that 'soon' meant Friday to one member and next month to another. Writing actual dates on the board solved it in five minutes.", "zh": "并非每一种差异起初都好笑。沉默、直率，或者有力的握手，对在不同环境里长大的人来说，都可能显得冷淡。办法是慢慢适应，并且时时检查自己的想当然。当林的课程里由五个国籍组成的小组第一次碰面时，他们花了两次会的时间争论截止日期，后来才明白“很快”对一个成员意味着周五，对另一个却意味着下个月。把具体日期写在黑板上，五分钟就解决了问题。"}, {"en": "Researchers have long noticed that people who live abroad tend to score higher on tests of flexible thinking. One explanation is simple practice: every day abroad, you must read situations with no script, guess, and then correct yourself. That habit makes surprises less frightening and more interesting. A student who can survive a confusing dinner party can usually survive a confusing meeting, too.", "zh": "研究者早就注意到，在国外生活过的人在思维灵活性测试中往往得分更高。一种解释是简单的练习：在国外的每一天，你都得在没有剧本的情况下读懂处境，先猜一猜，再修正自己。这种习惯让意外不那么可怕，反而更有意思。一个能应付一顿让人摸不着头脑的晚餐的学生，通常也能应付一场让人摸不着头脑的会议。"}, {"en": "The joy of crossing cultures is not that everyone becomes the same. It is the small shock, the laugh, the story you tell afterwards. Lin still cannot eat chili the way Marco does, but she now cooks tomato soup for friends and always warns them first. Keep asking, keep tasting, keep laughing, and the world gets a little larger with every meal.", "zh": "跨文化的乐趣，并不在于所有人都变得一样，而在于那一点小小的惊讶、那一阵笑，以及事后你会讲给别人听的故事。林至今没法像马可那样吃辣，但她现在会给朋友做番茄汤，而且总先提醒一句。继续问，继续尝，继续笑，世界就会随着每一顿饭变得更大一点。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Exchange students should avoid talking about food.", "Cultural misunderstandings can be a source of laughter and friendship.", "Body language is more important than spoken language.", "Living abroad always makes people feel lonely."], "answer": 1, "explain": "全文以厨房、餐桌、小组作业中的误解为例，反复强调误解不只是障碍，还能带来笑声与友谊，故答案为第二项。第一项与原文相反；第三项过度比较；第四项文中未提。"}, {"q": "What happened when Lin's Turkish classmate shook his head at the table?", "options": ["He refused the tea because he disliked it.", "He was angry about Marco's chili sauce.", "Lin mistook his gesture and gave him no tea.", "Lin asked him to explain the custom at once."], "answer": 2, "explain": "原文说该同学摇头表示“好的，请来一点”，而林误解了这个动作，一滴茶都没倒，故为第三项。文中没有说明他讨厌茶或生气，也未提到林立刻追问原因。", "explain_alt": ""}, {"q": "Why did the five-nation project group argue about deadlines?", "options": ["They used the same word with very different meanings.", "No one in the group owned a calendar.", "They could not agree on who should lead the group.", "Their teacher gave them the wrong information."], "answer": 0, "explain": "争论源于“soon（很快）”一词在不同成员心里对应不同时间长度，属于词义理解差异，故为第一项。写日期解决问题，说明并非缺少日历；组长与教师信息文中均未提及。"}, {"q": "In the sentence 'A visitor who takes every word literally is soon confused', 'literally' most probably means ______.", "options": ["in a polite way", "according to the exact words", "with strong feelings", "after thinking for a long time"], "answer": 1, "explain": "该句与上文“礼貌的是可能只表示我听到了”相对，指按字面意思理解每个词的人容易困惑，故 literally 意为“按字面地”，选第二项。其余选项与词义无关。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

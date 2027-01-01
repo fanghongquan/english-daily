@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Reps Nobody Sees: A Young Weightlifter&#x27;s Persistence</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 946 词，通过年轻举重运动员李欣的日常训练、失败与重新站起来的故事，揭示运动员背后不为人知的坚持与付出。">
+<meta property="og:title" content="The Reps Nobody Sees: A Young Weightlifter&#x27;s Persistence">
+<meta property="og:description" content="本文约 946 词，通过年轻举重运动员李欣的日常训练、失败与重新站起来的故事，揭示运动员背后不为人知的坚持与付出。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-09-05", "level": "CET-4", "title": "The Reps Nobody Sees: A Young Weightlifter's Persistence", "title_zh": "无人看见的每一次重复：一位年轻举重运动员的坚持", "intro_zh": "本文约 946 词，通过年轻举重运动员李欣的日常训练、失败与重新站起来的故事，揭示运动员背后不为人知的坚持与付出。", "paragraphs": [{"en": "At five o'clock in the morning, the city is still dark, but the training hall is already lit. Li Xin, a nineteen-year-old weightlifter, stands before the barbell. Her hands find the rough metal, and she breathes slowly. Beneath the silence, there is a heavy sound of iron hitting the floor again and again. This is the daily grind nobody watches. For every shining moment on the competition platform, there are months of unseen repetition. Li Xin lifts weights to follow a dream, but the real battle is fought in these unglamorous hours. She believes that success does not come from one heroic effort, but from the \u003cspan class=\"kw\" data-ipa=\"pərˈsɪstəns\" data-def=\"坚持\"\u003epersistence\u003c/span\u003e to show up every day.", "zh": "清晨五点钟，城市还在沉睡，但训练馆的灯已经亮了。19岁的举重运动员李欣站在杠铃前。她双手抓住粗糙的金属杆，慢慢呼吸。寂静中，铁块撞击地板的声音一次又一次响起。这是没有人观看的日常磨砺。在比赛台上的每一个闪光瞬间背后，是数月无人可见的重复。李欣举重是为了追逐梦想，但真正的战斗是在这些不耀眼的时光里进行的。她相信，成功并非来自一次英勇的冲刺，而是来自每天出现的坚持。"}, {"en": "A typical morning session lasts about four hours. Li Xin starts with squats, then presses, and finally deadlifts. She performs six to eight sets for each movement, with five repetitions in every set. Altogether, she might lift more than eight thousand kilograms in one morning. That number means nothing to most people, but Li Xin keeps track because it represents her life. The work is boring. There is no cheering crowd, no camera, only the sound of her own breathing. Many days, her legs shake from tiredness, and her mind tells her to stop. But she continues. This daily \u003cspan class=\"kw\" data-ipa=\"ruːˈtiːn\" data-def=\"常规\"\u003eroutine\u003c/span\u003e may seem dull from outside, yet it is the foundation of her entire career.", "zh": "一个典型的早课大约持续四个小时。李欣先做深蹲，然后是挺举，最后是硬拉。每个动作她要做六到八组，每组五次。加起来，她一个早晨可能要举起超过8000公斤的重量。这个数字对大多数人毫无意义，但李欣却记着，因为它代表了她的人生。训练很枯燥，没有欢呼的人群，没有摄像机，只有自己的呼吸声。许多天里，她的双腿因疲惫而发抖，头脑也叫她停下。但她继续着。这种每日例行公事在外人看来或许乏味，却是她整个职业生涯的基石。"}, {"en": "However, even faithful training cannot protect an athlete from setbacks. Last summer, Li Xin competed in a selection event for the national youth team. She attempted to lift a weight she had made many times in practice. To her surprise, the bar slipped from her hands. She failed the first attempt, then the second. Before the third, her arms felt like empty ropes. She knew that if she missed again, the chance to go to the national team might disappear. Her coach whispered one word: \"Stay.\" She bent down, and her whole body trembled. Then the silence broke as the crowd shouted. She could not complete the lift. That evening, sitting on the wet floor, tears mixed with sweat. A deep \u003cspan class=\"kw\" data-ipa=\"fəˈtiːɡ\" data-def=\"疲劳\"\u003efatigue\u003c/span\u003e hit her, making her wonder if she had wasted years of her youth.", "zh": "然而，即便训练再忠实，也无法让运动员免受挫折。去年夏天，李欣参加了一场国家队青年选拔赛。她试图举起自己训练中成功过很多次的重量。出乎意料的是，杠铃从她手中滑落。第一次试举失败了，第二次也失败了。第三次之前，她的双臂像空绳子一样无力。她知道，如果再失败，进入国家队的机会可能会就此消失。教练低声说了一个词：“稳住。”她俯下身，整个人都在颤抖。随后人群的呼喊打破了沉默，但她没能完成这次试举。那天晚上，她坐在湿冷的地板上，泪水混着汗水。深深的疲惫感袭来，让她怀疑自己是否浪费了青春岁月。"}, {"en": "The days that followed were even harder than the failure itself. Li Xin almost decided to quit. But her coach, a man over fifty who had trained champions for decades, sat beside her and said, \"Falling is information, not a conclusion.\" He listed all the small gains she had made: her technique was smoother, her legs stronger, her mind more focused. He reminded her that every serious weightlifter misses lifts. The key is the next training session. Slowly, Li Xin stepped back onto the platform. She began to fix the small errors that led to the failure. This process required discipline over emotion. She learned that persistence means not only showing up on easy mornings, but also returning after a \u003cspan class=\"kw\" data-ipa=\"ˈsetˌbæk\" data-def=\"挫折\"\u003esetback\u003c/span\u003e. With each new day, she rebuilt her confidence.", "zh": "接下来的日子比失败本身更难熬。李欣几乎打算放弃。但她的教练——一位五十多岁、培养过冠军数十年的老人——坐在她身边说：“跌倒不是结论，而是信息。”他一一列举她取得的小进步：技术更流畅了、腿部更有力了、心态更专注了。他还提醒她，每个认真的举重运动员都会失手，关键在于下一次训练。慢慢地，李欣重新站上举重台。她开始纠正导致失败的那些小问题。这个过程需要用纪律来驾驭情绪。她明白，坚持不仅意味着在轻松的早晨按时出现，更意味着在受挫之后重新回来。随着每一天的过去，她重建了自信。"}, {"en": "In October, Li Xin gained a second chance at a smaller provincial competition. She did not aim for a gold medal; her only goal was to make a successful lift. As she waited backstage, she repeated her breathing exercise. When she stepped out, the lights felt hot, but she ignored them. She took the bar, positioned her feet, and pulled. The weight rose smoothly above her head. She held it for three seconds, then dropped it with a loud clang. A small smile crossed her face. Though she finished only fourth place, she had broken the mental barrier. For an athlete, every big victory begins with that kind of quiet moment when the body obeys the command of a determined mind. Her \u003cspan class=\"kw\" data-ipa=\"ˌdedɪˈkeɪʃən\" data-def=\"奉献\"\u003ededication\u003c/span\u003e had finally paid off.", "zh": "十月份，李欣在一个较小规模的省级比赛中获得了第二次机会。她的目标不是金牌，而是成功完成一次举重。在后台等待时，她反复进行呼吸调整。当她走出去时，灯光照得发热，但她没有理会。她抓住杠铃，调整脚步，向上拉起。重量平稳地举过头顶，她保持了三秒钟，然后“咣”地一声放下。她脸上闪过一丝微笑。虽然最终只拿了第四名，但她打破了心理障碍。对于运动员来说，每一次重大胜利都始于那样的安静时刻——身体听从坚定意志的指挥。她的付出终于有了回报。"}, {"en": "Li Xin's story is not exceptional. Once you step into any weightlifting gym, you will see similar scenes. Young men and women grind through pain, sweat, and repetition. According to a study of international athletes, reaching the world-class level in weightlifting takes an average of more than nine years of specialized training. That means roughly 3,000 quiet mornings and almost 10,000 hours under the bar. Most of these hours leave no trace in public memory, but they leave deep changes in the athletes themselves. Their bodies grow stronger, and their minds learn to welcome challenges. Such unchosen \u003cspan class=\"kw\" data-ipa=\"ˈdɪsəplɪn\" data-def=\"纪律\"\u003ediscipline\u003c/span\u003e is the invisible armor behind every record at the Olympics.", "zh": "李欣的故事并非个例。只要走进任何一间举重馆，你都会看到类似的景象。年轻男女在疼痛、汗水和重复中打磨自己。一项针对国际运动员的研究显示，要达到世界级举重水平，平均需要超过九年的专项训练。那意味着大约3000个寂静的清晨，以及接近一万小时站在杠铃下的时间。这些小时大多没有在公众记忆中留下痕迹，却在运动员身上刻下了深刻的变化。他们的身体变得更强壮，内心也学会迎接挑战。这种并非自愿选择的纪律，是奥运会上每一个纪录背后看不见的铠甲。"}, {"en": "As Li Xin continues her training, she has stopped dreaming only of podiums. Instead, she finds meaning in the ordinary acts she repeats: waking up before the sun, taping her wrists, failing and adjusting, succeeding and restarting. Each session is a stone added to a tower. She has come to understand that persistence is not a fixed gift one is born with. It is a muscle trained by choice, just like the muscles in her legs. When she meets young kids who want to follow her path, she tells them, \"Don't just imagine winning a trophy. Imagine the hundred mornings when tears are your only companion.\" Her words carry no fancy slogan, but they come from deep experience.", "zh": "随着训练的继续，李欣已经不仅仅梦想领奖台了。相反，她在自己重复的那些普通动作中找到了意义：天亮前起床、缠好手腕护具、失败后调整、成功后重新开始。每一次训练都是往高塔上加一块砖。她逐渐明白，坚持不是一种与生俱来的天赋，而是像腿部肌肉一样，靠选择锻炼出来的。当有想走这条路的孩子来问她时，她会告诉他们：“不要只想象举起奖杯，请想象那无数个只有泪水作伴的清晨。”她的话没有华丽的词藻，却来自深刻的经历。"}, {"en": "In the end, the greatest victories of athletes often remain hidden inside themselves. Li Xin may never stand on an international stage, but she has already won the fight against doubt, laziness, and fear. Her persistence turns an ordinary young woman into a symbol of strength for those around her. And that strength does not come from luck. It is quietly built by thousands of unglamorous muscular efforts, one lift at a time. For all of us, the lesson is simple: if you chase something truly valuable, expect the grind. The platform only shows the proud result; the journey is made of patience and courage.", "zh": "归根结底，运动员最伟大的胜利往往藏在内心深处。李欣或许永远无法站在国际赛场上，但她已经战胜了怀疑、惰性和恐惧。她的坚持把一个普通年轻女子变成身边人眼中坚强的象征。而这股力量并非来自运气，而是由千万次朴素而艰苦的努力一点点堆积起来的——一次一次又一次举起。对于我们所有人来说，道理很简单：如果你追求真正有价值的东西，就要准备好吃苦。领奖台只展示光彩的结果，而通往它的旅程是由耐心和勇气铺成的。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How to become a national champion in weightlifting.", "The important role of coaches in young athletes' lives.", "The hard work and persistence behind an athlete's success.", "The physical benefits of lifting weights every day."], "answer": 2, "explain": "主旨题。文章以李欣为例，重点描述其日复一日的训练、挫折和重新振作，说明运动员成功背后的坚持与付出，而非仅谈举重技术或教练作用，因此选 C。"}, {"q": "Which of the following is TRUE about Li Xin's morning training according to Paragraph 2?", "options": ["She does different exercises without strict sets or reps.", "She lifts less than five thousand kilograms in total.", "She trains in front of a cheering audience.", "She repeats the same movements many times."], "answer": 3, "explain": "细节题。第二段明确说她每个动作做六到八组，每组五次，总共举起超过8000公斤，且没有欢呼的人群，所以 A/B/C 都不对；她确实大量重复相同的动作，故选 D。"}, {"q": "The word 'setback' in Paragraph 4 is closest in meaning to ______.", "options": ["a sudden move", "a serious problem that stops progress", "a boring moment", "a small improvement"], "answer": 1, "explain": "词义题。setback 指“挫折、阻碍”，与“阻碍进展的严重问题”最接近。根据上下文，李欣失败后差点放弃，说明这是一次重大挫折，故选 B。"}, {"q": "What can we infer from the last paragraph?", "options": ["Li Xin will never compete because she quit.", "Winning a gold medal is more important than self-growth.", "Persistence can build inner strength that is invisible to outsiders.", "Only international athletes can understand persistence."], "answer": 2, "explain": "推断题。末段说最伟大的胜利往往藏在内心深处，她已战胜怀疑和恐惧，坚持塑造了内在力量，因此 C 正确。A、D 过于绝对，B 与主旨相反。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

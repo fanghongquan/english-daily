@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Keeping Traditions Alive: The Journey of Chinese Handicrafts</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约555词，探讨中国传统手工艺的传承现状、挑战与创新。通过具体事例，如苏绣、景德镇陶瓷和苗族银饰，展示年轻一代如何用现代方式让古老技艺焕发新生。">
+<meta property="og:title" content="Keeping Traditions Alive: The Journey of Chinese Handicrafts">
+<meta property="og:description" content="本文约555词，探讨中国传统手工艺的传承现状、挑战与创新。通过具体事例，如苏绣、景德镇陶瓷和苗族银饰，展示年轻一代如何用现代方式让古老技艺焕发新生。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-06-27", "level": "CET-4", "title": "Keeping Traditions Alive: The Journey of Chinese Handicrafts", "title_zh": "传承活态：中国传统手工艺的旅程", "intro_zh": "本文约555词，探讨中国传统手工艺的传承现状、挑战与创新。通过具体事例，如苏绣、景德镇陶瓷和苗族银饰，展示年轻一代如何用现代方式让古老技艺焕发新生。", "paragraphs": [{"en": "In an age of \u003cspan class=\"kw\" data-ipa=\"ˈmæsɪv\" data-def=\"大量的\"\u003emassive\u003c/span\u003e production, where factories can \u003cspan class=\"kw\" data-ipa=\"prəˈdjus\" data-def=\"生产\"\u003eproduce\u003c/span\u003e thousands of identical items in a single day, the value of handcrafted goods might seem to fade. However, traditional Chinese handicrafts, such as Suzhou embroidery, Jingdezhen porcelain, and Miao silver jewelry, are experiencing a \u003cspan class=\"kw\" data-ipa=\"rɪˈvaɪvəl\" data-def=\"复兴\"\u003erevival\u003c/span\u003e. Young people are rediscovering the beauty and meaning behind these crafts, helping to keep ancient skills alive.", "zh": "在大规模生产时代，工厂一天就能生产成千上万件相同的物品，手工制品的价值似乎逐渐褪色。然而，中国传统手工艺，如苏绣、景德镇瓷器和苗族银饰，正在经历复兴。年轻人正在重新发现这些工艺背后的美和意义，帮助传承古老的技艺。"}, {"en": "Suzhou embroidery, known for its fine stitches and silk threads, has a history of over 2,500 years. It was once a \u003cspan class=\"kw\" data-ipa=\"ˈsteɪtəs\" data-def=\"地位\"\u003estatus\u003c/span\u003e symbol for wealthy families. Today, while the number of \u003cspan class=\"kw\" data-ipa=\"ˈskɪld\" data-def=\"熟练的\"\u003eskilled\u003c/span\u003e embroiderers is declining, some young designers are \u003cspan class=\"kw\" data-ipa=\"ˈɪnəveɪt\" data-def=\"创新\"\u003einnovating\u003c/span\u003e by combining modern patterns with traditional techniques. They create not only decorative pieces but also fashionable items like handbags and phone cases, attracting a new generation of buyers.", "zh": "苏绣以其精细的针法和丝线闻名，拥有超过2500年的历史，曾是富裕家庭的身份象征。如今，虽然熟练的绣工人数在减少，但一些年轻设计师通过将现代图案与传统技法相结合进行创新。他们不仅制作装饰品，还生产手提包、手机壳等时尚单品，吸引了新一代消费者。"}, {"en": "Similarly, Jingdezhen, known as the 'Porcelain Capital,' has been making ceramics for over a thousand years. The city is famous for its \u003cspan class=\"kw\" data-ipa=\"ˈdelɪkət\" data-def=\"精细的\"\u003edelicate\u003c/span\u003e blue-and-white porcelain. However, in recent decades, many traditional kilns closed due to competition from cheaper factory-made products. To \u003cspan class=\"kw\" data-ipa=\"səˈvaɪv\" data-def=\"生存\"\u003esurvive\u003c/span\u003e, some \u003cspan class=\"kw\" data-ipa=\"ɑːrˈtɪzənz\" data-def=\"工匠\"\u003eartisans\u003c/span\u003e have started collaborating with contemporary artists to produce unique, limited-edition pieces that sell at high prices both in China and abroad.", "zh": "类似地，被称为“瓷都”的景德镇制瓷已有千年历史，以其精美的青花瓷闻名。然而近几十年来，由于更便宜的工厂产品竞争，许多传统窑炉关闭了。为了生存，一些工匠开始与当代艺术家合作，生产限量版独特作品，在国内外以高价出售。"}, {"en": "The story of Miao silver jewelry is also one of adaptation. For centuries, the Miao ethnic group in Guizhou province has made silver ornaments for festivals and weddings, \u003cspan class=\"kw\" data-ipa=\"ˈsɪmbəlaɪz\" data-def=\"象征\"\u003esymbolizing\u003c/span\u003e wealth and good luck. But the \u003cspan class=\"kw\" data-ipa=\"ˈkʌstəm\" data-def=\"习俗\"\u003ecustom\u003c/span\u003e of wearing heavy silver pieces daily has declined. In response, some silversmiths now make smaller, more \u003cspan class=\"kw\" data-ipa=\"ˈpræktɪkəl\" data-def=\"实用的\"\u003epractical\u003c/span\u003e items like earrings and pendants, which appeal to modern tastes.", "zh": "苗族银饰的故事同样关乎适应。几个世纪以来，贵州的苗族在节日和婚礼上制作银饰，象征财富和好运。但日常佩戴沉重银饰的习俗已经减少。因此，一些银匠现在制作更小、更实用的耳环和吊坠，迎合现代审美。"}, {"en": "Technology is also playing a role in preservation. Many craftspeople have turned to social media platforms like Douyin to \u003cspan class=\"kw\" data-ipa=\"ˈɒpʃən\" data-def=\"选择\"\u003eoption\u003c/span\u003e (actually 'choose to') showcase their work. Videos of pottery being shaped on a wheel or silk being dyed with natural colors attract millions of views. This not only raises \u003cspan class=\"kw\" data-ipa=\"əˈweərnəs\" data-def=\"意识\"\u003eawareness\u003c/span\u003e but also creates new \u003cspan class=\"kw\" data-ipa=\"ˈmɑːrkɪt\" data-def=\"市场\"\u003emarket\u003c/span\u003e opportunities. Some artisans have even launched online courses, teaching embroidery or pottery to students worldwide.", "zh": "科技也在保护中发挥作用。许多手工艺人使用抖音等社交媒体平台展示作品。陶轮上塑形或天然染料染丝的视频吸引了数百万观看。这不仅提高了公众意识，还创造了新的市场机会。一些工匠甚至开设在线课程，向全球学生教授刺绣或陶艺。"}, {"en": "Despite these efforts, challenges remain. The \u003cspan class=\"kw\" data-ipa=\"ˈeɪdʒɪŋ\" data-def=\"老龄化的\"\u003eaging\u003c/span\u003e population of masters means that some techniques are at risk of being lost. Many young people are unwilling to \u003cspan class=\"kw\" data-ipa=\"ɪnˈɡeɪdʒ\" data-def=\"从事\"\u003eengage\u003c/span\u003e in handicrafts because they require years of \u003cspan class=\"kw\" data-ipa=\"ˈpræktɪs\" data-def=\"练习\"\u003epractice\u003c/span\u003e and offer low financial returns. Governments and non-profits are trying to address this by providing subsidies and establishing training centers, but the problem is complex.", "zh": "尽管有这些努力，挑战依然存在。大师们的老龄化意味着一些技艺面临失传风险。许多年轻人不愿从事手工艺，因为这需要多年练习且经济回报低。政府和非营利组织正通过提供补贴和建立培训中心来应对，但问题复杂。"}, {"en": "Yet there is hope. Some universities now offer degrees in traditional crafts, \u003cspan class=\"kw\" data-ipa=\"ˈkɒmbaɪn\" data-def=\"结合\"\u003ecombining\u003c/span\u003e art history, design, and business. Graduates are not just craftspeople; they are \u003cspan class=\"kw\" data-ipa=\"ˈentrəprənɜːrz\" data-def=\"企业家\"\u003eentrepreneurs\u003c/span\u003e who market their work globally. For example, a 28-year-old graduate from the China Academy of Art founded a brand that sells modernized embroidery artworks, earning over a million yuan annually.", "zh": "然而还有希望。一些大学现在提供传统手工艺学位，结合艺术史、设计和商业。毕业生不仅是工匠，还是全球营销自己作品的企业家。例如，一位28岁的中国美术学院毕业生创立了一个品牌，销售现代化刺绣艺术品，年收入超过百万元。"}, {"en": "The future of traditional handicrafts depends on \u003cspan class=\"kw\" data-ipa=\"ˈbæləns\" data-def=\"平衡\"\u003ebalance\u003c/span\u003e: preserving the \u003cspan class=\"kw\" data-ipa=\"ˈesəns\" data-def=\"本质\"\u003eessence\u003c/span\u003e of the craft while \u003cspan class=\"kw\" data-ipa=\"əˈdæptɪŋ\" data-def=\"适应\"\u003eadapting\u003c/span\u003e to modern needs. As more people value the uniqueness and story behind handmade items, these ancient arts may not only survive but thrive. After all, a hand-stitched embroidered piece carries not just beauty, but the touch and tradition of a human hand—something a machine can never replicate.", "zh": "传统手工艺的未来取决于平衡：保留工艺的本质同时适应现代需求。随着更多人珍视手工制品背后的独特性和故事，这些古老艺术不仅能生存，还能繁荣。毕竟，一针一线绣出的作品不仅承载着美，还有手的温度和传统——这是机器永远无法复制的。"}, {"en": "In conclusion, the journey of Chinese handicrafts from past to present shows that tradition and innovation can go hand in hand. By embracing new ideas and technologies, these crafts are finding new life, ensuring that the skills of our ancestors are not forgotten but transformed for future \u003cspan class=\"kw\" data-ipa=\"dʒəˈnɛrəʃənz\" data-def=\"世代\"\u003egenerations\u003c/span\u003e.", "zh": "总之，中国手工艺从古至今的旅程表明，传统与创新可以携手并进。通过拥抱新思想和技术，这些工艺正在找到新生命，确保祖先的技艺不被遗忘，而是为后代焕然一新。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Traditional handicrafts are dying out because of modern factories.", "Young people are reviving traditional handicrafts through innovation.", "Government subsidies are the only way to save crafts.", "Technology has replaced the need for handcrafted goods."], "answer": 1, "explain": "文章主旨是年轻一代通过创新（如结合现代设计、使用社交媒体）复兴传统手工艺，故选B。A项与文章说复兴相反；C项过于绝对；D项技术并未取代手工。"}, {"q": "What does the example of Jingdezhen artisans collaborating with artists show?", "options": ["Artists are more skilled than traditional artisans.", "Collaboration can help traditional crafts survive economically.", "Blue-and-white porcelain is no longer popular.", "All traditional kilns have reopened."], "answer": 1, "explain": "例子说明工匠与当代艺术家合作生产限量版作品，高价销售，帮助工艺在经济上生存，故选B。A未提及；C与原文不符；D过于绝对。"}, {"q": "The word 'revival' in Paragraph 1 is closest in meaning to:", "options": ["return to popularity", "rapid decline", "complete change", "slow disappearance"], "answer": 0, "explain": "revival意为复兴、重新流行，与return to popularity同义。B是衰落，C是彻底改变，D是缓慢消失，均不符。"}, {"q": "What challenge does the passage mention regarding traditional crafts?", "options": ["Lack of raw materials", "Aging masters and low income for young people", "Too many online courses", "Government bans on handicrafts"], "answer": 1, "explain": "第六段提到老龄化的大师和年轻人因收入低而不愿从事，故选B。A、C、D文中未提及。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

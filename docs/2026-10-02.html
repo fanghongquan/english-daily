@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Running for Zeus: The Ancient Olympics Before the Torch</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 574 词，主题：古代奥林匹克运动会。新词 6 个（sacred、truce、spectators、competitors、empire、revive），句子复杂度 3/5，理解难度约 85%-90%。">
+<meta property="og:title" content="Running for Zeus: The Ancient Olympics Before the Torch">
+<meta property="og:description" content="本文约 574 词，主题：古代奥林匹克运动会。新词 6 个（sacred、truce、spectators、competitors、empire、revive），句子复杂度 3/5，理解难度约 85%-90%。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-10-02", "level": "CET-4", "title": "Running for Zeus: The Ancient Olympics Before the Torch", "title_zh": "为宙斯而跑：火炬之前的古代奥运会", "intro_zh": "本文约 574 词，主题：古代奥林匹克运动会。新词 6 个（sacred、truce、spectators、competitors、empire、revive），句子复杂度 3/5，理解难度约 85%-90%。", "paragraphs": [{"en": "Every four years, billions of people watch athletes carry a burning torch into a stadium. Almost everyone connects that ceremony with the modern Olympic Games. Far fewer know that the first Olympic runners competed on a quiet plain beside a river in southern Greece, at a site called Olympia, in 776 BC — and that the original festival looked almost nothing like the show we see today.", "zh": "每四年，数十亿人看着运动员举着燃烧的火炬走进体育场。几乎所有人都把这一仪式与现代奥运会联系在一起。但很少有人知道，第一批奥林匹克赛跑者是在公元前776年，于希腊南部一条河畔的安静平原上——一个叫奥林匹亚的地方——完成比赛的；而最初的这项庆典，与我们今天看到的盛会几乎毫无相似之处。"}, {"en": "The ancient Games began as a religious festival, not a sports event. They honored Zeus, the king of the Greek gods, and were held every four years at his \u003cspan class=\"kw\" data-ipa=\"/ˈseɪkrɪd/\" data-def=\"神圣的\"\u003esacred\u003c/span\u003e sanctuary. Sport and religion were not separate for the Greeks. A fast runner or a powerful wrestler was offering his strength to the gods, and the whole city shared in the honor.", "zh": "古代奥运会起初是一场宗教庆典，而非体育赛事。它们是为了祭祀希腊诸神之王宙斯，每四年在他的神圣圣所举行一次。对希腊人而言，体育与宗教并不分离。跑得飞快的赛跑者或力大无穷的摔跤手，是在把自己的力量献给神，而整座城邦也分享这份荣耀。"}, {"en": "War itself paused for the festival. A month before the opening ceremony, messengers traveled across Greece announcing a \u003cspan class=\"kw\" data-ipa=\"/truːs/\" data-def=\"休战；停战协定\"\u003etruce\u003c/span\u003e, called the ekecheiria. All fighting had to stop. Roads turned safe, so \u003cspan class=\"kw\" data-ipa=\"/ˈspekteɪtərz/\" data-def=\"观众；旁观者\"\u003espectators\u003c/span\u003e and athletes could reach Olympia without fear. Even armies on the march were expected to stand aside. In a land where city-states fought constantly, this guarded peace was remarkable.", "zh": "战争本身也因这一庆典而暂停。开幕式前一个月，使者们穿越希腊各地，宣布“神圣休战”（ekecheiria）。一切战斗都必须停止。道路变得安全，观众和运动员可以毫无恐惧地抵达奥林匹亚。就连行军中的军队也被要求让路。在一个城邦之间战事不断的土地上，这段受到守护的和平实属难得。"}, {"en": "Not everyone could take part. Only free Greek men were allowed to compete, and they had to train for ten months. Married women were not even permitted to watch, a rule so strict that one mother, Kallipateira, dressed as a trainer to see her son box. When she was caught, she escaped punishment only because her father, her brothers and her son had all been champions.", "zh": "并非所有人都能参加。只有自由的希腊男子才被允许参赛，而且必须训练十个月。已婚女性甚至不被允许观看，这条规定严格到一位名叫卡莉帕泰拉的母亲女扮男装成教练，只为看儿子打拳。当她被发现时，只因她的父亲、兄弟和儿子都曾是冠军，才免于惩罚。"}, {"en": "The program grew over the centuries. The first \u003cspan class=\"kw\" data-ipa=\"/kəmˈpetɪtərz/\" data-def=\"参赛者；竞争者\"\u003ecompetitors\u003c/span\u003e ran one sprint, the stadion, about 192 meters. Later came longer races, some of them run in heavy armor, then wrestling, boxing, the brutal pankration, and the pentathlon, which combined running, jumping, discus, javelin and wrestling. In the afternoon, chariot races thundered around the hippodrome, where the wealthy owners, not the drivers, received the crown.", "zh": "比赛项目在几个世纪里逐渐增加。最早的参赛者只跑一个短跑项目——“斯塔迪昂”（stadion），约192米。后来有了更长距离的赛跑，其中一些还要穿着沉重的盔甲奔跑，接着是摔跤、拳击、残酷的“潘克拉辛”（全能格斗），以及结合了跑步、跳跃、铁饼、标枪和摔跤的五项全能。下午，战车比赛在赛马场轰隆作响，而加冕的是富有的马主，不是驾车手。"}, {"en": "Victory brought no money at all. The champion was crowned with a wreath cut from a sacred olive tree, and the crowd threw flowers. Yet his home city often rewarded him with free meals for life and a statue in the market square. Poets such as Pindar wrote songs in his honor, so his name was still sung long after his legs had slowed.", "zh": "胜利完全不带来金钱。冠军被戴上从神圣橄榄树上剪下的花环，人群抛撒鲜花。但他的家乡城邦常常奖赏他终身免费供餐，并在集市广场上为他立像。像品达这样的诗人会写诗歌颂他，因此在他的双腿慢下来很久之后，他的名字仍被传唱。"}, {"en": "Women had their own festival at the same site. Every four years, unmarried girls ran races in honor of Hera, the wife of Zeus. They ran on a shorter track, wearing a simple tunic, and the winners also received olive wreaths. It was a smaller event, but it shows that athletic competition was not completely closed to women in the ancient world.", "zh": "女性在同一地点有自己的庆典。每四年，未婚少女会为宙斯之妻赫拉举行赛跑。她们在较短的跑道上奔跑，穿着简单的长袍，获胜者同样获得橄榄花环。这是规模较小的赛事，但它说明在古代世界，体育竞技并未对女性完全关闭。"}, {"en": "The Games mattered so much that Greeks used them to measure time. An Olympiad, the four years between two festivals, became a unit of dating. A treaty signed in the third year of the forty-fifth Olympiad could be placed on a calendar without mentioning any king or official. In other words, sport was one of the clocks of the ancient world.", "zh": "奥运会如此重要，以至于希腊人用它来计量时间。一个“奥林匹亚德”——两届庆典之间的四年——成为纪年单位。一份签署于第45届奥林匹亚德第三年的条约，可以不需要提到任何国王或官员就被记入历法。换句话说，体育是古代世界的时钟之一。"}, {"en": "Then Greece changed. After the Roman \u003cspan class=\"kw\" data-ipa=\"/ˈempaɪər/\" data-def=\"帝国\"\u003eempire\u003c/span\u003e swallowed the Greek world, the festival became a professional show for paying crowds, and emperors lost interest in a distant sanctuary. Around 393 AD, the emperor Theodosius I, a Christian, banned the old pagan festivals, and earthquakes later buried the site. The Games slept for about fifteen centuries until a French teacher, Pierre de Coubertin, persuaded the world to \u003cspan class=\"kw\" data-ipa=\"/rɪˈvaɪv/\" data-def=\"使复兴；使复活\"\u003erevive\u003c/span\u003e them in Athens in 1896.", "zh": "后来，希腊变了。罗马帝国吞并希腊世界之后，这一庆典变成了面向付费观众的职业表演，皇帝们对一个遥远的圣所也失去了兴趣。公元393年前后，基督徒皇帝狄奥多西一世禁止了古老的异教节庆，地震随后掩埋了遗址。这项运动会沉睡了大约十五个世纪，直到法国教师皮埃尔·德·顾拜旦说服世界，于1896年在雅典让它重获新生。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["The origins, rules and decline of the ancient Olympic Games.", "How Pierre de Coubertin created the modern Olympic torch relay.", "Why Greek city-states fought so many wars with each other.", "The training methods of ancient Greek wrestlers and boxers."], "answer": 0, "explain": "全文按时间顺序介绍古代奥运会的宗教起源、休战传统、参赛资格、比赛项目、奖励方式、纪年作用以及衰落与复兴，A 项概括最全面。B 项只涉及末段一句话，C、D 项文中只是顺带提及或根本未展开。"}, {"q": "According to the passage, what was the main purpose of the ekecheiria?", "options": ["To let spectators and athletes travel safely to Olympia.", "To decide which city-state owned the sacred sanctuary.", "To give chariot owners time to train their horses.", "To punish athletes who broke the rules of the Games."], "answer": 0, "explain": "第三段明确说明：休战期间一切战斗停止，道路变得安全，观众和运动员可以毫无恐惧地抵达奥林匹亚。其余选项均与原文不符。"}, {"q": "What can be inferred about women in the ancient Greek world?", "options": ["They had far fewer chances than men to take part in public sport.", "They were allowed to compete in every event except chariot racing.", "They formed the majority of spectators at the chariot races.", "They were paid more than men for winning a race."], "answer": 0, "explain": "文中提到已婚女性连观看都不被允许，只有未婚少女有单独的赫拉运动会，且项目更少、跑道更短，因此可以推知女性参与公共体育的机会远少于男性。B、C、D 均与原文信息矛盾。"}, {"q": "The word \"revive\" in the last paragraph is closest in meaning to ____.", "options": ["bring back to life", "give more money to", "write down in detail", "move to another place"], "answer": 0, "explain": "末段说运动会沉睡了约十五个世纪，直到顾拜旦说服世界于1896年在雅典让它“revive”，可见 revive 意为“使复兴、使复活”，与 bring back to life 最接近。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

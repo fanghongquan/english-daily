@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Ten Minutes After the Walk: What Exercise Really Does to a Bad Morning</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约534词，含6个CET-4核心新词，句子难度中等（3/5），理解难度目标为85%-90%。文章从大脑化学物质、运动时长、场地环境、社交因素和“练过头”的误区几个具体角度，说明运动为什么能改善心情。">
+<meta property="og:title" content="Ten Minutes After the Walk: What Exercise Really Does to a Bad Morning">
+<meta property="og:description" content="本文约534词，含6个CET-4核心新词，句子难度中等（3/5），理解难度目标为85%-90%。文章从大脑化学物质、运动时长、场地环境、社交因素和“练过头”的误区几个具体角度，说明运动为什么能改善心情。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-11-27", "level": "CET-4", "title": "Ten Minutes After the Walk: What Exercise Really Does to a Bad Morning", "title_zh": "走完那十分钟之后：运动究竟对糟糕的早晨做了什么", "intro_zh": "本文约534词，含6个CET-4核心新词，句子难度中等（3/5），理解难度目标为85%-90%。文章从大脑化学物质、运动时长、场地环境、社交因素和“练过头”的误区几个具体角度，说明运动为什么能改善心情。", "paragraphs": [{"en": "Think of a morning when everything went wrong: a failed quiz, a missed bus, cold coffee spilt on your notes. You decided to walk to the next building instead of waiting for the shuttle. Ten minutes later, the day still had the same problems, but it no longer felt heavy. Nothing about your timetable had changed. Only your body had moved, and that was enough to shift something.", "zh": "想一想某个事事不顺的早晨：小测没过，公交错过，冷咖啡洒在了笔记上。你决定不等人挤校车，直接走到下一栋楼去。十分钟后，这一天的问题还是那些问题，但它不再那么沉重了。你的日程表没有发生任何变化，只是你的身体动了起来，而这就足以改变点什么。"}, {"en": "Scientists have a name for part of this process. When you move, your muscles and brain \u003cspan class=\"kw\" data-ipa=\"rɪˈliːs\" data-def=\"释放\"\u003erelease\u003c/span\u003e a group of \u003cspan class=\"kw\" data-ipa=\"ˈkemɪkl\" data-def=\"化学物质\"\u003echemicals\u003c/span\u003e that ease pain and lift mood. Endorphins are the famous ones, but dopamine and serotonin matter just as much. They do not make your problems disappear. They change how hard those problems press on you.", "zh": "科学家为这一过程的一部分起了名字。当你运动时，肌肉和大脑会释放一组减轻疼痛、提振心情的化学物质。内啡肽是其中最出名的，但多巴胺和血清素同样重要。它们并不会让你的问题消失，而是改变了这些问题压在你身上的力度。"}, {"en": "One reason exercise is so reliable is that the effect starts fast. A large review of studies covering more than 30,000 people found that even a single session of light activity — a short walk, a slow bike ride — could reduce \u003cspan class=\"kw\" data-ipa=\"æŋˈzaɪəti\" data-def=\"焦虑\"\u003eanxiety\u003c/span\u003e within minutes. The biggest improvements appeared in people who were already under stress. The change came within the first hour, and it did not depend on how fit they were.", "zh": "运动之所以如此可靠，原因之一是效果来得快。一项涵盖三万多人研究的综述发现，哪怕只进行一次轻量活动——一段短走、一次慢骑——也能在几分钟内降低焦虑。改善最明显的是那些本来就处于压力中的人。这种变化在第一个小时内就出现了，而且与他们的体能好坏无关。"}, {"en": "Duration matters less than most people think. Ten to fifteen minutes of movement is often enough to \u003cspan class=\"kw\" data-ipa=\"buːst\" data-def=\"提升，增强\"\u003eboost\u003c/span\u003e mood, especially if the movement is \u003cspan class=\"kw\" data-ipa=\"ˈdʒentl\" data-def=\"温和的，轻柔的\"\u003egentle\u003c/span\u003e and steady rather than exhausting. You do not need a gym membership or a perfect plan to feel the \u003cspan class=\"kw\" data-ipa=\"ˈbenɪfɪt\" data-def=\"益处，好处\"\u003ebenefit\u003c/span\u003e. Stairs instead of the lift, a walk after lunch, two songs of dancing in your room — all of these count.", "zh": "时长没有大多数人想的那么重要。十到十五分钟的活动往往就足以提升心情，尤其是当这种活动温和而持续、而不是让人精疲力竭时。你不需要健身卡，也不需要完美的计划，就能感受到好处。不坐电梯走楼梯、午饭后散一段步、在房间里跟着两首歌跳舞——这些都算数。"}, {"en": "Where you move also matters. Walks in a park or along a river seem to work better than the same walk on a treadmill. Researchers call this 'green exercise', and studies suggest that as little as five minutes in a natural setting can lower stress. Trees, daylight and open space give your attention a rest, and a rested mind is a calmer one. Even a view of trees from a window helps a little.", "zh": "你在哪里运动也很重要。在公园里或沿河散步，似乎比在跑步机上走同样一段路效果更好。研究者称之为“绿色运动”，研究显示，在自然环境中只要待上五分钟就能降低压力。树木、日光和开阔的空间让你的注意力得到休息，而得到休息的大脑会更平静。哪怕只是从窗口看看树，也有一点帮助。"}, {"en": "There is a social side, too. People who move with a friend or a small group tend to report better moods than those who always train alone. Talking, laughing and keeping a simple promise to meet someone add a second layer of help that no app can copy. A twenty-minute walk with a classmate after dinner can be exercise and friendship at the same time. You also tend to walk further without noticing.", "zh": "还有社交的一面。和朋友或小群体一起运动的人，往往比总是独自锻炼的人心情更好。聊天、大笑，以及守住一个“见面”的简单约定，构成了第二层帮助，这是任何手机应用都复制不了的。晚饭后和同学走二十分钟，既是运动，也是友情。而且你往往会不知不觉走得更远。"}, {"en": "The catch is that more is not always better. Training too hard, too often, or treating exercise as a punishment for eating can leave people tired, injured and guiltier than before. If a workout makes you dread the next one, it is too big. The aim is not to burn a number on a screen; it is to finish feeling a little lighter than when you started.", "zh": "问题在于，练得多并不总是更好。练得太猛、太频繁，或者把运动当成对“吃了东西”的惩罚，会让人更疲惫、受伤，也比以前更有负罪感。如果一次锻炼让你害怕下一次，那它就过量了。目标不是在屏幕上烧掉一个数字，而是结束时比开始时感觉轻松一点。"}, {"en": "So keep the plan small and repeatable. Choose one moment in your day — after class, before dinner — and attach ten minutes of movement to it. Notice how you feel afterwards, not how many calories you burned. Over a few weeks, those short walks and stretches quietly build a mood that is steadier and a body that is easier to live in.", "zh": "所以，把计划定得小一点、可重复一点。在一天中挑一个时刻——下课后、晚饭前——给它挂上十分钟的活动。运动结束后去留意自己的感受，而不是烧掉了多少卡路里。几周之后，这些短短的散步和拉伸会安静地为你攒出一种更稳定的心情，和一副住起来更舒服的身体。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why professional athletes train harder than other people.", "How different kinds of physical activity can lift a person's mood.", "How to design a perfect weekly exercise plan for students.", "Why young people today feel more stress than before."], "answer": 1, "explain": "主旨题。全文从大脑化学物质、单次运动的效果、时长、场地、社交因素和过量运动的危险等角度，说明不同类型的身体活动如何改善心情，故选B。A、C、D均非文章重点。"}, {"q": "What did the large review of studies find?", "options": ["Only intense exercise has any effect on mood.", "Exercise improves mood only after several weeks of training.", "A single short session of light activity can lower anxiety within minutes.", "People who exercise regularly never feel anxious."], "answer": 2, "explain": "细节题。第三段明确说，涵盖三万多人研究的综述发现，哪怕一次轻量活动也能在几分钟内降低焦虑，故选C。A与“轻量活动也有效”相反，B与“效果来得快”相反，D为绝对化表述，文中未提。"}, {"q": "Why does the author mention walks in a park?", "options": ["To show that where you exercise can add to its effect on mood.", "To suggest that indoor exercise is harmful to health.", "To prove that fresh air can completely cure a low mood.", "To explain why parks are cheaper than gyms."], "answer": 0, "explain": "推断题。第五段以公园散步对比跑步机，并引入“绿色运动”概念，说明运动场地会给心情带来额外的益处，故选A。文中说室内运动“效果稍逊”，并未说有害，也没有“彻底治愈”或费用比较的说法。"}, {"q": "The word 'catch' in paragraph 7 is closest in meaning to ______.", "options": ["a sudden injury", "a hidden problem", "an exciting reward", "a simple rule"], "answer": 1, "explain": "词义题。第七段先说“练得多并不总是更好”，随后列举练过猛带来的疲惫、受伤和负罪感，可见 the catch 指“隐藏的问题、隐患”，故选B。A只是后文举例之一，C、D与上下文逻辑不符。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

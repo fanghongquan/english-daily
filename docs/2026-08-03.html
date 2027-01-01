@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · How Volcanoes Form: A Journey from Mantle to Crater</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约898词，介绍火山的形成过程及影响，适合CET-4水平。">
+<meta property="og:title" content="How Volcanoes Form: A Journey from Mantle to Crater">
+<meta property="og:description" content="本文约898词，介绍火山的形成过程及影响，适合CET-4水平。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-08-03", "level": "CET-4", "title": "How Volcanoes Form: A Journey from Mantle to Crater", "title_zh": "火山如何形成：从地幔到火山口的旅程", "intro_zh": "本文约898词，介绍火山的形成过程及影响，适合CET-4水平。", "paragraphs": [{"en": "Volcanoes are among the most powerful forces on Earth. They can create new land in the ocean, or wipe out entire towns in a matter of minutes. For example, in 1883, the explosion of Krakatoa in Indonesia was so powerful that it was heard over 3,000 miles away. Yet few people understand what really makes a volcano. A volcano forms when melted rock, known as \u003cspan class=\"kw\" data-ipa=\"/ˈmæɡmə/\" data-def=\"岩浆\"\u003emagma\u003c/span\u003e, travels from deep inside the planet up to the surface. When magma reaches the surface, it is called lava, and an \u003cspan class=\"kw\" data-ipa=\"/ɪˈrʌpʃn/\" data-def=\"喷发，爆发\"\u003eeruption\u003c/span\u003e takes place. This simple journey is the foundation of every volcano on Earth, from the quiet hills of Hawaii to the explosive peaks of Japan.", "zh": "火山是地球上最强大的力量之一。它们可以在海洋中创造新的陆地，也能在几分钟内摧毁整个城镇。例如，1883年印度尼西亚喀拉喀托火山爆发的声音在3000英里外都能听到。然而，很少有人真正了解是什么造就了火山。火山形成于熔化的岩石（即岩浆）从地球深处上升到地表时。当岩浆到达地表，它被称为熔岩，并发生喷发。这简单的旅程构成了地球上每一座火山的基础，从夏威夷宁静的山丘到日本爆炸性的山峰。"}, {"en": "To understand how magma is made, we must first look inside the Earth. Our planet has three main layers: the solid outer \u003cspan class=\"kw\" data-ipa=\"/krʌst/\" data-def=\"地壳\"\u003ecrust\u003c/span\u003e, the hot, rocky \u003cspan class=\"kw\" data-ipa=\"/ˈmæntl/\" data-def=\"地幔\"\u003emantle\u003c/span\u003e, and the metallic core. The crust is a thin shell, only about 40 kilometers thick on land. Beneath it lies the mantle, which extends nearly 3,000 kilometers down. The metallic core, made of iron and nickel, has a temperature as high as 5,000°C. The mantle is mostly solid, but under extreme heat and pressure, some areas of it partially melt. This melted rock, which is lighter than the surrounding solid rock, becomes magma. Over time, magma can collect in large underground pools, waiting for a chance to rise.", "zh": "为了理解岩浆是如何形成的，我们必须首先看一看地球内部。我们的行星有三个主要层：固体的外部地壳、炽热的岩石地幔和金属核心。地壳是薄的壳层，在陆地上只有约40公里厚。在它下面的是地幔，向下延伸近3000公里。金属核心由铁和镍组成，温度高达5000摄氏度。地幔大部分是固体，但在极端的温度和压力下，部分区域会部分熔化。这种熔化的岩石比周围固体岩石更轻，成为岩浆。随着时间的推移，岩浆可以聚集在巨大的地下池中，等待上升的机会。"}, {"en": "The engine driving this process is plate \u003cspan class=\"kw\" data-ipa=\"/tekˈtɑːnɪk/\" data-def=\"地壳构造的\"\u003etectonics\u003c/span\u003e. The Earth’s crust is not one solid piece; it is made up of about a dozen major plates. These plates float on the semi-fluid mantle below, moving a few centimeters each year. This motion, called plate drift, is caused by heat rising from the depths of the Earth. They move toward, away from, or past each other. Most earthquakes and volcanoes happen along these plate boundaries. When plates move apart, or diverge, the mantle beneath them rises, melting as the pressure drops. This creates new magma that fills the gap, forming mid-oceanic ridges or, on land, rift valleys like the one in East Africa.", "zh": "驱动这一过程的引擎是板块构造。地球的地壳不是一块完整的固体；它由大约十二个主要板块组成。这些板块漂浮在下方半流体的地幔上，每年移动几厘米。这种运动被称为板块漂移，是由地球深处的热量上升引起的。它们彼此靠近、远离或相互擦过。大多数地震和火山发生在这板块边界。当板块分开（即离散）时，下方的地幔上升，随着压力降低而熔化。这产生新的岩浆填补空隙，形成大洋中脊，或在陆地上形成如东非大裂谷的裂谷。"}, {"en": "In other places, plates \u003cspan class=\"kw\" data-ipa=\"/kəˈlaɪd/\" data-def=\"碰撞，相撞\"\u003ecollide\u003c/span\u003e with each other. This happens along the Pacific Ring of Fire, where about 75% of the world’s active and dormant volcanoes are found. When an oceanic plate and a continental plate collide, the heavier oceanic plate sinks beneath the lighter continental plate. As it sinks into the hot mantle, it heats up and releases water. The water lowers the melting point of the rock above, producing magma. This magma rises up through the crust and forms chains of volcanic mountains, such as the Andes. This is why the Pacific region has so many explosive volcanoes, as the sinking plates release large amounts of water.", "zh": "在其他地方，板块相互碰撞。这发生在太平洋火环，那里拥有世界上约75%的活火山和休眠火山。当一个大洋板块和一个大陆板块碰撞时，较重的大洋板块俯冲到较轻的大陆板块下方。当它下沉到炽热的地幔时，它会加热并释放水。这些水降低了上方岩石的熔点，产生岩浆。岩浆上升穿过地壳，形成如安第斯山脉这样的火山链。这就是为什么太平洋地区有如此多爆炸性火山，因为下沉的板块释放了大量的水。"}, {"en": "Not all volcanoes form at plate boundaries. Some, like the volcanoes of Hawaii, sit in the middle of a plate. These are created by hot spots, which are unusually hot columns of rock rising from deep in the mantle. As the plate moves slowly over such a hot spot, a series of volcanoes erupts one after another. The oldest volcanoes are the most eroded, while the youngest are still active. Yellowstone, for example, sits on a hot spot and has had three gigantic eruptions in the past two million years. This is why the Hawaiian island chain stretches across the Pacific, with each island having formed as the plate drifted over the hot spot.", "zh": "并非所有火山都形成在板块边界。像夏威夷的火山，有些位于板块中部。这些火山由热点造成，热点是从地幔深处升起的异常炽热的岩石柱。随着板块缓慢移动经过这样一个热点，一系列火山一个接一个喷发。最古老的火山侵蚀最严重，而最年轻的仍然活跃。例如，黄石公园位于一个热点之上，在过去两百万年里发生了三次巨大的喷发。这就是为什么夏威夷群岛链横跨太平洋，每个岛屿都是板块漂移过热点时形成的。"}, {"en": "What exactly happens during an eruption? As magma rises, it accumulates in a underground chamber. The pressure in the chamber builds until the rock above it can no longer hold it. Then, with a violent force, the magma bursts through cracks and creates an opening, or vent. The ash, gas, and rock that shoot out are called a volcanic eruption. The style of the eruption depends on the richness of silica and gas in the magma. If the magma is thin and has little gas, it flows out gently as lava. If it is thick and sticky, the gas builds up and erupts explosively, like at Mount Vesuvius in 79 AD. Mount Pinatubo’s 1991 eruption, which was one of the largest in the 20th century, showed how dangerous a thick-magma eruption can be.", "zh": "喷发时究竟发生了什么？当岩浆上升时，它聚集在地下岩浆房。岩浆房中的压力不断增大，直到其上方的岩石再也无法承受。然后，在猛烈的力量下，岩浆冲破裂缝，形成一个开口（即火山口）。喷出的火山灰、气体和岩石被称为火山喷发。喷发的风格取决于岩浆中二氧化硅和气体的含量。如果岩浆薄而气体少，它会像熔岩一样缓缓流出。如果岩浆又厚又粘，气体会积累并爆炸性喷发，如公元79年的维苏威火山。1991年皮纳图博火山的喷发是20世纪最大的喷发之一，显示了厚岩浆喷发有多么危险。"}, {"en": "Volcanoes also have a huge impact on the environment and on human life. Eruptions can destroy cities, as when Vesuvius buried Pompeii. But they can also create fertile soil. Volcanic ash is rich in minerals and nutrients, which makes the surrounding land excellent for farming. There are about 1,500 active volcanoes on Earth, and with over 500 million people living near them, prediction is critical. Over millions of years, volcanic activity has built the very continents we live on. Even the air we breathe has been shaped by volcanoes, which released early Earth’s atmosphere. Today, scientists study volcanoes using high-tech tools such as satellites and sensors, hoping to predict future eruptions and save lives.", "zh": "火山还对环境和人类生活产生巨大影响。喷发可以摧毁城市，如维苏威火山掩埋了庞贝。但它们也能创造肥沃的土壤。火山灰富含矿物质和营养物质，使周围的土地非常适合耕种。地球上约有1500座活火山，而超过5亿人生活在火山附近，因此预测至关重要。数百万年来，火山活动造就了我们居住的大陆。甚至我们呼吸的空气也受到火山的影响，火山释放了早期地球大气。今天，科学家使用卫星和传感器等高科技工具研究火山，希望能预测未来的喷发并拯救生命。"}, {"en": "From the dark mantle thousands of kilometers below to the bright glow of a lava flow, the story of a volcano is a story of transformation. It reminds us that the ground beneath our feet is not solid and still, but alive with movement and change. Volcanoes are not just destroyers; they are builders, constantly shaping our planet in ways we are only beginning to understand. The next time you see a volcano, whether on a map or in person, remember that it is a sign of the living Earth, always in motion.", "zh": "从数千公里以下黑暗的地幔到熔岩流明亮的光芒，火山的故事就是变化的故事。它提醒我们，脚下的土地并非坚实静止，而是充满运动和变化。火山不仅仅是毁灭者；它们是建设者，不断以我们刚刚开始理解的方式塑造我们的星球。下次你看到火山时，无论是在地图上还是亲身所见，请记住它是活生生的地球的标志，永远在运动。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["The destructive power of volcanoes.", "The formation and impact of volcanoes.", "The different types of volcanic eruptions.", "The role of hot spots in creating islands."], "answer": 1, "explain": "文章主要介绍火山的形成过程及其对环境和人类的影响，因此选B。A只提到破坏性，不全面；C文章未分类；D只是部分内容。"}, {"q": "At divergent plate boundaries, magma forms because...", "options": ["Pressure drops as plates move apart, causing the mantle to melt.", "Plates collide, releasing water.", "Hot spots rise from the core.", "The crust becomes thinner."], "answer": 0, "explain": "根据文章第三段，当板块分离时，压力降低导致地幔熔化，因此A正确。B是汇聚边界的情况；C是热点；D不是主要原因。"}, {"q": "What can be inferred about Yellowstone?", "options": ["It is a shield volcano.", "It is an example of a hot spot volcano.", "It has never erupted in history.", "It is located near a plate boundary."], "answer": 1, "explain": "从文章第五段可知，黄石公园位于热点上，因此可推断出它属于热点火山，B正确。A文中未提；C错误，应有过大喷发；D错误，它在中部。"}, {"q": "The word 'eroded' in the passage is closest in meaning to...", "options": ["destroyed completely", "worn away by wind or water", "changed into magma", "covered by lava"], "answer": 1, "explain": "“eroded”意为“被侵蚀的”，与“worn away”同义，因此B正确。A过于彻底，C、D不对。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

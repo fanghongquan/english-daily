@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Camel Tracks and Silk Rolls: The Trade Stories of the Silk Road</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 532 词，讲述丝绸之路上的贸易故事：从长安出发的驼队、张骞的见闻、粟特商人的中转生意、罗马人对丝绸的痴迷，以及纸张与思想的西传。文章含 6 个 CET-4 核心词，配有中文翻译与 4 道阅读理解题。">
+<meta property="og:title" content="Camel Tracks and Silk Rolls: The Trade Stories of the Silk Road">
+<meta property="og:description" content="本文约 532 词，讲述丝绸之路上的贸易故事：从长安出发的驼队、张骞的见闻、粟特商人的中转生意、罗马人对丝绸的痴迷，以及纸张与思想的西传。文章含 6 个 CET-4 核心词，配有中文翻译与 4 道阅读理解题。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-10-01", "level": "CET-4", "title": "Camel Tracks and Silk Rolls: The Trade Stories of the Silk Road", "title_zh": "驼铃与丝绸卷：丝绸之路上的贸易故事", "intro_zh": "本文约 532 词，讲述丝绸之路上的贸易故事：从长安出发的驼队、张骞的见闻、粟特商人的中转生意、罗马人对丝绸的痴迷，以及纸张与思想的西传。文章含 6 个 CET-4 核心词，配有中文翻译与 4 道阅读理解题。", "paragraphs": [{"en": "At dawn, a line of camels loaded with rolls of silk left the gates of Chang'an, the capital of Han China. The goods on their backs were worth more than a small town. This \u003cspan class=\"kw\" data-ipa=\"ˈkærəvæn\" data-def=\"商队；驼队\"\u003ecaravan\u003c/span\u003e was heading west, into deserts, mountains and more than twenty small kingdoms. No one in it knew exactly how far the journey would go.", "zh": "黎明时分，一队驮着丝绸卷的骆驼离开汉朝都城长安的城门。它们背上的货物价值超过一座小镇。这支商队一路向西，穿过沙漠、群山和二十多个小国。商队中没有人确切知道这趟旅程会走多远。"}, {"en": "The story usually begins with an official named Zhang Qian. In 138 BC the emperor sent him west to find allies against a northern enemy. He was captured, held for years, and came home with almost nothing — except detailed news of distant lands. He described cities with grapes, alfalfa and tall horses that sweated blood. That report changed what Chinese rulers wanted to buy.", "zh": "这个故事通常从一位名叫张骞的官员讲起。公元前138年，皇帝派他西行，寻找对抗北方敌人的盟友。他遭到扣留，被囚禁多年，几乎空手而归——却带回了关于遥远国度的详细见闻。他描述了盛产葡萄、苜蓿和汗血高头大马的城市。这份报告改变了中国统治者想要购买的东西。"}, {"en": "Trade grew slowly, then steadily. Silk went west. In return came horses from Central Asia, glass and wool from Persia, gold, silver and spices from India. Silk was so \u003cspan class=\"kw\" data-ipa=\"ˈpreʃəs\" data-def=\"珍贵的；贵重的\"\u003eprecious\u003c/span\u003e that Han soldiers were sometimes paid in it, and one fine roll could buy a horse or cover a family's taxes for a year. Because it was light, easy to fold and hard to fake, silk worked as money as well as cloth.", "zh": "贸易起初发展缓慢，后来逐渐稳定增长。丝绸向西流去；作为回报，中亚的马匹、波斯的玻璃和羊毛、印度的黄金、白银和香料向东而来。丝绸极为珍贵，有时汉朝士兵的军饷就用丝绸支付，一匹上好的丝绸可以买一匹马，或者支付一个家庭一年的赋税。由于丝绸轻便、易折叠又难以仿造，它既是布料，也当货币使用。"}, {"en": "Few traders walked the entire route. Most goods passed from hand to hand, and the real masters of the road were Sogdian \u003cspan class=\"kw\" data-ipa=\"ˈmɜːrtʃənt\" data-def=\"商人\"\u003emerchants\u003c/span\u003e. These Central Asian traders spoke several languages, kept accounts in their own script, and ran family firms from Samarkand to the Chinese border. Their language became the common tongue of trade across the desert. Letters they left at Dunhuang complain about slow sales and unpaid debts.", "zh": "很少有商人走完整条路线。大多数货物都是转手多次，而这条商路真正的主人是粟特商人。这些中亚商人会说多种语言，用自己的文字记账，经营着从撒马尔罕到中国边境的家族商号。他们的语言成为穿越沙漠的通用贸易语言。他们留在敦煌的信件里，抱怨货物滞销和欠款难收。"}, {"en": "Far to the west, Rome fell in love with silk. Nobody there knew how it was made; some writers believed it grew on trees. The \u003cspan class=\"kw\" data-ipa=\"dɪˈmænd\" data-def=\"需求；需求量\"\u003edemand\u003c/span\u003e was huge. In the first century AD, the scholar Pliny the Elder grumbled that Rome was losing a fortune every year to buy a fabric so thin that a woman could hardly be said to be dressed in it. Each Roman paid the profits of a dozen middlemen.", "zh": "在遥远的西方，罗马爱上了丝绸。那里没人知道丝绸是怎么造出来的，有些作家甚至以为它长在树上。需求十分巨大。公元一世纪，学者老普林尼抱怨说，罗马每年为了购买这种薄得几乎算不上衣服的布料而流失大量财富。每个罗马人都为十几个中间商的利润买单。"}, {"en": "Yet silk was never the road's only \u003cspan class=\"kw\" data-ipa=\"ˈlʌkʃəri\" data-def=\"奢侈品\"\u003eluxury\u003c/span\u003e. Ideas travelled with the caravans. Buddhism reached China from India along these paths, and with it came new styles of painting and sculpture in the caves at Dunhuang. Paper, which Chinese craftsmen made from rags and bark, moved west and reached Baghdad by the eighth century. A road that began with cloth ended up carrying knowledge.", "zh": "然而丝绸从来不是这条路上唯一的奢侈品。思想也随商队一起旅行。佛教沿着这些道路从印度传入中国，随之而来的还有敦煌石窟中新的绘画与雕塑风格。中国工匠用破布和树皮制成的纸向西传播，到八世纪时已抵达巴格达。一条始于布料的道路，最终承载了知识。"}, {"en": "Dunhuang, on the edge of the Gobi Desert, shows how mixed that world was. Travellers arriving there had to register at a checkpoint and pay a tax on their goods. Nearby, in a sealed cave, archaeologists later found tens of thousands of documents in Chinese, Tibetan, Sanskrit, Sogdian and other languages. They include contracts, receipts, prayers and letters home — everyday records of a busy, practical people.", "zh": "位于戈壁沙漠边缘的敦煌，展现了那个世界有多么多元。到达那里的旅客必须在关卡登记，并为货物缴税。附近一个被封存的洞窟中，考古学家后来发现了数万份用汉语、藏语、梵语、粟特语等多种语言写成的文书。其中包括契约、收据、祷文和家书——一个忙碌而务实的民族的日常记录。"}, {"en": "By the fifteenth century the overland traffic had almost stopped. Sea routes were cheaper and safer, and the empires along the way had grown unfriendly. But the \u003cspan class=\"kw\" data-ipa=\"ɪksˈtʃeɪndʒ\" data-def=\"交换；交流\"\u003eexchange\u003c/span\u003e never really ended, and it shaped both sides for good. Chinese paper, Indian numbers and Persian designs are still part of daily life in Europe, while the old caravan towns are once again busy with trade.", "zh": "到十五世纪，陆路交通几乎停止。海上路线更便宜也更安全，沿途的帝国也变得不再友善。但交流从未真正结束，而且它永久地塑造了双方。中国的纸、印度的数字和波斯的图案至今仍存在于欧洲人的日常生活中，而那些古老的商队城镇也再次因贸易而繁忙起来。"}], "questions": [{"q": "Which of the following best states the main idea of the passage?", "options": ["The Silk Road was mainly a Chinese plan for selling silk abroad.", "The Silk Road carried goods and ideas between East and West for many centuries.", "Roman writers were wrong about how silk was produced.", "Sea routes were so good that land trade was useless."], "answer": 1, "explain": "全文从驼队出发写起，依次讲货物、商人、罗马的需求、思想的传播和敦煌文书，落脚于交流长期塑造了东西方，因此 B 最全面。A 把丝绸之路窄化为中国卖丝绸；C 只是第五段的一个细节；D 与原文不符，原文只说海路更便宜更安全。"}, {"q": "What did Zhang Qian bring back from his journey?", "options": ["A large number of tall horses.", "Allies against the northern enemy.", "Detailed information about distant lands.", "Rolls of silk and bags of gold."], "answer": 2, "explain": "第二段明确说他 almost nothing — except detailed news of distant lands，即带回了远方国度的详细见闻。他没有带回盟友（任务失败），马匹和葡萄只是他描述的内容，不是他带回来的东西。"}, {"q": "What can be inferred from the letters the Sogdian merchants left at Dunhuang?", "options": ["Trade did not always go smoothly for those who ran it.", "Sogdian merchants wrote only in Chinese.", "Most merchants travelled the whole route alone.", "The desert road was closed for most of the year."], "answer": 0, "explain": "第四段说信件里抱怨 slow sales and unpaid debts（滞销与欠款），可推知经商并非总能顺利获利。B 与原文所列多种语言矛盾；C 与 Few traders walked the entire route 相反；D 文中未提。"}, {"q": "The word \"precious\" in Paragraph 3 is closest in meaning to ______.", "options": ["easy to carry", "worth a lot of money", "difficult to find", "soft and light"], "answer": 1, "explain": "第三段用军饷以丝绸支付、一匹丝绸可买一匹马或抵一年赋税来说明丝绸 precious，可见其义为“值钱的、贵重的”，故选 B。A、D 描述的是轻便易带，属于原因而非词义；C 强调稀少，原文强调的是价值高。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

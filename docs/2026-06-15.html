@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Small Acts, Big Impact: The Power of Volunteering</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 321 词，探讨志愿活动对个人和社会的积极影响，鼓励读者参与其中。">
+<meta property="og:title" content="Small Acts, Big Impact: The Power of Volunteering">
+<meta property="og:description" content="本文约 321 词，探讨志愿活动对个人和社会的积极影响，鼓励读者参与其中。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-06-15", "level": "CET-4", "title": "Small Acts, Big Impact: The Power of Volunteering", "title_zh": "小行动，大影响：志愿活动的力量", "intro_zh": "本文约 321 词，探讨志愿活动对个人和社会的积极影响，鼓励读者参与其中。", "paragraphs": [{"en": "In today's fast-paced world, many people focus on their own careers and \u003cspan class=\"kw\" data-ipa=\"/ˈpɜːrsənl/\" data-def=\"个人的\"\u003epersonal\u003c/span\u003e lives, often forgetting the \u003cspan class=\"kw\" data-ipa=\"/ɪˈmɜːrdʒənsi/\" data-def=\"紧急情况\"\u003eemergency\u003c/span\u003e needs of others. However, a growing \u003cspan class=\"kw\" data-ipa=\"/ˈtrend/\" data-def=\"趋势\"\u003etrend\u003c/span\u003e shows that more individuals are turning to \u003cspan class=\"kw\" data-ipa=\"/ˈvɑːlənˌtɪrɪŋ/\" data-def=\"志愿活动\"\u003evolunteering\u003c/span\u003e as a way to give back. This article explores how small acts of kindness can make a big difference.", "zh": "在当今快节奏的世界里，许多人专注于自己的职业和个人生活，常常忘记他人的紧急需求。然而，一个日益增长的趋势表明，越来越多的人开始通过志愿活动来回馈社会。本文探讨了小小的善举如何能产生巨大的影响。"}, {"en": "Volunteering is not just about giving time; it is also about building \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːnfɪdəns/\" data-def=\"信心\"\u003econfidence\u003c/span\u003e and gaining \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspɪriəns/\" data-def=\"经验\"\u003eexperience\u003c/span\u003e. For students, \u003cspan class=\"kw\" data-ipa=\"/ɪnˈvɑːlv/\" data-def=\"参与\"\u003einvolving\u003c/span\u003e in community service can \u003cspan class=\"kw\" data-ipa=\"/ɪnˈhæns/\" data-def=\"增强\"\u003eenhance\u003c/span\u003e their skills and \u003cspan class=\"kw\" data-ipa=\"/ɪˈməʊʃənl/\" data-def=\"情感的\"\u003eemotional\u003c/span\u003e growth. Many young people find that helping others helps them discover their own strengths.", "zh": "志愿活动不仅仅是付出时间，它还能建立信心并获得经验。对学生而言，参与社区服务可以增强他们的技能和情感成长。许多年轻人发现，帮助他人也帮助他们发现自己的长处。"}, {"en": "One \u003cspan class=\"kw\" data-ipa=\"/bɪˈnɪfɪʃl/\" data-def=\"有益的\"\u003ebeneficial\u003c/span\u003e aspect of volunteering is the chance to meet new people and form \u003cspan class=\"kw\" data-ipa=\"/ˈmiːnɪŋfəl/\" data-def=\"有意义的\"\u003emeaningful\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/rɪˈleɪʃənʃɪps/\" data-def=\"关系\"\u003erelationships\u003c/span\u003e. Whether it's working at a local \u003cspan class=\"kw\" data-ipa=\"/ˈʃeltər/\" data-def=\"庇护所\"\u003eshelter\u003c/span\u003e or teaching children, volunteers often develop a sense of \u003cspan class=\"kw\" data-ipa=\"/bɪˈlɒŋɪŋ/\" data-def=\"归属感\"\u003ebelonging\u003c/span\u003e and community.", "zh": "志愿活动的一个有益方面是有机会结识新朋友并建立有意义的关系。无论是在当地庇护所工作还是教孩子，志愿者们常常会发展出一种归属感和社区感。"}, {"en": "Moreover, volunteering can have a positive \u003cspan class=\"kw\" data-ipa=\"/ɪmˈpækt/\" data-def=\"影响\"\u003eimpact\u003c/span\u003e on mental health. Studies show that helping others \u003cspan class=\"kw\" data-ipa=\"/rɪˈliːv/\" data-def=\"缓解\"\u003erelieves\u003c/span\u003e stress and \u003cspan class=\"kw\" data-ipa=\"/ˈænxaɪəti/\" data-def=\"焦虑\"\u003eanxiety\u003c/span\u003e. When you focus on someone else's needs, your own problems may seem less \u003cspan class=\"kw\" data-ipa=\"/ˈəʊvərˌwɛlmt/\" data-def=\"压倒性的\"\u003eoverwhelming\u003c/span\u003e.", "zh": "此外，志愿活动对心理健康有积极影响。研究表明，帮助他人可以缓解压力和焦虑。当你专注于他人的需求时，你自己的问题可能看起来不那么令人难以承受。"}, {"en": "Volunteering also \u003cspan class=\"kw\" data-ipa=\"/ˈbɛnɪfɪts/\" data-def=\"使受益\"\u003ebenefits\u003c/span\u003e society as a whole. When people donate their time and energy, \u003cspan class=\"kw\" data-ipa=\"/ˈkɒmjənɪti/\" data-def=\"社区\"\u003ecommunity\u003c/span\u003e problems are solved more \u003cspan class=\"kw\" data-ipa=\"/ɪˈfɪʃəntli/\" data-def=\"高效地\"\u003eefficiently\u003c/span\u003e. For example, a group of volunteers can clean up a park or organize a food drive, creating a \u003cspan class=\"kw\" data-ipa=\"/ˈklɪərər/\" data-def=\"更清洁的\"\u003ecleaner\u003c/span\u003e and safer environment for everyone.", "zh": "志愿活动也使整个社会受益。当人们贡献时间和精力时，社区问题得以更高效地解决。例如，一群志愿者可以清理公园或组织食品募捐，为每个人创造一个更清洁、更安全的环境。"}, {"en": "However, many people hesitate to volunteer because they think they lack time or \u003cspan class=\"kw\" data-ipa=\"/ˈriːsɔːrsɪz/\" data-def=\"资源\"\u003eresources\u003c/span\u003e. In reality, even a small \u003cspan class=\"kw\" data-ipa=\"/ˈefɔːrt/\" data-def=\"努力\"\u003eeffort\u003c/span\u003e can make a \u003cspan class=\"kw\" data-ipa=\"/fjuː/\" data-def=\"很少\"\u003efew\u003c/span\u003e hours a month can bring great \u003cspan class=\"kw\" data-ipa=\"/ˈsætɪsfækʃən/\" data-def=\"满足感\"\u003esatisfaction\u003c/span\u003e. The key is to start small and find something you \u003cspan class=\"kw\" data-ipa=\"/ɪnˈdʒɔɪ/\" data-def=\"享受\"\u003eenjoy\u003c/span\u003e.", "zh": "然而，许多人因为认为自己缺乏时间或资源而对志愿活动犹豫不决。实际上，即使是小小的努力——比如每月花几个小时——也能带来巨大的满足感。关键是从小事做起，找到自己喜欢的事情。"}, {"en": "Some people worry that volunteering might be \u003cspan class=\"kw\" data-ipa=\"/ˈbɔːrɪŋ/\" data-def=\"无聊的\"\u003eboring\u003c/span\u003e or \u003cspan class=\"kw\" data-ipa=\"/ˈtʌf/\" data-def=\"艰难的\"\u003etough\u003c/span\u003e, but most volunteers \u003cspan class=\"kw\" data-ipa=\"/rɪˈpɔːrt/\" data-def=\"报告\"\u003ereport\u003c/span\u003e feeling happy and \u003cspan class=\"kw\" data-ipa=\"/ˈfʌlˌfɪld/\" data-def=\"满足的\"\u003efulfilled\u003c/span\u003e. The \u003cspan class=\"kw\" data-ipa=\"/ˈsɪnər/\" data-def=\"感激\"\u003egratitude\u003c/span\u003e from those you help is often the greatest \u003cspan class=\"kw\" data-ipa=\"/rɪˈwɔːrd/\" data-def=\"奖励\"\u003ereward\u003c/span\u003e.", "zh": "有些人担心志愿活动可能无聊或艰难，但大多数志愿者报告说感到快乐和满足。来自受助者的感激常常是最大的回报。"}, {"en": "In conclusion, volunteering is a \u003cspan class=\"kw\" data-ipa=\"/ˈwʌndərfəl/\" data-def=\"极好的\"\u003ewonderful\u003c/span\u003e way to \u003cspan class=\"kw\" data-ipa=\"/kəˈnekt/\" data-def=\"连接\"\u003econnect\u003c/span\u003e with others and make the world a better place. Whether you have a lot of time or just a little, your \u003cspan class=\"kw\" data-ipa=\"/ˈkɒntrɪbjuːʃən/\" data-def=\"贡献\"\u003econtribution\u003c/span\u003e matters. Start today, and see how small acts can create a big \u003cspan class=\"kw\" data-ipa=\"/ˈtʃeɪndʒ/\" data-def=\"改变\"\u003echange\u003c/span\u003e.", "zh": "总之，志愿活动是与他人联系并使世界变得更美好的绝佳方式。无论你有大量时间还是只有一点点，你的贡献都很重要。从今天开始，看看小小的行动如何能带来巨大的改变。"}], "vocab": [{"w": "personal", "ipa": "/ˈpɜːrsənl/", "def": "adj. 个人的"}, {"w": "emergency", "ipa": "/ɪˈmɜːrdʒənsi/", "def": "n. 紧急情况"}, {"w": "trend", "ipa": "/ˈtrend/", "def": "n. 趋势"}, {"w": "volunteering", "ipa": "/ˈvɑːlənˌtɪrɪŋ/", "def": "n. 志愿活动"}, {"w": "confidence", "ipa": "/ˈkɑːnfɪdəns/", "def": "n. 信心"}, {"w": "experience", "ipa": "/ɪkˈspɪriəns/", "def": "n. 经验"}, {"w": "involve", "ipa": "/ɪnˈvɑːlv/", "def": "v. 参与"}, {"w": "enhance", "ipa": "/ɪnˈhæns/", "def": "v. 增强"}, {"w": "emotional", "ipa": "/ɪˈməʊʃənl/", "def": "adj. 情感的"}, {"w": "beneficial", "ipa": "/bɪˈnɪfɪʃl/", "def": "adj. 有益的"}, {"w": "meaningful", "ipa": "/ˈmiːnɪŋfəl/", "def": "adj. 有意义的"}, {"w": "relationship", "ipa": "/rɪˈleɪʃənʃɪps/", "def": "n. 关系"}, {"w": "impact", "ipa": "/ɪmˈpækt/", "def": "n. 影响"}, {"w": "relieve", "ipa": "/rɪˈliːv/", "def": "v. 缓解"}, {"w": "anxiety", "ipa": "/ˈænxaɪəti/", "def": "n. 焦虑"}, {"w": "overwhelming", "ipa": "/ˈəʊvərˌwɛlmt/", "def": "adj. 压倒性的"}, {"w": "benefit", "ipa": "/ˈbɛnɪfɪts/", "def": "v. 使受益"}, {"w": "community", "ipa": "/ˈkɒmjənɪti/", "def": "n. 社区"}, {"w": "efficiently", "ipa": "/ɪˈfɪʃəntli/", "def": "adv. 高效地"}, {"w": "contribution", "ipa": "/ˈkɒntrɪbjuːʃən/", "def": "n. 贡献"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

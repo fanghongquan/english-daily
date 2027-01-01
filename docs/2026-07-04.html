@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Concrete Jungles Need Breathing Room: The Value of Urban Green Spaces</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约514词，讨论城市中公园、屋顶花园等绿色空间对居民健康、环境和社会交往的益处，包含具体事例和数据。">
+<meta property="og:title" content="Concrete Jungles Need Breathing Room: The Value of Urban Green Spaces">
+<meta property="og:description" content="本文约514词，讨论城市中公园、屋顶花园等绿色空间对居民健康、环境和社会交往的益处，包含具体事例和数据。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-07-04", "level": "CET-4", "title": "Concrete Jungles Need Breathing Room: The Value of Urban Green Spaces", "title_zh": "水泥丛林需要呼吸空间：城市绿色空间的价值", "intro_zh": "本文约514词，讨论城市中公园、屋顶花园等绿色空间对居民健康、环境和社会交往的益处，包含具体事例和数据。", "paragraphs": [{"en": "Cities are often described as concrete jungles, with tall buildings, busy streets, and endless traffic. However, more and more city planners are realizing that \u003cspan class=\"kw\" data-ipa=\"/ˈɡriːn.spaɪs/\" data-def=\"绿色空间；绿化地带\"\u003egreen space\u003c/span\u003e is \u003cspan class=\"kw\" data-ipa=\"/ɪˈsenʃl/\" data-def=\"必要的；极其重要的\"\u003eessential\u003c/span\u003e for the well-being of residents. Parks, gardens, and even small rooftop \u003cspan class=\"kw\" data-ipa=\"/ɡɑːrdn/\" data-def=\"花园；园圃\"\u003egarden\u003c/span\u003es can provide a breath of fresh air in the midst of urban life. This article explores the multiple benefits of urban green spaces, from improving mental health to cooling down the city.", "zh": "城市常被形容为水泥丛林，高楼林立、车水马龙。然而，越来越多的城市规划者意识到绿色空间对居民福祉至关重要。公园、花园甚至小型屋顶花园都能在城市生活中提供一席清新空气。本文探讨城市绿色空间的多种益处，从改善心理健康到为城市降温。"}, {"en": "First, green spaces have a positive impact on mental health. A study by the University of Exeter found that people who spend at least two hours a week in nature report significantly better health and well-being. \u003cspan class=\"kw\" data-ipa=\"/ˌriːˈdjuːs/\" data-def=\"减少；降低\"\u003eReduce\u003c/span\u003ed \u003cspan class=\"kw\" data-ipa=\"/ˈstrɛs/\" data-def=\"压力；紧张\"\u003estress\u003c/span\u003e and improved mood are common benefits. Even a short walk in a park can lower cortisol levels, a hormone linked to stress. In busy cities like Shanghai and New York, small pocket parks have become \u003cspan class=\"kw\" data-ipa=\"/ˈpɑːpjuːlər/\" data-def=\"流行的；受欢迎的\"\u003epopular\u003c/span\u003e spots for office workers to relax during lunch breaks.", "zh": "首先，绿色空间对心理健康有积极影响。埃克塞特大学的一项研究发现，每周在自然环境中至少待两小时的人，健康感和幸福感显著更好。减轻压力和改善情绪是常见益处。即使在公园里短暂散步也能降低皮质醇水平——一种与压力相关的激素。在上海、纽约等繁忙城市，小型口袋公园已成为上班族午休时放松的热门去处。"}, {"en": "Secondly, urban greenery helps \u003cspan class=\"kw\" data-ipa=\"/rɪˈdjuːs/\" data-def=\"降低；减少\"\u003ereduce\u003c/span\u003e the heat island effect. In cities, concrete and asphalt absorb heat during the day and release it at night, making temperatures higher than in rural areas. Trees and plants provide shade and release water vapor through a process called \u003cspan class=\"kw\" data-ipa=\"/ˌtrænspɪˈreɪʃən/\" data-def=\"蒸腾作用\"\u003etranspiration\u003c/span\u003e, cooling the air. According to the U.S. Environmental Protection Agency, a park can be several degrees cooler than the surrounding streets. This \u003cspan class=\"kw\" data-ipa=\"/ˈkʊlɪŋ/\" data-def=\"冷却的；降温的\"\u003ecooling\u003c/span\u003e effect can lower energy use for air conditioning and save money.", "zh": "其次，城市绿化有助于缓解热岛效应。在城市中，混凝土和沥青白天吸收热量并在夜间释放，导致温度高于农村地区。树木和植物提供荫凉，并通过称为蒸腾作用的过程释放水蒸气，使空气降温。根据美国环境保护署的数据，公园的温度可能比周围街道低几度。这种降温效果能降低空调能耗并节省费用。"}, {"en": "Beyond health and climate, green spaces also \u003cspan class=\"kw\" data-ipa=\"/prəˈmoʊt/\" data-def=\"促进；推动\"\u003epromote\u003c/span\u003e social interaction. Parks serve as gathering places where people from different backgrounds can meet, play, and \u003cspan class=\"kw\" data-ipa=\"/rɪˈlæks/\" data-def=\"放松；休息\"\u003erelax\u003c/span\u003e. Community gardens, in particular, encourage \u003cspan class=\"kw\" data-ipa=\"/ˌkoʊəˈpɛrətɪv/\" data-def=\"合作的；协作的\"\u003ecooperative\u003c/span\u003e work and a sense of belonging. In Tokyo, some rooftop gardens are designed as communal spaces where neighbors hold small events. Such interactions strengthen community bonds and reduce loneliness, which is a growing problem in big cities.", "zh": "除了健康与气候，绿色空间还能促进社交互动。公园是聚集场所，让不同背景的人们可以相遇、玩耍和放松。社区花园尤其鼓励合作劳动和归属感。在东京，一些屋顶花园被设计成公共空间，邻居们可在那里举办小型活动。这种互动能增强社区纽带，减少孤独感——这在大城市中日益成为一个问题。"}, {"en": "Green spaces also \u003cspan class=\"kw\" data-ipa=\"/ɪnˈhæns/\" data-def=\"提高；增强\"\u003eenhance\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/baɪəˈdaɪvərsəti/\" data-def=\"生物多样性\"\u003ebiodiversity\u003c/span\u003e in urban areas. Parks can become habitats for birds, insects, and small animals. For example, London’s Hyde Park is home to over 200 species of birds. Even small green roofs can support bees and butterflies, which are \u003cspan class=\"kw\" data-ipa=\"/ˈkruːʃl/\" data-def=\"至关重要的\"\u003ecrucial\u003c/span\u003e for pollination. By planting native species, cities can create green corridors that allow wildlife to move and thrive.", "zh": "绿色空间还能增强城市地区的生物多样性。公园可成为鸟类、昆虫和小动物的栖息地。例如，伦敦海德公园有超过200种鸟类。即使小型绿色屋顶也能养活蜜蜂和蝴蝶，它们对授粉至关重要。通过种植本地物种，城市可以创建绿色廊道，让野生动物移动和繁衍生息。"}, {"en": "Despite these benefits, many cities face challenges in creating and maintaining green spaces. \u003cspan class=\"kw\" data-ipa=\"/ˈɜːr.ban/\" data-def=\"城市的\"\u003eUrban\u003c/span\u003e areas often have expensive land and competing needs for housing and infrastructure. Additionally, \u003cspan class=\"kw\" data-ipa=\"/ɪnˈvɪrənməntl/\" data-def=\"环境的\"\u003eenvironmental\u003c/span\u003e factors like pollution and limited water can make \u003cspan class=\"kw\" data-ipa=\"/ˌlændˈskeɪpɪŋ/\" data-def=\"景观美化；园林设计\"\u003elandscaping\u003c/span\u003e difficult. However, creative solutions exist: vertical gardens on building walls, green roofs, and converting unused lots into temporary parks. These approaches show that even small efforts can make a difference.", "zh": "尽管有这些益处，许多城市在创建和维护绿色空间方面仍面临挑战。城市地区地价昂贵，且住房和基础设施需求竞争激烈。此外，污染和有限的水资源等环境因素也使园林绿化变得困难。然而，创造性解决方案是存在的：建筑墙面上的垂直花园、绿色屋顶，以及将闲置地块改造成临时公园。这些方法表明，即使微小的努力也能带来改变。"}, {"en": "In conclusion, urban green spaces are not a luxury but a necessity. They improve mental and physical health, cool the city, support wildlife, and bring communities together. As more people move into cities, integrating \u003cspan class=\"kw\" data-ipa=\"/ˈneɪtʃər/\" data-def=\"自然；自然界\"\u003enature\u003c/span\u003e into urban life becomes increasingly important. Whether it is a large park or a small balcony garden, every bit of green helps make our cities more \u003cspan class=\"kw\" data-ipa=\"/ˈlɪvəbl/\" data-def=\"宜居的\"\u003elivable\u003c/span\u003e. The next time you see a patch of green in your city, take a moment to enjoy its benefits.", "zh": "总之，城市绿色空间不是奢侈品，而是必需品。它们改善身心健康、为城市降温、支持野生动物，并将社区凝聚在一起。随着越来越多的人迁入城市，将自然融入城市生活变得越来越重要。无论是大型公园还是小型阳台花园，每一片绿色都有助于让我们的城市更宜居。下次你在城市中看到一片绿色时，请花点时间享受它的益处。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Urban green spaces are only beneficial for mental health.", "Cities should replace parks with buildings to save space.", "Urban green spaces provide multiple benefits and should be integrated into city planning.", "Rooftop gardens are the most effective type of green space."], "answer": 2, "explain": "主旨题。文章从心理健康、降温、社交、生物多样性等多方面说明城市绿色空间的益处，并强调其重要性，因此选项2最全面。其他选项片面或与文意相反。"}, {"q": "According to the passage, how do trees help reduce the urban heat island effect?", "options": ["By absorbing heat during the night.", "By providing shade and releasing water vapor.", "By reflecting sunlight back into space.", "By reducing the amount of concrete in cities."], "answer": 1, "explain": "细节题。文章第三段明确提到树木通过提供荫凉和蒸腾作用释放水蒸气来降温，选项2匹配。选项1、3、4未提及。"}, {"q": "What can be inferred about community gardens in Tokyo?", "options": ["They are mainly used for growing food.", "They help reduce loneliness among residents.", "They are expensive to maintain.", "They are located on the ground level."], "answer": 1, "explain": "推断题。第四段提到东京的屋顶花园是公共空间，邻居们举办活动，这种互动减少孤独感，因此选项1合理。选项2和3文中未提及；选项4错误，因为它们是屋顶花园。"}, {"q": "The word \"livable\" in the last paragraph is closest in meaning to:", "options": ["Expensive", "Crowded", "Suitable for living", "Modern"], "answer": 2, "explain": "词义题。\"Livable\" 意为“宜居的，适合居住的”，与选项3同义。选项1、2、4不符合上下文。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

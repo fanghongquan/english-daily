@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Beyond Helping Others: The Unexpected Gains from Volunteering</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约400词，探讨做志愿者的多重收获，包括个人成长、社交拓展、职业发展和心理健康，并引用调查数据支持观点。">
+<meta property="og:title" content="Beyond Helping Others: The Unexpected Gains from Volunteering">
+<meta property="og:description" content="本文约400词，探讨做志愿者的多重收获，包括个人成长、社交拓展、职业发展和心理健康，并引用调查数据支持观点。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-07-10", "level": "CET-4", "title": "Beyond Helping Others: The Unexpected Gains from Volunteering", "title_zh": "超越助人：从志愿服务中获得的意外收获", "intro_zh": "本文约400词，探讨做志愿者的多重收获，包括个人成长、社交拓展、职业发展和心理健康，并引用调查数据支持观点。", "paragraphs": [{"en": "Many people think volunteering is simply about giving time to help others. However, research and personal stories show that \u003cspan class=\"kw\" data-ipa=\"ˈvoʊlənˌtɪrɪŋ\" data-def=\"志愿活动\"\u003evolunteering\u003c/span\u003e brings unexpected benefits to the volunteers themselves. From building new skills to improving mental health, the gains are often more profound than the help provided.", "zh": "许多人认为志愿服务仅仅是付出时间帮助他人。然而，研究和个人经历表明，志愿服务为志愿者本人带来了意想不到的好处。从培养新技能到改善心理健康，这些收获往往比所提供的帮助更加深远。"}, {"en": "First, volunteering helps people develop practical skills. For example, a college student who tutors children in math may improve her own \u003cspan class=\"kw\" data-ipa=\"ˌkɑːmjuːnɪˈkeɪʃən\" data-def=\"沟通\"\u003ecommunication\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"ˈlɛdʒərˌʃɪp\" data-def=\"领导力\"\u003eleadership\u003c/span\u003e abilities. A 2021 survey by the Corporation for National and Community Service found that 76% of volunteers said they gained new skills through their service. These abilities can be valuable in future \u003cspan class=\"kw\" data-ipa=\"ˈkærɪr\" data-def=\"职业\"\u003ecareer\u003c/span\u003e paths.", "zh": "首先，志愿服务帮助人们培养实用技能。例如，一名辅导儿童数学的大学生可能提高自己的沟通和领导能力。美国国家与社区服务公司2021年的一项调查发现，76%的志愿者表示他们通过服务获得了新技能。这些能力在未来的职业道路上可能很有价值。"}, {"en": "Second, volunteering creates social connections. When people work together for a common cause, they often form strong \u003cspan class=\"kw\" data-ipa=\"bɒndz\" data-def=\"纽带\"\u003ebonds\u003c/span\u003e. A study from the University of Michigan showed that volunteers have larger social networks and higher levels of \u003cspan class=\"kw\" data-ipa=\"səˈpɔːrt\" data-def=\"支持\"\u003esupport\u003c/span\u003e. For international students or newcomers to a city, volunteering can be a great way to meet people and feel a sense of \u003cspan class=\"kw\" data-ipa=\"bɪˈlɒŋɪŋ\" data-def=\"归属感\"\u003ebelonging\u003c/span\u003e.", "zh": "其次，志愿服务创造社交联系。当人们为了共同的目标一起工作时，往往会形成牢固的纽带。密歇根大学的一项研究表明，志愿者拥有更大的社交网络和更高水平的支持。对于国际学生或刚到一个城市的人来说，志愿服务是结识朋友、获得归属感的好方法。"}, {"en": "Third, volunteering boosts mental health. Helping others can reduce \u003cspan class=\"kw\" data-ipa=\"ˈstrɛs\" data-def=\"压力\"\u003estress\u003c/span\u003e and increase happiness. A longitudinal study by the London School of Economics found that people who volunteered reported higher \u003cspan class=\"kw\" data-ipa=\"laɪf səˈtɪsfækʃən\" data-def=\"生活满意度\"\u003elife satisfaction\u003c/span\u003e than those who did not. The act of giving releases \u003cspan class=\"kw\" data-ipa=\"ˌendəˈfɪnz\" data-def=\"内啡肽\"\u003eendorphins\u003c/span\u003e, creating a natural high often called \"helper's high\".", "zh": "第三，志愿服务促进心理健康。帮助他人可以减轻压力、增加幸福感。伦敦政治经济学院的一项纵向研究发现，参与志愿服务的人比不参与的人生活满意度更高。给予的行为会释放内啡肽，产生一种被称为“助人者快感”的自然愉悦感。"}, {"en": "Fourth, volunteering offers a sense of purpose. Many people struggle to find meaning in their daily routines. By \u003cspan class=\"kw\" data-ipa=\"kənˈtrɪbjutɪŋ\" data-def=\"贡献\"\u003econtributing\u003c/span\u003e to something larger than themselves, volunteers often feel a stronger sense of \u003cspan class=\"kw\" data-ipa=\"ˈpɜːrpəs\" data-def=\"目标\"\u003epurpose\u003c/span\u003e. For example, a retired teacher who volunteers at a local library may feel valued and needed again.", "zh": "第四，志愿服务提供目标感。许多人在日常生活中难以找到意义。通过为比自己更大的事业做贡献，志愿者常常感受到更强的目标感。例如，一位退休教师在当地图书馆做志愿者，可能会再次感到被重视和被需要。"}, {"en": "Fifth, volunteering can improve career prospects. Employers often look for candidates with \u003cspan class=\"kw\" data-ipa=\"ˈvaɪtəl\" data-def=\"重要的\"\u003evital\u003c/span\u003e soft skills like teamwork and problem-solving. Volunteering provides real-world experience that can be listed on a \u003cspan class=\"kw\" data-ipa=\"rɪˈzjuːm\" data-def=\"简历\"\u003eresume\u003c/span\u003e. A 2022 LinkedIn survey found that 41% of hiring managers considered volunteer work as valuable as paid work when evaluating \u003cspan class=\"kw\" data-ipa=\"kænˈdɪdeɪts\" data-def=\"候选人\"\u003ecandidates\u003c/span\u003e.", "zh": "第五，志愿服务可以提升职业前景。雇主通常寻找具备团队合作和解决问题等重要软技能的候选人。志愿服务提供了可以写在简历上的真实经验。2022年领英的一项调查发现，41%的招聘经理在评估候选人时认为志愿工作和有偿工作同等有价值。"}, {"en": "Lastly, volunteering fosters personal growth. Volunteers often step out of their comfort zones and face new challenges. This builds \u003cspan class=\"kw\" data-ipa=\"rɪˈzaɪliəns\" data-def=\"韧性\"\u003eresilience\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"sɛlf kənˈfɪdəns\" data-def=\"自信\"\u003eself-confidence\u003c/span\u003e. A 2019 study in the Journal of Happiness Studies found that volunteers reported higher levels of personal growth compared to non-volunteers.", "zh": "最后，志愿服务促进个人成长。志愿者常常走出舒适区，面对新的挑战。这培养了他们韧性和自信心。2019年《幸福研究杂志》的一项研究发现，与非志愿者相比，志愿者报告了更高水平的个人成长。"}, {"en": "In conclusion, volunteering is not just a one-way street of giving. It brings \u003cspan class=\"kw\" data-ipa=\"ˈmʌltɪpl\" data-def=\"多重的\"\u003emultiple\u003c/span\u003e benefits to the volunteer, from skill development and social connections to mental well-being and career advancement. So why not start today? Find a cause you care about and experience the \u003cspan class=\"kw\" data-ipa=\"trænsˈfɔːrmətɪv\" data-def=\"变革性的\"\u003etransformative\u003c/span\u003e power of helping others.", "zh": "总之，志愿服务并非单向的付出。它为志愿者带来了多重好处，从技能发展和社交联系到心理健康和职业发展。那么，何不从今天开始？找一个你关心的事业，体验帮助他人的变革性力量。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Volunteering is only beneficial for the recipients.", "Volunteering offers unexpected gains to volunteers.", "Volunteering requires special skills.", "Volunteering is a waste of time."], "answer": 1, "explain": "主旨题。文章开篇即点明志愿服务为志愿者带来意想不到的好处，后续段落分别从技能、社交、心理、目标、职业、个人成长等方面阐述。选项B正确。"}, {"q": "According to the 2021 survey mentioned in paragraph 2, what percentage of volunteers gained new skills?", "options": ["41%", "76%", "50%", "90%"], "answer": 1, "explain": "细节题。第二段明确提到“a 2021 survey ... found that 76% of volunteers said they gained new skills”。选项B正确。"}, {"q": "What does the word 'endorphins' in paragraph 4 most likely mean?", "options": ["A type of stress hormone", "Chemicals that cause pain", "Natural substances that make you feel good", "Vitamins that boost energy"], "answer": 2, "explain": "词义题。第四段提到“releases endorphins, creating a natural high”，说明内啡肽是能带来愉悦感的天然物质。选项C正确。"}, {"q": "Which of the following is NOT mentioned as a benefit of volunteering in the passage?", "options": ["Improving mental health", "Earning more money", "Developing communication skills", "Expanding social networks"], "answer": 1, "explain": "细节题。文章提到了心理健康（第三段）、沟通技能（第二段）、社交网络（第三段），但未提及赚钱。选项B不是文章提到的益处。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

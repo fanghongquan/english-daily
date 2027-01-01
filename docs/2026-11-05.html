@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · One Hundred Kilometres Down: Where a Volcano Begins</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约515词，从地球内部结构、板块运动与热点三个角度解释火山的形成，并说明喷发方式为何不同、火山给人类带来了什么。语言难度贴近CET-4，含6个核心词汇注释，适合限时阅读训练。">
+<meta property="og:title" content="One Hundred Kilometres Down: Where a Volcano Begins">
+<meta property="og:description" content="本文约515词，从地球内部结构、板块运动与热点三个角度解释火山的形成，并说明喷发方式为何不同、火山给人类带来了什么。语言难度贴近CET-4，含6个核心词汇注释，适合限时阅读训练。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-11-05", "level": "CET-4", "title": "One Hundred Kilometres Down: Where a Volcano Begins", "title_zh": "向下100公里：一座火山从哪里开始", "intro_zh": "本文约515词，从地球内部结构、板块运动与热点三个角度解释火山的形成，并说明喷发方式为何不同、火山给人类带来了什么。语言难度贴近CET-4，含6个核心词汇注释，适合限时阅读训练。", "paragraphs": [{"en": "On the morning of 3 January 1983, a crack opened on the side of Kilauea, a volcano on the island of Hawaii. By evening, orange lava was shooting 460 metres into the air, and within a year the flow had buried more than a hundred homes and added new land to the coast. Such fountains are not rare accidents. They are the latest chapter in a story that has been repeating for millions of years — and to understand it, you have to travel about 100 kilometres down.", "zh": "1983年1月3日清晨，夏威夷岛上基拉韦厄火山的一侧裂开了一道缝。到了傍晚，橙色的熔岩已喷射到460米高空；不到一年，这股岩浆流掩埋了一百多座房屋，还为海岸添了新土地。这样的喷泉并非罕见的意外，而是一个重复了数百万年的故事的最新一章——要读懂它，你得往下走大约100公里。"}, {"en": "The Earth is not a solid ball. Beneath the thin \u003cspan class=\"kw\" data-ipa=\"krʌst\" data-def=\"地壳\"\u003ecrust\u003c/span\u003e we walk on — only about 35 kilometres thick under land — lies the mantle, a layer of hot rock roughly 2,900 kilometres deep. Deeper still is the core, as hot as the surface of the sun. Rock in the mantle is not fully liquid; it flows so slowly that it behaves like extremely thick honey, carrying heat upward from below.", "zh": "地球并不是一个实心球体。我们脚下的\u003cspan class=\"kw\" data-ipa=\"krʌst\" data-def=\"地壳\"\u003e地壳\u003c/span\u003e很薄——陆地下方也只有约35公里厚——其下是地幔，一层厚约2900公里的炽热岩石。再往深处是地核，温度可与太阳表面相比。地幔中的岩石并非完全液态，它流动得极慢，像极其黏稠的蜂蜜，把热量从深处向上输送。"}, {"en": "That heat alone rarely makes a volcano. The crust is broken into about a dozen giant plates that drift a few centimetres a year — about the speed at which your fingernails grow. Most volcanoes appear where these plates meet, because that is where rock is squeezed, cracked or pulled apart.", "zh": "仅有热量很少能造出火山。地壳被分割成大约十几块巨大的板块，它们每年漂移几厘米——差不多是你指甲生长的速度。大多数火山出现在板块交界处，因为正是在那里，岩石被挤压、被撕裂或被拉开。"}, {"en": "Consider a boundary in the Pacific. An old, heavy ocean plate is pushed beneath a lighter one in a process called subduction. As it sinks, it drags seawater down with it. That water matters more than you might expect: it lowers the melting point of the surrounding rock, and melting begins. The result is \u003cspan class=\"kw\" data-ipa=\"ˈmæɡmə\" data-def=\"岩浆\"\u003emagma\u003c/span\u003e — molten rock, lighter than its surroundings, which slowly rises.", "zh": "以太平洋的一处边界为例。一块古老而沉重的海洋板块被推到一块较轻的板块之下，这个过程叫俯冲。它下沉时会把海水一起拖下去。水的作用比你想象的重要：它降低了周围岩石的熔点，于是岩石开始熔化。产物就是\u003cspan class=\"kw\" data-ipa=\"ˈmæɡmə\" data-def=\"岩浆\"\u003e岩浆\u003c/span\u003e——比周围物质更轻的熔融岩石，它缓缓上升。"}, {"en": "Hawaii, strangely, sits in the middle of a plate. There, a column of unusually hot rock called a hot spot burns upward from deep in the mantle, like a candle held under a sheet of paper. The plate slides slowly over the flame, so the hot spot builds one island after another. That is why the Hawaiian chain stretches 2,400 kilometres across the open ocean.", "zh": "奇怪的是，夏威夷位于一块板块的中央。在那里，一股异常炽热的岩柱——被称为热点——从地幔深处向上燃烧，就像纸下面举着一支蜡烛。板块在火焰上方缓慢滑过，于是热点一个接一个地造出岛屿。这就是夏威夷群岛在开阔洋面上延伸2400公里的原因。"}, {"en": "Once magma gathers in a chamber a few kilometres below the surface, \u003cspan class=\"kw\" data-ipa=\"ˈpreʃər\" data-def=\"压力\"\u003epressure\u003c/span\u003e builds. Gases dissolved in the rock — mostly water vapour and carbon dioxide — want to escape. When that pressure beats the strength of the rock above, the magma forces its way up through a crack, and an \u003cspan class=\"kw\" data-ipa=\"ɪˈrʌpʃən\" data-def=\"喷发\"\u003eeruption\u003c/span\u003e begins. Nothing on the surface can hold it back.", "zh": "一旦岩浆聚集在地表以下几公里处的岩浆房里，\u003cspan class=\"kw\" data-ipa=\"ˈpreʃər\" data-def=\"压力\"\u003e压力\u003c/span\u003e便开始积聚。溶解在岩石中的气体——主要是水蒸气和二氧化碳——想要逃逸。当压力超过上方岩石的强度时，岩浆便顺着裂缝向上挤，一次\u003cspan class=\"kw\" data-ipa=\"ɪˈrʌpʃən\" data-def=\"喷发\"\u003e喷发\u003c/span\u003e就此开始。地表上没有任何东西能拦住它。"}, {"en": "What happens next depends on the magma itself. Thin, runny \u003cspan class=\"kw\" data-ipa=\"ˈmoʊltən\" data-def=\"熔化的\"\u003emolten\u003c/span\u003e rock low in silica lets gas bubble out easily, so lava flows quietly and travels far; this builds broad, gentle shield volcanoes such as Mauna Loa. Thick, sticky magma traps its gas until the pressure is enormous, then explodes violently, throwing ash 30 kilometres into the sky — the style of Mount St Helens in 1980.", "zh": "接下来的情形取决于岩浆本身。二氧化硅含量低、稀薄易流的\u003cspan class=\"kw\" data-ipa=\"ˈmoʊltən\" data-def=\"熔化的\"\u003e熔融\u003c/span\u003e岩石让气体容易冒出来，熔岩便安静地流淌、流得很远，于是堆出宽缓的盾状火山，如冒纳罗亚火山。黏稠的岩浆则把气体困住，直到压力巨大时猛烈爆炸，把火山灰抛上30公里高空——1980年圣海伦斯火山就是这种类型。"}, {"en": "Volcanoes destroy, but they also give. Their ash breaks down into famously \u003cspan class=\"kw\" data-ipa=\"ˈfɜːrtl\" data-def=\"肥沃的\"\u003efertile\u003c/span\u003e soil: farmers on Java grow rice on it, and Italian vineyards owe part of their flavour to it. Geothermal stations in Iceland use underground steam to heat nine homes in ten. And today satellites and tiltmeters watch restless mountains closely, giving villages hours of warning that they never had before.", "zh": "火山会毁灭，但也会给予。火山灰分解后成为出了名\u003cspan class=\"kw\" data-ipa=\"ˈfɜːrtl\" data-def=\"肥沃的\"\u003e肥沃\u003c/span\u003e的土壤：爪哇的农民在上面种水稻，意大利的葡萄园也有一份风味来自它。冰岛的地热电站利用地下蒸汽为十分之九的家庭供暖。如今，卫星和倾斜仪密切监视着不安分的山峦，让村庄得到了从前从未有过的数小时预警。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why Hawaii has more volcanoes than any other place on Earth", "The conditions and processes that produce volcanoes", "How satellites are used to predict volcanic eruptions", "The difference between island volcanoes and mountain volcanoes"], "answer": 1, "explain": "全文按“地壳与地幔—板块运动—俯冲—热点—岩浆房压力—喷发方式—火山之利”的顺序展开，故主旨是火山形成的条件与过程。A、C、D只是文中涉及的细节。"}, {"q": "According to the passage, what role does seawater play in subduction?", "options": ["It cools the sinking plate and stops it from melting.", "It lowers the melting point of the rock around it.", "It provides the carbon dioxide for explosive eruptions.", "It pushes the two plates further apart."], "answer": 1, "explain": "第四段明确说：海水被拖入地下后 lowers the melting point of the surrounding rock, and melting begins。A与原文相反；C中二氧化碳来自岩石中的溶解气体，并非海水直接提供；D与俯冲无关。"}, {"q": "What can be inferred about the Hawaiian Islands?", "options": ["They lie along an active plate boundary.", "The islands farther from the hot spot are generally older.", "They are built mainly of thick, sticky magma.", "They will disappear within a few hundred years."], "answer": 1, "explain": "文中说板块缓慢滑过热点的“火焰”，热点于是“一个接一个”造岛。既然板块在移动而热点位置相对固定，离热点越远的岛形成越早、年代越老，属于合理推断。A与“位于板块中央”矛盾；C、D文中无据。"}, {"q": "The word 'fertile' in the last paragraph is closest in meaning to", "options": ["able to produce good crops", "rich in industrial metals", "warm and rainy all year", "newly formed by lava"], "answer": 0, "explain": "该词出现在“火山灰分解成肥沃土壤，爪哇农民种稻、意大利葡萄园受益”的语境中，指土壤能长出好庄稼，故选A。B、C、D均与该语境不符。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

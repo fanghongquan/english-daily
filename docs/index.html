@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <title>每日英语 · 历史目录</title>
+<meta name="description" content="每日英语阅读历史目录：每天一篇 CET-4 难度短文，双语对照、重点词音标、理解自测，每日 8:40 更新。">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址直接跳到官方阅读站 */
 (function(){var O='english-daily-38353.app.workbuddy.host',SC='DNK5EAWV66',h=location.hostname;
@@ -37,6 +40,15 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
   .tg{border:1px solid var(--line);background:var(--card);color:var(--ink);
     border-radius:20px;padding:6px 13px;font-size:13px;cursor:pointer}
   .list{margin-top:6px}
+  .search{margin:14px 0 2px}
+  .search input{width:100%;padding:10px 12px;font-size:14px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card);color:var(--ink)}
+  .search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .month{margin-top:16px}
+  .month .mh{font-size:13px;color:var(--sub);margin:0 0 2px;padding:4px 12px;font-weight:700;
+    display:flex;align-items:baseline;gap:8px}
+  .month .mh .mcnt{font-size:12px;font-weight:400}
+  .empty{color:var(--sub);font-size:14px;text-align:center;padding:20px 0}
   a.row{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:inherit;
     padding:13px 12px;border-bottom:1px solid var(--line);border-radius:8px}
   a.row:hover{background:var(--hover)}
@@ -57,8 +69,14 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <h1>📚 每日英语 · 历史目录<span class="sub">共 191 篇</span></h1>
     <button class="tg" id="tg" onclick="(function(){var d=document.documentElement.getAttribute('data-theme')==='dark';var n=d?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('theme',n);}catch(e){}document.getElementById('tg').textContent=n==='dark'?'☀️ 日间':'🌙 夜间';})()">🌙 夜间</button>
   </header>
-  <div class="list">
+  <div class="search"><input id="q" type="search" placeholder="搜索标题 / 中文标题 / 日期…" aria-label="搜索历史文章" autocomplete="off"></div>
+  <div class="list" id="list">
+  <section class="month" data-month="2027-01">
+    <h2 class="mh">2027 年 1 月<span class="mcnt">1 篇</span></h2>
     <a class="row today" data-date="2027-01-01" href="./2027-01-01.html"><span class="d">2027-01-01</span><span class="t"><span class="en">One Strip at a Time: A Teenager Learns a 300-Year-Old Bamboo Craft</span><span class="zh">一根竹篾一条路：少年学起三百年竹编手艺</span></span></a>
+  </section>
+  <section class="month" data-month="2026-12">
+    <h2 class="mh">2026 年 12 月<span class="mcnt">20 篇</span></h2>
     <a class="row" data-date="2026-12-31" href="./2026-12-31.html"><span class="d">2026-12-31</span><span class="t"><span class="en">A Bulb Above the Cart: How Street Food Turns a Corner into a City&#x27;s Table</span><span class="zh">摊车上的一盏灯：街头美食如何把街角变成城市的餐桌</span></span></a>
     <a class="row" data-date="2026-12-30" href="./2026-12-30.html"><span class="d">2026-12-30</span><span class="t"><span class="en">From Bursting Bamboo to Bursting Sky: The 2,000-Year Story of Festival Fireworks</span><span class="zh">从爆裂的竹子到爆裂的夜空：节日烟花的两千年身世</span></span></a>
     <a class="row" data-date="2026-12-20" href="./2026-12-20.html"><span class="d">2026-12-20</span><span class="t"><span class="en">The Electric Touch of a Bee: How Pollination Moves Across a Field</span><span class="zh">蜜蜂的静电之触：授粉如何在田野间完成</span></span></a>
@@ -79,6 +97,9 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <a class="row" data-date="2026-12-04" href="./2026-12-04.html"><span class="d">2026-12-04</span><span class="t"><span class="en">From Pump to Plug: The Everyday Rise of Electric Cars</span><span class="zh">从油枪到插头：电动汽车的日常崛起</span></span></a>
     <a class="row" data-date="2026-12-03" href="./2026-12-03.html"><span class="d">2026-12-03</span><span class="t"><span class="en">Sixty Thousand Courses, One Laptop: The Quiet Rise of Online Learning</span><span class="zh">六万门课程，一台笔记本电脑：在线学习的悄然兴起</span></span></a>
     <a class="row" data-date="2026-12-01" href="./2026-12-01.html"><span class="d">2026-12-01</span><span class="t"><span class="en">The Other End of the Leash: What a Pet Gives Back on an Ordinary Day</span><span class="zh">牵引绳的另一端：一只宠物在平常日子里回赠了什么</span></span></a>
+  </section>
+  <section class="month" data-month="2026-11">
+    <h2 class="mh">2026 年 11 月<span class="mcnt">30 篇</span></h2>
     <a class="row" data-date="2026-11-30" href="./2026-11-30.html"><span class="d">2026-11-30</span><span class="t"><span class="en">Fifty People, One Vehicle: The Quiet Arithmetic of Public Transport</span><span class="zh">五十个人，一辆车：公共交通那笔安静的算术</span></span></a>
     <a class="row" data-date="2026-11-29" href="./2026-11-29.html"><span class="d">2026-11-29</span><span class="t"><span class="en">One Thousand Yuan, Ten Years: A Beginner&#x27;s Map to Money</span><span class="zh">一千元，十年：给理财新手的一张地图</span></span></a>
     <a class="row" data-date="2026-11-28" href="./2026-11-28.html"><span class="d">2026-11-28</span><span class="t"><span class="en">Two Hours on a Wet Saturday: What Volunteers Really Take Home</span><span class="zh">湿漉漉的周六，两小时：志愿者真正带回家的是什么</span></span></a>
@@ -109,6 +130,9 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <a class="row" data-date="2026-11-03" href="./2026-11-03.html"><span class="d">2026-11-03</span><span class="t"><span class="en">The Buzzing Postman: How a Bee Delivers a Plant&#x27;s Future</span><span class="zh">嗡嗡作响的邮差：蜜蜂如何递送植物的未来</span></span></a>
     <a class="row" data-date="2026-11-02" href="./2026-11-02.html"><span class="d">2026-11-02</span><span class="t"><span class="en">The Night Shift Your Brain Never Skips: Cleaning, Filing and Calming After Midnight</span><span class="zh">你大脑从不缺席的夜班：午夜之后的清理、归档与安抚</span></span></a>
     <a class="row" data-date="2026-11-01" href="./2026-11-01.html"><span class="d">2026-11-01</span><span class="t"><span class="en">Sunshine at 3,000 Meters: The Strange World of Deep-Sea Life</span><span class="zh">三千米深处的“阳光”：深海生物的奇特世界</span></span></a>
+  </section>
+  <section class="month" data-month="2026-10">
+    <h2 class="mh">2026 年 10 月<span class="mcnt">31 篇</span></h2>
     <a class="row" data-date="2026-10-31" href="./2026-10-31.html"><span class="d">2026-10-31</span><span class="t"><span class="en">Ninety-Six Blocks a Day: Where the Hours Really Go</span><span class="zh">一天九十六个格子：时间到底去了哪儿</span></span></a>
     <a class="row" data-date="2026-10-30" href="./2026-10-30.html"><span class="d">2026-10-30</span><span class="t"><span class="en">Two Hundred Hours: The Unfashionable Price of a Close Friend</span><span class="zh">两百个小时：一个挚友背后并不时髦的代价</span></span></a>
     <a class="row" data-date="2026-10-29" href="./2026-10-29.html"><span class="d">2026-10-29</span><span class="t"><span class="en">The Wrong Train to Kyoto: How Travel Quietly Rewires Your Thinking</span><span class="zh">开往京都的那趟错车：旅行如何悄悄改写你的思维</span></span></a>
@@ -140,6 +164,9 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <a class="row" data-date="2026-10-03" href="./2026-10-03.html"><span class="d">2026-10-03</span><span class="t"><span class="en">From a Monk&#x27;s Year to Twenty Million Books: How Printing Set Ideas Free</span><span class="zh">从修士的一年到两千万本书：印刷术如何让思想自由流动</span></span></a>
     <a class="row" data-date="2026-10-02" href="./2026-10-02.html"><span class="d">2026-10-02</span><span class="t"><span class="en">Running for Zeus: The Ancient Olympics Before the Torch</span><span class="zh">为宙斯而跑：火炬之前的古代奥运会</span></span></a>
     <a class="row" data-date="2026-10-01" href="./2026-10-01.html"><span class="d">2026-10-01</span><span class="t"><span class="en">Camel Tracks and Silk Rolls: The Trade Stories of the Silk Road</span><span class="zh">驼铃与丝绸卷：丝绸之路上的贸易故事</span></span></a>
+  </section>
+  <section class="month" data-month="2026-09">
+    <h2 class="mh">2026 年 9 月<span class="mcnt">30 篇</span></h2>
     <a class="row" data-date="2026-09-30" href="./2026-09-30.html"><span class="d">2026-09-30</span><span class="t"><span class="en">From a Galloping Horse to a Moving Train: How Cinema Was Born</span><span class="zh">从疾驰的马到进站的火车：电影如何诞生</span></span></a>
     <a class="row" data-date="2026-09-29" href="./2026-09-29.html"><span class="d">2026-09-29</span><span class="t"><span class="en">Weaving a Future: How a Young Weaver Keeps Bamboo Craft Alive</span><span class="zh">编织未来：一位年轻编织者如何让竹编手艺延续</span></span></a>
     <a class="row" data-date="2026-09-28" href="./2026-09-28.html"><span class="d">2026-09-28</span><span class="t"><span class="en">Smoke, Stools and Stories: Why Street Food Wins Hearts</span><span class="zh">炊烟、小凳与故事：街头美食为何赢得人心</span></span></a>
@@ -170,6 +197,9 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <a class="row" data-date="2026-09-03" href="./2026-09-03.html"><span class="d">2026-09-03</span><span class="t"><span class="en">Step Into Another World: How Virtual Reality Goes Beyond Entertainment</span><span class="zh">踏入另一个世界：虚拟现实如何超越娱乐</span></span></a>
     <a class="row" data-date="2026-09-02" href="./2026-09-02.html"><span class="d">2026-09-02</span><span class="t"><span class="en">Sweeping, Serving, and Caring: How Robots Are Becoming Part of Daily Life</span><span class="zh">扫地、送餐、陪护：机器人如何融入日常生活</span></span></a>
     <a class="row" data-date="2026-09-01" href="./2026-09-01.html"><span class="d">2026-09-01</span><span class="t"><span class="en">The Quiet Engine: Why Electric Cars Are Moving to the Fast Lane</span><span class="zh">安静发动机：电动汽车为何驶入快车道</span></span></a>
+  </section>
+  <section class="month" data-month="2026-08">
+    <h2 class="mh">2026 年 8 月<span class="mcnt">31 篇</span></h2>
     <a class="row" data-date="2026-08-31" href="./2026-08-31.html"><span class="d">2026-08-31</span><span class="t"><span class="en">From Classroom to Cloud: How Online Learning Is Reshaping Education</span><span class="zh">从教室到云端：在线学习如何重塑教育</span></span></a>
     <a class="row" data-date="2026-08-30" href="./2026-08-30.html"><span class="d">2026-08-30</span><span class="t"><span class="en">The Smartphone Effect: How Our Daily Lives Are Being Redesigned</span><span class="zh">智能手机效应：我们的日常生活如何被重新设计</span></span></a>
     <a class="row" data-date="2026-08-29" href="./2026-08-29.html"><span class="d">2026-08-29</span><span class="t"><span class="en">A Warm Nose at the Door: The Everyday Magic of Pet Companionship</span><span class="zh">门口的温暖鼻尖：宠物陪伴的日常魔法</span></span></a>
@@ -201,6 +231,9 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <a class="row" data-date="2026-08-03" href="./2026-08-03.html"><span class="d">2026-08-03</span><span class="t"><span class="en">How Volcanoes Form: A Journey from Mantle to Crater</span><span class="zh">火山如何形成：从地幔到火山口的旅程</span></span></a>
     <a class="row" data-date="2026-08-02" href="./2026-08-02.html"><span class="d">2026-08-02</span><span class="t"><span class="en">Survival on the Wing: The Hidden Logic of Bird Migration</span><span class="zh">翅膀上的生存：鸟类迁徙的隐藏逻辑</span></span></a>
     <a class="row" data-date="2026-08-01" href="./2026-08-01.html"><span class="d">2026-08-01</span><span class="t"><span class="en">The Flight of Bees: Nature&#x27;s Most Delicate Collaboration</span><span class="zh">蜜蜂的飞行：自然界最精巧的协作</span></span></a>
+  </section>
+  <section class="month" data-month="2026-07">
+    <h2 class="mh">2026 年 7 月<span class="mcnt">30 篇</span></h2>
     <a class="row" data-date="2026-07-31" href="./2026-07-31.html"><span class="d">2026-07-31</span><span class="t"><span class="en">The Brain&#x27;s Night Shift: How Sleep Rebuilds Your Mind</span><span class="zh">大脑的夜班：睡眠如何重塑你的心智</span></span></a>
     <a class="row" data-date="2026-07-30" href="./2026-07-30.html"><span class="d">2026-07-30</span><span class="t"><span class="en">Life in the Extreme: Unveiling the Strange Wonders of the Deep Ocean</span><span class="zh">极端生命：揭秘深海的奇异景象</span></span></a>
     <a class="row" data-date="2026-07-29" href="./2026-07-29.html"><span class="d">2026-07-29</span><span class="t"><span class="en">Where Did the Day Go? A Scientific Approach to Managing Your 24 Hours</span><span class="zh">时间都去哪儿了？科学管理你的24小时</span></span></a>
@@ -231,6 +264,9 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <a class="row" data-date="2026-07-03" href="./2026-07-03.html"><span class="d">2026-07-03</span><span class="t"><span class="en">Plastic Tide: How Our Waste Is Choking the Ocean</span><span class="zh">塑料潮：我们的垃圾如何窒息海洋</span></span></a>
     <a class="row" data-date="2026-07-02" href="./2026-07-02.html"><span class="d">2026-07-02</span><span class="t"><span class="en">The Great Wall: A Millennia-Long Project of Unity and Defense</span><span class="zh">长城：千年防御与统一的工程</span></span></a>
     <a class="row" data-date="2026-07-01" href="./2026-07-01.html"><span class="d">2026-07-01</span><span class="t"><span class="en">From Clay Tablets to Electric Pages: How Printing Transformed the World</span><span class="zh">从泥板到电子书：印刷术如何改变世界</span></span></a>
+  </section>
+  <section class="month" data-month="2026-06">
+    <h2 class="mh">2026 年 6 月<span class="mcnt">18 篇</span></h2>
     <a class="row" data-date="2026-06-30" href="./2026-06-30.html"><span class="d">2026-06-30</span><span class="t"><span class="en">The Ancient Olympic Games: More Than Just a Race</span><span class="zh">古代奥林匹克运动会：不仅仅是赛跑</span></span></a>
     <a class="row" data-date="2026-06-29" href="./2026-06-29.html"><span class="d">2026-06-29</span><span class="t"><span class="en">Spices and Silk: Stories from the Silk Road</span><span class="zh">香料与丝绸：丝绸之路上的故事</span></span></a>
     <a class="row" data-date="2026-06-28" href="./2026-06-28.html"><span class="d">2026-06-28</span><span class="t"><span class="en">The Birth of Cinema: How Movies Came to Life</span><span class="zh">电影的诞生：电影如何活起来</span></span></a>
@@ -249,7 +285,9 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
     <a class="row" data-date="2026-06-15" href="./2026-06-15.html"><span class="d">2026-06-15</span><span class="t"><span class="en">Small Acts, Big Impact: The Power of Volunteering</span><span class="zh">小行动，大影响：志愿活动的力量</span></span></a>
     <a class="row" data-date="2026-06-14" href="./2026-06-14.html"><span class="d">2026-06-14</span><span class="t"><span class="en">Can You Multitask? The Brain Says No</span><span class="zh">你能多任务处理吗？大脑说不</span></span></a>
     <a class="row" data-date="2026-06-13" href="./2026-06-13.html"><span class="d">2026-06-13</span><span class="t"><span class="en">Why We Procrastinate and How to Beat It</span><span class="zh">我们为什么拖延，又该如何战胜它</span></span></a>
+  </section>
   </div>
+  <p class="empty" id="empty" hidden>没有匹配的文章</p>
   <footer>每天早上 8:40 左右自动更新 · 双语对照 / 系统默认选词翻译 / 一键存墨墨</footer>
 </div>
 <script>
@@ -260,6 +298,23 @@ var s=q.toString();location.replace('https://'+O+p+(s?'?'+s:'')+location.hash);}
       if(p&&p.completed){var b=document.createElement('span');b.className='done';b.textContent='已读';row.appendChild(b);}}
     catch(e){}
   });
+  (function(){
+    var input=document.getElementById('q'), empty=document.getElementById('empty');
+    function apply(){
+      var kw=(input.value||'').trim().toLowerCase(), shown=0;
+      document.querySelectorAll('.month').forEach(function(sec){
+        var n=0;
+        sec.querySelectorAll('a.row').forEach(function(row){
+          var hit=!kw||row.textContent.toLowerCase().indexOf(kw)!==-1;
+          row.style.display=hit?'':'none'; if(hit)n++;
+        });
+        sec.style.display=n?'':'none'; shown+=n;
+        var c=sec.querySelector('.mcnt'); if(c)c.textContent=n+' 篇';
+      });
+      empty.hidden=shown>0;
+    }
+    input.addEventListener('input',apply);
+  })();
 </script>
 </body>
 </html>

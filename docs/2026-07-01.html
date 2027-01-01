@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Clay Tablets to Electric Pages: How Printing Transformed the World</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约583词，介绍印刷术从诞生到现代的发展历程及其对知识传播、社会变革和文化交流的深远影响。文章包含具体历史事例和数据，适合CET-4水平阅读。">
+<meta property="og:title" content="From Clay Tablets to Electric Pages: How Printing Transformed the World">
+<meta property="og:description" content="本文约583词，介绍印刷术从诞生到现代的发展历程及其对知识传播、社会变革和文化交流的深远影响。文章包含具体历史事例和数据，适合CET-4水平阅读。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-07-01", "level": "CET-4", "title": "From Clay Tablets to Electric Pages: How Printing Transformed the World", "title_zh": "从泥板到电子书：印刷术如何改变世界", "intro_zh": "本文约583词，介绍印刷术从诞生到现代的发展历程及其对知识传播、社会变革和文化交流的深远影响。文章包含具体历史事例和数据，适合CET-4水平阅读。", "paragraphs": [{"en": "Before printing, knowledge was a \u003cspan class=\"kw\" data-ipa=\"ˈprɛʃəs\" data-def=\"珍贵的\"\u003eprecious\u003c/span\u003e treasure locked away in handwritten manuscripts. Monks in Europe spent years copying a single Bible, while in China, scholars \u003cspan class=\"kw\" data-ipa=\"ˈmɛtɪkjələsli\" data-def=\"细致地\"\u003emeticulously\u003c/span\u003e transcribed classic texts by hand. This process was so slow and expensive that books were owned only by the rich and powerful. The majority of people could not read or write, and information traveled at the speed of a horse or a ship. Then came a \u003cspan class=\"kw\" data-ipa=\"rɪˈvɒlʃənəri\" data-def=\"革命性的\"\u003erevolutionary\u003c/span\u003e invention that would change everything.", "zh": "在印刷术出现之前，知识是一件珍贵的珍宝，被锁在手抄本中。欧洲的僧侣要花数年才能抄完一本《圣经》，而中国的学者则细致地手抄经典文本。这个过程非常缓慢且昂贵，书籍只有富人和权贵才能拥有。大多数人不会读写，信息传播的速度与马匹或船只相当。随后，一项革命性的发明改变了这一切。"}, {"en": "The first printing revolution began in China. Around 1040 AD, a Chinese inventor named Bi Sheng created movable type using clay. Each character was a separate piece that could be arranged, inked, and pressed onto paper. This \u003cspan class=\"kw\" data-ipa=\"ˈmɛθəd\" data-def=\"方法\"\u003emethod\u003c/span\u003e was much faster than hand-copying. However, because Chinese has thousands of characters, the system was complex. For centuries, its use was \u003cspan class=\"kw\" data-ipa=\"ˈlɪmɪtɪd\" data-def=\"有限的\"\u003elimited\u003c/span\u003e. Meanwhile, in Korea, metal movable type was developed, but its impact remained regional.", "zh": "第一次印刷革命始于中国。公元1040年左右，中国发明家毕昇用黏土制作了活字。每个字都是一块独立的字模，可以排列、上墨并压印到纸上。这种方法比手抄快得多。然而，由于中文有数千个字，该系统很复杂。几个世纪以来，它的使用是有限的。与此同时，朝鲜发展了金属活字，但其影响仍局限于地区。"}, {"en": "The real \u003cspan class=\"kw\" data-ipa=\"ˈbreɪkθruː\" data-def=\"突破\"\u003ebreakthrough\u003c/span\u003e came in Europe in the 1450s. A German goldsmith named Johannes Gutenberg invented a printing press that used movable metal type, oil-based ink, and a wine-press mechanism. His most famous work, the Gutenberg Bible, was printed around 1455. By 1500, an estimated 20 million books had been printed across Europe—more than all books produced in the previous 1,000 years. This \u003cspan class=\"kw\" data-ipa=\"ɪkˈsploʊʒən\" data-def=\"爆发；激增\"\u003eexplosion\u003c/span\u003e of books made knowledge accessible to many more people.", "zh": "真正的突破发生在15世纪50年代的欧洲。德国金匠约翰内斯·古腾堡发明了一种使用金属活字、油基墨水和压酒机机制的印刷机。他最著名的作品《古腾堡圣经》大约在1455年印刷。到1500年，整个欧洲估计印刷了2000万本书——超过此前1000年里生产的所有书籍。书籍的激增使得更多人能够获取知识。"}, {"en": "Printing \u003cspan class=\"kw\" data-ipa=\"trænsˈfɔːrmd\" data-def=\"转变\"\u003etransformed\u003c/span\u003e education. Before, students had to rely on teachers reading from rare manuscripts. After printing, identical textbooks could be produced cheaply. This allowed schools and universities to \u003cspan class=\"kw\" data-ipa=\"ɪkˈspænd\" data-def=\"扩大\"\u003eexpand\u003c/span\u003e rapidly. For example, by 1500, most European cities had printing shops, and literacy rates began to rise. Ideas such as Martin Luther's Reformation spread quickly because pamphlets could be printed in \u003cspan class=\"kw\" data-ipa=\"ˈlɑːrdʒ ˈk wɒntɪtiz\" data-def=\"大量\"\u003elarge quantities\u003c/span\u003e. The printing press helped break the monopoly of the church and rulers on information.", "zh": "印刷术改变了教育。在此之前，学生必须依赖教师朗读稀有的手稿。之后，相同的课本可以廉价生产。这使得中小学和大学得以迅速扩展。例如，到1500年，大多数欧洲城市都有印刷作坊，识字率开始上升。像马丁·路德的宗教改革这样的思想传播得很快，因为小册子可以大量印刷。印刷机帮助打破了教会和统治者对信息的垄断。"}, {"en": "Science also benefited \u003cspan class=\"kw\" data-ipa=\"ɪˈnɔːrməsli\" data-def=\"巨大地\"\u003eenormously\u003c/span\u003e. Before printing, scientific knowledge was often limited to personal notes and oral tradition. With printed books, researchers could share their findings widely. The famous astronomer Copernicus published his revolutionary theory in a printed book in 1543. Soon after, Galileo's works were distributed across Europe. Printing allowed for \u003cspan class=\"kw\" data-ipa=\"əˈkjʊrət\" data-def=\"准确的\"\u003eaccurate\u003c/span\u003e diagrams and data tables, which reduced errors in copying. This \u003cspan class=\"kw\" data-ipa=\"əˈkɛləˌreɪtɪd\" data-def=\"加速\"\u003eaccelerated\u003c/span\u003e the pace of scientific discovery.", "zh": "科学也受益匪浅。印刷术出现前，科学知识往往局限于个人笔记和口述传统。有了印刷书籍，研究者可以广泛分享他们的发现。著名天文学家哥白尼在1543年出版了他的革命性理论。不久后，伽利略的著作传遍欧洲。印刷术使得准确的图表和数据表格成为可能，减少了手抄中的错误。这加速了科学发现的步伐。"}, {"en": "The impact of printing was not just intellectual; it changed daily life. Printed maps helped explorers like Columbus navigate new \u003cspan class=\"kw\" data-ipa=\"ˈrUːts\" data-def=\"路线\"\u003eroutes\u003c/span\u003e. Printed music allowed people to sing and play together even if they had never met. In the 18th century, newspapers and magazines emerged, creating a new \u003cspan class=\"kw\" data-ipa=\"ˈpʌblɪk\" data-def=\"公众的\"\u003epublic\u003c/span\u003e sphere where ideas could be debated. The printing press also gave rise to modern advertising, as businesses used posters and flyers to attract \u003cspan class=\"kw\" data-ipa=\"ˈkʌstəmərz\" data-def=\"顾客\"\u003ecustomers\u003c/span\u003e. In short, printing became the engine of commerce and culture.", "zh": "印刷术的影响不仅仅是智力上的；它改变了日常生活。印刷地图帮助像哥伦布这样的探险家开辟新航线。印刷乐谱使人们即使从未谋面也能一起唱歌演奏。18世纪，报纸和杂志出现，创造了一个可以辩论思想的新的公共领域。印刷机还催生了现代广告，因为商家使用海报和传单吸引顾客。简而言之，印刷术成为了商业和文化的引擎。"}, {"en": "Today, we live in the digital age, where information is available at the click of a mouse. But the \u003cspan class=\"kw\" data-ipa=\"ˈprɪnsəpəl\" data-def=\"主要的\"\u003eprincipal\u003c/span\u003e idea remains the same: making knowledge \u003cspan class=\"kw\" data-ipa=\"əˈv eɪləbəl\" data-def=\"可获得的\"\u003eavailable\u003c/span\u003e to all. From books to newspapers to the internet, printing laid the foundation for mass communication. It empowered the common person, encouraged critical thinking, and built a more open society. The next time you read a book or scroll through a webpage, remember that it all started with a simple \u003cspan class=\"kw\" data-ipa=\"ˈdevaɪs\" data-def=\"装置；设备\"\u003edevice\u003c/span\u003e that pressed ink onto paper.", "zh": "今天，我们生活在数字时代，信息只需点击鼠标即可获得。但主要理念依然不变：让所有人都能获得知识。从书籍到报纸再到互联网，印刷术为大众传播奠定了基础。它赋予普通人力量，鼓励批判性思维，并构建了一个更开放的社会。下次当你阅读一本书或滚动浏览网页时，请记住，这一切都始于一个将墨水压到纸上的简单装置。"}, {"en": "Looking back, printing was not just a technological invention; it was a social revolution. It democratized knowledge, sparked the Renaissance, the Reformation, and the Scientific Revolution. Without it, the modern world as we know it would not exist. As we embrace new digital tools, we should \u003cspan class=\"kw\" data-ipa=\"əˈpriːʃieɪt\" data-def=\"感激；欣赏\"\u003eappreciate\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"prɪˈzɜːrv\" data-def=\"保护；保存\"\u003epreserve\u003c/span\u003e the transformative power of the printed word.", "zh": "回顾过去，印刷术不仅仅是一项技术发明；它是一场社会革命。它使知识民主化，引发了文艺复兴、宗教改革和科学革命。没有它，我们所知的现代世界将不复存在。当我们拥抱新的数字工具时，我们应该感激并保护印刷文字带来的变革力量。"}], "questions": [{"q": "What is the main idea of this passage?", "options": ["Printing is the most important invention in history.", "Printing transformed knowledge distribution and society.", "Bi Sheng invented printing before Gutenberg.", "Digital technology has replaced printing today."], "answer": 1, "explain": "主旨题。文章主要讲述印刷术如何改变知识传播和社会，选项B最全面。选项A太绝对，C只是细节，D不符合文章结尾的论述。"}, {"q": "According to the passage, what was a major effect of the printing press in Europe around 1500?", "options": ["The number of printed books decreased after 1500.", "Literacy rates began to rise as books became cheaper.", "Only the rich could afford printed books.", "The church banned printed materials."], "options_en": ["The number of printed books decreased after 1500.", "Literacy rates began to rise as books became cheaper.", "Only the rich could afford printed books.", "The church banned printed materials."], "answer": 1, "explain": "细节题。第四段提到印刷使得课本便宜，学校扩展，识字率上升。选项B正确。A与事实相反，C与文章相反，D未提及。"}, {"q": "What can be inferred about scientific knowledge before printing?", "options": ["It was widely shared through oral tradition.", "It was more accurate than after printing.", "It was mainly preserved in handwritten notes and oral communication.", "It was published in newspapers and journals."], "answer": 2, "explain": "推断题。第五段提到科学知识限于个人笔记和口述传统，因此可推知主要保存在手写笔记和口头交流中。选项C正确。A虽提到口述，但未提广泛共享；B错误，印刷后更准确；D不符合时间顺序。"}, {"q": "The word 'explosion' in paragraph 3 is closest in meaning to ________.", "options": ["a loud noise", "a sudden increase", "a destructive event", "a slow process"], "answer": 1, "explain": "词义题。'explosion' 在文中指书籍数量激增，所以选B“突然增加”。A是字面意思，C是破坏性事件，D与文意相反。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

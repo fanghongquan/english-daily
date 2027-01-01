@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Rice Baskets to Runway Bags: Young Hands Keep Bamboo Weaving Alive</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 523 词，难度适合 CET-4 阅读训练，围绕四川青神竹编技艺的传承与创新展开，包含具体事例与数据。">
+<meta property="og:title" content="From Rice Baskets to Runway Bags: Young Hands Keep Bamboo Weaving Alive">
+<meta property="og:description" content="本文约 523 词，难度适合 CET-4 阅读训练，围绕四川青神竹编技艺的传承与创新展开，包含具体事例与数据。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-11-15", "level": "CET-4", "title": "From Rice Baskets to Runway Bags: Young Hands Keep Bamboo Weaving Alive", "title_zh": "从米篮到秀场包：年轻双手让竹编技艺延续", "intro_zh": "本文约 523 词，难度适合 CET-4 阅读训练，围绕四川青神竹编技艺的传承与创新展开，包含具体事例与数据。", "paragraphs": [{"en": "In a small workshop in Qingshen, Sichuan, the air smells of fresh bamboo. An old craftsman named Chen splits a green pole into thin strips. His hands move quickly and steadily. For more than 40 years, Chen has made baskets, fans and mats from bamboo. Qingshen bamboo weaving is over 2,000 years old and was listed as a national cultural \u003cspan class=\"kw\" data-ipa=\"/ˈhɛrɪtɪdʒ/\" data-def=\"遗产；传统\"\u003eheritage\u003c/span\u003e in 2008.", "zh": "在四川青神的一间小作坊里，空气中弥漫着新鲜竹子的气味。一位名叫陈的老匠人把一根青竹劈成细条。他的双手动作又快又稳。四十多年来，陈一直用竹子制作篮子、扇子和席子。青神竹编已有两千多年历史，并于2008年被列为国家级文化遗产。"}, {"en": "For a long time, however, the craft faced a serious problem. Young people left the village for city jobs, and few wanted to spend months learning such \u003cspan class=\"kw\" data-ipa=\"/ˈɪntrɪkət/\" data-def=\"复杂精细的\"\u003eintricate\u003c/span\u003e skills. 'It takes three years just to master the basics,' Chen says. 'Many of my old students gave up.' By 2010, the number of full-time weavers in the town had fallen by half.", "zh": "然而，很长一段时间里，这门手艺面临一个严重问题。年轻人离开村子去城市找工作，很少有人愿意花几个月学习如此复杂精细的技艺。“仅仅掌握基础就要三年，”陈说，“我以前的很多学生都放弃了。”到2010年，镇上全职编织者的数量已经减少了一半。"}, {"en": "Then something changed. In 2015, a local training center opened its doors to young \u003cspan class=\"kw\" data-ipa=\"/əˈprɛntɪsɪz/\" data-def=\"学徒（复数）\"\u003eapprentices\u003c/span\u003e. The center offered free lessons and a small monthly payment. It also invited designers from big cities to work with the old masters. The idea was simple: keep the traditional methods, but find new uses for them.", "zh": "后来情况发生了变化。2015年，当地一家培训中心向年轻学徒敞开大门。该中心提供免费课程和少量月度补贴。它还邀请大城市的设师与老匠人合作。想法很简单：保留传统方法，但为它们找到新用途。"}, {"en": "One of the first students was Liu Yan, a 24-year-old art graduate. She spent three months learning to weave a single tea tray. The first one took her 90 days. 'At first I thought it was just a craft,' she says. 'Later I saw it as a language.' Liu and Chen now work together. Chen makes the base, and Liu adds modern patterns and colors.", "zh": "最早的学生之一是24岁的艺术毕业生刘燕。她花了三个月学习编织一个茶盘。第一个茶盘花了她90天。“起初我以为它只是一门手艺，”她说，“后来我把它看作一种语言。”如今刘燕和陈一起工作。陈制作底座，刘燕加入现代图案和色彩。"}, {"en": "Their first product was a handbag. It combined fine bamboo strips with leather handles. The bag was light, strong and beautiful. In 2018, it appeared at a design show in Paris. Orders soon came from Japan, Germany and the United States. Today, the town's bamboo \u003cspan class=\"kw\" data-ipa=\"/ˈɛkspɔːrts/\" data-def=\"出口产品；出口\"\u003eexports\u003c/span\u003e reach more than 50 countries. The bags sell for 300 to 800 yuan each.", "zh": "他们的第一款产品是一款手袋。它把精细的竹条和皮革手柄结合在一起。这款包轻便、结实又美观。2018年，它出现在巴黎的一场设计展上。订单很快从日本、德国和美国传来。如今，该镇的竹制品出口到五十多个国家。这些包每只售价300到800元。"}, {"en": "The success is not only about money. Bamboo is a highly \u003cspan class=\"kw\" data-ipa=\"/səˈsteɪnəbəl/\" data-def=\"可持续的\"\u003esustainable\u003c/span\u003e material. It grows back in three to five years, much faster than trees. It needs little water and no chemicals. For a world worried about plastic waste, bamboo weaving offers a green alternative. 'Every product we make replaces something made of plastic,' Liu says.", "zh": "成功不仅仅在于钱。竹子是一种高度可持续的材料。它三到五年就能重新长成，比树木快得多。它需要的水很少，也不需要化学品。对于担心塑料垃圾的世界来说，竹编提供了一种绿色替代方案。“我们制作的每件产品都在替代某种塑料制品，”刘燕说。"}, {"en": "Young people are also changing how the craft is sold. They use short videos to show each step: splitting, dyeing, weaving. Online orders now make up nearly 40 percent of total sales. 'Our customers want to know who made the product,' says Liu. 'A short video builds trust faster than a long advertisement.' Innovation, it seems, is part of tradition too.", "zh": "年轻人也在改变这门手艺的销售方式。他们用短视频展示每一步：劈竹、染色、编织。如今，线上订单占总销售额的近40%。“我们的顾客想知道产品是谁做的，”刘燕说，“短视频比长篇广告更快建立信任。”看来，创新也是传统的一部分。"}, {"en": "Still, the road is not easy. Machine-made products are cheaper and faster. Some young people leave after a few months. To \u003cspan class=\"kw\" data-ipa=\"/prɪˈzɜːrv/\" data-def=\"保护；保存\"\u003epreserve\u003c/span\u003e the craft, the local government now helps with marketing and provides health insurance for full-time weavers. Schools also invite craftsmen to give demonstrations. 'We need young people to see a future here,' Chen says.", "zh": "不过，这条路并不容易。机器制品更便宜、更快。一些年轻人几个月后就离开了。为了保护这门手艺，当地政府如今帮助做市场推广，并为全职编织者提供医疗保险。学校也邀请匠人去做示范。“我们需要年轻人在这里看到未来，”陈说。"}, {"en": "Back in the workshop, Chen is teaching a new student how to choose the right bamboo. The work is slow, but the room is full of young voices. Liu is designing a new lamp for an online store. The old craft is not frozen in a museum. It is alive, changing, and moving forward with the hands that touch it.", "zh": "回到作坊里，陈正在教一名新学生如何挑选合适的竹子。工作很慢，但房间里充满了年轻人的声音。刘燕正在为一家网店设计一款新灯。这门古老手艺并没有被冻结在博物馆里。它活着，在变化，并随着触摸它的双手一起向前发展。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How to grow bamboo in Sichuan.", "The revival of a traditional bamboo weaving craft.", "Why machine-made baskets are better.", "A famous design show in Paris."], "answer": 1, "explain": "文章主要讲述青神竹编从面临人才断层到通过培训、设计和电商重新焕发生机的过程，因此B项“传统竹编技艺的复兴”最准确。"}, {"q": "According to the passage, what did the training center offer to young apprentices?", "options": ["Free lessons and a small monthly payment.", "Free bamboo and a city job.", "A trip to Paris.", "Health insurance for all students."], "answer": 0, "explain": "第三段明确提到培训中心提供免费课程和少量月度补贴，即free lessons and a small monthly payment。"}, {"q": "What can we infer about Liu Yan's attitude toward bamboo weaving?", "options": ["She thinks it is too slow to be useful.", "She believes it should be kept unchanged.", "She sees it as a living art with new possibilities.", "She prefers machine-made products."], "answer": 2, "explain": "刘燕把竹编看作一种语言，并与陈合作加入现代图案和色彩，还参与设计和电商销售，说明她认为竹编是活的、有新的可能，故选C。"}, {"q": "The word 'preserve' in paragraph 8 is closest in meaning to ______.", "options": ["protect", "sell", "copy", "forget"], "answer": 0, "explain": "preserve意为“保护、保存”，与protect最接近；此处指保护竹编手艺不被遗忘或消失。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

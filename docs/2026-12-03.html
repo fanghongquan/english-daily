@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Sixty Thousand Courses, One Laptop: The Quiet Rise of Online Learning</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 536 词，适合 CET-4 阅读训练。文章从一门免费公开课的意外成功讲起，介绍在线学习在中国和偏远地区的实际作用、成年人如何利用它，也坦率地谈到完成率低、容易分心等现实问题，并给出哪些设计真正有效的答案。全文含 6 个四级核心词汇（已用音标与释义标注），句子难度中等，建议先通读再做题。">
+<meta property="og:title" content="Sixty Thousand Courses, One Laptop: The Quiet Rise of Online Learning">
+<meta property="og:description" content="本文约 536 词，适合 CET-4 阅读训练。文章从一门免费公开课的意外成功讲起，介绍在线学习在中国和偏远地区的实际作用、成年人如何利用它，也坦率地谈到完成率低、容易分心等现实问题，并给出哪些设计真正有效的答案。全文含 6 个四级核心词汇（已用音标与释义标注），句子难度中等，建议先通读再做题。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-12-03", "level": "CET-4", "title": "Sixty Thousand Courses, One Laptop: The Quiet Rise of Online Learning", "title_zh": "六万门课程，一台笔记本电脑：在线学习的悄然兴起", "intro_zh": "本文约 536 词，适合 CET-4 阅读训练。文章从一门免费公开课的意外成功讲起，介绍在线学习在中国和偏远地区的实际作用、成年人如何利用它，也坦率地谈到完成率低、容易分心等现实问题，并给出哪些设计真正有效的答案。全文含 6 个四级核心词汇（已用音标与释义标注），句子难度中等，建议先通读再做题。", "paragraphs": [{"en": "In the autumn of 2011, a Stanford professor put his artificial intelligence course online for free. He expected a few thousand students. Instead, 160,000 people from 190 countries signed up, and 23,000 of them finished the whole thing. No one had planned a revolution that morning, but universities around the world began to pay attention.", "zh": "2011 年秋天，斯坦福大学的一位教授把自己的人工智能课程免费放到了网上。他本以为会有几千名学生。结果，来自 190 个国家的 16 万人报了名，其中 2.3 万人完整地学完了课程。那天早上没有人计划要发动一场革命，但全世界的大学开始注意到这件事。"}, {"en": "China moved quickly. By 2023, the country's main MOOC platforms offered more than 60,000 courses, and the number of people who had \u003cspan class=\"kw\" data-ipa=\"ɪnˈroʊl\" data-def=\"报名；注册（课程、学校等）\"\u003eenrolled\u003c/span\u003e in at least one of them passed 400 million. A student in a small county town can now sit in on a lecture given by a professor in Beijing — the same slides, the same homework, the same exam. Most of these courses cost nothing to try, which is a quiet kind of fairness.", "zh": "中国的反应很快。到 2023 年，国内主要慕课平台提供的课程已超过六万门，至少\u003cspan class=\"kw\" data-ipa=\"ɪnˈroʊl\" data-def=\"报名；注册（课程、学校等）\"\u003e报名\u003c/span\u003e过其中一门课程的人数超过了 4 亿。如今，一个小县城里的学生也能听北京教授讲的课——同样的幻灯片、同样的作业、同样的考试。这些课程大多免费即可试学，这是一种安静的公平。"}, {"en": "That matters most where good teachers are few. A high school in a \u003cspan class=\"kw\" data-ipa=\"ˈrʊrəl\" data-def=\"农村的；乡村的\"\u003erural\u003c/span\u003e part of Yunnan once went a whole term without a physics teacher. With a projector and one laptop, the class joined a live online lesson three times a week. Test scores rose, and so did something less measurable: the students began to believe that physics was something they could do. The teacher was still far away, but no longer out of reach.", "zh": "在好老师稀缺的地方，这件事尤为重要。云南\u003cspan class=\"kw\" data-ipa=\"ˈrʊrəl\" data-def=\"农村的；乡村的\"\u003e乡村\u003c/span\u003e地区的一所高中，曾经整整一个学期没有物理老师。借助一台投影仪和一台笔记本电脑，这个班每周三次接入在线直播课。考试成绩提高了，还有一些不易衡量的东西也提高了：学生们开始相信，物理是自己也能学好的东西。老师依旧在远方，但已不再遥不可及。"}, {"en": "Adults use it differently. A nurse who wants to move into management, a driver learning to read a balance sheet, a mother who studies between nine and eleven at night — for all of them the real gift is that online courses are \u003cspan class=\"kw\" data-ipa=\"ˈfleksəbl\" data-def=\"灵活的；可变通的\"\u003eflexible\u003c/span\u003e. A lecture can be paused, rewound and watched twice. Nobody has to choose between a shift and a class.", "zh": "成年人的用法不同。一位想转做管理的护士、一位正在学着看资产负债表的司机、一位晚上九点到十一点学习的母亲——对他们所有人来说，在线课程真正的礼物是\u003cspan class=\"kw\" data-ipa=\"ˈfleksəbl\" data-def=\"灵活的；可变通的\"\u003e灵活\u003c/span\u003e。一节课可以暂停、可以倒回、可以看两遍。没有人必须在上班和上课之间二选一。"}, {"en": "Then comes the uncomfortable number. Free courses often lose most of their students: completion rates below 15 percent are common, and some studies put them closer to five. Signing up takes ten seconds; finishing takes sixty hours. A young man I know signed up for four courses in one week and finished none. The gap between those two facts is where most of the disappointment lives.", "zh": "接下来是一个令人不太舒服的数字。免费课程往往会流失大部分学生：完成率低于 15% 很常见，有些研究给出的数字更接近 5%。报名只需十秒，学完却要六十个小时。我认识的一个年轻人一周之内报了四门课，一门都没学完。失望大多就生长在这两个事实之间的落差里。"}, {"en": "Part of the reason is simple. At home the phone buzzes, the doorbell rings, a roommate starts a video; small things \u003cspan class=\"kw\" data-ipa=\"dɪˈstrækt\" data-def=\"使分心；转移（注意力）\"\u003edistract\u003c/span\u003e you every few minutes. Online study has no fixed hour and no one waiting at the other end, so it is easily interrupted, easily abandoned. And a screen, however clear, is a poor place to \u003cspan class=\"kw\" data-ipa=\"ˌɪntərˈækt\" data-def=\"互动；相互作用\"\u003einteract\u003c/span\u003e — asking a question in a real room still feels easier than typing it into a chat box that may never answer.", "zh": "部分原因很简单。在家里，手机在响、门铃在响、室友开始外放视频，每隔几分钟就有小事让你\u003cspan class=\"kw\" data-ipa=\"dɪˈstrækt\" data-def=\"使分心；转移（注意力）\"\u003e分心\u003c/span\u003e。在线学习没有固定的时间，也没有人在另一端等着你，所以它很容易被打断，也很容易被放弃。而一块屏幕无论多清晰，都不是\u003cspan class=\"kw\" data-ipa=\"ˌɪntərˈækt\" data-def=\"互动；相互作用\"\u003e互动\u003c/span\u003e的好地方——在真实的教室里提问，仍然比把问题打进一个可能永远不回应的对话框里要容易。"}, {"en": "The courses that work tend to be built, not merely filmed. Videos of eight to twelve minutes. A deadline every Sunday. A discussion group of five people who notice when you disappear. And a \u003cspan class=\"kw\" data-ipa=\"sərˈtɪfɪkət\" data-def=\"证书；证明\"\u003ecertificate\u003c/span\u003e that an employer will actually look at. Several universities report that small changes — a weekly quiz, a reminder email — can lift completion rates by a third. Structure, in other words, matters more than the camera.", "zh": "真正有效的课程往往是设计出来的，而不只是拍出来的。八到十二分钟的视频；每周日的一个截止时间；一个五人讨论小组，你消失时有人会注意到；以及一张雇主真正会看的\u003cspan class=\"kw\" data-ipa=\"sərˈtɪfɪkət\" data-def=\"证书；证明\"\u003e证书\u003c/span\u003e。若干大学报告说，一些小小的改动——每周一次小测、一封提醒邮件——就能把完成率提高三分之一。换句话说，结构比摄像机更重要。"}, {"en": "Online learning has not replaced the classroom, and it probably never will. What it has done is move the question. It used to be: where do you live, and which school is near you? Now, for millions of people, it is: how do you study, and who will keep you going? The second question is harder, and also more honest.", "zh": "在线学习并没有取代课堂，大概也永远不会。它真正做到的，是把问题挪了个位置。过去的问题是：你住在哪里，附近有哪所学校？如今对数百万人来说，问题变成了：你怎样学习，谁会让你坚持下去？第二个问题更难，也更诚实。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["The history of Stanford University's computer science department.", "How online learning has changed who can study, and what makes it actually work.", "Why free online courses are especially popular among teenagers.", "Why traditional classrooms will disappear within a few years."], "answer": 1, "explain": "主旨题。全文先讲在线课程的兴起与普及，再讲它帮到的人群（乡村学生、成年人），接着分析完成率低的原因，最后指出真正有效的课程靠的是结构。B 概括最全面；A 只是开头的一个例子，C 文中未提及青少年为主，D 与末段“并没有取代课堂”相反。"}, {"q": "What happened in the example of the school in Yunnan?", "options": ["The school hired a new physics teacher from Beijing.", "The class joined live online lessons and their test scores improved.", "The physics class was cancelled for a whole term.", "Parents taught the students physics at home."], "answer": 1, "explain": "细节题。第三段明确说这个班用投影仪和一台笔记本每周三次接入在线直播课，考试成绩提高了，学生们也开始相信自己能学好物理。A、D 文中没有；C 混淆了“一学期没有物理老师”这一背景，而非解决办法。"}, {"q": "What can be inferred about free online courses from the passage?", "options": ["Most people who sign up do not manage to finish them.", "They are too expensive for ordinary families.", "Employers never accept any certificate from them.", "They are always more effective than classroom lessons."], "answer": 0, "explain": "推断题。第五段指出免费课程完成率常低于 15%，有的研究甚至接近 5%，并说“报名十秒、学完六十小时”，可见多数报名者并未完成，故选 A。B 与“多数课程免费试学”矛盾；C 与第七段“雇主真正会看的证书”矛盾；D 过于绝对，文中强调课堂并未被取代。"}, {"q": "The word 'lift' in paragraph 7 is closest in meaning to ____.", "options": ["raise", "carry", "remove", "copy"], "answer": 0, "explain": "词义题。原句说每周一次小测、一封提醒邮件这类小改动能把完成率提高三分之一，lift 在此意为“提高、提升”，与 raise 最接近。carry 指“搬运”，remove 指“移除”，copy 指“复制”，均不符合语境。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

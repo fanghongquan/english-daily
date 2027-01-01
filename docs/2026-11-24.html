@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · A Loan From the Future: What a National Park Really Protects</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 516 词，共 8 段，围绕国家公园的三重意义（保护物种、服务公众、调节旅游压力）展开，含黄石公园、中国首批国家公园与非洲社区旅游等具体事例与数据，重点词约 6 个。">
+<meta property="og:title" content="A Loan From the Future: What a National Park Really Protects">
+<meta property="og:description" content="本文约 516 词，共 8 段，围绕国家公园的三重意义（保护物种、服务公众、调节旅游压力）展开，含黄石公园、中国首批国家公园与非洲社区旅游等具体事例与数据，重点词约 6 个。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-11-24", "level": "CET-4", "title": "A Loan From the Future: What a National Park Really Protects", "title_zh": "一笔来自未来的贷款：国家公园真正保护的是什么", "intro_zh": "本文约 516 词，共 8 段，围绕国家公园的三重意义（保护物种、服务公众、调节旅游压力）展开，含黄石公园、中国首批国家公园与非洲社区旅游等具体事例与数据，重点词约 6 个。", "paragraphs": [{"en": "In 1872, the United States did something no country had done before. It set aside two million acres of land in Wyoming and Montana and declared that the area belonged to no private owner. Yellowstone became the world's first national park. The law said the land was kept for the \u003cspan class=\"kw\" data-ipa=\"ˈbenɪfɪt\" data-def=\"益处；好处\"\u003ebenefit\u003c/span\u003e of the people. That short sentence started a new idea: some places are too valuable to be sold.", "zh": "1872 年，美国做了一件此前没有任何国家做过的事。它在怀俄明州和蒙大拿州划出两百万英亩土地，宣布这片区域不属于任何私人所有者。黄石由此成为世界上第一座国家公园。法律规定，这片土地是为了人民的益处而保留的。这短短一句话开启了一个新观念：有些地方太珍贵，不能拿来出售。"}, {"en": "Today more than 6,000 national parks exist around the world, from the mountains of Nepal to the beaches of Costa Rica. Together they shelter a large share of the world's plant and animal \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e. China joined the movement in 2021, when it named its first five national parks, including Sanjiangyuan on the Qinghai-Tibet Plateau. They cover about 230,000 square kilometres, an area larger than many countries.", "zh": "如今全世界有六千多座国家公园，从尼泊尔的高山到哥斯达黎加的海滩。它们共同庇护着世界上相当大一部分动植物物种。中国于 2021 年加入这一行列，公布首批五个国家公园，其中包括位于青藏高原的三江源。它们覆盖约二十三万平方公里，比许多国家还要大。"}, {"en": "The first job of a national park is to protect life. A park is not just scenery; it is a \u003cspan class=\"kw\" data-ipa=\"rɪˈzɜːrv\" data-def=\"保护区；保留地\"\u003ereserve\u003c/span\u003e where animals can live without being hunted out or pushed away. In Yellowstone, wolves disappeared in the 1920s. Without them, deer stayed near the rivers and ate the young trees. When wolves were brought back in 1995, the whole valley slowly changed: trees grew again, birds returned, and even the rivers ran straighter.", "zh": "国家公园的第一项职责是保护生命。公园不只是风景，它是一个保护区，动物在这里可以生活，不会被猎杀殆尽，也不会被驱赶出去。在黄石，狼在二十世纪二十年代消失了。没有狼，鹿便停留在河边，啃食小树。1995 年狼被重新引入后，整个山谷慢慢发生了变化：树木重新生长，鸟儿回来了，连河道都变得更直了。"}, {"en": "The second job is easier to see. A national park gives ordinary people a place to go. In many countries the most beautiful land once belonged only to the rich. National parks changed that. A factory worker and a professor can stand at the same viewpoint, breathe the same air and pay the same ticket price. This was a quiet revolution in who owns beauty.", "zh": "第二项职责更容易看见。国家公园给普通人一个可去的地方。在许多国家，最美的土地曾经只属于富人。国家公园改变了这一点。一名工厂工人和一位教授可以站在同一个观景点，呼吸同样的空气，付同样的门票钱。这是一场关于“美属于谁”的静悄悄的革命。"}, {"en": "Doctors now take this seriously. Studies in several countries have found that people who spend about two hours a week in green spaces report better health and less stress. A national park is the largest green space many city families can reach. For children who grow up among screens and traffic, it may be the only place where they hear real silence. Some parks even run free bus days for schoolchildren.", "zh": "医生们如今也认真看待这件事。若干国家的研究发现，每周在绿色空间中待上大约两小时的人，自述健康状况更好、压力更小。对许多城市家庭来说，国家公园是他们能到达的最大一片绿。对于在屏幕与车流中长大的孩子，这也许是他们唯一能听见真正安静的地方。一些公园还为学童开设免费巴士日。"}, {"en": "But popularity brings \u003cspan class=\"kw\" data-ipa=\"ˈpreʃər\" data-def=\"压力\"\u003epressure\u003c/span\u003e. Yellowstone receives about 4.5 million visitors a year, and in summer its roads can look like a city street. Rubbish, noise and illegal camping damage the very things people come to see. Rangers say the biggest problem is not the number of visitors but the way they behave. Simple things help: shuttle buses, timed tickets and clear signs.", "zh": "但受欢迎也带来压力。黄石每年接待约四百五十万游客，夏天园内的道路看起来就像城市街道。垃圾、噪音和违规露营，破坏的恰恰是人们前来看的东西。巡护员说，最大的问题不是游客数量，而是他们的行为方式。一些简单的办法有帮助：接驳巴士、分时门票和清晰的标识。"}, {"en": "Money matters too. In some African countries, tourism is now the main \u003cspan class=\"kw\" data-ipa=\"ˈɪnkʌm\" data-def=\"收入\"\u003eincome\u003c/span\u003e of villages near the parks. A lion that is alive earns more than a lion that is shot, and that simple fact saves thousands of animals every year. Still, every park must find a \u003cspan class=\"kw\" data-ipa=\"ˈbæləns\" data-def=\"平衡\"\u003ebalance\u003c/span\u003e: too many rules and people stop coming; too few and the place is ruined.", "zh": "钱也很重要。在一些非洲国家，旅游业如今是公园周边村庄的主要收入来源。一头活着的狮子比一头被射杀的狮子更赚钱，而这个简单的事实每年救下成千上万只动物。不过，每座公园都必须找到平衡：规矩太多，人们就不来了；规矩太少，这个地方就毁了。"}, {"en": "A national park is often called a gift from the past. It is better described as a loan from the future. The people who created Yellowstone could not imagine 4.5 million visitors, but they understood one simple thing: some land should never be sold, because it belongs to everyone, including those not yet born.", "zh": "人们常说国家公园是来自过去的礼物。更准确的说法是，它是一笔来自未来的贷款。创建黄石的人无法想象四百五十万游客，但他们懂得一件简单的事：有些土地永远不该被出售，因为它属于每一个人，包括那些尚未出生的人。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["How Yellowstone was built and managed in its early years.", "Why national parks matter and what they have to balance.", "How tourism earns money for villages in African countries.", "Why city children need more green spaces near their homes."], "answer": 1, "explain": "全文先讲国家公园的起源（黄石），再讲三重意义：保护物种、服务公众健康、带动当地收入，最后落到“平衡”与“向未来借来的土地”，所以 B 最全面。A 只覆盖第一段，C 只覆盖第七段，D 只覆盖第五段。"}, {"q": "According to the passage, what happened in Yellowstone after wolves were brought back in 1995?", "options": ["Deer numbers rose quickly along the rivers.", "The park was closed to visitors for several years.", "Trees grew again and even the rivers changed.", "Rangers began to feed deer in the valley."], "answer": 2, "explain": "第三段明确写道：狼回归后树木重新生长、鸟儿回来、连河道都变得更直，故选 C。文中说没有狼时鹿啃食小树，并非鹿数量激增，A 错；B、D 文中均未提及。"}, {"q": "What can be inferred about tourism near some African national parks?", "options": ["It has become the only job for local people.", "It gives local people a reason to keep wild animals alive.", "It has made lions more dangerous than before.", "It brings very little money to the villages."], "answer": 1, "explain": "第七段说“一头活着的狮子比一头被射杀的狮子更赚钱”，因而每年救下大量动物，可推知旅游让当地人有了保护野生动物的经济动机，B 正确。文中只说 tourism 是主要收入之一，并未说是唯一职业，A 过度推断；C、D 与原文相反或无依据。"}, {"q": "The phrase 'a loan from the future' in the last paragraph suggests that a national park is ______.", "options": ["something taken from nature and never given back", "money that future generations will have to pay back", "something we hold for a time and must pass on", "a place that will finally be sold to private owners"], "answer": 2, "explain": "把国家公园比作“来自未来的贷款”，意思是它不属于我们这一代人，我们只是暂时保管，必须完好地传给后代，C 最贴切。A 与“属于每个人”矛盾；B 把比喻误解为金钱债务；D 与全文“永不售卖”的观点相反。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

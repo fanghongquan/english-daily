@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Two Hours on a Wet Saturday: What Volunteers Really Take Home</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 539 词，围绕“做志愿者的收获”展开，从健康、技能、视角、社交与边界感等角度说明志愿服务的真实回报，含 6 个 CET-4 核心词，句子难度中等，适合四级阅读训练。">
+<meta property="og:title" content="Two Hours on a Wet Saturday: What Volunteers Really Take Home">
+<meta property="og:description" content="本文约 539 词，围绕“做志愿者的收获”展开，从健康、技能、视角、社交与边界感等角度说明志愿服务的真实回报，含 6 个 CET-4 核心词，句子难度中等，适合四级阅读训练。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-11-28", "level": "CET-4", "title": "Two Hours on a Wet Saturday: What Volunteers Really Take Home", "title_zh": "湿漉漉的周六，两小时：志愿者真正带回家的是什么", "intro_zh": "本文约 539 词，围绕“做志愿者的收获”展开，从健康、技能、视角、社交与边界感等角度说明志愿服务的真实回报，含 6 个 CET-4 核心词，句子难度中等，适合四级阅读训练。", "paragraphs": [{"en": "At nine o'clock on a wet Saturday morning, the small kitchen of a community centre is already busy. Six volunteers are packing hot meals into boxes. By eleven, forty of those boxes will sit on the doorsteps of older people who live alone. Nobody in the room is paid, and most of them give up only two hours a week — yet almost all of them say they get more back than they give.", "zh": "一个湿漉漉的周六早上九点，社区中心的小厨房已经忙了起来。六名志愿者正把热饭菜装进餐盒。到十一点，其中四十个餐盒会出现在独居老人的家门口。屋里没有一个人是拿报酬的，而且大多数人每周只抽出两个小时——然而几乎所有人都说，他们得到的比付出的更多。"}, {"en": "The first surprise is how ordinary the work is. Volunteers rarely save the world; they take a \u003cspan class=\"kw\" data-ipa=\"ʃɪft\" data-def=\"班次；轮班\"\u003eshift\u003c/span\u003e at a food bank, read aloud in a hospital ward, or repair bicycles for children in the neighbourhood. Researchers who study volunteering say these small, repeated tasks matter most, because they are exactly what a small organisation can plan around. A hero who appears once is less useful than a helper who comes back.", "zh": "第一个意外发现是：这份工作其实很平常。志愿者很少在拯救世界；他们是在食物救助站值一个班，在病房里给人朗读，或者为社区里的孩子修自行车。研究志愿服务的学者说，正是这些细小而重复的任务最重要，因为它们恰恰是一个小机构能够安排和依靠的东西。出现一次的英雄，不如一个会再回来的帮手。"}, {"en": "The second surprise is physical. A large study of Americans over fifty found that people who volunteered about a hundred hours a year reported better health than those who did not, and the effect was strongest among those who volunteered mainly to help others rather than to feel better themselves. Sitting at home and worrying, it seems, is harder on the body than standing up and doing something.", "zh": "第二个意外发现与身体有关。一项针对五十岁以上美国人的大型研究发现，每年志愿服务约一百小时的人，自评健康状况好于不做志愿服务的人；而且这种效应在那些主要为帮助他人、而非为让自己感觉更好而做志愿的人身上最明显。看来，坐在家里发愁，比站起来做点事情更伤身体。"}, {"en": "There are practical gains too. Ask Lin, a nineteen-year-old student who spends Sunday mornings teaching older people to use a smartphone. In three months she has learned to explain a password reset six different ways, to repeat herself without irritation, and to be \u003cspan class=\"kw\" data-ipa=\"rɪˈlaɪəbl\" data-def=\"可靠的；可信赖的\"\u003ereliable\u003c/span\u003e: she is expected at ten, and someone is waiting by the door. Employers notice this. Two hours a week for a year is a hundred hours of real practice in listening, planning and staying calm.", "zh": "还有实实在在的收益。问问林吧，她是一名十九岁的学生，每周日上午教老人使用智能手机。三个月里，她学会了用六种不同方式解释如何重设密码，学会了不厌其烦地重复，也学会了做到可靠：大家十点等着她，有人已经在门口等候。雇主会注意到这一点。每周两小时，坚持一年，就是一百小时关于倾听、安排和保持冷静的真实练习。"}, {"en": "Perhaps the most lasting reward is \u003cspan class=\"kw\" data-ipa=\"pərˈspektɪv\" data-def=\"视角；看问题的角度\"\u003eperspective\u003c/span\u003e. Volunteers see parts of a city that most of us never visit — the back room of a food bank, the corridor of a nursing home, the flat where a disabled man has waited three weeks for a simple repair. That knowledge is not comfortable. But it quietly changes what a person notices, and what they are willing to complain about.", "zh": "或许最持久的回报是视角。志愿者会看到一座城市里我们大多数人从不去的地方——食物救助站的后屋、养老院的走廊、一位残障人士为一次简单的维修等了三周的那间公寓。这样的认识并不令人舒服，但它会悄悄改变一个人注意到什么，以及他愿意为什么而抱怨。"}, {"en": "Volunteering also answers a quieter problem. Loneliness among young adults has risen sharply in the past decade, and a shared task is one of the easiest ways to meet people without the pressure of a party. You talk about boxes and labels first. Friendship arrives later, sideways, and it tends to last.", "zh": "志愿服务还回应了一个更安静的问题。过去十年里，年轻人的孤独感急剧上升，而共同完成一项任务，是在没有聚会那种压力的情况下认识他人最容易的方式之一。你们先聊餐盒和标签，友谊后来才到，是侧着身子进来的，而且往往更持久。"}, {"en": "None of this means saying yes to everything. A \u003cspan class=\"kw\" data-ipa=\"ˈbɜːrdn\" data-def=\"负担；重担\"\u003eburden\u003c/span\u003e that never ends drives people away: studies of charities find that unclear tasks and a lack of training are the main reasons volunteers stop. Good programmes ask how many hours you can \u003cspan class=\"kw\" data-ipa=\"kəˈmɪt\" data-def=\"投入；承诺（时间、精力）\"\u003ecommit\u003c/span\u003e to, not how many hours you have. Two hours, kept honestly, beats twenty hours that end in silence.", "zh": "这一切并不意味着对什么都说“好”。一个永远卸不下的负担会把人赶走：对慈善机构的研究发现，任务不清、缺乏培训是志愿者退出的主要原因。好的项目问的是你能投入几个小时，而不是你有多少个小时。老老实实守住的两小时，胜过最后悄无声息的二十小时。"}, {"en": "So the honest answer to 'what do you get?' is not a number. You get an \u003cspan class=\"kw\" data-ipa=\"əˈwernəs\" data-def=\"意识；认识\"\u003eawareness\u003c/span\u003e of how your own street works, a few skills you can name out loud, and the steady confidence that comes from being expected somewhere at ten o'clock. Start small: one task, one afternoon, one name on a list. The return is rarely loud. It is simply there, week after week.", "zh": "所以，对“你能得到什么”这个问题的诚实回答并不是一个数字。你得到的是一种对自家这条街如何运转的意识，几个能大声说出来的技能，以及那种因为十点钟有人在某处等着你而产生的稳定信心。从小处开始：一个任务、一个下午、名单上的一个名字。回报很少喧哗，它只是安安静静地在那里，一周又一周。"}], "questions": [{"q": "What is the passage mainly about?", "options": ["Why small charities often fail to keep their volunteers.", "The practical and personal gains that volunteering brings to the volunteer.", "How a community kitchen prepares hot meals for older people.", "The rising cost of looking after people who live alone."], "answer": 1, "explain": "主旨题。全文从健康、技能、视角、社交关系和边界感等角度说明“做志愿者能收获什么”，第一段即点明“get more back than they give”，故答案为 B。A、C、D 都只是文中零散细节或未提及的内容。"}, {"q": "According to the study mentioned in paragraph 3, the health benefit was strongest among people who volunteered mainly to", "options": ["spend more time outdoors", "help other people", "feel better about themselves", "work more than a hundred hours a year"], "answer": 1, "explain": "细节题。第三段明确指出效应“strongest among those who volunteered mainly to help others rather than to feel better themselves”，即为帮助他人而做志愿的人，故选 B。注意 C 与原文正好相反。"}, {"q": "What does the writer suggest by saying 'A hero who appears once is less useful than a helper who comes back'?", "options": ["Volunteers should avoid tasks that look too difficult.", "Organisations depend more on steady, repeated help than on one-time effort.", "Heroes are not welcome in small community groups.", "Volunteers should come back every single day."], "answer": 1, "explain": "推断题。该句出现在第二段，前文说小机构能依靠的正是那些细小而重复的任务，因此作者强调“可靠、持续出现”比“一次性的壮举”更有价值，B 最贴切。D 过度推断，文中建议的是每周两小时这样的可持续投入。"}, {"q": "In paragraph 5, the word 'perspective' is closest in meaning to", "options": ["a way of understanding things gained from experience", "a detailed plan for the future", "a strong feeling of pity for others", "an official rule of a charity"], "answer": 0, "explain": "词义题。第五段说志愿者看到了城市中别人看不到的部分，这种认识“quietly changes what a person notices”，可见 perspective 指“由经历形成的看待事物的角度”，故选 A。B、C、D 均与该词在此处的含义无关。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

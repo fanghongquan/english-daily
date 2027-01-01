@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Pocket Parks and Rooftop Farms: Small Green Spaces, Big City Impact</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约836词，含6个重点词，难度适中，适合CET-4水平。">
+<meta property="og:title" content="Pocket Parks and Rooftop Farms: Small Green Spaces, Big City Impact">
+<meta property="og:description" content="本文约836词，含6个重点词，难度适中，适合CET-4水平。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-08-20", "level": "CET-4", "title": "Pocket Parks and Rooftop Farms: Small Green Spaces, Big City Impact", "title_zh": "袖珍公园和屋顶农场：小绿色空间，城市大影响", "intro_zh": "本文约836词，含6个重点词，难度适中，适合CET-4水平。", "paragraphs": [{"en": "In many modern cities, buildings of steel and \u003cspan class=\"kw\" data-ipa=\"ˈkɑːnkriːt\" data-def=\"混凝土\"\u003econcrete\u003c/span\u003e seem to spread endlessly. As people walk through busy streets, they often look for a place to escape the noise and enjoy some peace. Green spaces in cities are not just decorative; they play a vital role in improving the quality of urban life. From tiny pocket parks to green rooftop farms, these natural areas offer residents a chance to reconnect with the environment. In recent years, more city planners have begun to recognize that even small patches of green can bring huge benefits to physical health, mental relaxation, and social connection. This article explores how these 'green oases' are changing the face of our cities.", "zh": "在许多现代城市，钢铁和混凝土的建筑似乎无尽地延伸。当人们走过繁忙的街道时，他们常常寻找一个逃离噪音、享受宁静的地方。城市中的绿色空间不仅仅是装饰性的；它们在提高城市生活质量方面发挥着至关重要的作用。从袖珍公园到绿色屋顶农场，这些自然区域为居民提供了重新与自然联系的机会。近年来，越来越多的城市规划者开始认识到，即使是一小块绿色也能为身体健康、心理放松和社会联系带来巨大好处。本文探讨了这些“绿色绿洲”如何改变我们城市的面貌。"}, {"en": "One of the most successful ideas in urban design is the \u003cspan class=\"kw\" data-ipa=\"ˈpɑːkɪt\" data-def=\"袖珍的，小型的\"\u003epocket\u003c/span\u003e park. A pocket park is a small public green space, often no larger than a tennis court. It can be tucked between buildings, on a street corner, or even in an empty lot. New York City's Paley Park, opened in 1967, is a classic example. It occupies only about 390 square meters, yet it attracts thousands of visitors every day. With a famous waterfall wall and a few trees, the park offers a cool and calm break from the hot, noisy streets. Such small spaces prove that size does not matter when it comes to creating a pleasant environment.", "zh": "城市设计中最成功的概念之一是袖珍公园。袖珍公园是小型公共绿色空间，通常不超过一个网球场大小。它可以藏于建筑物之间、街角，甚至荒地。纽约市的佩利公园于1967年开放，是一个经典范例。它仅占地约390平方米，却每天吸引数千名游客。公园内有一座著名的瀑布墙和几棵树，为炎热嘈杂的街道提供了一个凉爽宁静的休息之所。这样的小空间证明，在营造宜人环境方面，大小并不重要。"}, {"en": "Beyond pocket parks, cities have started to use rooftops and walls to grow plants. Rooftop farms have become popular in places like Brooklyn, New York. The Brooklyn Grange is a rooftop farm that covers about 10,000 square meters. It produces more than 22 tons of fresh vegetables and herbs every year. In addition, \u003cspan class=\"kw\" data-ipa=\"ˈvɜːrtɪkl\" data-def=\"垂直的\"\u003evertical\u003c/span\u003e gardens are an eye-catching way to add greenery to tall buildings. By covering walls with climbing plants or special panels, these gardens reduce heat, improve air quality, and look beautiful. For example, the Bosco Verticale in Milan is a pair of residential towers covered with nearly 800 trees and thousands of plants. It is like a 'vertical forest' that helps to clean the air and provide habitats for birds.", "zh": "除了袖珍公园，城市已开始利用屋顶和墙壁来种植植物。屋顶农场在纽约布鲁克林等地变得流行。布鲁克林农场是一个占地约一万平方米的屋顶农场，每年生产超过22吨新鲜蔬菜和草药。此外，垂直花园是为高层建筑增添绿意的引人注目的方式。通过用攀爬植物或特殊面板覆盖墙壁，这些花园可以降低热量，改善空气质量，看起来也很漂亮。例如，米兰的“垂直森林”是一对覆盖着近800棵树和数千株植物的住宅塔楼，就像一座“垂直森林”，有助于净化空气并为鸟类提供栖息地。"}, {"en": "Another exciting trend is turning \u003cspan class=\"kw\" data-ipa=\"əˈbændənd\" data-def=\"被遗弃的\"\u003eabandoned\u003c/span\u003e infrastructure into green public spaces. The High Line in New York City is a perfect example. It was once an elevated railway used to move goods, but it had been empty for decades. Instead of tearing it down, city residents and designers worked together to transform it into a beautiful walking path with native plants. Today, more than seven million people visit the High Line each year. This project not only preserves a piece of history but also creates a long green belt through the busy city. Similar projects have appeared in other cities, showing that unused spaces can have a second life.", "zh": "另一个激动人心的趋势是将废弃的基础设施改造成绿色公共空间。纽约的高线公园是一个完美的例子。它曾经是一条用于运输货物的高架铁路，但已经空置了几十年。居民和设计师没有拆除它，而是合作将其改造成一条种满本地植物的美丽步行道。如今，每年有超过七百万游客参观高线公园。这个项目不仅保留了一段历史，还在繁忙城市中创造了一条长长的绿色地带。类似项目已出现在其他城市，表明未使用的空间可以有第二次生命。"}, {"en": "Community gardens serve as more than just places to grow food. They bring neighbors together and create a sense of belonging. In many cities, people can rent a small plot of land to grow flowers, vegetables, and herbs. The garden becomes a social center where children learn about nature, elderly people share their wisdom, and new friends meet. For example, a study in Chicago found that neighborhoods with community gardens had lower crime rates. Another study showed that gardening can reduce stress and improve mood. The scent of \u003cspan class=\"kw\" data-ipa=\"ˈfreɪɡrənt\" data-def=\"芬芳的\"\u003efragrant\u003c/span\u003e herbs and the sight of colorful flowers make these gardens a true delight for the senses.", "zh": "社区花园不仅仅是种植食物的地方。它们把邻居聚在一起，创造归属感。在许多城市，人们可以租一小块地来种植花卉、蔬菜和草药。花园成为社交中心，孩子们学习自然知识，老人分享智慧，新朋友们相遇。例如，芝加哥的一项研究发现，有社区花园的社区犯罪率更低。另一项研究表明，园艺可以减轻压力，改善情绪。芬芳药草的香气和五彩花朵的景象使这些花园成为感官的极大享受。"}, {"en": "The environmental benefits of urban green spaces are impressive. Trees and plants absorb rainwater, reduce the heat island effect, and filter pollutants from the air. In summer, a shaded street can be several degrees cooler than a bare concrete road. Moreover, green spaces can produce food that is healthy and sustainable. Urban farmers \u003cspan class=\"kw\" data-ipa=\"ˈhɑːrvɪst\" data-def=\"收获\"\u003eharvest\u003c/span\u003e fresh vegetables and fruits just steps away from where people live, cutting the need for long-distance transport. A study from the University of Michigan estimated that a small green space can absorb hundreds of kilograms of carbon dioxide each year. These are simple, local solutions to global environmental problems.", "zh": "城市绿色空间的环境效益令人惊叹。树木和植物吸收雨水，减少热岛效应，并过滤空气中的污染物。在夏天，一条有树荫的街道可能比光秃秃的混凝土道路凉爽好几度。此外，绿色空间可以生产健康且可持续的食物。城市农民就在居民生活几步之外的地方收获新鲜蔬菜和水果，减少了对长途运输的需求。密歇根大学的一项研究估计，一小片绿色空间每年可以吸收数百公斤的二氧化碳。这些都是解决全球环境问题的简单而本地的方案。"}, {"en": "Cities are also building green corridors to link these scattered patches. In Singapore, a network of park connectors now covers over 300 kilometers, allowing people to walk or cycle through lush greenery across the island. Such connected green spaces help animals move safely and make it easier for residents to enjoy nature every day. The idea is simple: by joining small green areas together, a city can create a much larger living environment for both people and wildlife.", "zh": "城市也在建设绿色走廊来连接这些分散的绿色区域。在新加坡，一个公园连接网络现已覆盖超过300公里，让人们可以穿过郁郁葱葱的绿色植物步行或骑行全岛。这种连接的绿色空间有助于动物安全移动，也方便居民每天享受自然。理念很简单：通过将小片绿地区域连接在一起，城市可以为人类和野生动物创造一个更大的生活环境。"}, {"en": "Urban green spaces are no longer a luxury; they are a necessity for sustainable cities. Whether it is a pocket park, a rooftop farm, or a community garden, every small patch of green counts. These spaces improve physical health, boost mental well-being, strengthen social ties, and help the planet. As more people move into cities, we must find creative ways to integrate nature into our daily environment. Let us plant more trees, support local gardens, and value the beauty of green in the concrete world. In the end, a city with green spaces is a city with heart.", "zh": "城市绿色空间不再是一种奢侈品，而是可持续城市的需要。无论是袖珍公园、屋顶农场还是社区花园，每一小块绿色都重要。这些空间改善身体健康，提升心理健康，加强社会联系，并帮助地球。随着更多人搬入城市，我们必须找到创造性的方法将自然融入我们的日常环境。让我们种植更多树木，支持本地花园，并珍视混凝土世界中的绿色之美。最终，一个拥有绿色空间的城市是一个有灵魂的城市。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Urban green spaces are expensive and hard to build.", "Small green spaces can greatly improve urban life and the environment.", "New York City has the best green spaces in the world.", "People should move to the countryside to enjoy nature."], "answer": 1, "explain": "主旨题。文章通篇讲口袋公园、屋顶农场等小型绿色空间如何改善城市生活质量、环境和社会联系，所以B正确。A错误，文中强调小而有效；C过于具体；D未提及。"}, {"q": "Which of the following is TRUE about the High Line in New York?", "options": ["It was originally a street for cars.", "It was built recently and never used.", "It was an old railway that has now become a walking path.", "It is a rooftop farm in Brooklyn."], "answer": 2, "explain": "细节题。第四段明确指出高线公园曾是一条废弃的高架铁路，后被改造为步行道，所以C正确。A、B、D均与原文不符。"}, {"q": "What does the author imply about community gardens?", "options": ["They mainly provide space for elderly people to exercise.", "They can help reduce crime and bring neighbors together.", "They are only useful for growing food.", "They cost a lot of money to build."], "answer": 1, "explain": "推断题。第五段提到社区花园让邻居们聚在一起，且芝加哥研究显示有社区花园的社区犯罪率更低，所以B正确。A“主要为老年人锻炼”未提及；C“只对种食物有用”与原文矛盾；D“花费很多钱”未提及。"}, {"q": "The word 'tucked' in Paragraph 2 is closest in meaning to:", "options": ["hidden or placed snugly", "taken away", "decorated", "torn down"], "answer": 0, "explain": "词义题。tucked在原文中描述公园“藏于”建筑之间，意为“隐藏/安置在舒服的地方”，A最接近。B拿走；C装饰；D拆掉。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

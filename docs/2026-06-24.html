@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Tea Traditions Across Continents: From Japanese Matcha to Moroccan Mint</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约639词，介绍世界各地独特的茶文化，包括中国、日本、印度、英国、摩洛哥等地的饮茶习俗和历史。">
+<meta property="og:title" content="Tea Traditions Across Continents: From Japanese Matcha to Moroccan Mint">
+<meta property="og:description" content="本文约639词，介绍世界各地独特的茶文化，包括中国、日本、印度、英国、摩洛哥等地的饮茶习俗和历史。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-06-24", "level": "CET-4", "title": "Tea Traditions Across Continents: From Japanese Matcha to Moroccan Mint", "title_zh": "各大洲的茶传统：从日本抹茶到摩洛哥薄荷茶", "intro_zh": "本文约639词，介绍世界各地独特的茶文化，包括中国、日本、印度、英国、摩洛哥等地的饮茶习俗和历史。", "paragraphs": [{"en": "Tea is more than just a drink; it is a \u003cspan class=\"kw\" data-ipa=\"/ˌsɪmbl/\" data-def=\"象征\"\u003esymbol\u003c/span\u003e of hospitality and a way of life for billions. Originating in China over 4,000 years ago, tea has spread to every corner of the globe, adapting to local tastes and customs. From the \u003cspan class=\"kw\" data-ipa=\"/ˈsɛrəˌmɑni/\" data-def=\"仪式\"\u003eceremony\u003c/span\u003e in Japan to the bustling tea stalls in India, each culture has its own unique way of preparing and enjoying this ancient brew. Let's take a journey through some of the world's most fascinating tea traditions.", "zh": "茶不仅仅是一种饮品；对于数十亿人来说，它是好客的象征和一种生活方式。茶起源于四千多年前的中国，已传播到全球每个角落，并适应当地的口味和习俗。从日本的茶道仪式到印度熙熙攘攘的茶摊，每种文化都有自己独特的方式来冲泡和享用这种古老的饮品。让我们踏上旅程，探索一些世界上最迷人的茶传统。"}, {"en": "In China, tea is deeply rooted in daily life. The Chinese have a saying: 'Better to be deprived of food for three days than of tea for one.' There are many \u003cspan class=\"kw\" data-ipa=\"/vaɪˈriəti/\" data-def=\"品种\"\u003evarieties\u003c/span\u003e, such as green, black, oolong, and pu'er. The traditional Chinese tea ceremony, known as 'gongfu cha', emphasizes the \u003cspan class=\"kw\" data-ipa=\"/ˈkwa:ləti/\" data-def=\"质量\"\u003equality\u003c/span\u003e of the leaves and the skill of the brewer. Tea is often consumed during meals or when hosting guests, and it is believed to have health benefits, including aiding \u003cspan class=\"kw\" data-ipa=\"/daɪˈdʒɛstʃən/\" data-def=\"消化\"\u003edigestion\u003c/span\u003e and reducing stress.", "zh": "在中国，茶深深植根于日常生活。中国有句俗语：'宁可三日无粮，不可一日无茶。'茶叶有许多品种，如绿茶、红茶、乌龙茶和普洱茶。传统的中国茶道称为'功夫茶'，强调茶叶的品质和冲泡者的技艺。人们常在用餐时或待客时饮茶，并相信茶有益健康，包括帮助消化和减轻压力。"}, {"en": "Japan has elevated tea preparation to an art form. The Japanese tea ceremony, called 'chanoyu', is a highly \u003cspan class=\"kw\" data-ipa=\"/ˈrɪtʃuəl/\" data-def=\"仪式\"\u003eritualized\u003c/span\u003e practice that involves the preparation and presentation of matcha, a powdered green tea. Every movement, from the way the tea bowl is held to the whisking of the tea, is performed with \u003cspan class=\"kw\" data-ipa=\"/ˈpreʒər/\" data-def=\"精确\"\u003eprecision\u003c/span\u003e. The ceremony is not just about drinking tea; it is about finding beauty in simplicity and achieving a moment of \u003cspan class=\"kw\" data-ipa=\"/ˈpiːs/\" data-def=\"平静\"\u003epeace\u003c/span\u003e. Matcha is also used in modern foods like lattes and desserts.", "zh": "日本将茶的制备提升为一种艺术形式。日本茶道称为'茶汤'，是一种高度仪式化的实践，涉及抹茶（一种粉末状绿茶）的制备和呈现。从捧茶杯的方式到搅茶的动作，每一个动作都精准地完成。茶道不仅仅关乎饮茶；它是在简单中发现美，获得片刻的平静。抹茶也用于现代食品中，如拿铁和甜点。"}, {"en": "In India, tea is a part of everyday life and is often sold by street vendors called 'chai wallahs'. The most popular type is masala chai, a \u003cspan class=\"kw\" data-ipa=\"/ˈspaɪsi/\" data-def=\"辛辣的\"\u003espicy\u003c/span\u003e blend of black tea, milk, sugar, and spices like cardamom, ginger, and cinnamon. India is one of the world's largest tea producers, with famous regions like Darjeeling and Assam. Tea is often offered to guests as a sign of \u003cspan class=\"kw\" data-ipa=\"/hɑˈspɪtəli/\" data-def=\"好客\"\u003ehospitality\u003c/span\u003e, and the \u003cspan class=\"kw\" data-ipa=\"/ˈærəmə/\" data-def=\"香气\"\u003earoma\u003c/span\u003e of chai is a familiar scent in Indian homes and markets.", "zh": "在印度，茶是日常生活的一部分，通常由称为'茶瓦拉'的街头小贩出售。最流行的品种是马萨拉茶，一种由红茶、牛奶、糖和香料如小豆蔻、生姜和肉桂混合而成的辛辣饮品。印度是世界上最大的茶叶生产国之一，拥有著名的大吉岭和阿萨姆等产区。茶通常作为好客的象征提供给客人，而柴茶的香气是印度家庭和市场里熟悉的味道。"}, {"en": "Across the Atlantic, the United Kingdom has a long-standing love affair with tea. Afternoon tea, a \u003cspan class=\"kw\" data-ipa=\"/ˈtrædɪʃən/\" data-def=\"传统\"\u003etradition\u003c/span\u003e introduced in the 1840s, involves serving tea along with finger sandwiches, scones, and cakes. The British typically drink black tea with milk and sometimes sugar. Tea breaks are a common practice in workplaces, providing a moment to \u003cspan class=\"kw\" data-ipa=\"/rɪˈlæks/\" data-def=\"放松\"\u003erelax\u003c/span\u003e and socialize. The UK consumes about 60 billion cups of tea per year, making it one of the world's top tea-drinking nations.", "zh": "跨过大西洋，英国对茶有着悠久的喜爱。下午茶是19世纪40年代引入的传统，包括茶以及手指三明治、司康饼和蛋糕。英国人通常喝加牛奶、有时加糖的红茶。在工作场所，茶歇是一种常见做法，提供片刻的放松和社交。英国每年消费约600亿杯茶，使其成为世界顶级饮茶国之一。"}, {"en": "In North Africa, particularly Morocco, mint tea is a \u003cspan class=\"kw\" data-ipa=\"/ˈstɛipl/\" data-def=\"主食\"\u003estaple\u003c/span\u003e of hospitality. Known as 'atay', it is made by steeping green tea with fresh mint leaves and a generous amount of sugar. The tea is poured from a height to create a frothy top, a skill that hosts \u003cspan class=\"kw\" data-ipa=\"/prəˈfaɪl/\" data-def=\"自豪地展示\"\u003eproudly\u003c/span\u003e display. Sharing mint tea is a social \u003cspan class=\"kw\" data-ipa=\"/ˈrɪtʃuəl/\" data-def=\"仪式\"\u003eritual\u003c/span\u003e that strengthens bonds between family and friends. It is customary to serve three glasses, each with a different flavor strength.", "zh": "在北非，特别是摩洛哥，薄荷茶是好客的主食。它被称为'阿泰'，由绿茶与新鲜薄荷叶和大量糖浸泡而成。茶从高处倒出以形成泡沫顶层，这是主人自豪展示的技巧。分享薄荷茶是一种社交仪式，能加强家人和朋友之间的联系。按惯例要敬三杯，每一杯的味道浓度都不同。"}, {"en": "Russia has its own unique tea culture, centered around the 'samovar', a metal container used to boil water for tea. Russian tea is typically strong black tea, often served in a glass with a metal holder called a 'podstakannik'. Tea is commonly accompanied by jam, sweets, or \u003cspan class=\"kw\" data-ipa=\"/ˈbeɪkəri/\" data-def=\"糕点\"\u003epastries\u003c/span\u003e. The tradition of tea drinking in Russia dates back to the 17th century and is associated with warmth and \u003cspan class=\"kw\" data-ipa=\"/ˈkʌmfərt/\" data-def=\"舒适\"\u003ecomfort\u003c/span\u003e, especially during long, cold winters.", "zh": "俄罗斯有其独特的茶文化，以'萨摩瓦尔'为中心，这是一种用于烧水的金属容器。俄罗斯茶通常是浓红茶，常装在带有金属杯托的玻璃杯中饮用。茶通常配以果酱、糖果或糕点。俄罗斯的饮茶传统可追溯到17世纪，与温暖和舒适联系在一起，尤其在漫长寒冷的冬季。"}, {"en": "Despite their differences, all tea cultures share a common theme: tea brings people together. Whether it's a formal Japanese ceremony or a casual chat over a cup of chai, tea creates a moment of connection. In our fast-paced world, taking time to prepare and enjoy tea can be a simple but powerful way to slow down and \u003cspan class=\"kw\" data-ipa=\"/əˈpriʃiˌeɪt/\" data-def=\"欣赏\"\u003eappreciate\u003c/span\u003e the present. So next time you sip your favorite brew, remember that you are part of a global \u003cspan class=\"kw\" data-ipa=\"/ˈkʌltʃər/\" data-def=\"文化\"\u003eculture\u003c/span\u003e that has been evolving for millennia.", "zh": "尽管存在差异，所有茶文化都有一个共同主题：茶将人们聚在一起。无论是正式的日本茶道，还是喝一杯柴茶时的随意聊天，茶创造了连接的片刻。在我们快节奏的世界里，花时间准备和享用茶可以是一种简单却强大的方式，让我们慢下来并欣赏当下。因此，下次你啜饮最喜欢的茶饮时，请记住，你是全球文化的一部分，这种文化已经演变了数千年。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Tea is only popular in Asia.", "Different cultures have unique tea traditions that share a common theme of bringing people together.", "The British drink the most tea in the world.", "Tea ceremonies are only practiced in Japan."], "answer": 1, "explain": "主旨题。文章介绍了中国、日本、印度、英国、摩洛哥、俄罗斯等地的茶文化，最后一段总结茶将人们聚在一起，因此选项B正确。"}, {"q": "According to the passage, which country is famous for masala chai?", "options": ["China", "Japan", "India", "Morocco"], "answer": 2, "explain": "细节题。根据第四段，印度最流行的茶是masala chai，因此选C。"}, {"q": "What does the word 'staple' (paragraph 6) most likely mean?", "options": ["A type of food that is rarely eaten.", "A basic or important food item that is regularly consumed.", "A special dish for celebrations only.", "A drink that is not common."], "answer": 1, "explain": "词义题。staple在文中指“主食”，即日常基本消费的食物，这里指薄荷茶是摩洛哥好客的主食，因此选B。"}, {"q": "What can be inferred about the Japanese tea ceremony from the passage?", "options": ["It is a casual activity without rules.", "It focuses on speed and efficiency.", "Every movement is done with care and precision.", "It is only for special occasions."], "answer": 2, "explain": "推断题。根据第三段，日本茶道高度仪式化，每个动作都精准完成，因此可推断出每个动作都小心精确，选C。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Hiding in Plain Sight: Two New Stick Insects Found in Australian Gardens and Rainforests</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 517 词，难度适合 CET-4 水平。文章介绍研究人员在澳大利亚的花园与雨林环境中发现了两种大型竹节虫新种，其中一种的卵带有独特的“盖子”，另有一种过去被合并的竹节虫被重新确认为独立物种。">
+<meta property="og:title" content="Hiding in Plain Sight: Two New Stick Insects Found in Australian Gardens and Rainforests">
+<meta property="og:description" content="本文约 517 词，难度适合 CET-4 水平。文章介绍研究人员在澳大利亚的花园与雨林环境中发现了两种大型竹节虫新种，其中一种的卵带有独特的“盖子”，另有一种过去被合并的竹节虫被重新确认为独立物种。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-09-22", "level": "CET-4", "title": "Hiding in Plain Sight: Two New Stick Insects Found in Australian Gardens and Rainforests", "title_zh": "藏在眼前：澳大利亚的花园与雨林里发现两种大型竹节虫新种", "intro_zh": "本文约 517 词，难度适合 CET-4 水平。文章介绍研究人员在澳大利亚的花园与雨林环境中发现了两种大型竹节虫新种，其中一种的卵带有独特的“盖子”，另有一种过去被合并的竹节虫被重新确认为独立物种。", "paragraphs": [{"en": "Australia is famous for its wildlife, but even its best-known areas can still hold surprises. Scientists working on a group of large stick insects have \u003cspan class=\"kw\" data-ipa=\"dɪˈskʌvər\" data-def=\"发现\"\u003ediscovered\u003c/span\u003e two kinds that were not known before. Some of these insects were not hiding in a faraway desert; they were living close to people, in ordinary gardens and in rainforest places that have been studied for many years.", "zh": "澳大利亚以野生动物闻名，但即便是它最知名的地区，也仍然可能藏着意外。研究一类大型竹节虫的科学家发现了两种此前不为人知的竹节虫。其中一些虫子并不是藏在遥远的沙漠里，而是生活在离人很近的地方——普通的花园，以及已被研究多年的雨林地带。"}, {"en": "Stick insects are experts at looking like plants. Their long, thin bodies copy the shape of twigs, and their brown or green colours blend into the leaves and branches around them. Most of them feed on leaves and move mainly at night, which makes them hard to spot. As a result, a new \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e may live quietly in a place for years before anyone notices it.", "zh": "竹节虫是“伪装成植物”的高手。它们细长的身体模仿树枝的形状，棕色或绿色的体色溶入周围的枝叶之中。它们大多以叶子为食，主要在夜间活动，因此很难被发现。正因如此，一个新物种可能在一个地方安静地生活多年，才终于被人注意到。"}, {"en": "To sort out these insects, researchers at the University of Sydney \u003cspan class=\"kw\" data-ipa=\"rɪˈvaɪz\" data-def=\"修订；重新审查\"\u003erevised\u003c/span\u003e the Australian members of a group called Anchiale. This group had not been studied closely for a long time, and the old records were mixed together. The team compared body shapes, colours and other physical features, and worked to \u003cspan class=\"kw\" data-ipa=\"aɪˈdentɪfaɪ\" data-def=\"辨认；确定\"\u003eidentify\u003c/span\u003e which insects truly belong together.", "zh": "为了理清这些昆虫，悉尼大学的研究人员重新审查了一个名为 Anchiale 的类群在澳大利亚的成员。这个类群长期没有得到细致研究，旧有的记录互相混在一起。团队比较了体型、颜色和其他身体特征，努力确定哪些昆虫确实属于同一类。"}, {"en": "The careful comparison produced two new species. Both are large stick insects, matching the size and build of others in the group. Naming a new species means describing it in detail, so the researchers wrote down clear features that separate these insects from their closest relatives.", "zh": "细致的比较带来了两个新物种。它们都是大型竹节虫，体型和结构与该类群中的其他成员相当。为一个新物种命名意味着要详细描述它，因此研究人员写下了能把这两种昆虫与最近亲区分开来的明确特征。"}, {"en": "One of the two new species has eggs with a \u003cspan class=\"kw\" data-ipa=\"juˈniːk\" data-def=\"独特的；独一无二的\"\u003eunique\u003c/span\u003e shape. Each egg carries a small lid, or cap, on top. When the young insect is ready to come out, it pushes this lid open instead of breaking through the whole shell. This lidded egg is different from the eggs of other members of the group, and it gave the scientists a strong clue.", "zh": "两个新物种中，有一个的卵形状独特。每枚卵的顶部都带有一个小小的盖状结构。当幼虫准备孵化时，它会把这个盖子顶开，而不必撑破整枚卵壳。这种“带盖”的卵与该类群其他成员的卵不同，为科学家提供了重要线索。"}, {"en": "The two new species are large, but size alone does not make an insect easy to find. Stick insects sit still for hours, and their bodies look so much like twigs that a person can pass within a metre without noticing anything. Researchers often need to search at night, when the insects are active, and to look carefully at branch after branch.", "zh": "这两个新物种体型不小，但仅仅是大并不代表容易找到。竹节虫可以一动不动地待上几个小时，身体看起来太像树枝，以至于人从一米之内走过也可能毫无察觉。研究人员常常需要在夜间——也就是昆虫活跃的时候——逐枝逐枝地仔细寻找。"}, {"en": "The team also brought back a third species. This insect had been described in the past, then later treated as the same as another kind. After checking the evidence again, the researchers concluded that it deserves its own place on the list, so it was reinstated.", "zh": "团队还恢复了第三个物种。这种昆虫过去曾被描述过，后来却被当作与另一种相同。在重新核对证据之后，研究人员认为它应当在名录中拥有自己的位置，于是它被重新确认。"}, {"en": "What makes the finding interesting is where the insects came from. Some were found in backyards, and others in rainforest areas that many scientists have already visited. These are not empty, unknown landscapes. They are places that people walk through, garden in and study. Yet a large stick insect \u003cspan class=\"kw\" data-ipa=\"ˈspiːʃiːz\" data-def=\"物种\"\u003especies\u003c/span\u003e can still go unnoticed there for a long time.", "zh": "这一发现的有趣之处在于这些昆虫来自哪里。有些是在后院里找到的，另一些则在许多科学家已经造访过的雨林地带。这些并不是空白的、无人知晓的地带，而是人们会走过、会种花种菜、会做研究的地方。然而一个大型竹节虫物种仍能在那里长期不被注意。"}, {"en": "The work shows that discovery does not always require a trip to a distant place. Looking again at familiar ground, with patience and careful methods, can still \u003cspan class=\"kw\" data-ipa=\"ʌnˈkʌvər\" data-def=\"发现；揭示\"\u003euncover\u003c/span\u003e something new. For the many small creatures that share our gardens and forests, being watched closely may be the first step towards being understood.", "zh": "这项工作表明，发现并不总是需要远行。带着耐心和细致的方法重新审视熟悉的地方，仍可能揭示出新东西。对于与我们共享花园和森林的众多小生物来说，被仔细观察，也许就是它们被了解的第一步。"}], "questions": [{"q": "What did the researchers at the University of Sydney do with the group Anchiale?", "options": ["They moved all of its members to a rainforest far away.", "They revised its Australian members and recognised two new species.", "They proved that all of its members are actually one species.", "They collected eggs from gardens across the whole country."], "answer": 1, "explain": "细节题。文章第三、四段指出，悉尼大学的研究人员重新审查了 Anchiale 类群在澳大利亚的成员，比较身体特征，最后确认了两个新物种。选项 A、C、D 均与原文不符。"}, {"q": "What is unusual about the eggs of one of the new species?", "options": ["They are laid deep under water.", "They change colour with the seasons.", "They have a small lid that the young insect pushes open.", "They are the largest insect eggs ever recorded."], "answer": 2, "explain": "细节题。第五段明确说，这个新物种的卵顶部带有一个小小的盖状结构，幼虫孵化时会把它顶开，而不必撑破整枚卵壳。其余选项文中均未提及。"}, {"q": "Why is the discovery considered surprising?", "options": ["The insects were found in places that scientists have already studied a lot.", "The insects are far too small for people to see at all.", "The insects live only in deserts far from any city.", "The insects had already been named by local gardeners."], "answer": 0, "explain": "推断题。第八段指出，这些昆虫来自后院和科学家早已造访过的雨林地带，并非空白未知的区域，却长期未被注意到，这正是发现令人意外之处。"}, {"q": "The word 'reinstated' in the seventh paragraph is closest in meaning to ____.", "options": ["removed completely", "given a different name", "given back its former position", "hidden from the public list"], "answer": 2, "explain": "词义题。第七段说，这种昆虫过去被描述过，后来被当作与另一种相同，核对证据后研究人员认为它应拥有自己的位置，于是它被“reinstated”，即恢复原有的地位，故与 given back its former position 意思最接近。"}], "source": {"name": "Phys.org", "title": "Two new large stick insect species discovered in Australia's backyards and rainforests", "url": "https://phys.org/news/2026-09-large-insect-species-australia-backyards.html"}};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

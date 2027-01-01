@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Why the Sky Wears Blue: A Story of Light and Air</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约679词，介绍了天空为什么是蓝色的科学原理，包括瑞利散射、人眼感知以及日落变红的原因。文章难度适中，包含6个核心词汇。">
+<meta property="og:title" content="Why the Sky Wears Blue: A Story of Light and Air">
+<meta property="og:description" content="本文约679词，介绍了天空为什么是蓝色的科学原理，包括瑞利散射、人眼感知以及日落变红的原因。文章难度适中，包含6个核心词汇。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-08-08", "level": "CET-4", "title": "Why the Sky Wears Blue: A Story of Light and Air", "title_zh": "天空为何披上蓝衣：光与空气的故事", "intro_zh": "本文约679词，介绍了天空为什么是蓝色的科学原理，包括瑞利散射、人眼感知以及日落变红的原因。文章难度适中，包含6个核心词汇。", "paragraphs": [{"en": "Every child has asked it at some point: 'Mom, why is the sky blue?' The answer seems simple at first, but the full explanation takes us on a journey through physics, optics, and even human biology. The blue ceiling above us is not just a pretty view; it is a puzzle that scientists took centuries to solve. In this article, we will break down the mystery in everyday language, using examples you can see with your own eyes.", "zh": "每个孩子都曾在某个时刻问过：“妈妈，天空为什么是蓝色的？”这个答案乍一看很简单，但完整的解释会带我们踏上一段穿越物理学、光学甚至人类生物学的旅程。我们头顶的蓝色穹顶不仅仅是一道美丽的风景，它是一个科学家花了几个世纪才解开的谜题。在本文中，我们将用日常语言拆解这个谜团，并借助你亲眼就能看到的例子。"}, {"en": "The story begins with the sun. Sunlight looks white or yellow, but it actually contains a rainbow of colors mixed together. When this light enters the Earth's atmosphere, it hits tiny gas molecules, dust, and water droplets. These small obstacles force the light to change direction, a process called \u003cspan class=\"kw\" data-ipa=\"ˈskætər\" data-def=\"散射\"\u003escatter\u003c/span\u003eing. Different colors of light are scattered by different amounts, and this difference is the key to our blue sky.", "zh": "故事从太阳开始。阳光看起来是白色或黄色的，但实际上它混合了彩虹般的各种颜色。当这些光进入地球大气层时，会撞上微小的气体分子、灰尘和水滴。这些微小障碍物迫使光改变方向，这个过程叫做散射。不同颜色的光被散射的程度不同，而这种差异正是我们拥有蓝色天空的关键。"}, {"en": "In the 1870s, the British physicist Lord Rayleigh worked out the details. He discovered that the amount of scattering depends on the \u003cspan class=\"kw\" data-ipa=\"ˈweɪvˌlɛŋθ\" data-def=\"波长\"\u003ewavelength\u003c/span\u003e of light. Shorter wavelengths are scattered much more strongly than longer ones. Specifically, blue light has a short wavelength, so it is scattered about ten times more than red light, which has a long wavelength. As sunlight passes through the air, the blue light gets bounced around in every direction, filling the sky with blue color. That is why we see blue from every direction, not just from the sun.", "zh": "19世纪70年代，英国物理学家瑞利勋爵弄清了细节。他发现散射的程度取决于光的波长。较短的波长比长波长散射得更强烈。具体来说，蓝光的波长短，所以它被散射的程度大约是红光的十倍。当阳光穿过空气时，蓝光在各个方向被反弹，使天空充满蓝色。这就是为什么我们从各个方向都能看到蓝色，而不仅仅是来自太阳的方向。"}, {"en": "But if blue is scattered so well, why is the sky not violet? Violet light has an even shorter wavelength. The answer lies in two factors: the sun's light spectrum and human eyes. The sun emits more blue light than violet light, and our eyes are more sensitive to blue. In other words, our brain \u003cspan class=\"kw\" data-ipa=\"pərˈsiv\" data-def=\"感知\"\u003eperceives\u003c/span\u003e the mixture of scattered violet and blue light as a soft blue color. If we were bees, which can see ultraviolet light, the sky might look completely different.", "zh": "但既然蓝光被散射得如此厉害，为什么天空不是紫色的呢？紫光的波长更短。答案在于两个因素：太阳的光谱和人眼。太阳发出的蓝光比紫光多，而我们的眼睛对蓝光更敏感。换句话说，我们的大脑把散射的紫光和蓝光的混合感知为柔和的蓝色。如果我们是蜜蜂，能够看到紫外线，那么天空看起来可能会完全不同。"}, {"en": "The same physics explains why sunsets are red or orange. When the sun is low on the horizon, its light must travel through a much thicker layer of the \u003cspan class=\"kw\" data-ipa=\"ˈætməsfɪr\" data-def=\"大气\"\u003eatmosphere\u003c/span\u003e. During this long journey, almost all the blue and violet light is scattered away from our line of sight. The remaining light is mostly red and orange, which have longer wavelengths and are less affected by scattering. So the setting sun turns into a warm glow, and the sky around it lights up in fiery colors.", "zh": "同样的物理学原理也解释了为什么日落是红色或橙色的。当太阳低垂在地平线上时，它的光必须穿过厚得多的大气层。在这段漫长的旅程中，几乎所有的蓝光和紫光都被散射出我们的视线。剩下的光主要是红光和橙光，它们的波长较长，受散射影响较小。于是，落日变成温暖的光辉，周围的天空被点亮成火一般的色彩。"}, {"en": "The color of the sky is also affected by \u003cspan class=\"kw\" data-ipa=\"ˈpɑrtɪkəl\" data-def=\"微粒\"\u003eparticle\u003c/span\u003es in the air. After a volcanic eruption or a large forest fire, millions of tiny particles fill the atmosphere. These particles are much larger than gas molecules, and they scatter light in a different way, called Mie scattering. This scattering is less dependent on wavelength, so it can make the sky look hazy or even pale white. On a clear day, the sky is deep blue because there are few particles; after a storm, the air is washed clean, and the blue becomes especially vivid.", "zh": "天空的颜色也受到空气中微粒的影响。在火山爆发或大型森林火灾之后，数百万微小颗粒充满大气。这些颗粒比气体分子大得多，它们以一种不同的方式散射光，称为米氏散射。这种散射对波长的依赖性较弱，因此会使天空看起来雾蒙蒙的，甚至呈现苍白的白色。在晴朗的日子里，天空是深蓝色的，因为微粒很少；暴风雨过后，空气被冲刷干净，蓝色变得格外鲜艳。"}, {"en": "Our perception of the sky has a long history in science. Before Rayleigh, many people thought the blue color came from the sea or from water vapor. Aristotle believed that air itself was blue. It took careful experiments and mathematical reasoning to prove the true cause. Rayleigh's explanation was so elegant that it remains a classic example of how simple ideas can solve complex problems. Today, scientists study light scattering not only to understand the sky but also to improve fiber optics and medical imaging.", "zh": "我们对天空的感知在科学史上有着悠久的历史。在瑞利之前，许多人认为蓝色来自大海或水蒸气。亚里士多德认为空气本身就是蓝色的。经过仔细的实验和数学推理，才证明了真正的原因。瑞利的解释如此优雅，至今仍是简单思想解决复杂问题的经典范例。如今，科学家研究光散射不仅是为了理解天空，也是为了改进光纤和医学成像技术。"}, {"en": "So the next time you look up and see a crisp blue sky, remember that you are witnessing a beautiful trick of nature. It is not magic, but it is just as wonderful. The light from our nearest star takes an eight-minute journey to reach us, and in the final moments, it dances with the air, painting our world in a color that inspired poets and scientists alike. The blue sky is a daily reminder that the universe has hidden depths, waiting for curious minds to explore.", "zh": "所以下次你抬头看到一片清澈的蓝天时，请记住你正在目睹大自然的一个绝妙戏法。它不是魔法，但同样奇妙。来自离我们最近的恒星的光需要八分钟的旅程才能到达我们，而在最后的时刻，它与空气共舞，将我们的世界涂上一种同时激发诗人和科学家灵感的颜色。蓝天在每天提醒我们，宇宙深处隐藏着奥秘，等待着好奇的心灵去探索。"}], "questions": [{"q": "What is the main reason the sky appears blue according to the article?", "options": ["The sea reflects blue light into the atmosphere.", "Blue light is scattered more strongly than red light by air molecules.", "The atmosphere itself is blue in color.", "Water vapor absorbs all other colors."], "answer": 1, "explain": "文章第三段明确指出，短波长的蓝光比长波长的红光散射更强，因此天空中充满了散射的蓝光。选项B正确。选项A和C是历史上错误的观点，选项D与文章内容不符。"}, {"q": "Why is the sky not violet even though violet light has a shorter wavelength?", "options": ["Because violet light is absorbed by the atmosphere.", "Because the sun emits less violet light and human eyes are less sensitive to it.", "Because violet light does not scatter at all.", "Because the atmosphere blocks violet light completely."], "answer": 1, "explain": "文章第四段解释了原因：太阳发出更多的蓝光，人眼对蓝光更敏感，因此大脑感知到的是蓝色而非紫色。选项B正确。其他选项与文中事实不符。"}, {"q": "The word 'perceives' in paragraph 4 is closest in meaning to ____.", "options": ["rejects", "observes", "creates", "absorbs"], "answer": 1, "explain": "perceives 意为‘感知、察觉’，与 observes 最接近。结合上下文，人脑对散射光的感知就是‘观察、感受’到的结果。其他选项均不符合。"}, {"q": "What can be inferred about sunsets from the article?", "options": ["Sunsets are red because red light travels faster.", "During sunset, blue light is scattered away by the thick atmosphere.", "Sunset colors are caused by particles from fires.", "The setting sun emits more red light than blue light."], "answer": 1, "explain": "文章第五段指出，日落时阳光穿过更厚的大气层，蓝光被散射掉，只剩下红光等长波长光。因此选项B正确。A提到速度，文章未说明；C只是可能因素之一；D错误，太阳发射的光谱恒定，只是散射造成了差异。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

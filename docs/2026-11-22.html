@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Two Streets, Two Degrees: How Cities Are Finding Room to Grow Green</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 545 词，语言难度接近四级阅读真题，含 6 个四级核心词汇（concrete、shade、absorb、narrow、benefit、maintain）。文章以麦德林、首尔、新加坡、米兰的具体做法和数据为例，说明城市绿色空间的作用、落地方式与维护成本，适合练习细节定位与推理判断。">
+<meta property="og:title" content="Two Streets, Two Degrees: How Cities Are Finding Room to Grow Green">
+<meta property="og:description" content="本文约 545 词，语言难度接近四级阅读真题，含 6 个四级核心词汇（concrete、shade、absorb、narrow、benefit、maintain）。文章以麦德林、首尔、新加坡、米兰的具体做法和数据为例，说明城市绿色空间的作用、落地方式与维护成本，适合练习细节定位与推理判断。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-11-22", "level": "CET-4", "title": "Two Streets, Two Degrees: How Cities Are Finding Room to Grow Green", "title_zh": "两条街，两度温差：城市如何在缝隙里种出绿色", "intro_zh": "本文约 545 词，语言难度接近四级阅读真题，含 6 个四级核心词汇（concrete、shade、absorb、narrow、benefit、maintain）。文章以麦德林、首尔、新加坡、米兰的具体做法和数据为例，说明城市绿色空间的作用、落地方式与维护成本，适合练习细节定位与推理判断。", "paragraphs": [{"en": "On a hot afternoon in Medellín, Colombia, two streets can feel like two different cities. One is bare \u003cspan class=\"kw\" data-ipa=\"/ˈkɑːnkriːt/\" data-def=\"混凝土；混凝土制的\"\u003econcrete\u003c/span\u003e, bright with heat. The other, only thirty metres away, is lined with trees, bamboo and flowering bushes. In 2019 the city planted thousands of plants along its roads and slopes. Local planners call the lines of green 'corridors', and researchers later found that some streets had become about two degrees cooler.", "zh": "在哥伦比亚的麦德林，一个炎热的下午，两条街能让人感觉像两座不同的城市。一条是裸露的混凝土，被晒得发亮。另一条相距不过三十米，两旁种着树木、竹子和开花的灌木。2019 年，这座城市在道路和坡地上种下了成千上万株植物。当地规划者把这些绿色带状区域称为“廊道”，研究者后来发现，一些街道的温度下降了约两度。"}, {"en": "A city is mostly made of hard surfaces. Concrete, asphalt and glass soak up sunlight all day and give it back slowly at night, which is why a city centre can be five degrees warmer than the countryside around it. Green space works against this. Leaves use sunlight to make food instead of turning it into heat, and they hold water that cools the air as it evaporates. On a street with old trees, the pavement beneath them can be ten degrees cooler than the open road, and that \u003cspan class=\"kw\" data-ipa=\"/ʃeɪd/\" data-def=\"阴凉处；树荫；背阴\"\u003eshade\u003c/span\u003e changes how people use the street.", "zh": "城市主要由坚硬的地面构成。混凝土、沥青和玻璃整天吸收阳光，夜里再慢慢释放出来，这就是市中心会比周边乡村高出五度的原因。绿色空间正好与之相抗。树叶用阳光制造养分，而不是把它变成热；叶片还储存水分，水蒸发时让空气变凉。在有大树的街上，树下的人行道可能比没有遮拦的路面低十度，而这片阴凉改变了人们使用街道的方式。"}, {"en": "Plants also deal with rain. When a storm hits a city that is covered in concrete, water has nowhere to go. It rushes into drains, and the drains overflow. Parks, gardens and even \u003cspan class=\"kw\" data-ipa=\"/ˈnæroʊ/\" data-def=\"狭窄的；窄小的\"\u003enarrow\u003c/span\u003e strips of grass beside a road \u003cspan class=\"kw\" data-ipa=\"/əbˈzɔːrb/\" data-def=\"吸收；吸进（液体、热量等）\"\u003eabsorb\u003c/span\u003e water like a sponge, holding it until it can sink slowly into the ground. Several older cities are now pulling up concrete and putting in small gardens for exactly this reason.", "zh": "植物还要应对雨水。当暴雨袭击一座被混凝土覆盖的城市时，水无处可去，只能冲进下水道，而下水道会溢出。公园、花园，甚至路边窄窄的草带，都能像海绵一样吸水，把水留住，让水慢慢渗入地下。如今有几座老城正因此撬开混凝土，改建成小花园。"}, {"en": "Then comes the question of room. Land in a city is expensive, and many neighbourhoods have no empty space at all. So some cities look up. Singapore requires new buildings to give back the garden they cover, by placing plants on roofs and walls. Milan's Bosco Verticale carries around 900 trees on two tower blocks, and the building stays cooler in summer because of them.", "zh": "接下来是空间问题。城市土地昂贵，许多街区根本没有空地。于是有些城市开始向上看。新加坡要求新建筑把占掉的花园还回来，办法是在屋顶和墙面上种植物。米兰的“垂直森林”在两栋高楼上种了约九百棵树，因为这些树，大楼在夏天更凉快。"}, {"en": "Others look at what is already there. Seoul removed a highway in 2003 and restored the stream that ran beneath it. The Cheonggyecheon is now a 5.8-kilometre park in the middle of the city, visited by tens of thousands of people every day, and the air around it is cooler than in neighbouring districts.", "zh": "另一些城市则着眼于已有之物。首尔在 2003 年拆掉了一条高架路，修复了它下面的河道。清溪川如今是市中心一座长 5.8 公里的公园，每天有数万人到访，周边的空气也比相邻城区凉爽。"}, {"en": "The \u003cspan class=\"kw\" data-ipa=\"/ˈbenɪfɪt/\" data-def=\"益处；好处；受益\"\u003ebenefit\u003c/span\u003e is not only about temperature. Doctors in several countries now write 'park prescriptions': a walk among trees lowers stress and helps people sleep. Children who can reach a park without crossing a busy road play outside far more often. Shop owners on green streets often notice that more people stop, walk and spend. A well-used park is a public service, not just decoration.", "zh": "好处不只在温度上。好几个国家的医生现在会开“公园处方”：在树林中散步能减压、助眠。不必横穿车流就能到达公园的孩子，在户外玩耍的次数明显更多。绿树成荫的街道上，店主常会发现更多人停下来、走一走、花点钱。一个被充分使用的公园是一项公共服务，不只是装饰。"}, {"en": "None of this happens by itself. A park needs water, workers and money to \u003cspan class=\"kw\" data-ipa=\"/meɪnˈteɪn/\" data-def=\"维护；保养；维持\"\u003emaintain\u003c/span\u003e. A young tree may need watering for two summers before its roots reach deep, cool soil. Cities that set aside a small budget for care every year do far better than those that open a beautiful park once and then forget it. Care is the quiet half of the work.", "zh": "这一切都不会自动发生。一座公园需要水、人力和资金来维护。一棵小树可能要浇上两个夏天的水，根才能扎进深层凉爽的土壤里。每年留出一笔小小的养护预算的城市，远比那些风风光光建好一座漂亮公园、随后就不管了的城市做得好。养护是这项工作中安静的那一半。"}, {"en": "Perhaps the most useful lesson is that green space does not have to be a large park. A row of trees, a narrow strip of grass, a garden on a roof — each does a little. Spread them across a city, and the effect adds up. The green city is not built in one project; it is built street by street.", "zh": "也许最有用的启示是：绿色空间不必是一座大公园。一排树、一条窄草带、屋顶上的一块花园——每一个都起一点作用。把它们散布到整座城市，效果就会叠加。绿色城市不是靠一个工程建成的，而是一条街一条街地建成的。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Trees in cities are grown mainly to make streets look pretty.", "Cities are finding creative ways to add green space, and that space brings real benefits.", "Rooftop gardens are always cheaper than traditional parks.", "Drivers should give up their cars in city centres."], "answer": 1, "explain": "全文以麦德林、首尔、新加坡、米兰为例，说明城市如何在有限空间里增加绿地（道路绿化、屋顶墙面、修复河道），并指出绿地在降温、蓄水、健康和经济方面的实际好处，因此 B 概括最全面。A、C 过于片面，D 文中未提。"}, {"q": "According to the passage, what did Medellín do in 2019?", "options": ["It removed a highway and restored a stream.", "It required new buildings to put plants on roofs and walls.", "It planted thousands of plants along its roads and slopes.", "It built a 5.8-kilometre park in the city centre."], "answer": 2, "explain": "第一段明确写道 In 2019 the city planted thousands of plants along its roads and slopes，故答案为 C。A 和 D 是首尔清溪川的做法，B 是新加坡的规定，属于典型的细节张冠李戴。"}, {"q": "What can be inferred from the last two paragraphs?", "options": ["A park is finished once it is built and opened to the public.", "Long-term care costs as much attention as the first construction.", "Only very large parks can make a city cooler.", "Young trees need no water after they are planted."], "answer": 1, "explain": "倒数第二段说每年留出养护预算的城市远好于建完就忘的城市，最后一段又强调绿地不必很大、关键是“一条街一条街”地积累，可推知后期养护与最初建设同等重要，故选 B。A、D 与原文相反，C 与最后一段“不必是大公园”矛盾。"}, {"q": "The word 'corridors' in Paragraph 1 is closest in meaning to ______.", "options": ["tunnels built under the ground", "narrow strips that link one place to another", "rooms inside tall buildings", "groups of workers who plant trees"], "answer": 1, "explain": "此处 corridors 指麦德林沿道路和坡地种出的“绿色带状区域”，把不同地点连接起来，与 B“连接两地的狭长地带”最接近。原文说 these lines of green，说明是可看见的带状绿化，而不是地下隧道、室内房间或工人群体。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

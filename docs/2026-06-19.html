@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Power of Smiling</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约379词，探讨微笑对健康、社交和职业生涯的积极影响，鼓励读者在日常生活中多微笑。">
+<meta property="og:title" content="The Power of Smiling">
+<meta property="og:description" content="本文约379词，探讨微笑对健康、社交和职业生涯的积极影响，鼓励读者在日常生活中多微笑。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-06-19", "level": "CET-4", "title": "The Power of Smiling", "title_zh": "微笑的力量", "intro_zh": "本文约379词，探讨微笑对健康、社交和职业生涯的积极影响，鼓励读者在日常生活中多微笑。", "paragraphs": [{"en": "A \u003cspan class=\"kw\" data-ipa=\"/sɪmˈplɪsəti/\" data-def=\"n. 简单，朴素\"\u003esmile\u003c/span\u003e is one of the simplest yet most \u003cspan class=\"kw\" data-ipa=\"/ˈpaʊərti/\" data-def=\"n. 贫穷\"\u003epowerful\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/ɪkˈspreʃənz/\" data-def=\"n. 表达，表情\"\u003eexpressions\u003c/span\u003e we have. It requires no cost, but it can bring \u003cspan class=\"kw\" data-ipa=\"/ˈnɔlɪdʒ/\" data-def=\"n. 知识\"\u003ejoy\u003c/span\u003e to others and \u003cspan class=\"kw\" data-ipa=\"/ɪmˈpruːv/\" data-def=\"v. 改善\"\u003eimprove\u003c/span\u003e our own mood instantly. In a world full of stress, a genuine smile can be a powerful tool to connect with people and spread positivity.", "zh": "微笑是我们拥有最简单却也最有力的表情之一。它无需任何成本，却能给他人带来快乐，并瞬间改善我们自己的情绪。在一个充满压力的世界里，真诚的微笑可以成为与他人建立联系并传播正能量的强大工具。"}, {"en": "Scientific research has shown that smiling triggers \u003cspan class=\"kw\" data-ipa=\"/ˈriliːz/\" data-def=\"v. 释放\"\u003ethe release\u003c/span\u003e of \u003cspan class=\"kw\" data-ipa=\"/ˈdɔpəmiːn/\" data-def=\"n. 多巴胺\"\u003edopamine\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"/ˌendɔːrˈfiːn/\" data-def=\"n. 内啡肽\"\u003eendorphins\u003c/span\u003e in our brain. These \u003cspan class=\"kw\" data-ipa=\"/ˈkemɪkəlz/\" data-def=\"n. 化学物质\"\u003echemicals\u003c/span\u003e make us feel happier and reduce \u003cspan class=\"kw\" data-ipa=\"/ˈstres/\" data-def=\"n. 压力\"\u003estress\u003c/span\u003e. Even \u003cspan class=\"kw\" data-ipa=\"/ˈɑːrtɪfɪʃl/\" data-def=\"adj. 人工的\"\u003eartificial\u003c/span\u003e smiles—like forcing yourself to smile—can produce similar effects. So, the next time you feel down, try to smile; your brain will \u003cspan class=\"kw\" data-ipa=\"/fəˈnɛtɪk/\" data-def=\"adj. 语音的\"\u003efollow\u003c/span\u003e and lift your spirits.", "zh": "科学研究表明，微笑会触发大脑释放多巴胺和内啡肽。这些化学物质让我们感到更快乐，并减轻压力。即使是不自然的微笑——比如强迫自己微笑——也能产生类似的效果。所以，下次你感到沮丧时，试着微笑；你的大脑会跟上，并提升你的情绪。"}, {"en": "Beyond personal \u003cspan class=\"kw\" data-ipa=\"/ˈbɛnɪfɪts/\" data-def=\"n. 好处\"\u003ebenefits\u003c/span\u003e, smiling plays a crucial role in social \u003cspan class=\"kw\" data-ipa=\"/ɪnˈtɜːrækʃən/\" data-def=\"n. 互动\"\u003einteractions\u003c/span\u003e. A \u003cspan class=\"kw\" data-ipa=\"/ˈfrendli/\" data-def=\"adj. 友好的\"\u003efriendly\u003c/span\u003e smile can make others feel \u003cspan class=\"kw\" data-ipa=\"/ˈkʌmfərtəbl/\" data-def=\"adj. 舒适的\"\u003ecomfortable\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"/ˈwiːl,kʌm/\" data-def=\"adj. 受欢迎的\"\u003ewelcome\u003c/span\u003e. It breaks down \u003cspan class=\"kw\" data-ipa=\"/ˈbærɪərz/\" data-def=\"n. 障碍\"\u003ebarriers\u003c/span\u003e and creates a sense of trust. Whether meeting someone for the first time or dealing with a difficult situation, a smile can ease tension and \u003cspan class=\"kw\" data-ipa=\"/ˈfɒstər/\" data-def=\"v. 促进\"\u003efoster\u003c/span\u003e positive \u003cspan class=\"kw\" data-ipa=\"/rɪˈleɪʃənʃɪps/\" data-def=\"n. 关系\"\u003erelationships\u003c/span\u003e.", "zh": "除了个人益处，微笑在社交互动中也起着至关重要的作用。友好的微笑能让他人感到舒适和受欢迎。它能打破障碍，建立信任感。无论是初次见面还是处理棘手情况，微笑都能缓解紧张，促进积极的关系。"}, {"en": "In the \u003cspan class=\"kw\" data-ipa=\"/ˈwɜːrkpleɪs/\" data-def=\"n. 工作场所\"\u003eworkplace\u003c/span\u003e, smiling can enhance your \u003cspan class=\"kw\" data-ipa=\"/ˈprɒfɛʃənl/\" data-def=\"adj. 职业的\"\u003eprofessional\u003c/span\u003e image. \u003cspan class=\"kw\" data-ipa=\"/ˈstʌdiːz/\" data-def=\"n. 研究\"\u003eStudies\u003c/span\u003e show that employees who smile more are perceived as more \u003cspan class=\"kw\" data-ipa=\"/ˈkɒmpɪtənt/\" data-def=\"adj. 有能力的\"\u003ecompetent\u003c/span\u003e, \u003cspan class=\"kw\" data-ipa=\"/ˈkɔːrɪdʒ/\" data-def=\"n. 勇气\"\u003ecourageous\u003c/span\u003e, and \u003cspan class=\"kw\" data-ipa=\"/ˈkredəbl/\" data-def=\"adj. 可信的\"\u003ecredible\u003c/span\u003e. A simple smile during a \u003cspan class=\"kw\" data-ipa=\"/ˈpriːzntəʃən/\" data-def=\"n. 演示\"\u003epresentation\u003c/span\u003e can engage your audience and convey \u003cspan class=\"kw\" data-ipa=\"/ˈkɒnfɪdəns/\" data-def=\"n. 自信\"\u003econfidence\u003c/span\u003e. Moreover, smiling leaders often inspire \u003cspan class=\"kw\" data-ipa=\"/ˈlɔɪəlti/\" data-def=\"n. 忠诚\"\u003eloyalty\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"/ˈkoʊˌhɪərəns/\" data-def=\"n. 凝聚力\"\u003ecohesion\u003c/span\u003e among their team.", "zh": "在工作场所，微笑可以提升你的职业形象。研究表明，微笑更多的员工被认为更有能力、更有勇气、更可信。在演讲中一个简单的微笑可以吸引听众，并传达自信。此外，微笑的领导者往往能激发团队的忠诚和凝聚力。"}, {"en": "Culturally, smiling is \u003cspan class=\"kw\" data-ipa=\"/ˈjuːnɪvɜːrsəl/\" data-def=\"adj. 普遍的\"\u003euniversal\u003c/span\u003e in its ability to \u003cspan class=\"kw\" data-ipa=\"/ˈmɛsɪdʒ/\" data-def=\"n. 信息\"\u003econvey\u003c/span\u003e friendliness, though its \u003cspan class=\"kw\" data-ipa=\"/ɪnˈtɜːrprɪteɪʃən/\" data-def=\"n. 解释\"\u003einterpretation\u003c/span\u003e may vary. In many cultures, a smile is a sign of \u003cspan class=\"kw\" data-ipa=\"/ˈpɒlətnəs/\" data-def=\"n. 礼貌\"\u003epoliteness\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"/ˈhɑːspɪtəlti/\" data-def=\"n. 好客\"\u003ehospitality\u003c/span\u003e. \u003cspan class=\"kw\" data-ipa=\"/rɪˈsɜːrtʃ/\" data-def=\"n. 研究\"\u003eResearch\u003c/span\u003e suggests that people from different \u003cspan class=\"kw\" data-ipa=\"/ˈbækɡraʊndz/\" data-def=\"n. 背景\"\u003ebackgrounds\u003c/span\u003e can still \u003cspan class=\"kw\" data-ipa=\"/əˈkɜːrɪt/\" data-def=\"adv. 准确地\"\u003eaccurately\u003c/span\u003e recognize a genuine smile, proving its \u003cspan class=\"kw\" data-ipa=\"/ˈɪnstɪŋkt/\" data-def=\"n. 本能\"\u003einstinctive\u003c/span\u003e nature.", "zh": "在文化上，微笑在传达友好方面是普遍的，尽管其解释可能有所不同。在许多文化中，微笑是礼貌和好客的标志。研究表明，来自不同背景的人仍然能准确识别真诚的微笑，证明了其本能性。"}, {"en": "However, not all smiles are \u003cspan class=\"kw\" data-ipa=\"/dʒiˈnuːɪn/\" data-def=\"adj. 真诚的\"\u003egenuine\u003c/span\u003e. A \u003cspan class=\"kw\" data-ipa=\"/ˈfɔːrsɪd/\" data-def=\"adj. 强迫的\"\u003eforced\u003c/span\u003e or \u003cspan class=\"kw\" data-ipa=\"/ˈɑːrtɪfɪʃl/\" data-def=\"adj. 人工的\"\u003efake\u003c/span\u003e smile can be easily \u003cspan class=\"kw\" data-ipa=\"/dɪˈtektɪd/\" data-def=\"v. 察觉\"\u003edetected\u003c/span\u003e and may produce \u003cspan class=\"kw\" data-ipa=\"/ˌʌndɪˈzaɪərəbl/\" data-def=\"adj. 不受欢迎的\"\u003eundesirable\u003c/span\u003e results. It's important to smile \u003cspan class=\"kw\" data-ipa=\"/ˈɪnstɪŋktɪvli/\" data-def=\"adv. 本能地\"\u003einstinctively\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"/ˈɛdəˌkeɪtɪd/\" data-def=\"adj. 有教养的\"\u003eauthentically\u003c/span\u003e. Practice \u003cspan class=\"kw\" data-ipa=\"/ˈmaɪndfʊlnəs/\" data-def=\"n. 正念\"\u003emindfulness\u003c/span\u003e and focus on positive \u003cspan class=\"kw\" data-ipa=\"/ˈθɔːts/\" data-def=\"n. 想法\"\u003ethoughts\u003c/span\u003e to let your smile become natural and contagious.", "zh": "然而，并非所有的微笑都是真诚的。强迫或假装的微笑很容易被察觉，并可能产生不良后果。重要的是要本能和真诚地微笑。练习正念，专注于积极的想法，让你的微笑变得自然且有感染力。"}, {"en": "In conclusion, the \u003cspan class=\"kw\" data-ipa=\"/ˈbɛnɪfɪts/\" data-def=\"n. 好处\"\u003ebenefits\u003c/span\u003e of smiling are \u003cspan class=\"kw\" data-ipa=\"/ɪˈnɔːrməs/\" data-def=\"adj. 巨大的\"\u003eenormous\u003c/span\u003e. It not only \u003cspan class=\"kw\" data-ipa=\"/ɪˈmɛdʒɪn/\" data-def=\"v. 想象\"\u003eimproves\u003c/span\u003e our physical and mental health but also \u003cspan class=\"kw\" data-ipa=\"/ˈstriːmlaɪnz/\" data-def=\"v. 简化\"\u003estrengthens\u003c/span\u003e our social and \u003cspan class=\"kw\" data-ipa=\"/ˌprɒfɛʃəˈnæləti/\" data-def=\"n. 专业性\"\u003eprofessional\u003c/span\u003e lives. So, let's \u003cspan class=\"kw\" data-ipa=\"/ˈkʌltɪveɪt/\" data-def=\"v. 培养\"\u003ecultivate\u003c/span\u003e the habit of smiling. A small effort can lead to great \u003cspan class=\"kw\" data-ipa=\"/ˈriːwɔːrd/\" data-def=\"n. 回报\"\u003erewards\u003c/span\u003e. Remember, a smile is a gift you can give at any time.", "zh": "总之，微笑的好处是巨大的。它不仅改善我们的身心健康，还加强我们的社交和职业生活。所以，让我们培养微笑的习惯。小小的努力可以带来巨大的回报。记住，微笑是你随时可以送出的礼物。"}, {"en": "So, the next time you \u003cspan class=\"kw\" data-ipa=\"/ɪˈnkaʊntər/\" data-def=\"v. 遇到\"\u003eencounter\u003c/span\u003e a \u003cspan class=\"kw\" data-ipa=\"/ˈtʃælɪndʒ/\" data-def=\"n. 挑战\"\u003echallenge\u003c/span\u003e, or meet someone new, smile. It \u003cspan class=\"kw\" data-ipa=\"/kɜːrts/\" data-def=\"v. 花费\"\u003ecosts\u003c/span\u003e nothing but can \u003cspan class=\"kw\" data-ipa=\"/ˈvæljuː/\" data-def=\"n. 价值\"\u003ecreate\u003c/span\u003e tremendous \u003cspan class=\"kw\" data-ipa=\"/ˈvæljuː/\" data-def=\"n. 价值\"\u003evalue\u003c/span\u003e. Spread \u003cspan class=\"kw\" data-ipa=\"/ˌpoʊzɪˈtɪvəti/\" data-def=\"n. 积极性\"\u003epositivity\u003c/span\u003e through your smile, and watch how the world smiles back.", "zh": "所以，下次你遇到挑战或认识新朋友时，微笑吧。它不花一分钱，却能创造巨大的价值。通过你的微笑传播正能量，然后你会发现世界也会对你微笑。"}], "vocab": [{"w": "smile", "ipa": "/smaɪl/", "def": "n./v. 微笑"}, {"w": "powerful", "ipa": "/ˈpaʊərfl/", "def": "adj. 强大的"}, {"w": "expression", "ipa": "/ɪkˈspreʃn/", "def": "n. 表达，表情"}, {"w": "release", "ipa": "/rɪˈliːs/", "def": "v./n. 释放"}, {"w": "dopamine", "ipa": "/ˈdoʊpəmiːn/", "def": "n. 多巴胺"}, {"w": "endorphin", "ipa": "/enˈdɔːrfɪn/", "def": "n. 内啡肽"}, {"w": "chemical", "ipa": "/ˈkemɪkl/", "def": "n. 化学物质；adj. 化学的"}, {"w": "stress", "ipa": "/stres/", "def": "n./v. 压力；强调"}, {"w": "benefit", "ipa": "/ˈbenɪfɪt/", "def": "n. 好处；v. 有益于"}, {"w": "interaction", "ipa": "/ˌɪntərˈækʃn/", "def": "n. 互动"}, {"w": "friendly", "ipa": "/ˈfrendli/", "def": "adj. 友好的"}, {"w": "comfortable", "ipa": "/ˈkʌmftəbl/", "def": "adj. 舒适的"}, {"w": "welcome", "ipa": "/ˈwelkəm/", "def": "v./adj./n. 欢迎；受欢迎的"}, {"w": "barrier", "ipa": "/ˈbæriər/", "def": "n. 障碍"}, {"w": "relationship", "ipa": "/rɪˈleɪʃnʃɪp/", "def": "n. 关系"}, {"w": "professional", "ipa": "/prəˈfeʃənl/", "def": "adj. 专业的；n. 专业人士"}, {"w": "presentation", "ipa": "/ˌpriːzenˈteɪʃn/", "def": "n. 陈述，展示"}, {"w": "confidence", "ipa": "/ˈkɑːnfɪdəns/", "def": "n. 自信"}, {"w": "genuine", "ipa": "/ˈdʒenjuɪn/", "def": "adj. 真诚的"}, {"w": "cultivate", "ipa": "/ˈkʌltɪveɪt/", "def": "v. 培养，耕种"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

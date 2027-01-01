@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · From Ethiopian Goats to Global Cafes: How Coffee Spread Across the World</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 573 词，围绕咖啡如何从埃塞俄比亚传遍世界展开，包含 6 个 CET-4 核心词，适合四级阅读训练。">
+<meta property="og:title" content="From Ethiopian Goats to Global Cafes: How Coffee Spread Across the World">
+<meta property="og:description" content="本文约 573 词，围绕咖啡如何从埃塞俄比亚传遍世界展开，包含 6 个 CET-4 核心词，适合四级阅读训练。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-09-25", "level": "CET-4", "title": "From Ethiopian Goats to Global Cafes: How Coffee Spread Across the World", "title_zh": "从埃塞俄比亚的山羊到全球咖啡馆：咖啡如何传遍世界", "intro_zh": "本文约 573 词，围绕咖啡如何从埃塞俄比亚传遍世界展开，包含 6 个 CET-4 核心词，适合四级阅读训练。", "paragraphs": [{"en": "Coffee is one of the world's most popular drinks. Yet its journey began in Ethiopia, East Africa. An old \u003cspan class=\"kw\" data-ipa=\"ˈledʒənd\" data-def=\"传说；传奇故事\"\u003elegend\u003c/span\u003e tells of Kaldi, a goat herder. He saw that his goats became lively after eating red berries from a tree. Kaldi tried the berries and felt full of energy. Coffee plants grew wild there. People first chewed the berries or mixed them with fat. Later, they made a drink from roasted seeds.", "zh": "咖啡是世界上最受欢迎的饮品之一。然而，它的旅程始于东非的埃塞俄比亚。一个古老的传说讲述了牧羊人卡尔迪的故事。他看到自己的山羊在吃了某种树上的红色浆果后变得活跃起来。卡尔迪尝了那些浆果，感觉充满能量。咖啡树确实在那里野生生长。人们最初咀嚼浆果，或将它们与脂肪混合。后来，他们用烘焙过的种子制作饮品。"}, {"en": "By the 15th century, coffee had crossed the Red Sea to Yemen. The \u003cspan class=\"kw\" data-ipa=\"pɔːrt\" data-def=\"港口；港口城市\"\u003eport\u003c/span\u003e city of Mocha became famous for shipping coffee. Yemeni farmers planted trees and guarded them closely. They sold only roasted beans, not live plants, to control the trade. From Aden, merchants loaded coffee onto ships. The beans traveled to Mecca, Cairo, and Istanbul. Coffee was no longer local; it was a valuable product.", "zh": "到15世纪，咖啡已越过红海到达也门。港口城市摩卡因运输咖啡而闻名。也门农民种植咖啡树并严密看守。他们只出售烘焙过的豆子，而不卖活植株，以控制贸易。在亚丁，商人将咖啡装上船。咖啡豆运往麦加、开罗和伊斯坦布尔。咖啡不再只是地方饮品，而是一种有价值的产品。"}, {"en": "In the Arab world, coffee found a home in \u003cspan class=\"kw\" data-ipa=\"ˈmɑːnəsteri\" data-def=\"修道院；寺院\"\u003emonastery\u003c/span\u003e and prayer halls. Sufi Muslims drank it to stay awake during long night prayers. Soon, public coffee houses appeared in Mecca and Istanbul. People gathered to drink coffee, listen to music, play chess, and discuss news. Some leaders feared these crowded shops might encourage political talk. Sometimes they closed them. Still, the drink grew more popular.", "zh": "在阿拉伯世界，咖啡在修道院和祈祷厅找到了归宿。苏菲派穆斯林饮用它，以便在漫长的夜间祈祷中保持清醒。很快，公共咖啡馆出现在麦加和伊斯坦布尔。人们聚集在那里喝咖啡、听音乐、下棋、讨论新闻。一些领导人担心这些拥挤的店铺可能鼓励政治讨论。有时他们关闭了这些店铺。尽管如此，这种饮品还是越来越受欢迎。"}, {"en": "Coffee reached Europe in the early 17th century. Venetian traders brought it from the Ottoman \u003cspan class=\"kw\" data-ipa=\"ˈempaɪər\" data-def=\"帝国\"\u003eempire\u003c/span\u003e. Some Europeans called it the 'bitter invention of Satan' and asked the Pope to ban it. One story says Pope Clement VIII tasted coffee and liked it so much that he blessed it. Coffee soon spread through Italy, France, and England. London's first coffee house opened in 1652. By 1700, the city had more than 2,000.", "zh": "咖啡在17世纪初到达欧洲。威尼斯商人从奥斯曼帝国带来咖啡。一些欧洲人称它为“撒旦的苦涩发明”，并要求教皇禁止它。一个故事说，教皇克莱门特八世品尝咖啡后非常喜欢，于是赐福于它。咖啡很快传遍意大利、法国和英国。伦敦的第一家咖啡馆于1652年开业。到1700年，该市已有2000多家。"}, {"en": "European powers wanted their own coffee supplies. The Dutch were among the first to succeed. They \u003cspan class=\"kw\" data-ipa=\"ˌɪntrəˈduːst\" data-def=\"引入；介绍\"\u003eintroduced\u003c/span\u003e coffee plants to Java, in present-day Indonesia, in the late 17th century. The climate was perfect. Dutch growers shipped coffee to Amsterdam, and from there it was \u003cspan class=\"kw\" data-ipa=\"ɪkˈspɔːrtɪd\" data-def=\"出口；输出\"\u003eexported\u003c/span\u003e across Europe. The French planted coffee in Martinique, in the Caribbean. The Spanish took it to Central and South America. Coffee became a global crop, but its spread also brought slave labor on plantations.", "zh": "欧洲列强想要自己的咖啡供应。荷兰人是最早成功的国家之一。他们在17世纪晚期将咖啡树引入今印度尼西亚的爪哇。那里的气候非常理想。荷兰种植者将咖啡运往阿姆斯特丹，再从那里出口到整个欧洲。法国人在加勒比海的马提尼克岛种植咖啡。西班牙人将其带到中美洲和南美洲。咖啡成为一种全球作物，但它的传播也带来了种植园中的奴隶劳动。"}, {"en": "Brazil became the world's largest coffee producer. Coffee arrived there in the early 18th century. A story says a Brazilian officer charmed a French governor's wife and received a few coffee seeds hidden in a bouquet. True or not, Brazil's huge land and suitable climate let coffee farming expand quickly. By the 1830s, coffee was Brazil's main export. Today, Brazil still produces about one third of the world's coffee.", "zh": "巴西成为世界上最大的咖啡生产国。咖啡在18世纪初到达那里。一个故事说，一位巴西军官迷住了法国总督的妻子，并收到几粒藏在花束中的咖啡种子。无论真假，巴西广阔的土地和适宜的气候使咖啡种植迅速扩展。到19世纪30年代，咖啡成为巴西的主要出口产品。今天，巴西仍生产世界约三分之一的咖啡。"}, {"en": "In the 20th century, coffee became an everyday drink. Instant coffee, invented in the early 1900s, made a cup quick and cheap. After World War II, coffee chains opened in many countries. Italian-style espresso and cappuccino won fans worldwide. In the 1970s and 1980s, large American companies began selling coffee in comfortable cafes. They turned coffee drinking into a social experience. Today, people enjoy coffee in many ways, from Turkish coffee to cold brew.", "zh": "20世纪，咖啡成为一种日常饮品。20世纪初发明的速溶咖啡使一杯咖啡变得快捷便宜。二战后，咖啡连锁店在许多国家开业。意式浓缩咖啡和卡布奇诺赢得了全世界的粉丝。在20世纪70年代和80年代，美国大公司开始在舒适的咖啡馆里卖咖啡。他们把喝咖啡变成一种社交体验。今天，人们以多种方式享用咖啡，从土耳其咖啡到冷萃咖啡。"}, {"en": "Coffee also reflects local cultures. In Ethiopia, a coffee ceremony can last for hours. Green beans are roasted and brewed in front of guests. In Italy, many people drink a quick espresso while standing at a bar. In Turkey, coffee is often served with a glass of water and a piece of sweet candy. These traditions show that coffee carries history and identity. When you drink a cup, you taste a story that crossed oceans and mountains.", "zh": "咖啡也反映当地文化。在埃塞俄比亚，咖啡仪式可以持续数小时。绿咖啡豆在客人面前烘焙和冲泡。在意大利，许多人站在酒吧里快速喝一杯浓缩咖啡。在土耳其，咖啡通常配一杯水和一块甜糖。这些传统表明，咖啡承载着历史和身份认同。当你喝下一杯时，你品尝的是一个跨越海洋和山脉的故事。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Coffee is only popular in Europe and America.", "Coffee spread from Ethiopia to the rest of the world over centuries.", "Coffee was first discovered by Dutch traders.", "Coffee houses were banned in all countries."], "answer": 1, "explain": "文章按时间顺序讲述咖啡从埃塞俄比亚起源，经也门、阿拉伯世界、欧洲、美洲到全球的传播历程，因此主旨是 B。"}, {"q": "According to the passage, why did Yemeni farmers sell only roasted beans?", "options": ["To keep the coffee plants a secret and control the trade.", "Because live plants were illegal.", "Because roasted beans tasted better.", "To help Dutch growers."], "answer": 0, "explain": "第二段提到也门农民只卖烘焙豆、不卖活植株，是为了控制贸易，故选 A。"}, {"q": "What can be inferred about coffee houses in London by 1700?", "options": ["They were all closed by the government.", "They were mainly used for religious prayers.", "They had become common places for social and business activities.", "They sold only tea and chocolate."], "answer": 2, "explain": "第四段说伦敦 1652 年出现第一家咖啡馆，到 1700 年超过 2000 家，并成为商业、科学和闲谈的非正式中心，可推断它们已成为常见的社交与商业场所。"}, {"q": "The word 'exported' in Paragraph 5 is closest in meaning to ______.", "options": ["brought in from other countries", "sent goods to other countries for sale", "planted in local gardens", "protected by the government"], "answer": 1, "explain": "export 意为出口，把商品运往他国销售；文中说咖啡从阿姆斯特丹被 exported across Europe，故选 B。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

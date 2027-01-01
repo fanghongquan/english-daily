@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Disc Under the Sofa: How Robots Quietly Moved In</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约 525 词，共 8 段，围绕“机器人走进日常生活”这一主题，从扫地机器人、厨房机器、校园配送小车到日本养老院护理机器人，说明机器人如何以“一次只做一件小事”的方式进入普通家庭，并讨论随之而来的隐私与能力局限问题。全文含 6 个 CET-4 核心词汇（sensor、adjust、perform、companion、assist、reliable），句子难度中等，配有 4 道阅读理解题。">
+<meta property="og:title" content="The Disc Under the Sofa: How Robots Quietly Moved In">
+<meta property="og:description" content="本文约 525 词，共 8 段，围绕“机器人走进日常生活”这一主题，从扫地机器人、厨房机器、校园配送小车到日本养老院护理机器人，说明机器人如何以“一次只做一件小事”的方式进入普通家庭，并讨论随之而来的隐私与能力局限问题。全文含 6 个 CET-4 核心词汇（sensor、adjust、perform、companion、assist、reliable），句子难度中等，配有 4 道阅读理解题。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-12-05", "level": "CET-4", "title": "The Disc Under the Sofa: How Robots Quietly Moved In", "title_zh": "沙发底下的那个圆盘：机器人是怎样悄悄住进我们家的", "intro_zh": "本文约 525 词，共 8 段，围绕“机器人走进日常生活”这一主题，从扫地机器人、厨房机器、校园配送小车到日本养老院护理机器人，说明机器人如何以“一次只做一件小事”的方式进入普通家庭，并讨论随之而来的隐私与能力局限问题。全文含 6 个 CET-4 核心词汇（sensor、adjust、perform、companion、assist、reliable），句子难度中等，配有 4 道阅读理解题。", "paragraphs": [{"en": "Ten years ago, a robot in the home usually meant a plastic dog that barked at the doorbell. Today it is far more likely to be a flat disc, no taller than a coffee cup, sliding quietly under the sofa at two in the afternoon while everyone is out at work or school. Nobody held a press conference for this change. Robots simply stopped being science fiction and started being furniture.", "zh": "十年前，家里的“机器人”通常指的是那只听到门铃就汪汪叫的塑料狗。而如今，它更可能是一个扁平的圆盘，高不过一只咖啡杯，在下午两点全家外出上班上学时悄悄滑进沙发底下。这场变化没有人为它开过新闻发布会。机器人只是悄悄地不再是科幻，而开始变成家具。"}, {"en": "The technology behind it is less mysterious than it looks. A laser \u003cspan class=\"kw\" data-ipa=\"/ˈsɛnsər/\" data-def=\"传感器\"\u003esensor\u003c/span\u003e on top spins a hundred times a second and measures how long light takes to bounce back from a wall, a chair leg, or a bag left on the floor. From those numbers the machine draws a map of the flat, remembers where the table stands, and can \u003cspan class=\"kw\" data-ipa=\"/əˈdʒʌst/\" data-def=\"调整；调节\"\u003eadjust\u003c/span\u003e its path when a chair is moved. A mid-range model now costs about 1,200 yuan, less than many people spend on a phone.", "zh": "它背后的技术并没有看上去那么神秘。顶部的一枚激光传感器每秒旋转一百次，测量光从墙面、椅腿或地板上那个包反弹回来需要多长时间。根据这些数字，机器会画出这套房子的地图，记住桌子在哪里，并在椅子被挪动时调整自己的路线。一台中端机型现在售价约1200元，比很多人买一部手机花的钱还少。"}, {"en": "Kitchens have changed too. A cooking machine can stir a pot for forty minutes without burning the sauce, and noodle shops in several Chinese cities use robots that \u003cspan class=\"kw\" data-ipa=\"/pərˈfɔːrm/\" data-def=\"执行；完成（动作、任务）\"\u003eperform\u003c/span\u003e the same motion, pull, drop, lift, three hundred times an hour. These machines are not clever. They are simply patient, and patience is exactly what a hot, noisy kitchen takes away from a human cook.", "zh": "厨房也变了。一台炒菜机可以连续四十分钟翻炒而不糊锅；在中国好几个城市的面馆里，机器人以同样的动作——拉、落、提——每小时重复三百次。这些机器并不聪明，它们只是有耐心，而耐心恰恰是一间又热又吵的厨房从人类厨师身上夺走的东西。"}, {"en": "On many university campuses, small six-wheeled boxes now carry lunch from the gate to the dormitory. A student taps an order on a phone; fifteen minutes later the box arrives, sends a short message, and opens its lid. In light rain, when few students feel like walking across campus, the little vehicles are at their busiest.", "zh": "在许多大学校园里，小小的六轮盒子如今把午饭从校门口送到宿舍楼下。学生在手机上点一下订单；十五分钟后盒子到了，发来一条短信，然后打开盖子。下小雨的时候，很少有学生愿意穿过整个校园，这些小车子也就最忙。"}, {"en": "In Japan, where the population is ageing fastest, robots have moved into care homes. Some look like small soft seals and sit on the bed for company. Others help nurses lift a patient from a chair to a bed, work that hurts a human back. A \u003cspan class=\"kw\" data-ipa=\"/kəmˈpænjən/\" data-def=\"同伴；陪伴者\"\u003ecompanion\u003c/span\u003e machine can also remind an elderly man to take his pills at eight and call his daughter if he does not answer. The country expects to be short of roughly 300,000 care workers by 2025, so these helpers \u003cspan class=\"kw\" data-ipa=\"/əˈsɪst/\" data-def=\"协助；帮助\"\u003eassist\u003c/span\u003e rather than replace.", "zh": "在日本这个人口老龄化最快的国家，机器人已经走进了养老院。有的看起来像一只柔软的小海豹，放在床上陪伴老人；有的帮护士把病人从椅子上抬到床上——这是很伤腰的活。一台陪伴型机器还能提醒一位老人八点吃药，如果他不回应，就给他的女儿打电话。预计到2025年，日本将缺少大约30万名护理人员，所以这些帮手是在协助，而不是取代。"}, {"en": "Three things made this possible at almost the same moment. Cameras and sensors became cheap, batteries became small, and software learned to cope with messy rooms full of socks, cables and sudden guests. The same parts that once made factory arms safe now make a home robot affordable.", "zh": "有三件事几乎同时让这一切成为可能。摄像头和传感器变便宜了，电池变小了，软件也学会了应付满地袜子、电线和突然出现的客人的凌乱房间。当年让工厂机械臂变得安全的那些零件，如今让家用机器人变得买得起。"}, {"en": "Not everyone is comfortable with the change. A vacuum with a camera sees the inside of your flat, and a delivery box on wheels shares the pavement with children and bicycles. And every machine \u003cspan class=\"kw\" data-ipa=\"/rɪˈlaɪəbl/\" data-def=\"可靠的；可信赖的\"\u003ereliable\u003c/span\u003e enough to be trusted in a home still does only one narrow job well. A robot that cooks will not clean, and a robot that cleans cannot carry your shopping upstairs.", "zh": "并不是所有人都对这一变化感到舒服。一台带摄像头的扫地机会看到你家里的一切；一个在路上跑的送货盒子要和小孩、自行车共用一条人行道。而且，每一台可靠到能让人放心放在家里的机器，仍然只把一件很窄的事情做好。会做饭的机器人不会打扫，会打扫的机器人没法把你的采购提上楼。"}, {"en": "That may be the real story of robots in daily life. They did not arrive as servants who do everything. They arrived one small task at a time, so quietly that one evening you notice the floor is clean, the dishes are washed, and you never heard a sound.", "zh": "这或许才是机器人在日常生活中的真实故事。它们并不是以“什么都做的仆人”的身份到来的。它们一次只做一件小事，安静到你会在某个晚上忽然发现地板干净了、碗也洗好了，而你一声都没听见。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Robots are mainly used to replace human workers in factories.", "Robots have entered ordinary homes and daily routines one small task at a time.", "Home robots are still far too expensive for most Chinese families.", "Robots will soon be able to do all of the housework for us."], "answer": 1, "explain": "主旨题。文章从扫地机器人写到炒菜机、校园配送车和日本养老院护理机器人，末段总结“它们一次只做一件小事”，说明机器人正以渐进、安静的方式进入日常生活，故选B。A只对应第六段提到的工厂机械臂零件；C与第二段“约1200元，比手机还便宜”矛盾；D与第七段“每台机器只把一件很窄的事做好”矛盾。"}, {"q": "According to paragraph 2, how does the vacuum build a map of the flat?", "options": ["It follows coloured lines that the owner draws on the floor.", "It measures how long light takes to come back from surfaces in the room.", "It asks the owner to upload a floor plan before the first cleaning.", "It uses a camera to recognise the voice of its owner."], "answer": 1, "explain": "细节题。第二段明确指出：顶部的激光传感器每秒旋转一百次，测量光从墙面、椅腿或地上的包反弹回来所需的时间，再“根据这些数字画出地图”，故选B。A、C、D在原文中均无依据。"}, {"q": "What can be inferred about care robots in Japan from paragraph 5?", "options": ["They will completely take the place of nurses within a few years.", "They are mainly used to cook meals for elderly people in care homes.", "They are needed partly because the country will lack enough care workers.", "They are so expensive that almost no care home can buy one."], "answer": 2, "explain": "推理题。第五段先说护理机器人陪伴老人、协助护士抬病人，再给出“到2025年日本将缺约30万护理人员”，并说这些机器“是在协助而不是取代”，由此可推出其需求部分源于护理人力短缺，故选C。A与“assist rather than replace”相反；B与文中所述功能不符；D在文中没有任何价格信息支持。"}, {"q": "In paragraph 1, the word 'furniture' is used mainly to suggest that robots have become ______.", "options": ["large and heavy objects that are hard to move", "things that a family buys only once in a lifetime", "an ordinary, almost unnoticed part of the home", "a kind of decoration placed in the living room"], "answer": 2, "explain": "词义/推断题。第一段说机器人“不再是科幻，而开始变成家具”，重点在于它们像家具一样普通、自然、不引人注意地留在家里，与末段“安静到你一声都没听见”相呼应，故选C。A、B、D都只是对furniture字面或常识的曲解，脱离了上下文。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

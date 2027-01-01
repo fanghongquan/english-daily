@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · The Great Wall: A Millennia-Long Project of Unity and Defense</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约383词，介绍长城的建造历史、功能演变及其文化象征意义，适合CET-4水平阅读。">
+<meta property="og:title" content="The Great Wall: A Millennia-Long Project of Unity and Defense">
+<meta property="og:description" content="本文约383词，介绍长城的建造历史、功能演变及其文化象征意义，适合CET-4水平阅读。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-07-02", "level": "CET-4", "title": "The Great Wall: A Millennia-Long Project of Unity and Defense", "title_zh": "长城：千年防御与统一的工程", "intro_zh": "本文约383词，介绍长城的建造历史、功能演变及其文化象征意义，适合CET-4水平阅读。", "paragraphs": [{"en": "The Great Wall of China is one of the most \u003cspan class=\"kw\" data-ipa=\"/ˈɪk.zn̩.ɪk/\" data-def=\"标志性的，象征性的\"\u003eiconic\u003c/span\u003e structures in the world. Stretching over 21,000 kilometers, it was not built in a single \u003cspan class=\"kw\" data-ipa=\"/ˈpi.ri.əd/\" data-def=\"时期，阶段\"\u003eperiod\u003c/span\u003e but over many centuries. The earliest walls date back to the 7th century BC, when various kingdoms erected separate barriers to protect their \u003cspan class=\"kw\" data-ipa=\"/ˈtɛr.əˌtɔr.i/\" data-def=\"领土，领域\"\u003eterritories\u003c/span\u003e.", "zh": "中国的长城是世界上最具有标志性的建筑之一。它绵延超过21000公里，并非在一个时期建成，而是历经多个世纪。最早的城墙可追溯到公元前7世纪，当时各诸侯国修筑了独立的屏障来保护自己的领土。"}, {"en": "The first \u003cspan class=\"kw\" data-ipa=\"/ˌjuː.nɪˈfɪk.ən/\" data-def=\"统一，联合\"\u003eunification\u003c/span\u003e of these walls occurred under Qin Shi Huang, the first emperor of China, around 220 BC. He ordered the \u003cspan class=\"kw\" data-ipa=\"/kəˌnɛkˈtɪv.ə.ti/\" data-def=\"连接，连通性\"\u003econnectivity\u003c/span\u003e of existing walls to form a continuous defense line against northern \u003cspan class=\"kw\" data-ipa=\"/ˈɪn.və.dərz/\" data-def=\"入侵者，侵略者\"\u003einvaders\u003c/span\u003e. This massive project required enormous labor, with millions of workers, including soldiers, peasants, and prisoners.", "zh": "这些城墙的第一次统一发生在公元前220年左右，中国第一位皇帝秦始皇下令将已有的城墙连接起来，形成一道连续的防线以抵御北方入侵者。这一庞大的工程需要巨大的劳动力，数百万工人参与其中，包括士兵、农民和囚犯。"}, {"en": "Contrary to popular belief, the Wall was built using various \u003cspan class=\"kw\" data-ipa=\"/məˈtɪr.i.əlz/\" data-def=\"材料，原料\"\u003ematerials\u003c/span\u003e. In early periods, builders used \u003cspan class=\"kw\" data-ipa=\"/ræmd/\" data-def=\"夯实的，压实的\"\u003erammed\u003c/span\u003e earth, stones, and wood. Later, during the Ming Dynasty (1368–1644), bricks and \u003cspan class=\"kw\" data-ipa=\"/ˈmɔr.tər/\" data-def=\"灰浆，砂浆\"\u003emortar\u003c/span\u003e became common. The Ming sections, which are the best preserved today, used a special lime mortar that gave the wall extra strength.", "zh": "与普遍看法相反，长城使用了多种材料建造。早期，建筑者使用夯土、石块和木材。后来，在明朝（1368–1644年），砖块和灰浆变得普遍。今天保存最完好的明长城使用了特殊的石灰砂浆，使墙体更加坚固。"}, {"en": "The Wall served not only as a defense but also as a \u003cspan class=\"kw\" data-ipa=\"/ˈkɑː.mən.jəˌkeɪ.ʃən/\" data-def=\"通信，通讯\"\u003ecommunication\u003c/span\u003e system. \u003cspan class=\"kw\" data-ipa=\"/ˈbiː.kənz/\u0026quot;\" data-def=\"烽火台，信号台\"\u003eBeacon\u003c/span\u003e towers were built at \u003cspan class=\"kw\" data-ipa=\"/ˈɪn.tər.vəlz/\" data-def=\"间隔，间距\"\u003eintervals\u003c/span\u003e, where soldiers would light fires to warn of approaching enemies. This allowed messages to travel over hundreds of kilometers in just a few hours.", "zh": "长城不仅用于防御，还作为一个通信系统。烽火台按一定间距建造，士兵们点火警示敌人接近。这使得消息在短短几小时内就能传遍数百公里。"}, {"en": "Building the Wall was an \u003cspan class=\"kw\" data-ipa=\"/ɪˈnɔːr.məs/\" data-def=\"巨大的，庞大的\"\u003eenormous\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/ˌɛn.dʒɪˈnɪr.ɪŋ/\" data-def=\"工程，工程学\"\u003eengineering\u003c/span\u003e challenge. Workers had to carry materials up steep mountains and across rivers. Many \u003cspan class=\"kw\" data-ipa=\"/ˈsæk.rə.faɪst/\u0026quot;\" data-def=\"牺牲的，献祭的\"\u003esacrificed\u003c/span\u003e their lives, which led to the Wall being called 'the longest cemetery on Earth.' However, recent studies suggest the actual death toll was lower than legends claim.", "zh": "建造长城是一个巨大的工程挑战。工人们必须将材料运上陡峭的山峰，跨过河流。许多人牺牲了生命，这使得长城被称为“地球上最长的墓地”。然而，最近的研究表明实际死亡人数低于传说中所述。"}, {"en": "Over time, the Wall's military \u003cspan class=\"kw\" data-ipa=\"/ˌsɪɡ.nɪ.fɪˈkeɪ.ʃən/\u0026quot;\" data-def=\"重要性，意义\"\u003esignificance\u003c/span\u003e \u003cspan class=\"kw\" data-ipa=\"/dɪˈklaɪnd/\u0026quot;\" data-def=\"下降，衰退\"\u003edeclined\u003c/span\u003e. With the expansion of China's borders and the invention of more advanced weapons, the Wall no longer served as a primary defense. By the Qing Dynasty (1644–1912), it became more of a \u003cspan class=\"kw\" data-ipa=\"/ˈsɪm.bəl/\u0026quot;\" data-def=\"象征，标志\"\u003esymbol\u003c/span\u003e of Chinese civilization than a practical military structure.", "zh": "随着时间的推移，长城的军事意义有所下降。随着中国疆域的扩展和更先进武器的发明，长城不再作为主要防御工事。到了清朝（1644–1912年），它更多成为中华文明的象征，而非实用的军事结构。"}, {"en": "Today, the Great Wall is a UNESCO World Heritage site and a major tourist \u003cspan class=\"kw\" data-ipa=\"/ˈætrækt/\u0026quot;\" data-def=\"吸引力，具有吸引力的事物\"\u003eattract\u003c/span\u003eion. Millions of visitors walk its restored sections each year. However, many parts are in \u003cspan class=\"kw\" data-ipa=\"/rʌn/\u0026quot;\" data-def=\"状况，状态（指破损）\"\u003eruin\u003c/span\u003e due to natural \u003cspan class=\"kw\" data-ipa=\"/ˈɛr.əʒ.ən/\u0026quot;\" data-def=\"侵蚀，风化\"\u003eerosion\u003c/span\u003e and human damage. Conservation efforts are ongoing to preserve this ancient wonder for future generations.", "zh": "今天，长城是联合国教科文组织世界遗产和主要旅游景点。每年有数百万游客参观其修复的段落。然而，由于自然侵蚀和人为破坏，许多部分已成废墟。保护工作正在进行，以为后代保存这一古代奇迹。"}, {"en": "The Great Wall represents the \u003cspan class=\"kw\" data-ipa=\"/rɪˈzaɪl.i.əns/\u0026quot;\" data-def=\"韧性，弹力\"\u003eresilience\u003c/span\u003e and \u003cspan class=\"kw\" data-ipa=\"/ˈkreɪ.ə.tɪv.ə.ti/\u0026quot;\" data-def=\"创造力，创造性\"\u003ecreativity\u003c/span\u003e of the Chinese people. It is not just a wall; it is a \u003cspan class=\"kw\" data-ipa=\"/ˈmɒn.ə.mənt/\u0026quot;\" data-def=\"纪念碑，历史遗迹\"\u003emonument\u003c/span\u003e to human effort and determination. As the saying goes, 'He who has not climbed the Great Wall is not a true man.'", "zh": "长城象征着中国人民的韧性和创造力。它不仅仅是一道墙，更是人类努力和决心的纪念碑。俗话说：“不到长城非好汉”。"}], "questions": [{"q": "What is the main purpose of the first unified Great Wall under Qin Shi Huang?", "options": ["To connect existing walls for defense against northern invaders", "To create a trade route between east and west", "To serve as a symbol of wealth", "To mark the boundary of the empire"], "answer": 0, "explain": "文章第二段明确指出，秦始皇下令连接已有的城墙，形成连续的防御线以抵御北方入侵者。因此正确答案为A。"}, {"q": "Which material was commonly used in the Ming Dynasty sections of the Great Wall?", "options": ["Rammed earth", "Stones and wood", "Bricks and mortar", "Iron and steel"], "answer": 2, "explain": "文章第三段提到，明朝时期砖块和灰浆变得普遍，因此正确答案为C。"}, {"q": "What does the word 'beacon' in paragraph 4 most likely mean?", "options": ["A type of weapon", "A signal fire on a tower", "A small house", "A gate in the wall"], "answer": 1, "explain": "根据上下文，烽火台用于点火警示敌人接近，因此'beacon'在此指塔上的信号火，正确答案为B。"}, {"q": "Why did the military significance of the Great Wall decline?", "options": ["Because the wall collapsed in many places", "Because China's borders expanded and weapons advanced", "Because foreign invaders stopped attacking", "Because the Qing Dynasty destroyed parts of it"], "answer": 1, "explain": "文章第六段提到，随着中国疆域扩展和更先进武器的发明，长城不再作为主要防御工事，因此正确答案为B。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>

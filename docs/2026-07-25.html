@@ -6,8 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
 <title>每日英语 · Why Getting Lost in a Book Boosts Your Happiness</title>
-<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<meta name="description" content="本文约613词，从神经科学、心理学和社会学角度探讨阅读为何带来快乐，包含研究数据和具体事例。">
+<meta property="og:title" content="Why Getting Lost in a Book Boosts Your Happiness">
+<meta property="og:description" content="本文约613词，从神经科学、心理学和社会学角度探讨阅读为何带来快乐，包含研究数据和具体事例。">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#3370ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233370ff'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EE%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@0.1.4/lib/analytics.global.js"></script>
+<!-- defer：云 SDK 不再阻塞正文渲染；依赖它的登录恢复放到 DOMContentLoaded -->
+<script defer src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@0.1.4/lib/index.global.js"></script>
 <script>
 /* 尽早设置主题，避免刷新时白屏闪烁：优先用户选择，否则跟随系统 */
 (function(){try{var t=localStorage.getItem('theme');
@@ -166,7 +173,7 @@
   .difficulty-scale button[aria-pressed="true"]{color:#fff;background:var(--accent);
     border-color:var(--accent);box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 25%,transparent)}
   #feedback-status{min-height:20px;margin:10px 1px 0;color:var(--sub);font-size:12.5px}
-  .en .tok{cursor:pointer}
+  .en .tok{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   /* ---- 手机端排版优化 ---- */
   @media (max-width:480px){
     .wrap{padding:14px 12px calc(105px + env(safe-area-inset-bottom))}
@@ -211,7 +218,7 @@
       maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
-  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
+  <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」（手机双击同样触发）；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
 
   <main id="article"></main>
 
@@ -249,7 +256,7 @@
   <button id="phrase-add">＋ 短语</button>
   <button id="phrase-cancel">取消</button>
 </div>
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* 云接口只放行官方域名（CORS），GitHub Pages 旧地址打不开登录：直接跳到官方阅读站 */
@@ -266,13 +273,20 @@
 })();
 const ARTICLE = {"date": "2026-07-25", "level": "CET-4", "title": "Why Getting Lost in a Book Boosts Your Happiness", "title_zh": "为何沉浸在书中能提升你的幸福感", "intro_zh": "本文约613词，从神经科学、心理学和社会学角度探讨阅读为何带来快乐，包含研究数据和具体事例。", "paragraphs": [{"en": "Have you ever felt a surge of \u003cspan class=\"kw\" data-ipa=\"/ˈplɛʒər/\" data-def=\"快乐，愉悦\"\u003epleasure\u003c/span\u003e while turning the pages of a gripping novel? You are not alone. Recent neuroscientific studies have revealed that reading activates the brain's reward system, releasing \u003cspan class=\"kw\" data-ipa=\"/ˈdoʊ.pə.min/\" data-def=\"多巴胺\"\u003edopamine\u003c/span\u003e — the same chemical linked to feelings of joy and satisfaction. This natural high explains why so many people describe reading as a source of genuine happiness. But the science goes deeper: reading also reduces stress, builds empathy, and creates a sense of accomplishment. In a world full of distractions, picking up a book might be one of the simplest ways to improve your mood.", "zh": "你是否曾在翻阅一本扣人心弦的小说时感到一阵愉悦？你并不孤单。最近的神经科学研究表明，阅读会激活大脑的奖励系统，释放多巴胺——这种化学物质与快乐和满足感相关。这种自然的快感解释了为什么那么多人将阅读描述为真正快乐的源泉。但科学更深入：阅读还能减轻压力、培养同理心并带来成就感。在一个充满干扰的世界里，拿起一本书可能是改善情绪的最简单方法之一。"}, {"en": "One of the key \u003cspan class=\"kw\" data-ipa=\"/ˈmɛkəˌnɪzəm/\" data-def=\"机制\"\u003emechanisms\u003c/span\u003e behind reading's power is its ability to transport us into another world. When we read a vivid description of a forest or a conversation between characters, our brain simulates the experience almost as if we were there. This \u003cspan class=\"kw\" data-ipa=\"/ɪˈmɜːrʒən/\" data-def=\"沉浸，投入\"\u003eimmersion\u003c/span\u003e provides a temporary escape from daily worries. Psychologists call this 'narrative transportation' — a state where our attention is fully absorbed, and negative thoughts fade away. A 2009 study at the University of Sussex found that reading for just six minutes can reduce stress levels by up to 68%, outperforming music (61%) or a cup of tea (54%).", "zh": "阅读力量背后的关键机制之一是它能够将我们带入另一个世界。当我们读到对森林的生动描述或角色间的对话时，大脑会模拟这种体验，几乎就像我们在现场一样。这种沉浸感让我们暂时逃离日常烦恼。心理学家称之为‘叙事传送’——一种我们的注意力被完全吸收、负面思绪消散的状态。2009年苏塞克斯大学的一项研究发现，仅阅读六分钟就可以将压力水平降低多达68%，优于听音乐（61%）或喝茶（54%）。"}, {"en": "Beyond relaxation, reading \u003cspan class=\"kw\" data-ipa=\"/ˈfɪkʃən/\" data-def=\"小说\"\u003efiction\u003c/span\u003e in particular strengthens our ability to understand others. By following characters' emotions and motivations, we practice \u003cspan class=\"kw\" data-ipa=\"/ˈɛmpəθi/\" data-def=\"同理心\"\u003eempathy\u003c/span\u003e. A 2013 study from Emory University showed that reading literary fiction enhances brain connectivity in regions associated with perspective-taking. Regular readers often report feeling more connected to people in real life, which reduces loneliness and boosts happiness. Moreover, discussing books with friends or in a club creates shared experiences and deeper bonds—another layer of joy.", "zh": "除了放松，阅读小说尤其能增强我们理解他人的能力。通过追踪角色的情绪和动机，我们练习了同理心。2013年埃默里大学的一项研究表明，阅读文学小说增强了与观点采择相关的大脑区域连接。经常阅读的人常报告说感觉与现实生活的人联系更紧密，这减少了孤独感并提升了幸福感。此外，与朋友或在读书俱乐部讨论书籍创造了共享体验和更深的纽带——这是快乐的另一层。"}, {"en": "Another source of happiness comes from the feeling of \u003cspan class=\"kw\" data-ipa=\"/əˈkɑmplɪʃmənt/\" data-def=\"成就\"\u003eaccomplishment\u003c/span\u003e. Finishing a book, especially a challenging one, gives a sense of \u003cspan class=\"kw\" data-ipa=\"/ˈsætɪsˌfækʃən/\" data-def=\"满足\"\u003esatisfaction\u003c/span\u003e. This is why many people set annual reading goals — each completed book feels like a small victory. The act of learning new words, grasping complex ideas, or following a intricate plot also exercises the brain, keeping it sharp. Cognitive reserve built through reading has been linked to lower risks of age-related decline, adding long-term happiness through health benefits.", "zh": "另一个快乐来源来自于成就感。读完一本书，尤其是具有挑战性的书，会带来满足感。这就是为什么许多人设定年度阅读目标——每完成一本书都感觉像一次小小的胜利。学习新词汇、理解复杂概念或追随错综复杂情节的行为也锻炼了大脑，保持其敏锐。通过阅读建立的认知储备与降低与年龄相关的衰退风险有关，通过健康益处增加了长期的幸福感。"}, {"en": "However, it is not just the finish line that matters; the process itself is \u003cspan class=\"kw\" data-ipa=\"/ˌrɪwərˈdɪŋ/\" data-def=\"有回报的\"\u003erewarding\u003c/span\u003e. Reading often induces a mental state known as 'flow' — a complete absorption in the activity where time seems to stop. Flow is closely associated with happiness because it provides a perfect balance between challenge and skill. When you are fully engaged in a well-written story, personal worries fade, and you experience a deep, effortless concentration. This state has been shown to increase life satisfaction and reduce anxiety.", "zh": "然而，重要的不仅仅是终点线；过程本身也是有回报的。阅读常常引发一种称为‘心流’的心理状态——一种完全沉浸于活动中、时间仿佛停止的状态。心流与快乐密切相关，因为它提供了挑战与技能之间的完美平衡。当你完全沉浸在一个精彩故事中时，个人烦恼消失，你体验到一种深沉而毫不费力的专注。这种状态已被证明能增加生活满意度并减少焦虑。"}, {"en": "The social dimension of reading also contributes to \u003cspan class=\"kw\" data-ipa=\"/ˈhæpinəs/\" data-def=\"幸福，快乐\"\u003ehappiness\u003c/span\u003e. Book clubs, online forums, or even casual chats about favorite novels create a sense of \u003cspan class=\"kw\" data-ipa=\"/kəˈmjuːnəti/\u0026quot;\" data-def=\"社区，团体\"\u003ecommunity\u003c/span\u003e. Sharing interpretations and emotional reactions to a story fosters connection. For example, the global phenomenon of Harry Potter fandom shows how a shared literary universe can bring millions together, providing belonging and joy. Moreover, reading about diverse cultures and experiences broadens our perspective, making us more open-minded and appreciative of differences — which is linked to greater well-being.", "zh": "阅读的社交层面也有助于快乐。读书俱乐部、在线论坛或甚至关于最喜欢小说的随意聊天都创造了一种社区感。分享对故事的解释和情感反应促进了联系。例如，哈利·波特粉丝群的全球现象表明，共享的文学世界如何将数百万人聚集在一起，提供归属感和快乐。此外，阅读关于不同文化和经历的书籍拓宽了我们的视野，使我们更加开放和欣赏差异——这与更高的幸福感相关。"}, {"en": "To sum up, reading is far more than a leisure activity; it is a scientifically proven pathway to happiness. Whether through dopamine release, stress reduction, empathy building, or social connection, the benefits are clear. In our fast-paced digital age, setting aside just 20 minutes a day for a book can significantly improve your emotional well-being. So why not pick up a novel tonight and experience the joy yourself? After all, as the writer Anne Fadiman said, 'Reading is a form of happiness that can be shared, and it is also a form of happiness that can be experienced alone.'", "zh": "总之，阅读远不止是一种休闲活动；它是一种被科学证实的通往快乐的道路。无论是通过多巴胺释放、减轻压力、培养同理心还是社交联系，其益处是显而易见的。在我们快节奏的数字时代，每天只需留出20分钟阅读一本好书就能显著改善你的情绪健康。那么，今晚为什么不拿起一本小说，亲自体验这种快乐呢？毕竟，正如作家安妮·法迪曼所说：‘阅读是一种可以分享的幸福，也是一种可以独自体验的幸福。’"}], "questions": [{"q": "What is the main idea of this passage?", "options": ["A. Reading is a good habit that everyone should develop.", "B. Reading has been scientifically shown to bring happiness through multiple mechanisms.", "C. Reading fiction is more beneficial than reading non-fiction.", "D. Book clubs are the best way to enjoy reading."], "answer": 1, "explain": "主旨题。文章从多巴胺释放、减压、同理心、心流、社交等多个方面论证阅读为何让人快乐，故选B。A过于笼统，C和D只是文章部分内容。"}, {"q": "According to the 2009 University of Sussex study, what effect does reading have on stress?", "options": ["A. It increases stress by 68%.", "B. It reduces stress more effectively than listening to music.", "C. It has the same effect as drinking a cup of tea.", "D. It requires at least 30 minutes to show any effect."], "answer": 1, "explain": "细节题。第二段提到2009年苏塞克斯大学研究发现阅读6分钟可降低压力68%，优于听音乐(61%)或喝茶(54%)，故选B。"}, {"q": "The word 'immersion' in paragraph 2 most likely means:", "options": ["A. being underwater", "B. complete involvement in an activity", "C. a type of reading technique", "D. a temporary escape from reality"], "answer": 1, "explain": "词义推断题。immersion在文中指阅读时注意力完全被吸收的状态，即‘沉浸’，故选B。A字面义，C无依据，D虽然接近但不是定义。"}, {"q": "Which of the following is NOT mentioned as a benefit of reading?", "options": ["A. Building empathy.", "B. Strengthening memory.", "C. Creating a sense of community.", "D. Providing a sense of accomplishment."], "answer": 1, "explain": "细节题。文章提到了同理心（第三段）、社区感（第六段）和成就感（第四段），但没有提到记忆增强，故选B。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
-const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
-  CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
-const cloud = cloudReady ? WorkBuddyCloud.createWorkBuddyCloud({
-  endpoint: CLOUD_CONFIG.endpoint,
-  oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
-  publishableKey: CLOUD_CONFIG.publishableKey,
-}) : null;
+/* SDK 用 defer 加载：这里不再顶层初始化，等 DOMContentLoaded 或首次用到时再建云端客户端 */
+let cloud = null;
+function ensureCloud(){
+  if(cloud) return cloud;
+  if(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
+     CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0){
+    cloud = WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint: CLOUD_CONFIG.endpoint,
+      oauthRelayBaseUrl: CLOUD_CONFIG.oauthRelayBaseUrl,
+      publishableKey: CLOUD_CONFIG.publishableKey,
+    });
+  }
+  return cloud;
+}
 let session = null;
 const progressKey='englishDaily:progress:'+(ARTICLE.date||'unknown');
 function loadProgress(){
@@ -297,6 +311,7 @@ function saveProgress(patch){
 const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
 let authBusy=false;
 async function restoreAuth(){
+  cloud = cloud || ensureCloud();
   if(!cloud){ loginNote('云服务未就绪'); return; }
   try{
     const {data:s}=await cloud.auth.getSession();
@@ -304,6 +319,7 @@ async function restoreAuth(){
   }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
+  if(session) syncWords();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
@@ -332,6 +348,7 @@ async function submitUnlock(){
   const pass=document.getElementById('login-pass');
   const code=(pass?pass.value:'').trim();
   if(!code){ if(pass){ pass.focus(); } return; }
+  cloud = cloud || ensureCloud();
   if(!cloud){ toast('云服务未就绪'); return; }
   if(authBusy) return;
   authBusy=true;
@@ -350,6 +367,8 @@ async function submitUnlock(){
     renderLogin();
     scheduleLearningFeedbackSync();
     toast('已解锁 ✓');
+    if(Object.keys(readWordQueue()).length)
+      syncWords().then(ok=>{ if(ok) toast('待同步的生词已补传 ✓'); });
   }catch(e){ toast('解锁失败，请重试'); }
   finally{ authBusy=false; }
 }
@@ -358,7 +377,6 @@ document.getElementById('login-pass').addEventListener('keydown',e=>{
   if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
   else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
 });
-if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
 const feedbackQueueKey='englishDaily:feedback:pending';
@@ -474,7 +492,7 @@ if(Object.keys(initialFeedbackQueue).length){
   feedbackStatus.textContent='上次记录正在等待同步';
   scheduleLearningFeedbackSync();
 }
-addEventListener('online',scheduleLearningFeedbackSync);
+addEventListener('online',()=>{scheduleLearningFeedbackSync();syncWords();});
 
 /* 生词直接存入墨墨背单词，见下方 doAdd() */
 
@@ -518,9 +536,12 @@ function updateReadingProgress(){
   const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
   const ratio=Math.min(1,Math.max(0,scrollY/max)); const percent=Math.round(ratio*100);
   progressBar.style.width=percent+'%'; progressBar.setAttribute('aria-valuenow',String(percent));
-  const lastParagraph=nearestParagraph();
   const justCompleted=!progressState.completed&&ratio>=.92;
-  saveProgress({ratio,lastParagraph,completed:progressState.completed||ratio>=.92});
+  // 只在进度变化 ≥1% 或刚读完时写 localStorage：原来每帧都写，手机滚动掉帧
+  if(justCompleted||Math.abs(ratio-Number(progressState.ratio||0))>=.01){
+    saveProgress({ratio,lastParagraph:nearestParagraph(),
+      completed:progressState.completed||ratio>=.92});
+  }
   if(justCompleted){queueCurrentLearningFeedback();scheduleLearningFeedbackSync();}
   const toolbar=document.querySelector('.toolbar');
   document.getElementById('mobile-float').classList.toggle('visible',
@@ -604,7 +625,7 @@ document.getElementById('quiz-reset').onclick=()=>{
 
 /* ========== 工具条 ========== */
 const tgZh=document.getElementById('tg-zh');
-tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on'); tgZh.textContent=on?'显示中文翻译':'隐藏中文翻译';
+tgZh.onclick=()=>{ const on=tgZh.classList.toggle('on');
   tgZh.textContent=on?'隐藏中文':'显示中文'; tgZh.setAttribute('aria-pressed',String(on));
   document.querySelectorAll('.para').forEach(p=>p.classList.toggle('show-zh',on)); };
 const tgIpa=document.getElementById('tg-ipa'); let ipaOn=true;
@@ -628,18 +649,48 @@ document.getElementById('mobile-more').onclick=toggleMore;
 let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
-async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先输入口令解锁'); return; }
-  if(!cloud){ toast('云服务未就绪'); return; }
-  toast('正在加入生词本…');
-  try{
+/* ========== 生词本待同步队列：先落本机，弱网/云写失败也不丢 ========== */
+const wordQueueKey='englishDaily:words:pending';
+function readWordQueue(){
+  try{ const queue=JSON.parse(localStorage.getItem(wordQueueKey)||'{}');
+    return queue&&typeof queue==='object'&&!Array.isArray(queue)?queue:{}; }
+  catch(e){ return {}; }
+}
+function writeWordQueue(queue){ try{ localStorage.setItem(wordQueueKey,JSON.stringify(queue)); }catch(e){} }
+function queueWord(text){ const queue=readWordQueue(); queue[text]=Date.now(); writeWordQueue(queue); }
+let wordSyncPromise=null;
+async function drainWordQueue(){
+  while(true){
+    const queue=readWordQueue();
+    const words=Object.keys(queue).sort((a,b)=>queue[a]-queue[b]);
+    if(!words.length)return true;
+    const word=words[0], stamp=queue[word];
     // 写入待处理队列，每日生成任务会同步到墨墨云词本。
     const {error}=await cloud.database.from('maimemo_queue').upsert(
-      {word:text,status:'pending'},{onConflict:'owner_id,word'});
+      {word:word,status:'pending'},{onConflict:'owner_id,word'});
     if(error)throw new Error(error.message||'write failed');
-    recordLearningAction(text);
-    toast('已加入生词本 ✓ 每日同步到墨墨');
-  }catch(e){ toast('加入失败，请重试'); } }
+    const latest=readWordQueue();
+    if(latest[word]===stamp){ delete latest[word]; writeWordQueue(latest); }
+  }
+}
+async function syncWords(){
+  if(!Object.keys(readWordQueue()).length)return true;
+  cloud = cloud || ensureCloud();
+  if(!session||!cloud)return false;
+  if(wordSyncPromise)return wordSyncPromise;
+  wordSyncPromise=drainWordQueue();
+  try{ return await wordSyncPromise; }catch(e){ return false; } finally{ wordSyncPromise=null; }
+}
+async function doAdd(text){ text=(text||'').trim(); if(!text) return;
+  if(!session){ toast('请先输入口令解锁'); return; }
+  cloud = cloud || ensureCloud();
+  if(!cloud){ toast('云服务未就绪'); return; }
+  toast('正在加入生词本…');
+  queueWord(text);
+  const ok=await syncWords();
+  recordLearningAction(text);
+  toast(ok?'已加入生词本 ✓ 每日同步到墨墨':'已存本机，联网后自动同步');
+}
 
 /* ========== 双击加生词，其他选词行为交给系统默认菜单 ========== */
 const selbar=document.getElementById('selbar');
@@ -670,9 +721,6 @@ function tokenize(){
   });
 }
 tokenize();
-let TOKENS=[];
-function indexTokens(){ TOKENS=[...artEl.querySelectorAll('.tok')]; TOKENS.forEach((t,i)=>t.dataset.i=i); }
-indexTokens();
 
 function cleanToken(text){ return (text||'').trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g,''); }
 function cleanPhraseEdge(text){
@@ -754,8 +802,14 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
-restoreAuth();
+/* 云 SDK 是 defer：等它到位后再恢复登录态；正文渲染不依赖云端 */
+function bootCloud(){
+  cloud = cloud || ensureCloud();
+  if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
+  restoreAuth();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', bootCloud);
+else bootCloud();
 
 </script>
 </body>
