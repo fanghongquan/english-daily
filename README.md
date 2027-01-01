@@ -24,7 +24,7 @@
 
 ```
 english-daily/
-├─ template.html          网页模板（阅读交互 + WorkBuddy 登录 + 云数据库读写）
+├─ template.html          网页模板（阅读交互 + 口令解锁 + 云数据库读写）
 ├─ articles/
 │   └─ 2026-06-13.json     一天一篇的文章数据（schema 见此文件）
 ├─ docs/                   构建产物：每天一个 HTML + index.html（发布到 WorkBuddy 站点）
@@ -89,12 +89,14 @@ english-daily/
 
 ---
 
-## 云端能力（WorkBuddy 云数据库 · WorkBuddy 账号登录）
+## 云端能力（WorkBuddy 云数据库 · 本机口令解锁）
 
-网页用 **WorkBuddy 账号登录**（工具条「使用 WorkBuddy 登录」），登录后才能加生词和同步反馈。
-首次登录在该浏览器自动记住，之后无感。公开访客不登录仍可正常阅读、答题。
+网页工具条有「输入口令解锁」：输入口令（云账号 `english-reader-999999@mailto.plus` 的密码，
+由 `template.html` 里的 `UNLOCK_ACCOUNT` 指定）即登录成功，登进后才能加生词和同步反馈。
+会话由 SDK 存在浏览器 localStorage，**同一浏览器以后自动恢复，不用再输**；换设备或清缓存才需再输一次。
+公开访客未解锁仍可正常阅读、答题（数据只留本机）。
 数据存云数据库四张表（`forgetlib` / `feedback_events` / `learning_profile` / `maimemo_queue`），
-按 owner 隔离，RLS 保障不串号。旧的腾讯云 SCF/COS 和访问码机制已废弃。
+按 owner 隔离，RLS 保障不串号。旧的腾讯云 SCF/COS、访问码和 WorkBuddy OAuth 登录均已废弃。
 
 ### 自适应阅读难度
 

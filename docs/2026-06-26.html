@@ -206,7 +206,9 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
+    <button class="btn" id="login-btn">输入口令解锁</button>
+    <input class="btn" id="login-pass" type="password" inputmode="numeric" autocomplete="off"
+      maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
   <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
@@ -250,7 +252,7 @@
 <div id="toast"></div>
 
 <script>
-const ARTICLE = {"date": "2026-06-26", "level": "CET-4", "title": "Street Food: A Taste of Local Culture and Community", "title_zh": "街头美食：本地文化与社区的味道", "intro_zh": "本文约505词，探讨街头美食如何反映当地文化、促进社交，并带来经济与健康方面的思考。", "paragraphs": [{"en": "When you walk through the busy streets of a city, the \u003cspan class=\"kw\" data-ipa=\"ˈsɛntər\"\u003ecenter\u003c/span\u003e of your attention is often drawn by the \u003cspan class=\"kw\" data-ipaˈəˈrɑmə\"\u003earoma\u003c/span\u003e of cooking food. Street food is not just a quick meal; it is a \u003cspan class=\"kw\" data-ipa=\"ˈvɪbrənt\"\u003evibrant\u003c/span\u003e part of local culture. From Bangkok's spicy noodles to Mexico's tacos, these foods tell stories of tradition and innovation. For many travelers, tasting street food is the best way to understand a place's true character.", "zh": "当你穿行于城市繁忙的街道时，注意力常被烹饪食物的香气所吸引。街头美食不仅是快餐，更是当地文化中充满活力的一部分。从曼谷的辣面条到墨西哥的玉米卷，这些食物讲述着传统与创新的故事。对许多旅行者来说，品尝街头美食是了解一个地方真正特色的最佳方式。"}, {"en": "One of the greatest \u003cspan class=\"kw\" data-ipa=\"ˈbɛnɪfɪts\"\u003ebenefits\u003c/span\u003e of street food is its \u003cspan class=\"kw\" data-ipa=\"ˌɛkəˈnɑmɪk\"\u003eeconomic\u003c/span\u003e role. In many developing countries, street vending provides jobs for millions of people. For example, in India, the street food industry employs over 10 million workers. These small businesses often require little \u003cspan class=\"kw\" data-ipa=\"ˈkæpɪtl\"\u003ecapital\u003c/span\u003e to start, allowing people from low-income backgrounds to earn a living. Moreover, they offer affordable meals to city residents, making food accessible to everyone.", "zh": "街头美食最大的好处之一是它的经济作用。在许多发展中国家，街头摊贩为数百万人提供了就业机会。例如，在印度，街头食品行业雇佣了超过1000万工人。这些小生意通常启动资金很少，使得低收入人群能够谋生。此外，它们为城市居民提供价格实惠的餐食，让每个人都能获得食物。"}, {"en": "Beyond economics, street food \u003cspan class=\"kw\" data-ipa=\"ˈfoʊstərz\"\u003efosters\u003c/span\u003e a sense of community. In many cities, street food markets become social \u003cspan class=\"kw\" data-ipa=\"ˈhʌb\"\u003ehubs\u003c/span\u003e where people gather. Friends and families share meals, and strangers start conversations over a shared table. This \u003cspan class=\"kw\" data-ipa=\"ˌɪntərˈækʃən\"\u003einteraction\u003c/span\u003e breaks down social barriers. For instance, in Singapore's hawker centers, people from all walks of life eat side by side, creating a unique social mix.", "zh": "除了经济方面，街头美食还促进了社区感。在许多城市，街头美食市场成为人们聚集的社交中心。朋友和家人共享餐食，陌生人在同一张桌子上开始交谈。这种互动打破了社会障碍。例如，在新加坡的小贩中心，各行各业的人并肩吃饭，形成了独特的社会融合。"}, {"en": "However, street food also faces \u003cspan class=\"kw\" data-ipa=\"ˈtʃælɪndʒɪz\"\u003echallenges\u003c/span\u003e. One major concern is food \u003cspan class=\"kw\" data-ipa=\"ˈseɪfti\"\u003esafety\u003c/span\u003e. Without proper regulation, street vendors may not follow hygiene standards. A study in 2019 found that about 30% of street food samples in some cities contained harmful bacteria. To address this, many governments are now providing training and \u003cspan class=\"kw\" data-ipa=\"ˈsɜːrtɪfɪkeɪt\"\u003ecertificate\u003c/span\u003e programs for vendors. These efforts help ensure that street food remains both delicious and safe.", "zh": "然而，街头美食也面临挑战。一个主要问题是食品安全。如果没有适当的监管，街头摊贩可能不遵守卫生标准。2019年的一项研究发现，一些城市约30%的街头食品样本含有有害细菌。为了解决这个问题，许多政府现在为摊贩提供培训和认证项目。这些努力有助于确保街头美食既美味又安全。"}, {"en": "Another \u003cspan class=\"kw\" data-ipa=\"ˈɪʃuː\"\u003eissue\u003c/span\u003e is the impact on the \u003cspan class=\"kw\" data-ipa=\"ɪnˈvaɪrənmənt\"\u003eenvironment\u003c/span\u003e. Street food often uses disposable packaging, which creates a lot of waste. For example, in Thailand, it is estimated that street food generates over 10,000 tons of plastic waste each year. Some cities have started to encourage vendors to use \u003cspan class=\"kw\" data-ipa=\"baɪəˈdeɪɡrəbəl\"\u003ebiodegradable\u003c/span\u003e materials. Customers can also help by bringing their own containers.", "zh": "另一个问题是环境的影响。街头食品经常使用一次性包装，产生大量垃圾。例如，在泰国，据估计街头食品每年产生超过1万吨塑料垃圾。一些城市已开始鼓励摊贩使用可生物降解材料。顾客也可以通过自带容器来帮助。"}, {"en": "Despite these problems, the \u003cspan class=\"kw\" data-ipaəˈpiːl\"\u003eappeal\u003c/span\u003e of street food remains strong. Its \u003cspan class=\"kw\" data-ipaˈveəraɪəti\"\u003evariety\u003c/span\u003e is endless: from grilled meat skewers to fresh fruit shakes, there is something for everyone. Moreover, street food is often more \u003cspan class=\"kw\" data-ipaˈɔːθentɪk\"\u003eauthentic\u003c/span\u003e than restaurant food because it is made using traditional recipes passed down through generations. This authenticity attracts both locals and tourists.", "zh": "尽管存在这些问题，街头美食的吸引力依然强大。它的种类无穷无尽：从烤肉串到鲜果奶昔，每个人都能找到喜欢的。此外，街头食品往往比餐厅食物更地道，因为它使用的是代代相传的传统配方。这种地道吸引了当地人和游客。"}, {"en": "In recent years, street food has also become a \u003cspan class=\"kw\" data-ipaˈtrend\"\u003etrend\u003c/span\u003e in the culinary world. Many famous chefs have started their careers by selling food on the street. For instance, the popular Korean dish 'Korean fried chicken' was first popularized by street vendors in Seoul. Today, street food \u003cspan class=\"kw\" data-ipaˈfɛstəvəlz\"\u003efestivals\u003c/span\u003e are held around the world, celebrating the creativity and diversity of these humble dishes.", "zh": "近年来，街头美食也成为烹饪界的一种趋势。许多著名厨师都是从街头卖食物开始职业生涯的。例如，流行的韩国菜“韩式炸鸡”最初是由首尔的街头摊贩推广开的。如今，世界各地都举办街头美食节，庆祝这些朴实菜肴的创造力和多样性。"}, {"en": "In conclusion, street food is much more than a quick bite. It is an \u003cspan class=\"kw\" data-ipaɪnˈtɛɡrəl\"\u003eintegral\u003c/span\u003e part of urban life, offering economic opportunities, social connections, and cultural experiences. While challenges like safety and waste exist, they can be solved through better regulation and public awareness. Next time you see a street food stall, why not stop and try something new? You might just \u003cspan class=\"kw\" data-ipaˈdɪskəvər\"\u003ediscover\u003c/span\u003e a world of flavor.", "zh": "总之，街头美食远不止是一顿快餐。它是城市生活不可或缺的一部分，提供经济机会、社会联系和文化体验。虽然存在安全和垃圾等挑战，但通过更好的监管和公众意识可以解决这些问题。下次你看到街头小吃摊时，为什么不停下来尝试一些新东西呢？你可能会发现一个风味世界。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Street food is unhealthy and should be avoided.", "Street food is an important part of culture, economy, and community.", "Street food is only popular in developing countries.", "Street food causes too much environmental waste."], "answer": 1, "explain": "文章主旨是街头美食在文化、经济和社区方面的重要性。选项A片面否定，选项C不准确（发达国家也有），选项D只是问题之一。"}, {"q": "According to the passage, what is one benefit of street food for low-income people?", "options": ["It provides them with high-quality restaurant meals.", "It requires little capital to start a business.", "It guarantees a high income.", "It is always safer than homemade food."], "answer": 1, "explain": "第二段提到街头食品生意启动资金少（little capital），使低收入人群能谋生。其他选项未提及或与原文相反。"}, {"q": "What does the word 'authentic' (Paragraph 6) most likely mean?", "options": ["Expensive", "Traditional and genuine", "Modern", "Artificial"], "answer": 1, "explain": "第六段说街头食品使用代代相传的传统配方，因此更authentic，意为‘地道的、正宗的’，对应traditional and genuine。"}, {"q": "What can be inferred about the future of street food?", "options": ["It will disappear due to safety concerns.", "It will continue to grow but with improvements in safety and environment.", "It will be replaced by restaurants.", "It will only be available in festivals."], "answer": 1, "explain": "文章最后一段指出挑战可以通过监管和意识解决，且街头美食趋势上升，因此推断它会继续发展并改进。其他选项过于极端。"}]};
+const ARTICLE = {"date": "2026-06-26", "level": "CET-4", "title": "Street Food: A Taste of Local Culture and Community", "title_zh": "街头美食：本地文化与社区的味道", "intro_zh": "本文约549词，探讨街头美食如何反映当地文化、促进社交，并带来经济与健康方面的思考。", "paragraphs": [{"en": "When you walk through the busy streets of a city, the \u0026lt;span\u0026gt;center\u0026lt;/span\u0026gt; of your attention is often drawn by the \u0026lt;span\u0026gt;aroma\u0026lt;/span\u0026gt; of cooking food. Street food is not just a quick meal; it is a \u0026lt;span\u0026gt;vibrant\u0026lt;/span\u0026gt; part of local culture. From Bangkok's spicy noodles to Mexico's tacos, these foods tell stories of tradition and innovation. For many travelers, tasting street food is the best way to understand a place's true character.", "zh": "当你穿行于城市繁忙的街道时，注意力常被烹饪食物的香气所吸引。街头美食不仅是快餐，更是当地文化中充满活力的一部分。从曼谷的辣面条到墨西哥的玉米卷，这些食物讲述着传统与创新的故事。对许多旅行者来说，品尝街头美食是了解一个地方真正特色的最佳方式。"}, {"en": "One of the greatest \u0026lt;span\u0026gt;benefits\u0026lt;/span\u0026gt; of street food is its \u0026lt;span\u0026gt;economic\u0026lt;/span\u0026gt; role. In many developing countries, street vending provides jobs for millions of people. For example, in India, the street food industry employs over 10 million workers. These small businesses often require little \u0026lt;span\u0026gt;capital\u0026lt;/span\u0026gt; to start, allowing people from low-income backgrounds to earn a living. Moreover, they offer affordable meals to city residents, making food accessible to everyone.", "zh": "街头美食最大的好处之一是它的经济作用。在许多发展中国家，街头摊贩为数百万人提供了就业机会。例如，在印度，街头食品行业雇佣了超过1000万工人。这些小生意通常启动资金很少，使得低收入人群能够谋生。此外，它们为城市居民提供价格实惠的餐食，让每个人都能获得食物。"}, {"en": "Beyond economics, street food \u0026lt;span\u0026gt;fosters\u0026lt;/span\u0026gt; a sense of community. In many cities, street food markets become social \u0026lt;span\u0026gt;hubs\u0026lt;/span\u0026gt; where people gather. Friends and families share meals, and strangers start conversations over a shared table. This \u0026lt;span\u0026gt;interaction\u0026lt;/span\u0026gt; breaks down social barriers. For instance, in Singapore's hawker centers, people from all walks of life eat side by side, creating a unique social mix.", "zh": "除了经济方面，街头美食还促进了社区感。在许多城市，街头美食市场成为人们聚集的社交中心。朋友和家人共享餐食，陌生人在同一张桌子上开始交谈。这种互动打破了社会障碍。例如，在新加坡的小贩中心，各行各业的人并肩吃饭，形成了独特的社会融合。"}, {"en": "However, street food also faces \u0026lt;span\u0026gt;challenges\u0026lt;/span\u0026gt;. One major concern is food \u0026lt;span\u0026gt;safety\u0026lt;/span\u0026gt;. Without proper regulation, street vendors may not follow hygiene standards. A study in 2019 found that about 30% of street food samples in some cities contained harmful bacteria. To address this, many governments are now providing training and \u0026lt;span\u0026gt;certificate\u0026lt;/span\u0026gt; programs for vendors. These efforts help ensure that street food remains both delicious and safe.", "zh": "然而，街头美食也面临挑战。一个主要问题是食品安全。如果没有适当的监管，街头摊贩可能不遵守卫生标准。2019年的一项研究发现，一些城市约30%的街头食品样本含有有害细菌。为了解决这个问题，许多政府现在为摊贩提供培训和认证项目。这些努力有助于确保街头美食既美味又安全。"}, {"en": "Another \u0026lt;span\u0026gt;issue\u0026lt;/span\u0026gt; is the impact on the \u0026lt;span\u0026gt;environment\u0026lt;/span\u0026gt;. Street food often uses disposable packaging, which creates a lot of waste. For example, in Thailand, it is estimated that street food generates over 10,000 tons of plastic waste each year. Some cities have started to encourage vendors to use \u0026lt;span\u0026gt;biodegradable\u0026lt;/span\u0026gt; materials. Customers can also help by bringing their own containers.", "zh": "另一个问题是环境的影响。街头食品经常使用一次性包装，产生大量垃圾。例如，在泰国，据估计街头食品每年产生超过1万吨塑料垃圾。一些城市已开始鼓励摊贩使用可生物降解材料。顾客也可以通过自带容器来帮助。"}, {"en": "Despite these problems, the \u0026lt;span\u0026gt;appeal\u0026lt;/span\u0026gt; of street food remains strong. Its \u0026lt;span\u0026gt;variety\u0026lt;/span\u0026gt; is endless: from grilled meat skewers to fresh fruit shakes, there is something for everyone. Moreover, street food is often more \u0026lt;span\u0026gt;authentic\u0026lt;/span\u0026gt; than restaurant food because it is made using traditional recipes passed down through generations. This authenticity attracts both locals and tourists.", "zh": "尽管存在这些问题，街头美食的吸引力依然强大。它的种类无穷无尽：从烤肉串到鲜果奶昔，每个人都能找到喜欢的。此外，街头食品往往比餐厅食物更地道，因为它使用的是代代相传的传统配方。这种地道吸引了当地人和游客。"}, {"en": "In recent years, street food has also become a \u0026lt;span\u0026gt;trend\u0026lt;/span\u0026gt; in the culinary world. Many famous chefs have started their careers by selling food on the street. For instance, the popular Korean dish 'Korean fried chicken' was first popularized by street vendors in Seoul. Today, street food \u0026lt;span\u0026gt;festivals\u0026lt;/span\u0026gt; are held around the world, celebrating the creativity and diversity of these humble dishes.", "zh": "近年来，街头美食也成为烹饪界的一种趋势。许多著名厨师都是从街头卖食物开始职业生涯的。例如，流行的韩国菜“韩式炸鸡”最初是由首尔的街头摊贩推广开的。如今，世界各地都举办街头美食节，庆祝这些朴实菜肴的创造力和多样性。"}, {"en": "In conclusion, street food is much more than a quick bite. It is an \u0026lt;span\u0026gt;integral\u0026lt;/span\u0026gt; part of urban life, offering economic opportunities, social connections, and cultural experiences. While challenges like safety and waste exist, they can be solved through better regulation and public awareness. Next time you see a street food stall, why not stop and try something new? You might just \u0026lt;span\u0026gt;discover\u0026lt;/span\u0026gt; a world of flavor.", "zh": "总之，街头美食远不止是一顿快餐。它是城市生活不可或缺的一部分，提供经济机会、社会联系和文化体验。虽然存在安全和垃圾等挑战，但通过更好的监管和公众意识可以解决这些问题。下次你看到街头小吃摊时，为什么不停下来尝试一些新东西呢？你可能会发现一个风味世界。"}], "questions": [{"q": "What is the main idea of the passage?", "options": ["Street food is unhealthy and should be avoided.", "Street food is an important part of culture, economy, and community.", "Street food is only popular in developing countries.", "Street food causes too much environmental waste."], "answer": 1, "explain": "文章主旨是街头美食在文化、经济和社区方面的重要性。选项A片面否定，选项C不准确（发达国家也有），选项D只是问题之一。"}, {"q": "According to the passage, what is one benefit of street food for low-income people?", "options": ["It provides them with high-quality restaurant meals.", "It requires little capital to start a business.", "It guarantees a high income.", "It is always safer than homemade food."], "answer": 1, "explain": "第二段提到街头食品生意启动资金少（little capital），使低收入人群能谋生。其他选项未提及或与原文相反。"}, {"q": "What does the word 'authentic' (Paragraph 6) most likely mean?", "options": ["Expensive", "Traditional and genuine", "Modern", "Artificial"], "answer": 1, "explain": "第六段说街头食品使用代代相传的传统配方，因此更authentic，意为‘地道的、正宗的’，对应traditional and genuine。"}, {"q": "What can be inferred about the future of street food?", "options": ["It will disappear due to safety concerns.", "It will continue to grow but with improvements in safety and environment.", "It will be replaced by restaurants.", "It will only be available in festivals."], "answer": 1, "explain": "文章最后一段指出挑战可以通过监管和意识解决，且街头美食趋势上升，因此推断它会继续发展并改进。其他选项过于极端。"}]};
 const CLOUD_CONFIG = {"endpoint": "https://english-daily-38353.app.workbuddy.host", "oauthRelayBaseUrl": "https://www.workbuddy.cn/v2/as/genie-baas/oauth", "publishableKey": "wbpk_4x08JJbsOoB6kzMOlYf3Jo_bzwIp0ZxiIGmvvlW3LM7bDqpM7OhBy5D"};
 const cloudReady = !!(window.WorkBuddyCloud && CLOUD_CONFIG.endpoint &&
   CLOUD_CONFIG.publishableKey && CLOUD_CONFIG.endpoint.indexOf('__') !== 0);
@@ -277,58 +279,66 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
-/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+/* ========== 本机口令解锁 + 云数据库 ========== */
+/* 输入口令即视为登录（口令就是云账号的密码），SDK 把会话存在本机 localStorage，
+   之后打开页面自动恢复，不用再输入；换设备/清缓存才需要再输一次。 */
+const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
+let authBusy=false;
 async function restoreAuth(){
   if(!cloud){ loginNote('云服务未就绪'); return; }
-  const url=new URL(location.href);
-  if(url.searchParams.has('code')||url.searchParams.has('error')){
-    const provider=url.searchParams.get('provider');
-    if(provider!=='workbuddy'){
-      loginNote('登录回调无效，请重试'); return;
-    }
-    const handler=cloud.auth.handleWorkBuddyCallback;
-    if(typeof handler!=='function'){
-      loginNote('SDK 版本不匹配，请刷新重试'); return;
-    }
-    const {data:s,error}=await handler.call(cloud.auth);
-    if(error){ loginNote('登录失败：'+error.message); return; }
-    for(const k of ['code','state','provider']) url.searchParams.delete(k);
-    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
-    session=s||null;
-  }else{
+  try{
     const {data:s}=await cloud.auth.getSession();
     session=s||null;
-  }
+  }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
+  const pass=document.getElementById('login-pass');
   if(!btn) return;
   if(session){
-    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.textContent='✓ 已解锁';
     btn.disabled=true;
-    loginNote('生词与反馈会同步到你的账号');
+    if(pass) pass.hidden=true;
+    loginNote('生词和反馈会自动同步');
   }else{
-    btn.textContent='使用 WorkBuddy 登录';
+    btn.textContent='输入口令解锁';
     btn.disabled=false;
-    loginNote('登录后可保存生词和阅读反馈');
+    loginNote('输入口令后本机会记住，以后不用再输');
   }
 }
 function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
-async function doLogin(){
-  if(!cloud){ toast('云服务未就绪'); return; }
-  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
-  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
-  const back=new URL(location.href);
-  for(const k of ['code','state','provider']) back.searchParams.delete(k);
-  const {data,error}=await cloud.auth.signInWithOAuth({
-    provider:'workbuddy', redirectTo:back.toString()});
-  if(error){ toast('登录失败'); return; }
-  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+function askUnlock(){
+  if(session) return;
+  const pass=document.getElementById('login-pass');
+  if(!pass) return;
+  if(pass.hidden){ pass.hidden=false; pass.value=''; pass.focus(); return; }
+  submitUnlock();
 }
-document.getElementById('login-btn').onclick=doLogin;
+async function submitUnlock(){
+  const pass=document.getElementById('login-pass');
+  const code=(pass?pass.value:'').trim();
+  if(!code){ if(pass){ pass.focus(); } return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  if(authBusy) return;
+  authBusy=true;
+  try{
+    const {data,error}=await cloud.auth.signInWithPassword({email:UNLOCK_ACCOUNT,password:code});
+    if(error||!data){ toast('口令不对'); if(pass){ pass.value=''; pass.focus(); } return; }
+    session=data;
+    if(pass){ pass.value=''; pass.hidden=true; }
+    renderLogin();
+    scheduleLearningFeedbackSync();
+    toast('已解锁 ✓');
+  }catch(e){ toast('解锁失败，请重试'); }
+  finally{ authBusy=false; }
+}
+document.getElementById('login-btn').onclick=askUnlock;
+document.getElementById('login-pass').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
+  else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
+});
 if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
@@ -396,7 +406,7 @@ async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
   if(!session){
-    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
+    feedbackStatus.textContent='已保存在本机，解锁后自动同步';
     return false;
   }
   if(!cloud){
@@ -600,7 +610,7 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!session){ toast('请先输入口令解锁'); return; }
   if(!cloud){ toast('云服务未就绪'); return; }
   toast('正在加入生词本…');
   try{
@@ -725,7 +735,7 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
 restoreAuth();
 
 </script>

@@ -6,16 +6,16 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class FrontendAuthContractTest(unittest.TestCase):
-    """前端用 WorkBuddy 账号登录 + 云数据库，不再有访问码/HMAC。"""
+    """前端用本机口令（云账号密码）解锁 + 云数据库；不再走 WorkBuddy OAuth。"""
 
-    def test_template_uses_workbuddy_login_and_cloud_database(self):
+    def test_template_uses_password_unlock_and_cloud_database(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
         for marker in (
             'id="login-btn"',
-            "使用 WorkBuddy 登录",
-            "signInWithOAuth",
-            "provider:'workbuddy'",
-            "handleWorkBuddyCallback",
+            "输入口令解锁",
+            'id="login-pass"',
+            "signInWithPassword",
+            "UNLOCK_ACCOUNT",
             "cloud.auth.getSession",
             "WorkBuddyCloud.createWorkBuddyCloud",
             "endpoint: CLOUD_CONFIG.endpoint",
@@ -26,17 +26,22 @@ class FrontendAuthContractTest(unittest.TestCase):
         ):
             self.assertIn(marker, template)
 
-    def test_callback_runs_before_route_guard_and_clears_only_oauth_params(self):
+    def test_no_oauth_redirect_flow_left(self):
+        template = (ROOT / "template.html").read_text(encoding="utf-8")
+        for marker in (
+            "signInWithOAuth",
+            "handleWorkBuddyCallback",
+            "location.assign(data.url)",
+            "redirectTo:back.toString()",
+        ):
+            self.assertNotIn(marker, template)
+
+    def test_unlock_restores_session_on_load(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
         self.assertIn("async function restoreAuth()", template)
-        self.assertIn("for(const k of ['code','state','provider']) url.searchParams.delete(k)", template)
-        self.assertIn("history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`)", template)
-        self.assertIn("location.assign(data.url)", template)
-        self.assertIn("redirectTo:back.toString()", template)
-        # 保留 sharecode：回调参数回跳时不能丢当前 query
-        self.assertIn("for(const k of ['code','state','provider']) back.searchParams.delete(k)", template)
-        # OAuth 跳转前处理回调：restoreAuth 调用在 script 末尾
-        self.assertGreater(template.index("restoreAuth();"), template.index("async function restoreAuth()"))
+        self.assertIn("if(session) scheduleLearningFeedbackSync()", template)
+        self.assertGreater(template.index("restoreAuth();"),
+                           template.index("async function restoreAuth()"))
 
     def test_no_legacy_access_key_or_hmac(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
@@ -46,13 +51,13 @@ class FrontendAuthContractTest(unittest.TestCase):
         ):
             self.assertNotIn(marker, template)
 
-    def test_offline_feedback_sync_waits_for_login(self):
+    def test_offline_feedback_sync_waits_for_unlock(self):
         template = (ROOT / "template.html").read_text(encoding="utf-8")
         handler = template[
             template.index("async function syncLearningFeedback"):
             template.index("let feedbackSyncTimer")]
         self.assertIn("if(!session){", handler)
-        self.assertIn("登录 WorkBuddy 后自动同步", handler)
+        self.assertIn("解锁后自动同步", handler)
         self.assertIn("feedbackSyncPromise=drainLearningFeedback()", handler)
 
 

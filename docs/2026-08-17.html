@@ -206,7 +206,9 @@
     <button class="btn" id="toolbar-more">更多</button>
     <div class="advanced" id="mobile-panel">
     <button class="btn" id="tg-theme" aria-pressed="false">🌙 夜间</button>
-    <button class="btn" id="login-btn">使用 WorkBuddy 登录</button>
+    <button class="btn" id="login-btn">输入口令解锁</button>
+    <input class="btn" id="login-pass" type="password" inputmode="numeric" autocomplete="off"
+      maxlength="12" placeholder="口令" aria-label="解锁口令" hidden>
     </div>
   </div>
   <p class="tip"><strong>生词</strong>：双击英文单词弹出「＋ 生词」；普通选词、翻译、查询使用浏览器或手机系统默认功能。<span id="login-note"></span></p>
@@ -277,58 +279,66 @@ function saveProgress(patch){
   return progressState;
 }
 
-/* ========== WorkBuddy 账号登录 + 云数据库 ========== */
-/* OAuth 回调必须在登录前执行，且在路由守卫之前；回调参数只清 code/state/provider。 */
+/* ========== 本机口令解锁 + 云数据库 ========== */
+/* 输入口令即视为登录（口令就是云账号的密码），SDK 把会话存在本机 localStorage，
+   之后打开页面自动恢复，不用再输入；换设备/清缓存才需要再输一次。 */
+const UNLOCK_ACCOUNT='english-reader-999999@mailto.plus';
+let authBusy=false;
 async function restoreAuth(){
   if(!cloud){ loginNote('云服务未就绪'); return; }
-  const url=new URL(location.href);
-  if(url.searchParams.has('code')||url.searchParams.has('error')){
-    const provider=url.searchParams.get('provider');
-    if(provider!=='workbuddy'){
-      loginNote('登录回调无效，请重试'); return;
-    }
-    const handler=cloud.auth.handleWorkBuddyCallback;
-    if(typeof handler!=='function'){
-      loginNote('SDK 版本不匹配，请刷新重试'); return;
-    }
-    const {data:s,error}=await handler.call(cloud.auth);
-    if(error){ loginNote('登录失败：'+error.message); return; }
-    for(const k of ['code','state','provider']) url.searchParams.delete(k);
-    history.replaceState(null,'',`${url.pathname}${url.search}${url.hash}`);
-    session=s||null;
-  }else{
+  try{
     const {data:s}=await cloud.auth.getSession();
     session=s||null;
-  }
+  }catch(e){ session=null; }
   renderLogin();
   if(session) scheduleLearningFeedbackSync();
 }
 function renderLogin(){
   const btn=document.getElementById('login-btn');
+  const pass=document.getElementById('login-pass');
   if(!btn) return;
   if(session){
-    btn.textContent='✓ '+((session.user&&session.user.name)||'已登录');
+    btn.textContent='✓ 已解锁';
     btn.disabled=true;
-    loginNote('生词与反馈会同步到你的账号');
+    if(pass) pass.hidden=true;
+    loginNote('生词和反馈会自动同步');
   }else{
-    btn.textContent='使用 WorkBuddy 登录';
+    btn.textContent='输入口令解锁';
     btn.disabled=false;
-    loginNote('登录后可保存生词和阅读反馈');
+    loginNote('输入口令后本机会记住，以后不用再输');
   }
 }
 function loginNote(msg){ const el=document.getElementById('login-note'); if(el) el.textContent=msg?'（'+msg+'）':''; }
-async function doLogin(){
-  if(!cloud){ toast('云服务未就绪'); return; }
-  // 保留当前路径和 query（含 sharecode，否则回调后 403），只剔除OAuth回调参数。
-  // 文章页是真实静态文件，回调带 code 访问不会 404（不是 SPA，无 history fallback 问题）。
-  const back=new URL(location.href);
-  for(const k of ['code','state','provider']) back.searchParams.delete(k);
-  const {data,error}=await cloud.auth.signInWithOAuth({
-    provider:'workbuddy', redirectTo:back.toString()});
-  if(error){ toast('登录失败'); return; }
-  location.assign(data.url);   // 必须同标签页跳转，PKCE 凭据在当前 tab
+function askUnlock(){
+  if(session) return;
+  const pass=document.getElementById('login-pass');
+  if(!pass) return;
+  if(pass.hidden){ pass.hidden=false; pass.value=''; pass.focus(); return; }
+  submitUnlock();
 }
-document.getElementById('login-btn').onclick=doLogin;
+async function submitUnlock(){
+  const pass=document.getElementById('login-pass');
+  const code=(pass?pass.value:'').trim();
+  if(!code){ if(pass){ pass.focus(); } return; }
+  if(!cloud){ toast('云服务未就绪'); return; }
+  if(authBusy) return;
+  authBusy=true;
+  try{
+    const {data,error}=await cloud.auth.signInWithPassword({email:UNLOCK_ACCOUNT,password:code});
+    if(error||!data){ toast('口令不对'); if(pass){ pass.value=''; pass.focus(); } return; }
+    session=data;
+    if(pass){ pass.value=''; pass.hidden=true; }
+    renderLogin();
+    scheduleLearningFeedbackSync();
+    toast('已解锁 ✓');
+  }catch(e){ toast('解锁失败，请重试'); }
+  finally{ authBusy=false; }
+}
+document.getElementById('login-btn').onclick=askUnlock;
+document.getElementById('login-pass').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ e.preventDefault(); submitUnlock(); }
+  else if(e.key==='Escape'){ e.target.value=''; e.target.hidden=true; }
+});
 if(cloud) cloud.auth.onAuthStateChange((_event,s)=>{ session=s||null; renderLogin(); });
 
 /* ========== 自适应难度反馈：只上传聚合计数 ========== */
@@ -396,7 +406,7 @@ async function syncLearningFeedback(interactive=false){
   const queued=readFeedbackQueue();
   if(!Object.keys(queued).length)return true;
   if(!session){
-    feedbackStatus.textContent='已保存在本机，登录 WorkBuddy 后自动同步';
+    feedbackStatus.textContent='已保存在本机，解锁后自动同步';
     return false;
   }
   if(!cloud){
@@ -600,7 +610,7 @@ let toastT=null;
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('show'),1600); }
 async function doAdd(text){ text=(text||'').trim(); if(!text) return;
-  if(!session){ toast('请先登录 WorkBuddy'); return; }
+  if(!session){ toast('请先输入口令解锁'); return; }
   if(!cloud){ toast('云服务未就绪'); return; }
   toast('正在加入生词本…');
   try{
@@ -725,7 +735,7 @@ document.addEventListener('scroll',()=>{
   if(!selbar.classList.contains('phrase-mode')) clearSel();
 },true);
 
-/* 恢复登录态（处理 OAuth 回调，须在页面逻辑之后、无路由守卫） */
+/* 恢复登录态（从本机会话恢复，未解锁则等待输入口令） */
 restoreAuth();
 
 </script>
